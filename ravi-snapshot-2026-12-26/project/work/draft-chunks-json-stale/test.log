@@ -1,0 +1,38 @@
+PASS synthetic busiest settled =4, longest run middle f59 f59 n=4
+PASS f45: D partial bevel + E fading excluded (A+B=2) n=2
+PASS f25: B mid-flight excluded (A only... D/E also out =1) n=1
+PASS synthetic camera still at chosen frame 
+PASS chunk bound respected (only A settled in 1-30, B flying) f21 n=1
+PASS chunk outside dump refused by name chunk 50-99 outside dump frames 1-60
+PASS all-zero counts refused by chunk name U9-C1 frames 1-60: best settled count is 0 (every label/line fading or moving); refusing to choose a still on empty evidence
+PASS camera unknown refused by name (no camera keys) dump has no camera key in its objects (camera_key_exact=None, camera_key=None): camera unknown, refusing to claim camera still
+PASS camera unknown refused by name (camera_key names missing object) dump has no camera key in its objects (camera_key_exact=None, camera_key='Nope'): camera unknown, refusing to claim camera still
+PASS camera unknown refused by name (camera_key_exact names missing object) dump has no camera key in its objects (camera_key_exact='Nope', camera_key='Cam'): camera unknown, refusing to claim camera still
+PASS camera unknown refused by name (camera_key names a FONT object) dump camera key 'A' is a 'FONT' object, not CAMERA: camera unknown, refusing to claim camera still
+PASS non-finite camera refused by name (NaN camera every frame) dump camera 'Cam' has a non-finite world matrix (NaN/inf) at 60 frame(s), first f1: camera unknown, refusing to claim camera still
+PASS non-finite camera refused by name (inf camera one frame) dump camera 'Cam' has a non-finite world matrix (NaN/inf) at 1 frame(s), first f30: camera unknown, refusing to claim camera still
+PASS non-finite camera refused by name (-inf camera one element) dump camera 'Cam' has a non-finite world matrix (NaN/inf) at 1 frame(s), first f42: camera unknown, refusing to claim camera still
+PASS missing dump refused by name dump header missing: /tmp/tmpzp_6xubx/nope.json
+PASS missing dump file refused by name dump file missing: /tmp/tmpzp_6xubx/syn.mw.f32
+PASS chunk loads 
+PASS missing unit refused by name unit 3 not in /tmp/tmpzp_6xubx/CHUNKS.json (have 2)
+PASS missing chunk refused by name chunk U2-C9 not in /tmp/tmpzp_6xubx/CHUNKS.json for unit 2 (have U2-C1)
+PASS live table range wins over stale plan (1302 not 1300) {'chunk': 'U3-C2', 'frame_start': 843, 'frame_end': 1302}
+PASS chunk absent from live table refused by name chunk U3-C9 not in /tmp/tmpzp_6xubx/u3/chunks.json for unit 3 (have U3-C1, U3-C2)
+PASS malformed live table refused, no plan fallback live chunk table /tmp/tmpzp_6xubx/u3/chunks.json REFUSED: chunk 'c02' starts at 900, expected 843 (gap or overlap)
+PASS unreadable live table refused by name live chunk table /tmp/tmpzp_6xubx/u3/chunks.json unreadable: Expecting value: line 1 column 1 (char 0)
+PASS no live table: plan ranges used (units 4-6 pre-GEN) {'chunk': 'U3-C2', 'frame_start': 843, 'frame_end': 1300}
+PASS all-fading dump settled counts all zero max=0
+PASS all-fading chunk refused by chunk name U9-C2 frames 1-60: best settled count is 0 (every label/line fading or moving); refusing to choose a still on empty evidence
+PASS still path draft/u3/c02/still_1234.png draft/u3/c02/still_1234.png
+PASS command: flock + final preset + -f frame + PNG python3 /home/hatch/workspace/projects/section-zero-blender/draft/film_gate.py still u3 U3-C2 && mkdir -p /home/hatch/workspace/projects/section-zero-blender/draft/u3/c02 && flock -n /home/hatch/workspace/projects/section-zero-blender/render-slot/blender.lock /home/hatch/workspace/tools/blender-4.3.2/blender -b unit3-build/x.blend -t 2 --python-exit-code 2 --python-expr 'import bpy, sys; sys.path.insert(0, '"'"'/home/hatch/workspace/projects/section-zero-blender/kit'"'"'); import render_preset; rows = render_preset.apply(bpy.context.scene); bad = [r for r in rows if not r[1]]; assert not bad, bad' -o '/home/hatch/workspace/projects/section-zero-blender/draft/u3/c02/still_####' -F PNG -f 1234
+PASS command: film gate first (SYS-DRAFT-FILM-GATE), stops before mkdir/Blender on refusal python3 /home/hatch/workspace/projects/section-zero-blender/draft/film_gate.py still u3 U3-C2 && mkdir -p /home/hatch/workspace/projects/section-zero-blender/dr
+PASS U2 U2-C1 still inside chunk, settled labels, deterministic f402 n=114 cam_still=True
+PASS U2 U2-C1 independent still-count >= reported indep=114 reported=114
+PASS U2 U2-C2 still inside chunk, settled labels, deterministic f1015 n=106 cam_still=True
+PASS U2 U2-C2 independent still-count >= reported indep=106 reported=106
+PASS U2 U2-C3 still inside chunk, settled labels, deterministic f1852 n=108 cam_still=True
+PASS U2 U2-C3 independent still-count >= reported indep=108 reported=108
+PASS U2 U2-C4 still inside chunk, settled labels, deterministic f2227 n=118 cam_still=True
+PASS U2 U2-C4 independent still-count >= reported indep=118 reported=118
+ALL PASS

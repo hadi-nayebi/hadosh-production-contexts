@@ -1,0 +1,122 @@
+{
+  "edition": "Direction • Units 01–06 • Cut 13",
+  "timeline": "Direction-Cut-13.blend",
+  "fps": 30,
+  "units": [
+    {
+      "number": 1,
+      "scene": "opening/workshop/Atelier.blend",
+      "frames": 1290,
+      "cues": 9,
+      "title": "Workshop",
+      "owner_title": "The workshop",
+      "stem": "Direction-01-R3",
+      "renderer": "workshop",
+      "script": "opening/workshop/render.py",
+      "chapter": "The workshop"
+    },
+    {
+      "number": 2,
+      "scene": "opening/Picture-02.blend",
+      "frames": 2782,
+      "cues": 13,
+      "title": "One number",
+      "owner_title": "One number",
+      "stem": "Direction-02-R4",
+      "renderer": "tabletop",
+      "script": "opening/film.py",
+      "chapter": "Can one number describe a boat?",
+      "tabletop": 2
+    },
+    {
+      "number": 3,
+      "scene": "opening/Picture-03.blend",
+      "frames": 4145,
+      "cues": 17,
+      "title": "The plane",
+      "owner_title": "The plane",
+      "stem": "Direction-03-R4",
+      "renderer": "tabletop",
+      "script": "opening/film.py",
+      "chapter": "Two numbers give a direction",
+      "tabletop": 3
+    },
+    {
+      "number": 4,
+      "scene": "opening/Picture-04.blend",
+      "frames": 1908,
+      "cues": 13,
+      "title": "The third number",
+      "owner_title": "A third number",
+      "stem": "Direction-04-R4",
+      "renderer": "tabletop",
+      "script": "opening/film.py",
+      "chapter": "Adding speed",
+      "tabletop": 4
+    },
+    {
+      "number": 5,
+      "scene": "unit-05/Direction-05.blend",
+      "frames": 3075,
+      "cues": 11,
+      "title": "Inside the computer",
+      "owner_title": "Inside the computer",
+      "stem": "Direction-Unit-05-Cut-10",
+      "renderer": "export",
+      "script": "unit-05/export.py",
+      "chapter": "Inside the computer"
+    },
+    {
+      "number": 6,
+      "scene": "unit-06/Direction-06.blend",
+      "frames": 2340,
+      "cues": 10,
+      "title": "Three at a time",
+      "owner_title": "Three at a time",
+      "stem": "Direction-Unit-06-Cut-13",
+      "renderer": "export",
+      "script": "unit-06/export.py",
+      "chapter": "Three at a time · boats by purpose"
+    }
+  ],
+  "mix": [
+    "Audio/Mix-01.flac",
+    "Audio/Mix-02.flac",
+    "Audio/Mix-03.flac",
+    "Audio/Mix-04.flac",
+    "Audio/Mix-05.flac",
+    "Audio/Mix-06.flac",
+    "Audio/Mix-07.flac",
+    "Audio/Mix-08.flac",
+    "Audio/Mix-09.flac",
+    "Audio/Mix-10.flac",
+    "Audio/Mix-11.flac",
+    "Audio/Mix-12.flac",
+    "Audio/Mix-13.flac"
+  ],
+  "pcm_sha256": "599c48e307c445a60a0618a861619439c5526a835b5026b180970495510226e0",
+  "film_sha256": "a5c93c787bee3fcb9c6197506cac200756abf164e47575f44777efbc90306894",
+  "sample_rate": 48000,
+  "cut": "13",
+  "movie": "Direction-Units-01-06-Cut-13.mp4",
+  "mix_frames": [
+    1290,
+    1391,
+    1391,
+    1382,
+    1382,
+    1381,
+    954,
+    954,
+    1068,
+    1068,
+    939,
+    1170,
+    1170
+  ],
+  "extra_chapters": {
+    "05  B055": "What makes a boat a boat?"
+  },
+  "description": "How can a language model turn words into numbers? We follow thirteen boats from a workshop into concept space. When we change three measurements, the boats regroup by what they do. The houseboat leads us to a cluster of homes.",
+  "prefix_sha256": "21dbe55f141600c7950c322851bfb049bf08ed3faa93798649dcf29e67ffba72"
+}

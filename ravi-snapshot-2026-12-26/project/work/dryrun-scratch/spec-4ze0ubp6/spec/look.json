@@ -1,0 +1,1619 @@
+{
+ "layer": 5,
+ "attr_contract": "Attribute node type VIEW_LAYER reads the property named \"prop\"; the material input = library rest value + prop (offset); prop keys = value - rest, rest read from the linked library material at build time (so a set-file rest change cannot shift Unit 1)",
+ "params": [
+  {
+   "action": "Shader NodetreeAction.005",
+   "owner_kind": "MATERIAL",
+   "owner": "CRT | Phosphor",
+   "data": null,
+   "path": "nodes[\"Glow\"].inputs[1].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      27.0,
+      0.5799999833106995
+     ],
+     "hl": [
+      17.0,
+      0.5799999833106995
+     ],
+     "hr": [
+      37.0,
+      0.5799999833106995
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      57.0,
+      0.5799999833106995
+     ],
+     "hl": [
+      47.0,
+      0.5799999833106995
+     ],
+     "hr": [
+      60.0,
+      0.5799999833106995
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      66.0,
+      2.5999999046325684
+     ],
+     "hl": [
+      63.0,
+      2.5999999046325684
+     ],
+     "hr": [
+      69.0,
+      2.5999999046325684
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      75.0,
+      1.2200000286102295
+     ],
+     "hl": [
+      72.0,
+      1.2200000286102295
+     ],
+     "hr": [
+      190.0,
+      1.2200000286102295
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      420.0,
+      1.2200000286102295
+     ],
+     "hl": [
+      305.0,
+      1.2200000286102295
+     ],
+     "hr": [
+      423.6666564941406,
+      1.2200000286102295
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      431.0,
+      2.799999952316284
+     ],
+     "hl": [
+      427.3333435058594,
+      2.799999952316284
+     ],
+     "hr": [
+      433.6666564941406,
+      2.799999952316284
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      439.0,
+      1.2200000286102295
+     ],
+     "hl": [
+      436.3333435058594,
+      1.2200000286102295
+     ],
+     "hr": [
+      667.0,
+      1.2200000286102295
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1123.0,
+      1.2200000286102295
+     ],
+     "hl": [
+      895.0,
+      1.2200000286102295
+     ],
+     "hr": [
+      1127.3333740234375,
+      1.2200000286102295
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1136.0,
+      0.5799999833106995
+     ],
+     "hl": [
+      1131.6666259765625,
+      0.5799999833106995
+     ],
+     "hr": [
+      1140.3333740234375,
+      0.5799999833106995
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|CRT | Phosphor|Glow|1|0"
+  },
+  {
+   "action": "Shader NodetreeAction.006",
+   "owner_kind": "MATERIAL",
+   "owner": "CRT | Bezel chamfer",
+   "data": null,
+   "path": "nodes[\"Map Range\"].inputs[3].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      27.0,
+      0.0
+     ],
+     "hl": [
+      17.0,
+      0.0
+     ],
+     "hr": [
+      37.0,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      57.0,
+      0.0
+     ],
+     "hl": [
+      47.0,
+      0.0
+     ],
+     "hr": [
+      60.0,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      66.0,
+      0.23000000417232513
+     ],
+     "hl": [
+      63.0,
+      0.23000000417232513
+     ],
+     "hr": [
+      69.66666412353516,
+      0.23000000417232513
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      77.0,
+      0.0
+     ],
+     "hl": [
+      73.33333587646484,
+      0.0
+     ],
+     "hr": [
+      191.33334350585938,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      420.0,
+      0.0
+     ],
+     "hl": [
+      305.6666564941406,
+      0.0
+     ],
+     "hr": [
+      423.6666564941406,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      431.0,
+      0.23000000417232513
+     ],
+     "hl": [
+      427.3333435058594,
+      0.23000000417232513
+     ],
+     "hr": [
+      433.6666564941406,
+      0.23000000417232513
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      439.0,
+      0.0
+     ],
+     "hl": [
+      436.3333435058594,
+      0.0
+     ],
+     "hr": [
+      441.6666564941406,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|CRT | Bezel chamfer|Map Range|3|0"
+  },
+  {
+   "action": "Shader NodetreeAction.006",
+   "owner_kind": "MATERIAL",
+   "owner": "CRT | Bezel chamfer",
+   "data": null,
+   "path": "nodes[\"Map Range.001\"].inputs[3].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      948.0,
+      0.0
+     ],
+     "hl": [
+      943.3333129882812,
+      0.0
+     ],
+     "hr": [
+      952.6666870117188,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      962.0,
+      0.7200000286102295
+     ],
+     "hl": [
+      957.3333129882812,
+      0.7200000286102295
+     ],
+     "hr": [
+      987.3333129882812,
+      0.7200000286102295
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1038.0,
+      0.7200000286102295
+     ],
+     "hl": [
+      1012.6666870117188,
+      0.7200000286102295
+     ],
+     "hr": [
+      1042.3333740234375,
+      0.7200000286102295
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1051.0,
+      0.0
+     ],
+     "hl": [
+      1046.6666259765625,
+      0.0
+     ],
+     "hr": [
+      1055.3333740234375,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|CRT | Bezel chamfer|Map Range.001|3|0"
+  },
+  {
+   "action": "Shader NodetreeAction.007",
+   "owner_kind": "MATERIAL",
+   "owner": "CRT | Case seams",
+   "data": null,
+   "path": "nodes[\"Map Range\"].inputs[3].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      27.0,
+      0.0
+     ],
+     "hl": [
+      17.0,
+      0.0
+     ],
+     "hr": [
+      37.0,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      57.0,
+      0.0
+     ],
+     "hl": [
+      47.0,
+      0.0
+     ],
+     "hr": [
+      60.0,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      66.0,
+      0.23000000417232513
+     ],
+     "hl": [
+      63.0,
+      0.23000000417232513
+     ],
+     "hr": [
+      69.66666412353516,
+      0.23000000417232513
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      77.0,
+      0.0
+     ],
+     "hl": [
+      73.33333587646484,
+      0.0
+     ],
+     "hr": [
+      191.33334350585938,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      420.0,
+      0.0
+     ],
+     "hl": [
+      305.6666564941406,
+      0.0
+     ],
+     "hr": [
+      423.6666564941406,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      431.0,
+      0.23000000417232513
+     ],
+     "hl": [
+      427.3333435058594,
+      0.23000000417232513
+     ],
+     "hr": [
+      433.6666564941406,
+      0.23000000417232513
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      439.0,
+      0.0
+     ],
+     "hl": [
+      436.3333435058594,
+      0.0
+     ],
+     "hr": [
+      441.6666564941406,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|CRT | Case seams|Map Range|3|0"
+  },
+  {
+   "action": "Shader NodetreeAction.007",
+   "owner_kind": "MATERIAL",
+   "owner": "CRT | Case seams",
+   "data": null,
+   "path": "nodes[\"Map Range.001\"].inputs[3].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      948.0,
+      0.0
+     ],
+     "hl": [
+      943.3333129882812,
+      0.0
+     ],
+     "hr": [
+      952.6666870117188,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      962.0,
+      0.7200000286102295
+     ],
+     "hl": [
+      957.3333129882812,
+      0.7200000286102295
+     ],
+     "hr": [
+      987.3333129882812,
+      0.7200000286102295
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1038.0,
+      0.7200000286102295
+     ],
+     "hl": [
+      1012.6666870117188,
+      0.7200000286102295
+     ],
+     "hr": [
+      1042.3333740234375,
+      0.7200000286102295
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1051.0,
+      0.0
+     ],
+     "hl": [
+      1046.6666259765625,
+      0.0
+     ],
+     "hr": [
+      1055.3333740234375,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|CRT | Case seams|Map Range.001|3|0"
+  },
+  {
+   "action": "Shader NodetreeAction.008",
+   "owner_kind": "MATERIAL",
+   "owner": "CRT | Deep teal",
+   "data": null,
+   "path": "nodes[\"Map Range\"].inputs[3].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      27.0,
+      0.0
+     ],
+     "hl": [
+      17.0,
+      0.0
+     ],
+     "hr": [
+      37.0,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      57.0,
+      0.0
+     ],
+     "hl": [
+      47.0,
+      0.0
+     ],
+     "hr": [
+      60.0,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      66.0,
+      0.23000000417232513
+     ],
+     "hl": [
+      63.0,
+      0.23000000417232513
+     ],
+     "hr": [
+      69.66666412353516,
+      0.23000000417232513
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      77.0,
+      0.0
+     ],
+     "hl": [
+      73.33333587646484,
+      0.0
+     ],
+     "hr": [
+      191.33334350585938,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      420.0,
+      0.0
+     ],
+     "hl": [
+      305.6666564941406,
+      0.0
+     ],
+     "hr": [
+      423.6666564941406,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      431.0,
+      0.23000000417232513
+     ],
+     "hl": [
+      427.3333435058594,
+      0.23000000417232513
+     ],
+     "hr": [
+      433.6666564941406,
+      0.23000000417232513
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      439.0,
+      0.0
+     ],
+     "hl": [
+      436.3333435058594,
+      0.0
+     ],
+     "hr": [
+      441.6666564941406,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|CRT | Deep teal|Map Range|3|0"
+  },
+  {
+   "action": "Shader NodetreeAction.008",
+   "owner_kind": "MATERIAL",
+   "owner": "CRT | Deep teal",
+   "data": null,
+   "path": "nodes[\"Map Range.001\"].inputs[3].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      948.0,
+      0.0
+     ],
+     "hl": [
+      943.3333129882812,
+      0.0
+     ],
+     "hr": [
+      952.6666870117188,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      962.0,
+      0.7200000286102295
+     ],
+     "hl": [
+      957.3333129882812,
+      0.7200000286102295
+     ],
+     "hr": [
+      987.3333129882812,
+      0.7200000286102295
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1038.0,
+      0.7200000286102295
+     ],
+     "hl": [
+      1012.6666870117188,
+      0.7200000286102295
+     ],
+     "hr": [
+      1042.3333740234375,
+      0.7200000286102295
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1051.0,
+      0.0
+     ],
+     "hl": [
+      1046.6666259765625,
+      0.0
+     ],
+     "hr": [
+      1055.3333740234375,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|CRT | Deep teal|Map Range.001|3|0"
+  },
+  {
+   "action": "Shader NodetreeAction.009",
+   "owner_kind": "MATERIAL",
+   "owner": "CRT | Ivory ABS",
+   "data": null,
+   "path": "nodes[\"Map Range\"].inputs[3].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      27.0,
+      0.0
+     ],
+     "hl": [
+      17.0,
+      0.0
+     ],
+     "hr": [
+      37.0,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      57.0,
+      0.0
+     ],
+     "hl": [
+      47.0,
+      0.0
+     ],
+     "hr": [
+      60.0,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      66.0,
+      0.23000000417232513
+     ],
+     "hl": [
+      63.0,
+      0.23000000417232513
+     ],
+     "hr": [
+      69.66666412353516,
+      0.23000000417232513
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      77.0,
+      0.0
+     ],
+     "hl": [
+      73.33333587646484,
+      0.0
+     ],
+     "hr": [
+      191.33334350585938,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      420.0,
+      0.0
+     ],
+     "hl": [
+      305.6666564941406,
+      0.0
+     ],
+     "hr": [
+      423.6666564941406,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      431.0,
+      0.23000000417232513
+     ],
+     "hl": [
+      427.3333435058594,
+      0.23000000417232513
+     ],
+     "hr": [
+      433.6666564941406,
+      0.23000000417232513
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      439.0,
+      0.0
+     ],
+     "hl": [
+      436.3333435058594,
+      0.0
+     ],
+     "hr": [
+      441.6666564941406,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|CRT | Ivory ABS|Map Range|3|0"
+  },
+  {
+   "action": "Shader NodetreeAction.009",
+   "owner_kind": "MATERIAL",
+   "owner": "CRT | Ivory ABS",
+   "data": null,
+   "path": "nodes[\"Map Range.001\"].inputs[3].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      948.0,
+      0.0
+     ],
+     "hl": [
+      943.3333129882812,
+      0.0
+     ],
+     "hr": [
+      952.6666870117188,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      962.0,
+      0.7200000286102295
+     ],
+     "hl": [
+      957.3333129882812,
+      0.7200000286102295
+     ],
+     "hr": [
+      987.3333129882812,
+      0.7200000286102295
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1038.0,
+      0.7200000286102295
+     ],
+     "hl": [
+      1012.6666870117188,
+      0.7200000286102295
+     ],
+     "hr": [
+      1042.3333740234375,
+      0.7200000286102295
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1051.0,
+      0.0
+     ],
+     "hl": [
+      1046.6666259765625,
+      0.0
+     ],
+     "hr": [
+      1055.3333740234375,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|CRT | Ivory ABS|Map Range.001|3|0"
+  },
+  {
+   "action": "Shader NodetreeAction.010",
+   "owner_kind": "MATERIAL",
+   "owner": "CRT | Putty",
+   "data": null,
+   "path": "nodes[\"Map Range\"].inputs[3].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      27.0,
+      0.0
+     ],
+     "hl": [
+      17.0,
+      0.0
+     ],
+     "hr": [
+      37.0,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      57.0,
+      0.0
+     ],
+     "hl": [
+      47.0,
+      0.0
+     ],
+     "hr": [
+      60.0,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      66.0,
+      0.23000000417232513
+     ],
+     "hl": [
+      63.0,
+      0.23000000417232513
+     ],
+     "hr": [
+      69.66666412353516,
+      0.23000000417232513
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      77.0,
+      0.0
+     ],
+     "hl": [
+      73.33333587646484,
+      0.0
+     ],
+     "hr": [
+      191.33334350585938,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      420.0,
+      0.0
+     ],
+     "hl": [
+      305.6666564941406,
+      0.0
+     ],
+     "hr": [
+      423.6666564941406,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      431.0,
+      0.23000000417232513
+     ],
+     "hl": [
+      427.3333435058594,
+      0.23000000417232513
+     ],
+     "hr": [
+      433.6666564941406,
+      0.23000000417232513
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      439.0,
+      0.0
+     ],
+     "hl": [
+      436.3333435058594,
+      0.0
+     ],
+     "hr": [
+      441.6666564941406,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|CRT | Putty|Map Range|3|0"
+  },
+  {
+   "action": "Shader NodetreeAction.010",
+   "owner_kind": "MATERIAL",
+   "owner": "CRT | Putty",
+   "data": null,
+   "path": "nodes[\"Map Range.001\"].inputs[3].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      948.0,
+      0.0
+     ],
+     "hl": [
+      943.3333129882812,
+      0.0
+     ],
+     "hr": [
+      952.6666870117188,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      962.0,
+      0.7200000286102295
+     ],
+     "hl": [
+      957.3333129882812,
+      0.7200000286102295
+     ],
+     "hr": [
+      987.3333129882812,
+      0.7200000286102295
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1038.0,
+      0.7200000286102295
+     ],
+     "hl": [
+      1012.6666870117188,
+      0.7200000286102295
+     ],
+     "hr": [
+      1042.3333740234375,
+      0.7200000286102295
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1051.0,
+      0.0
+     ],
+     "hl": [
+      1046.6666259765625,
+      0.0
+     ],
+     "hr": [
+      1055.3333740234375,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|CRT | Putty|Map Range.001|3|0"
+  },
+  {
+   "action": "Shader NodetreeAction.011",
+   "owner_kind": "MATERIAL",
+   "owner": "B001 | LLM | phosphor",
+   "data": null,
+   "path": "nodes[\"Math\"].inputs[1].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      61.0,
+      -0.009999999776482582
+     ],
+     "hl": [
+      56.0,
+      -0.009999999776482582
+     ],
+     "hr": [
+      66.0,
+      -0.009999999776482582
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      76.0,
+      1.0099999904632568
+     ],
+     "hl": [
+      71.0,
+      1.0099999904632568
+     ],
+     "hr": [
+      81.0,
+      1.0099999904632568
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|B001 | LLM | phosphor|Math|1|0"
+  },
+  {
+   "action": "Shader NodetreeAction.011",
+   "owner_kind": "MATERIAL",
+   "owner": "B001 | LLM | phosphor",
+   "data": null,
+   "path": "nodes[\"Math.001\"].inputs[1].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      736.0,
+      1.0
+     ],
+     "hl": [
+      733.0,
+      1.0
+     ],
+     "hr": [
+      739.0,
+      1.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      745.0,
+      0.0
+     ],
+     "hl": [
+      742.0,
+      0.0
+     ],
+     "hr": [
+      748.0,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|B001 | LLM | phosphor|Math.001|1|0"
+  },
+  {
+   "action": "Shader NodetreeAction.012",
+   "owner_kind": "MATERIAL",
+   "owner": "B007 | Google | phosphor",
+   "data": null,
+   "path": "nodes[\"Math\"].inputs[1].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      1052.0,
+      1.0099999904632568
+     ],
+     "hl": [
+      1047.6666259765625,
+      1.0099999904632568
+     ],
+     "hr": [
+      1056.3333740234375,
+      1.0099999904632568
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1065.0,
+      -0.009999999776482582
+     ],
+     "hl": [
+      1060.6666259765625,
+      -0.009999999776482582
+     ],
+     "hr": [
+      1069.3333740234375,
+      -0.009999999776482582
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|B007 | Google | phosphor|Math|1|0"
+  },
+  {
+   "action": "Shader NodetreeAction.012",
+   "owner_kind": "MATERIAL",
+   "owner": "B007 | Google | phosphor",
+   "data": null,
+   "path": "nodes[\"Math.001\"].inputs[1].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      1123.0,
+      1.0
+     ],
+     "hl": [
+      1119.3333740234375,
+      1.0
+     ],
+     "hr": [
+      1126.6666259765625,
+      1.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1134.0,
+      0.0
+     ],
+     "hl": [
+      1130.3333740234375,
+      0.0
+     ],
+     "hr": [
+      1137.6666259765625,
+      0.0
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|B007 | Google | phosphor|Math.001|1|0"
+  },
+  {
+   "action": "Shader NodetreeAction.013",
+   "owner_kind": "MATERIAL",
+   "owner": "Bulb | opaline amber",
+   "data": null,
+   "path": "nodes[\"Glow\"].inputs[1].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      946.0,
+      0.6399999856948853
+     ],
+     "hl": [
+      942.0,
+      0.6399999856948853
+     ],
+     "hr": [
+      950.0,
+      0.6399999856948853
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      958.0,
+      1.4299999475479126
+     ],
+     "hl": [
+      954.0,
+      1.4299999475479126
+     ],
+     "hr": [
+      984.6666870117188,
+      1.4299999475479126
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1038.0,
+      1.4299999475479126
+     ],
+     "hl": [
+      1011.3333129882812,
+      1.4299999475479126
+     ],
+     "hr": [
+      1042.6666259765625,
+      1.4299999475479126
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1052.0,
+      0.49000000953674316
+     ],
+     "hl": [
+      1047.3333740234375,
+      0.49000000953674316
+     ],
+     "hr": [
+      1056.6666259765625,
+      0.49000000953674316
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|Bulb | opaline amber|Glow|1|0"
+  },
+  {
+   "action": "Shader NodetreeAction.014",
+   "owner_kind": "MATERIAL",
+   "owner": "Ember",
+   "data": null,
+   "path": "nodes[\"Glow\"].inputs[1].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      1038.0,
+      2.0999999046325684
+     ],
+     "hl": [
+      1033.3333740234375,
+      2.0999999046325684
+     ],
+     "hr": [
+      1042.6666259765625,
+      2.0999999046325684
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      1052.0,
+      0.7300000190734863
+     ],
+     "hl": [
+      1047.3333740234375,
+      0.7300000190734863
+     ],
+     "hr": [
+      1056.6666259765625,
+      0.7300000190734863
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|Ember|Glow|1|0"
+  },
+  {
+   "action": "Shader NodetreeAction.016",
+   "owner_kind": "MATERIAL",
+   "owner": "B007 | Numeral glint",
+   "data": null,
+   "path": "nodes[\"Math\"].inputs[1].default_value",
+   "index": 0,
+   "extend": "CONSTANT",
+   "source": "FIX1",
+   "fix": null,
+   "keys": [
+    {
+     "co": [
+      919.0,
+      -0.2199999988079071
+     ],
+     "hl": [
+      912.3333129882812,
+      -0.2199999988079071
+     ],
+     "hr": [
+      925.6666870117188,
+      -0.2199999988079071
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    },
+    {
+     "co": [
+      939.0,
+      1.2200000286102295
+     ],
+     "hl": [
+      932.3333129882812,
+      1.2200000286102295
+     ],
+     "hr": [
+      945.6666870117188,
+      1.2200000286102295
+     ],
+     "ipo": "BEZIER",
+     "h1": "AUTO_CLAMPED",
+     "h2": "AUTO_CLAMPED"
+    }
+   ],
+   "prop": "look|B007 | Numeral glint|Math|1|0",
+   "replaced_by": "LIB-DESKWORDS"
+  }
+ ]
+}

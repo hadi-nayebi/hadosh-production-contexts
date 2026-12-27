@@ -1,0 +1,28 @@
+cpulock: normal waited 23.2s
+{
+ "files": [
+  {
+   "file": "/home/hatch/workspace/your_files/unit3-c6/Unit-03-C6-draft.mp4",
+   "sha256": "2093c8fb83426b5134a9fad195a5d3e8b97bf4306f6578ac43ec47e17cd05ea3",
+   "report_out_sha256": "2093c8fb83426b5134a9fad195a5d3e8b97bf4306f6578ac43ec47e17cd05ea3",
+   "width": 512,
+   "height": 288,
+   "frames": 623,
+   "expected_frames": 623,
+   "video_s": 20.766667,
+   "audio_s": 20.766667
+  },
+  {
+   "file": "/home/hatch/workspace/your_files/unit3-c6/Unit-03-C6-still-f3960.png",
+   "sha256": "c19ebb42b7c707d4a0fe82a2d7fbb21590336dae5dbfa1917ddfb38b5abaa631",
+   "width": 1280,
+   "height": 720
+  }
+ ],
+ "c06_film_checks": {
+  "draft-frames": "PASS",
+  "every-frame-compare": "PASS",
+  "unit-gate": "PASS"
+ },
+ "verdict": "PASS"
+}

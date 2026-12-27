@@ -1,0 +1,481 @@
+{
+ "job": "CHUNK-MAP-2",
+ "request": "H145",
+ "generated": "2026-12-25T21:30:21+00:00",
+ "method": "Chunks group whole locked beats by idea (transcript). Each boundary is snapped to the nearest frame at or before the first beat's voice onset where the picture is still for 4 frames each side and no voice plays, so no flight, fade, camera move or word crosses a chunk edge. Unit 2 uses the GEN evaluated scene dump (every object transform/colour/presence + driven channels per frame). Units 3-6 use the latest delivered render (frame difference at 160x90, voice from speech-band energy); their GEN rebuilds change frames, so re-snap with the same rule on each GEN dump before its first draft.",
+ "units": [
+  {
+   "unit": 2,
+   "frames": 2748,
+   "seconds": 91.6,
+   "source": "GEN evaluated dump unit2-build/dump/gen.* (blend c39583173a97\u2026) + Unit 2 GEN audio (identical to shipped mix) + Words.csv",
+   "chunks": [
+    {
+     "unit": 2,
+     "chunk": "U2-C1",
+     "frame_start": 1,
+     "frame_end": 598,
+     "frames": 598,
+     "seconds": 19.93,
+     "beats": [
+      "B009",
+      "B010",
+      "B011",
+      "B012"
+     ],
+     "words_at_start": "One number for every word. Say canoe is",
+     "voice_onset_of_first_beat": null,
+     "idea": "Numbers as name tags, then the question: what can numbers alone tell us?",
+     "boundary_reason": "unit start",
+     "longest_still_inside_s": 2.63,
+     "notes": []
+    },
+    {
+     "unit": 2,
+     "chunk": "U2-C2",
+     "frame_start": 599,
+     "frame_end": 1448,
+     "frames": 850,
+     "seconds": 28.33,
+     "beats": [
+      "B013",
+      "B014",
+      "B015"
+     ],
+     "words_at_start": "Look at four and eight. Eight is twice",
+     "voice_onset_of_first_beat": 606,
+     "idea": "Arithmetic lives in the numbers, not the words (four/eight, trading labels, \"twice\" belongs to the numbers)",
+     "boundary_reason": "idea break before B013: picture still 8 f around the cut, voice silent; cut 7 f before \"Look\"",
+     "longest_still_inside_s": 3.07,
+     "notes": []
+    },
+    {
+     "unit": 2,
+     "chunk": "U2-C3",
+     "frame_start": 1449,
+     "frame_end": 2164,
+     "frames": 716,
+     "seconds": 23.87,
+     "beats": [
+      "B016",
+      "B017",
+      "B018"
+     ],
+     "words_at_start": "Maybe we could choose the numbers more carefully.",
+     "voice_onset_of_first_beat": 1453,
+     "idea": "Choose numbers by one property: order by size, the galleon's era, moving it left/right",
+     "boundary_reason": "idea break before B016: picture still 8 f around the cut, voice silent; cut 4 f before \"Maybe\"",
+     "longest_still_inside_s": 2.03,
+     "notes": []
+    },
+    {
+     "unit": 2,
+     "chunk": "U2-C4",
+     "frame_start": 2165,
+     "frame_end": 2748,
+     "frames": 584,
+     "seconds": 19.47,
+     "beats": [
+      "B019",
+      "B020",
+      "B021"
+     ],
+     "words_at_start": "So one number can identify a word. And",
+     "voice_onset_of_first_beat": 2172,
+     "idea": "Summary and the map-of-meaning question; \"You guessed it right\" runs into Unit 3",
+     "boundary_reason": "idea break before B019: picture still 8 f around the cut, voice silent; cut 7 f before \"So\"",
+     "longest_still_inside_s": 2.5,
+     "notes": []
+    }
+   ]
+  },
+  {
+   "unit": 3,
+   "frames": 4084,
+   "seconds": 136.13,
+   "source": "Unit-03-Ravi-v6.mp4 (4,084 f, the rebuild reference; v6 frames, NOT the inventory's pre-retime frames)",
+   "chunks": [
+    {
+     "unit": 3,
+     "chunk": "U3-C1",
+     "frame_start": 1,
+     "frame_end": 842,
+     "frames": 842,
+     "seconds": 28.07,
+     "beats": [
+      "B021",
+      "B022",
+      "B023",
+      "B024"
+     ],
+     "words_at_start": "You can add one more number to every",
+     "voice_onset_of_first_beat": null,
+     "idea": "Build the plane: a second number, galleon placed by era, era above/below the line, the modern yacht",
+     "boundary_reason": "unit start",
+     "longest_still_inside_s": 3.67,
+     "notes": []
+    },
+    {
+     "unit": 3,
+     "chunk": "U3-C2",
+     "frame_start": 843,
+     "frame_end": 1300,
+     "frames": 458,
+     "seconds": 15.27,
+     "beats": [
+      "B025",
+      "B026"
+     ],
+     "words_at_start": "And where would you put a runabout? It's",
+     "voice_onset_of_first_beat": 845,
+     "idea": "Runabout placed; line vs plane comparison",
+     "boundary_reason": "idea break before B025: picture still 8 f around the cut, voice silent; cut 2 f before \"And\"",
+     "longest_still_inside_s": 1.93,
+     "notes": []
+    },
+    {
+     "unit": 3,
+     "chunk": "U3-C3",
+     "frame_start": 1301,
+     "frame_end": 2188,
+     "frames": 888,
+     "seconds": 29.6,
+     "beats": [
+      "B027",
+      "B028",
+      "B029"
+     ],
+     "words_at_start": "Now draw an arrow from the center to",
+     "voice_onset_of_first_beat": 1338,
+     "idea": "Arrows from the centre: two numbers point in a direction; canoe/kayak question and answer, yacht",
+     "boundary_reason": "FLAG: no fully still frame in the silent gap before B027 (continuous motion, e.g. a camera drift or shot transition); cut at the quietest silent frame (motion 0.01 levels/frame, 37 f before the voice). Re-snap on the GEN dump; if a camera move is crossing, move the cut to that move's first frame",
+     "longest_still_inside_s": 4.33,
+     "notes": []
+    },
+    {
+     "unit": 3,
+     "chunk": "U3-C4",
+     "frame_start": 2189,
+     "frame_end": 2948,
+     "frames": 760,
+     "seconds": 25.33,
+     "beats": [
+      "B030",
+      "B031",
+      "B032"
+     ],
+     "words_at_start": "With one number, we could only say bigger",
+     "voice_onset_of_first_beat": 2191,
+     "idea": "Direction says more than bigger/smaller; more vessel words; canoe/kayak clue",
+     "boundary_reason": "idea break before B030: picture still 8 f around the cut, voice silent; cut 2 f before \"With\"",
+     "longest_still_inside_s": 3.97,
+     "notes": []
+    },
+    {
+     "unit": 3,
+     "chunk": "U3-C5",
+     "frame_start": 2949,
+     "frame_end": 3470,
+     "frames": 522,
+     "seconds": 17.4,
+     "beats": [
+      "B033",
+      "B034"
+     ],
+     "words_at_start": "Let's keep that picture for later. Now, back",
+     "voice_onset_of_first_beat": 2965,
+     "idea": "Keep the picture (photo print + shutter), back to the tray, houseboat and speedboat",
+     "boundary_reason": "idea break before B033: picture still 8 f around the cut, voice silent; cut 16 f before \"Let's\"",
+     "longest_still_inside_s": 6.83,
+     "notes": []
+    },
+    {
+     "unit": 3,
+     "chunk": "U3-C6",
+     "frame_start": 3471,
+     "frame_end": 4084,
+     "frames": 614,
+     "seconds": 20.47,
+     "beats": [
+      "B035",
+      "B035.1",
+      "B036"
+     ],
+     "words_at_start": "They're similar in size and history, but the",
+     "voice_onset_of_first_beat": 3480,
+     "idea": "Speedboat is faster: speed needs its own perpendicular direction; \"You guessed it again\"",
+     "boundary_reason": "idea break before B035: picture still 8 f around the cut, voice silent; cut 9 f before \"They're\"",
+     "longest_still_inside_s": 5.03,
+     "notes": []
+    }
+   ]
+  },
+  {
+   "unit": 4,
+   "frames": 1962,
+   "seconds": 65.4,
+   "source": "Unit-04-Ravi-v5.mp4 (1,962 f, latest delivered/watched)",
+   "chunks": [
+    {
+     "unit": 4,
+     "chunk": "U4-C1",
+     "frame_start": 1,
+     "frame_end": 680,
+     "frames": 680,
+     "seconds": 22.67,
+     "beats": [
+      "B036",
+      "B037",
+      "B038",
+      "B039"
+     ],
+     "words_at_start": "We need a third number, pointing straight up",
+     "voice_onset_of_first_beat": null,
+     "idea": "Third number straight up: reference-speed grid, speedboat rises, map with speed",
+     "boundary_reason": "unit start",
+     "longest_still_inside_s": 3.1,
+     "notes": []
+    },
+    {
+     "unit": 4,
+     "chunk": "U4-C2",
+     "frame_start": 681,
+     "frame_end": 1298,
+     "frames": 618,
+     "seconds": 20.6,
+     "beats": [
+      "B040",
+      "B041",
+      "B042",
+      "B043",
+      "B044"
+     ],
+     "words_at_start": "Let's keep a picture of this pattern, too.",
+     "voice_onset_of_first_beat": 694,
+     "idea": "Keep the picture; which arrows still match: houseboat and cutter; where does purpose show?",
+     "boundary_reason": "idea break before B040: picture still 8 f around the cut, voice silent; cut 13 f before \"Let's\"",
+     "longest_still_inside_s": 3.6,
+     "notes": []
+    },
+    {
+     "unit": 4,
+     "chunk": "U4-C3",
+     "frame_start": 1299,
+     "frame_end": 1962,
+     "frames": 664,
+     "seconds": 22.13,
+     "beats": [
+      "B045",
+      "B046",
+      "B047",
+      "B048"
+     ],
+     "words_at_start": "Move it this way, and its size changes.",
+     "voice_onset_of_first_beat": 1327,
+     "idea": "Every direction used: a fourth number has no room; step inside the computer",
+     "boundary_reason": "idea break before B045: picture still 8 f around the cut, voice silent; cut 28 f before \"Move\"",
+     "longest_still_inside_s": 2.87,
+     "notes": []
+    }
+   ]
+  },
+  {
+   "unit": 5,
+   "frames": 3236,
+   "seconds": 107.87,
+   "source": "Unit-05-Ravi-v7-Ab.mp4 (3,236 f, line A version carried in the Dec 24 joined film)",
+   "chunks": [
+    {
+     "unit": 5,
+     "chunk": "U5-C1",
+     "frame_start": 1,
+     "frame_end": 530,
+     "frames": 530,
+     "seconds": 17.67,
+     "beats": [
+      "B049",
+      "B050"
+     ],
+     "words_at_start": "Remember this photograph? We gave each boat word",
+     "voice_onset_of_first_beat": null,
+     "idea": "Recap: the photograph, two numbers, then speed's own axis",
+     "boundary_reason": "unit start",
+     "longest_still_inside_s": 4.1,
+     "notes": []
+    },
+    {
+     "unit": 5,
+     "chunk": "U5-C2",
+     "frame_start": 531,
+     "frame_end": 1066,
+     "frames": 536,
+     "seconds": 17.87,
+     "beats": [
+      "B051",
+      "B052"
+     ],
+     "words_at_start": "Here, each boat sits at the tip of",
+     "voice_onset_of_first_beat": 551,
+     "idea": "Boats at their arrow tips; what they share needs one more direction",
+     "boundary_reason": "checked by hand: last still, silent frame before the shot transition into B051 (frames 532-556 change the whole picture; 521-531 still; the last B050 word ends at 529 on the voice trace, 530-531 silent); odd start (draft parity) one frame before the transition, so the whole transition opens the new chunk instead of being split (533 would split it)",
+     "longest_still_inside_s": 4.0,
+     "notes": []
+    },
+    {
+     "unit": 5,
+     "chunk": "U5-C3",
+     "frame_start": 1067,
+     "frame_end": 1538,
+     "frames": 472,
+     "seconds": 15.73,
+     "beats": [
+      "B052.1",
+      "B053"
+     ],
+     "words_at_start": "Look closer. Keep the tips where they are,",
+     "voice_onset_of_first_beat": 1070,
+     "idea": "Look closer: arrows do not start here; from the side they run together",
+     "boundary_reason": "checked by hand: first frame of the eased camera push (moves 1068-1190, bell-shaped speed, peak ~1121); \"Look closer\" starts ~1070 on that push and the next sentence at 1178, so B052.1 really starts ~1070 (the auto onset 1178 picked the longer gap); cut at 1067: still since 1043 and silent",
+     "longest_still_inside_s": 1.23,
+     "notes": []
+    },
+    {
+     "unit": 5,
+     "chunk": "U5-C4",
+     "frame_start": 1539,
+     "frame_end": 2128,
+     "frames": 590,
+     "seconds": 19.67,
+     "beats": [
+      "B053.1"
+     ],
+     "words_at_start": "There are two ways to draw these arrows.",
+     "voice_onset_of_first_beat": 1540,
+     "idea": "Two ways to draw the arrows (straight from the distant origin vs bent): the key bent-space passage",
+     "boundary_reason": "idea break before B053.1: picture still 8 f around the cut, voice silent; cut 1 f before \"There\"",
+     "longest_still_inside_s": 1.73,
+     "notes": []
+    },
+    {
+     "unit": 5,
+     "chunk": "U5-C5",
+     "frame_start": 2129,
+     "frame_end": 2956,
+     "frames": 828,
+     "seconds": 27.6,
+     "beats": [
+      "B054",
+      "B055"
+     ],
+     "words_at_start": "On the tray, those tips looked far apart,",
+     "voice_onset_of_first_beat": 2132,
+     "idea": "Tips far apart on the tray vs together here; the middle arrow is their average (concept space)",
+     "boundary_reason": "idea break before B054: picture still 8 f around the cut, voice silent; cut 3 f before \"On\"",
+     "longest_still_inside_s": 2.5,
+     "notes": []
+    },
+    {
+     "unit": 5,
+     "chunk": "U5-C6",
+     "frame_start": 2957,
+     "frame_end": 3236,
+     "frames": 280,
+     "seconds": 9.33,
+     "beats": [
+      "B056"
+     ],
+     "words_at_start": "Now look back down that arrow, toward the",
+     "voice_onset_of_first_beat": 2987,
+     "idea": "Look back down that arrow toward the local origin as the shafts line up (closing move)",
+     "boundary_reason": "FLAG: no fully still frame in the silent gap before B056 (continuous motion, e.g. a camera drift or shot transition); cut at the quietest silent frame (motion 0.01 levels/frame, 30 f before the voice). Re-snap on the GEN dump; if a camera move is crossing, move the cut to that move's first frame",
+     "longest_still_inside_s": 0.2,
+     "notes": [
+      "under 15 s: the closing look-back move is its own action; joined to B054-B055 it makes ~37 s"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 6,
+   "frames": 2346,
+   "seconds": 78.2,
+   "source": "Unit-06-Ravi-v5b.mp4 (2,346 f, latest delivered/watched; Unit 7 starts from its frame 2346)",
+   "chunks": [
+    {
+     "unit": 6,
+     "chunk": "U6-C1",
+     "frame_start": 1,
+     "frame_end": 674,
+     "frames": 674,
+     "seconds": 22.47,
+     "beats": [
+      "B057",
+      "B058",
+      "B059",
+      "B059.1"
+     ],
+     "words_at_start": "Our workshop map had a limit. The houseboat",
+     "voice_onset_of_first_beat": null,
+     "idea": "The workshop map's limit (home vs patrol), why three properties, choose a different three",
+     "boundary_reason": "unit start",
+     "longest_still_inside_s": 1.73,
+     "notes": []
+    },
+    {
+     "unit": 6,
+     "chunk": "U6-C2",
+     "frame_start": 675,
+     "frame_end": 1322,
+     "frames": 648,
+     "seconds": 21.6,
+     "beats": [
+      "B060",
+      "B061"
+     ],
+     "words_at_start": "Try price, how much a boat can carry,",
+     "voice_onset_of_first_beat": 730,
+     "idea": "Price, carrying capacity, time on board; what boats are for",
+     "boundary_reason": "idea break before B060: picture still 8 f around the cut, voice silent; cut 55 f before \"Try\"",
+     "longest_still_inside_s": 1.77,
+     "notes": []
+    },
+    {
+     "unit": 6,
+     "chunk": "U6-C3",
+     "frame_start": 1323,
+     "frame_end": 1870,
+     "frames": 548,
+     "seconds": 18.27,
+     "beats": [
+      "B062",
+      "B063"
+     ],
+     "words_at_start": "Look at the houseboat. That little step from",
+     "voice_onset_of_first_beat": 1352,
+     "idea": "The houseboat's little step from boatness; a copy carried back to the common origin",
+     "boundary_reason": "checked by hand: trough between two actions, no fully still frame exists here: small changes 1311-1322 (two humps, peaks 1314 and 1320, under/after the last words of B061) ease to 0.049 levels into 1323, then the camera push toward the houseboat rises from 1324 (~1.7 levels/frame by 1347); 1323 is the lowest-motion odd frame within 4 frames, silent, before \"Look at the houseboat\"; FLAG: re-snap on the GEN dump (evaluated scene gives exact rest frames)",
+     "longest_still_inside_s": 2.53,
+     "notes": []
+    },
+    {
+     "unit": 6,
+     "chunk": "U6-C4",
+     "frame_start": 1871,
+     "frame_end": 2346,
+     "frames": 476,
+     "seconds": 15.87,
+     "beats": [
+      "B064",
+      "B065"
+     ],
+     "words_at_start": "That step points toward the idea of a",
+     "voice_onset_of_first_beat": 1881,
+     "idea": "The step points to \"house\"; the house arrow resolves into a cluster (hands off to Unit 7)",
+     "boundary_reason": "idea break before B064: picture still 8 f around the cut, voice silent; cut 10 f before \"That\"",
+     "longest_still_inside_s": 2.33,
+     "notes": []
+    }
+   ]
+  }
+ ]
+}

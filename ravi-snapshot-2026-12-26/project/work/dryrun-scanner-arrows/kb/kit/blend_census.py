@@ -1,0 +1,310 @@
+"""Plain-Python ID census of a .blend library (no Blender session).
+
+Reads the file-block headers, the ID name at the start of each
+Object / Material / Collection block, and -- via the file's own SDNA
+catalog -- each local Object's parent name and rest basis
+(loc/rot/size/parentinv) and each VFont's filepath/packed flag
+(Blender file format: header, BHead blocks, DNA1 catalog;
+https://developer.blender.org/docs/features/core/blend_file/).
+ID.name sits at offset 40 in the ID struct (next/prev/newid/lib/
+asset_data pointers, then name[66] with its 2-char type prefix) in both
+Blender 4.3 files measured here (u1_props, u2_props); every other field
+offset comes from the SDNA in the file itself, never a hard-coded
+struct layout. A zstd-compressed .blend (Blender 4.x default) is
+decompressed with the zstd CLI, the same route
+unit2-build/extract_spec.py already uses; an uncompressed file is read
+directly. Anything else fails closed by name -- a census that cannot
+be read must never read as an empty library that passes.
+
+Why (U2-BUILDER-STATIC-OWNER, Dec 25 2026): GEN died in L4_anim on
+static material owner 'Size | smaller' found 0 times. The material was
+in FIX1 and in the spec, but the assets extraction had replaced it on
+its only user (Ink | smaller) with the shared axis material, so it was
+orphaned and purged on save; linking the collections never brought it
+into the shot. Spec-side checks seeded from the spec cannot see that:
+the gate has to count owners in the actual library file, before a
+Blender session is admitted.
+
+Why parents/basis/fonts (U2-BUILDER-STATIC-PLACE, Dec 25 2026): GEN
+died at verify composition, B001 | LLM / B007 | Google / B007 | Amber
+spill err ~3.5-3.8 at every proof frame. Those three are the only
+assets members parented to static-set objects; extraction deleted the
+set copies without re-parenting onto the linked set (the Unit 1
+session1_extract precedent), so the library held them parentless with
+their small local loc, and the built scene placed them at the origin
+instead of on the CRT. Name census alone cannot see that: the gate
+has to read each member's parent (and rest basis) from the library
+file. Same session: Oswald did not resolve -- extraction set font
+filepaths relative to the OPEN file (FIX1), so save remapped them to
+a missing unit2-ravi-v1 path; the gate has to read every VFont
+filepath in every linked library and resolve it before admission.
+"""
+import os
+import re
+import struct
+import subprocess
+
+_CODES = {b'OB\x00\x00': 'objects', b'MA\x00\x00': 'materials',
+          b'GR\x00\x00': 'collections'}
+_ZSTD_MAGIC = bytes([0x28, 0xB5, 0x2F, 0xFD])
+
+
+def _read(path):
+    if not isinstance(path, str) or not path or not os.path.isfile(path):
+        raise ValueError('blend census: library file missing: %r' % (path,))
+    with open(path, 'rb') as fh:
+        raw = fh.read()
+    if raw[:4] == _ZSTD_MAGIC:
+        try:
+            raw = subprocess.check_output(['zstd', '-dc', path],
+                                          stderr=subprocess.STDOUT)
+        except Exception as e:
+            raise ValueError('blend census: zstd decompress failed for %s: %s'
+                             % (path, e))
+    if raw[:7] != b'BLENDER' or len(raw) < 12:
+        raise ValueError('blend census: not a .blend file: %s' % path)
+    return raw
+
+
+def _sdna(raw, blocks, ps, endian, path):
+    """(structs, sidx, tlen, types) from the DNA1 block; fail closed."""
+    dna = [b for b in blocks if b[0] == b'DNA1']
+    if len(dna) != 1:
+        raise ValueError('blend census: %d DNA1 blocks in %s' % (len(dna), path))
+    o = dna[0][3]
+    end = o + dna[0][1]
+
+    def need(cond, what):
+        if not cond:
+            raise ValueError('blend census: malformed SDNA (%s) in %s'
+                             % (what, path))
+
+    base = o
+
+    def align(x):
+        # SDNA sections pad to 4-byte alignment relative to the DNA1
+        # block data start, not the file start (u3_props.blend DNA1
+        # data at file offset 2 mod 4: absolute alignment overshoots
+        # the TYPE tag by 2 bytes and the census refuses a good file).
+        return base + ((x - base + 3) & ~3)
+
+    def strs(o, tag):
+        need(raw[o:o + 4] == tag, tag)
+        o += 4
+        need(o + 4 <= end, tag)
+        n, = struct.unpack(endian + 'i', raw[o:o + 4])
+        o += 4
+        need(0 <= n <= 100000, tag)
+        out = []
+        for _ in range(n):
+            j = raw.find(b'\0', o, end)
+            need(j >= 0, tag)
+            out.append(raw[o:j].decode('utf-8', 'replace'))
+            o = j + 1
+        return out, align(o)
+
+    need(raw[o:o + 4] == b'SDNA', 'SDNA')
+    o += 4
+    names, o = strs(o, b'NAME')
+    types, o = strs(o, b'TYPE')
+    need(raw[o:o + 4] == b'TLEN', 'TLEN')
+    o += 4
+    need(o + 2 * len(types) <= end, 'TLEN')
+    tlen = list(struct.unpack(endian + '%dh' % len(types),
+                               raw[o:o + 2 * len(types)]))
+    o = align(o + 2 * len(types))
+    need(raw[o:o + 4] == b'STRC', 'STRC')
+    o += 4
+    need(o + 4 <= end, 'STRC')
+    ns, = struct.unpack(endian + 'i', raw[o:o + 4])
+    o += 4
+    need(0 <= ns <= 100000, 'STRC')
+    structs, sidx = [], {}
+    for i in range(ns):
+        need(o + 4 <= end, 'STRC entry')
+        t, nf = struct.unpack(endian + 'hh', raw[o:o + 4])
+        o += 4
+        need(0 <= t < len(types) and 0 <= nf <= 10000, 'STRC entry')
+        fields, off = [], 0
+        for _ in range(nf):
+            need(o + 4 <= end, 'STRC field')
+            ft, fn = struct.unpack(endian + 'hh', raw[o:o + 4])
+            o += 4
+            need(0 <= ft < len(types) and 0 <= fn < len(names), 'STRC field')
+            name = names[fn]
+            dims = [int(x) for x in re.findall(r'\[(\d+)\]', name)]
+            n = 1
+            for d in dims:
+                n *= d
+            isptr = name.startswith('*') or name.startswith('(*')
+            size = (ps if isptr else tlen[ft]) * n
+            base = re.sub(r'\[.*', '', name).lstrip('*') \
+                .replace('(', '').replace(')', '')
+            fields.append(dict(type=types[ft], name=name, base=base,
+                               off=off, size=size, ptr=isptr, dims=dims))
+            off += size
+        structs.append((types[t], fields))
+        sidx[types[t]] = i
+    return structs, sidx, tlen, types
+
+
+def census(path):
+    """{'objects': [names], 'materials': [names], 'collections': [names],
+    'object_parents': [{'name', 'parent', 'parent_library', 'loc',
+    'rot', 'size', 'parentinv'}], 'fonts': [{'name', 'filepath',
+    'packed'}], 'libraries': [{'name', 'filepath'}]} for the .blend at
+    path, duplicates kept (exactly-once is the caller's assert).
+    'parent' is the parent object's name or None; 'parent_library' is
+    the filepath of the library the parent is linked from, or None for
+    a local parent. Raises ValueError naming the file on any
+    unreadable shape."""
+    raw = _read(path)
+    ps = 8 if raw[7:8] == b'-' else 4
+    endian = '<' if raw[8:9] == b'v' else '>'
+    hs = 16 + ps
+    out = dict(objects=[], materials=[], collections=[],
+               object_parents=[], fonts=[], libraries=[])
+    blocks = []          # (code, len, ptr, data_off, sdna, cnt)
+    off = 12
+    while off + hs <= len(raw):
+        code = raw[off:off + 4]
+        ln, = struct.unpack(endian + 'i', raw[off + 4:off + 8])
+        ptr, = struct.unpack(endian + ('Q' if ps == 8 else 'I'),
+                             raw[off + 8:off + 8 + ps])
+        sdna, cnt = struct.unpack(endian + 'ii', raw[off + 8 + ps:off + hs])
+        if ln < 0 or cnt < 0 or off + hs + ln > len(raw):
+            raise ValueError('blend census: corrupt block %r in %s' % (code, path))
+        blocks.append((code, ln, ptr, off + hs, sdna, cnt))
+        if code in _CODES and cnt:
+            if ln % cnt:
+                raise ValueError('blend census: block %r size %d not divisible '
+                                 'by count %d in %s' % (code, ln, cnt, path))
+            sz = ln // cnt
+            for k in range(cnt):
+                at = off + hs + k * sz
+                if sz < 42:
+                    raise ValueError('blend census: %s block too small in %s'
+                                     % (_CODES[code], path))
+                end = raw.find(b'\0', at + 40, at + sz)
+                if end < 0:
+                    raise ValueError('blend census: unterminated ID name in %s'
+                                     % path)
+                name = raw[at + 40:end].decode('utf-8', 'replace')
+                out[_CODES[code]].append(name[2:])
+        if code == b'ENDB':
+            break
+        off += hs + ln
+    else:
+        raise ValueError('blend census: no ENDB block in %s (truncated?)' % path)
+    if not blocks or blocks[-1][0] != b'ENDB':
+        raise ValueError('blend census: no ENDB block in %s (truncated?)' % path)
+
+    structs, sidx, tlen, types = _sdna(raw, blocks, ps, endian, path)
+
+    def field(sname, fname):
+        if sname not in sidx:
+            raise ValueError('blend census: no %s struct in %s' % (sname, path))
+        for f in structs[sidx[sname]][1]:
+            if f['base'] == fname:
+                return f
+        raise ValueError('blend census: %s.%s missing in %s'
+                         % (sname, fname, path))
+
+    def cstr(at, limit):
+        end = raw.find(b'\0', at, limit)
+        if end < 0:
+            raise ValueError('blend census: unterminated string in %s' % path)
+        return raw[at:end].decode('utf-8', 'replace')
+
+    def rd_ptr(at):
+        return struct.unpack(endian + ('Q' if ps == 8 else 'I'),
+                             raw[at:at + ps])[0]
+
+    def of_struct(sname):
+        if sname not in sidx:
+            raise ValueError('blend census: no %s struct in %s' % (sname, path))
+        i = sidx[sname]
+        sz = tlen[types.index(sname)]
+        for code, ln, ptr, data, sdna, cnt in blocks:
+            if sdna == i and code != b'DNA1':
+                if ln < cnt * sz:
+                    raise ValueError('blend census: %s block too small in %s'
+                                     % (sname, path))
+                for k in range(cnt):
+                    yield data + k * sz
+
+    id_name = field('ID', 'name')
+    id_lib = field('ID', 'lib')
+
+    # Libraries: name[1024] after the ID is the filepath (VFont likewise).
+    lib_by_ptr = {}
+    for code, ln, ptr, data, sdna, cnt in blocks:
+        if sdna == sidx.get('Library') and code != b'DNA1':
+            sz = tlen[types.index('Library')]
+            fp = field('Library', 'name')
+            for k in range(cnt):
+                at = data + k * sz
+                entry = dict(name=cstr(at + id_name['off'],
+                                       at + id_name['off'] + 66)[2:],
+                             filepath=cstr(at + fp['off'],
+                                           at + fp['off'] + fp['size']))
+                out['libraries'].append(entry)
+                lib_by_ptr[ptr + k * sz] = entry
+
+    # Every ID block (local full struct or linked ID placeholder) by its
+    # old pointer, so an Object.parent pointer resolves to a name and,
+    # for a linked parent, its library.
+    id_by_ptr = {}
+    for code, ln, ptr, data, sdna, cnt in blocks:
+        if code == b'DNA1' or not cnt or ln < 42:
+            continue
+        if sdna >= len(structs) or not structs[sdna][1] \
+                or structs[sdna][1][0]['type'] != 'ID' \
+                and structs[sdna][0] != 'ID':
+            continue  # not an ID datablock (DATA/anim/etc. blocks)
+        sz = ln // cnt if ln % cnt == 0 else None
+        if sz is None or sz < 42:
+            continue
+        for k in range(cnt):
+            at = data + k * sz
+            name = cstr(at + id_name['off'], at + min(sz, id_name['off'] + 66))
+            if len(name) < 2:
+                continue
+            lib_ptr = rd_ptr(at + id_lib['off'])
+            id_by_ptr[ptr + k * sz] = dict(
+                name=name[2:], code=code,
+                library=(lib_by_ptr.get(lib_ptr) or {}).get('filepath')
+                if lib_ptr else None)
+
+    par = field('Object', 'parent')
+    basis = {f: field('Object', f) for f in ('loc', 'rot', 'size', 'parentinv')}
+    for at in of_struct('Object'):
+        name = cstr(at + id_name['off'], at + id_name['off'] + 66)[2:]
+        pp = rd_ptr(at + par['off'])
+        if pp:
+            hit = id_by_ptr.get(pp)
+            if hit is None:
+                raise ValueError('blend census: object %r parent pointer '
+                                 'unresolvable in %s' % (name, path))
+            parent, parent_library = hit['name'], hit['library']
+        else:
+            parent, parent_library = None, None
+        entry = dict(name=name, parent=parent,
+                     parent_library=parent_library)
+        for f in ('loc', 'rot', 'size'):
+            entry[f] = list(struct.unpack(
+                endian + 'fff', raw[at + basis[f]['off']:
+                                    at + basis[f]['off'] + 12]))
+        entry['parentinv'] = list(struct.unpack(
+            endian + '16f', raw[at + basis['parentinv']['off']:
+                                at + basis['parentinv']['off'] + 64]))
+        out['object_parents'].append(entry)
+
+    fp = field('VFont', 'name')
+    pk = field('VFont', 'packedfile')
+    for at in of_struct('VFont'):
+        out['fonts'].append(dict(
+            name=cstr(at + id_name['off'], at + id_name['off'] + 66)[2:],
+            filepath=cstr(at + fp['off'], at + fp['off'] + fp['size']),
+            packed=bool(rd_ptr(at + pk['off']))))
+    return out
