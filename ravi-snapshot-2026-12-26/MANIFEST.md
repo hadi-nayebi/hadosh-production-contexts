@@ -1,7 +1,7 @@
 # MANIFEST — Ravi2 archive 2026-12-26 (snapshot)
 
 Built 2026-12-26/27 by the Ravi2 archive coordinator from host paths under `/home/hatch` (Hadi 23:45/23:47 EST: stop all jobs, archive everything before wipe).
-Files: 19147 (content 19145, archive docs 2) · bytes 1874329034
+Files: 19149 (content 19145, archive docs 4) · bytes 1874329034
 
 ## Files (repo path · bytes · sha256 · source)
 
