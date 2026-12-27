@@ -1,5 +1,6 @@
 """Return to the same directions, then reveal the shared line of sight."""
 from view08 import *
+from entrance08 import *
 g='02 • Inherited directions'
 H='08 • Distant origin'
 F='09 • Languages'
@@ -16,36 +17,39 @@ def inherit():
  tail=obj('Origin | apparent to distant',None,H,root)
  props(root,'Depth',[(0,0),(76.08,0),(76.59,.029),(77.16,.187),(78.07,.75),(79,1.)])
  for i,x in enumerate(far):drv(tail,'location',root,'Depth',i,'u*'+str(x))
+ handoff(g)
  o=dot('Warm origin',H,tail,zero,boost('#ffe5a4',3),.021)
+ opacity(o,[(0,0),(1.4,0),(2.74,1)])
  vis(o,[(0,27.8),(70.48,96)])
  size(o,[(0,.020),(14,.026),(26,.022),(27.8,.0001),(70.48,.0001),(71.49,.022),(76.47,.022),(78.45,.135),(79.94,.149)])
  tips=[]
  off=dict(boat=(-1.93,.26),house=(-2.05,-.06),brick=(-1.69,-.75),patrol=(1.10,-1.03),transport=(3.13,-.52),wood=(1.90,.64),age=(1.53,.57),sport=(1.88,.32),speed=(1.18,1.04),size=(-.80,.98),stone=(-.14,-1.02))
  for j,row in enumerate(E['rays']):
-  n=row['id'];c=boost(row['color'],1.48 if j==0 else 1.10);p=(V(row['tip'])-O)/R;tips.append(p)
+  n=row['id'];c=row['color'];p=(V(row['tip'])-O)/R;tips.append(p)
   tip=obj('Tip | '+n,None,g,root,p);tip['concept_id']=n
   rig=obj('Bearing | '+n,None,g,tip);con=rig.constraints.new('DAMPED_TRACK');con.target=tail;con.track_axis='TRACK_NEGATIVE_Z'
   sh,hd=arrow('Concept | '+n,g,rig,-Z,zero,c)
-  props(rig,'height',[(0,.064),(14,.066),(26.66,.060),(29.72,.0001),(70.52,.0001),(71.74,.062),(76.47,.062),(78.99,.184),(81.22,.184),(83.30,.07),(85.86,.063),(87.81,.194)])
+  props(rig,'height',[(0,row['head_length']/R),(1.34,row['head_length']/R),(5.30,.065),(14,.066),(26.66,.060),(29.72,.0001),(70.52,.0001),(71.74,.062),(76.47,.062),(78.99,.184),(81.22,.184),(83.30,.07),(85.86,.063),(87.81,.194)])
   lock_length(sh,'location',2,tip,tail,'-L')
-  lock_length(sh,'scale',2,tip,tail,'max(0.000001,L-0.92*ht)')
+  lock_length(sh,'scale',2,tip,tail,'max(0.000001,L-ht)')
   drv(hd,'location',rig,'height',2,'-u');drv(hd,'scale',rig,'height',2)
   for k in (0,1):
-   drv(hd,'scale',rig,'height',k,'u*0.326')
+   drv(hd,'scale',rig,'height',k,'u*'+str(row['head_radius']/row['head_length']))
    for t,r in [(0,.0068),(8.44,.0068),(15,.0036),(17,.00001),(70.72,.00001),(71.81,.0068),(76.45,.007),(78.76,.019),(81.34,.019),(83.75,.0049),(85.88,.0043),(87.76,.016)]:
-    sh.scale[k]=r*(1.28 if j==0 else 1)
+    sh.scale[k]=row['shaft_radius']/R if t==0 else r*(1.28 if j==0 else 1)
     sh.keyframe_insert(data_path='scale',index=k,frame=frame(t))
   vis(sh,[(0,17),(70.7,96)]);vis(hd,[(0,29.8),(70.52,96)])
   for o in [sh,hd]:
-   opacity(o,[(0,1),(79.97,1),(81.16,1),(82.55,.87 if j==0 else .44),(85.66,.89 if j==0 else .48),(87.83,.95 if j==0 else .66)])
+   opacity(o,[(0,c[3]),(1.17,c[3]),(3.88,1),(79.97,1),(81.16,1),(82.55,.87 if j==0 else .44),(85.66,.89 if j==0 else .48),(87.83,.95 if j==0 else .66)])
   point=dot('Opal | '+n,g,tip,zero,boost(c,2.35 if j==0 else 1.56),.014)
   vis(point,[(26.53,42),(68.39,96)])
   size(point,[(26.52,.0001),(29.22,.021 if j==0 else .014),(39.6,.015),(42,.0001),(68.39,.0001),(69.67,.024 if j==0 else .016),(71.59,.019 if j==0 else .0001),(76.63,.016 if j==0 else .0001),(79.52,.038 if j==0 else .0001),(83.24,.017 if j==0 else .0001),(85.84,.016 if j==0 else .0001),(87.83,.058 if j==0 else .0001)])
   if not row['label']:continue
   delay=.54 if n in ['size','stone','age','speed','brick'] else 1.15 if j>1 else 1.92
-  sizes=[(0,.098),(delay,.098),(delay+.46,0.)]
+  inherit_label(n,delay)
+  sizes=[(0,0.)]
   if j<5:sizes.extend([(71.90,0),(72.60,.103),(75.17,.096),(75.83,0)])
-  tag('Recall '+n,row['label'],tip,zero,sizes,off[n])
+  if j<5:tag('Recall '+n,row['label'],tip,zero,sizes,off[n])
  # Pick genuine rays from the second wave for the three added names.
  from sphere08 import tipdirs
  rays=list(tipdirs())[::spec['points']//spec['directions']]

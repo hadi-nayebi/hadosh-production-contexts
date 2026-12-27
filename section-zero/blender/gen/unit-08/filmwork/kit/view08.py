@@ -13,7 +13,16 @@ for t,a,r,s in rail['approach_sec_angle_distance_shift']:
  pos=Q@(Z*r+X*s)
  if t==0:
   m=Matrix(E['camera']['world']);Q=m.to_quaternion().to_matrix();pos=(m.translation-O)/R
- path.append((t,pos,Q,r,35 if t else E['camera']['lens']))
+ if t==1.4:
+  # Ease from the previous stopped orbit. Keep its field of view through
+  # the final labels. Couple focal length and distance during the widening.
+  m=Matrix(E['camera']['world']);Q=m.to_quaternion().to_matrix()@rot('Y',.018)
+  pos=Q@Z*6.414
+  path.append((.18,(m.translation-O)/R,m.to_quaternion().to_matrix(),6.18,E['camera']['lens']))
+  path.append((1.63,pos,Q,6.414,E['camera']['lens']))
+  Q=A@rot('Y',.103)
+  path.append((3.74,Q@Z*5.68,Q,5.68,40.8))
+ else:path.append((t,pos,Q,r,35 if t else E['camera']['lens']))
 for t,u,v,h,p,b,l in rail['flight_sec_longitude_latitude_altitude_pitch_bank_lens']:
  Q=W@rot('Y',u)@rot('X',-v)
  pos=Q@(Z*(1+h)); Q=Q@rot('X',radians(90-p))@rot('Z',radians(b))

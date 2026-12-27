@@ -27,7 +27,7 @@ def verify():
  for x in t,g,voice:
   require([(v['id'],v['text']) for v in x['cues']]==[(v['id'],v['text']) for v in a['cues']],'Cue or speech mismatch')
  txt=' '.join(c['text'] for c in t['cues'] if c['text'])
- srt=(P/'guide/Direction-Unit-08-R1.srt').read_text()
+ srt=(P/'guide/Direction-Unit-08-R2.srt').read_text()
  require(' '.join(r for r in srt.splitlines() if r and not r.isdigit() and '-->' not in r)==txt,'SRT words')
  require(' '.join(row['word'] for row in csv.DictReader((P/'guide/Words.csv').open()))==txt,'Word clock')
  require([c['id'] for c in t['cues'] if c['text']==None]==['B082.4','B082.7'],'Silences')
@@ -41,7 +41,7 @@ def verify():
 def film(path,receipt):
  r=json.loads(receipt.read_text())
  require(r['scene_sha256']==read('exit.json')['scene_sha256'],'Receipt scene mismatch')
- require(sha(path)==r['film_sha256'],'Wrong film for Unit 8 R1')
+ require(sha(path)==r['film_sha256'],'Wrong film for Unit 8 R2')
  raw=subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(path)])
  tracks=json.loads(raw)['streams']
  v,a=tracks

@@ -67,7 +67,7 @@ def assemble():
     body=line[:cut]+'\n'+line[cut+1:]
    subs.append(f'{len(subs)+1}\n{code(t0,",")} --> {code(t1,",")}\n{body}\n')
  (out/'Transcript.md').write_text('\n'.join(text)+'\n')
- (out/'Direction-Unit-08-R1.srt').write_text('\n'.join(subs)+'\n')
+ (out/'Direction-Unit-08-R2.srt').write_text('\n'.join(subs)+'\n')
  for f,fields,r in [('Cues','cue first_frame last_frame frames start_sec stop_sec board_page narration subject camera_and_action control',rows),('Words','cue word start_sec end_sec frame cue_offset',words)]:
   with (out/(f+'.csv')).open('w',newline='') as h:
    wr=csv.writer(h);wr.writerow(fields.split());wr.writerows(r)

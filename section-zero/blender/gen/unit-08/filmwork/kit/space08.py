@@ -51,7 +51,7 @@ bpy.context.preferences.edit.use_global_undo=False
 B.L0_render(sc,str(S))
 sc.cycles.transparent_max_bounces=24;sc.cycles.use_light_tree=False
 sc.render.use_sequencer=False;sc.render.threads_mode='AUTO';sc.render.filepath='//exports/'
-sc.render.use_persistent_data=False
+sc.render.use_persistent_data=True;sc.render.dither_intensity=0
 sc.render.image_settings.file_format='PNG'
 sc.world.use_nodes=True;sc.world.cycles.sampling_method='NONE'
 nt=sc.world.node_tree;nt.nodes.clear();new=nt.nodes.new;link=nt.links.new
@@ -61,6 +61,8 @@ link(sub.outputs['Value'],gr.inputs[0]);bg=new('ShaderNodeBackground');link(gr.o
 def glow():
  sc.use_nodes=True;t=sc.node_tree;t.nodes.clear()
  x=t.nodes.new('CompositorNodeRLayers');g=t.nodes.new('CompositorNodeGlare');g.glare_type='FOG_GLOW';g.quality='MEDIUM';g.threshold=.85;g.size=7;g.mix=-.28;g.location.x=250
+ keys_glow=[(0,-1.),(1.33,-1.),(4.73,-.28)]
+ for t0,v in keys_glow:g.mix=v;g.keyframe_insert(data_path='mix',frame=frame(t0))
  out=t.nodes.new('CompositorNodeComposite');out.location.x=510;t.links.new(x.outputs['Image'],g.inputs['Image']);t.links.new(g.outputs['Image'],out.inputs['Image'])
 glow()
 def color(h,power=1.):

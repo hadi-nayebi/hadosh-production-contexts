@@ -6,6 +6,7 @@ The same Blender stage carries the opening bearings, sphere, flight over the con
 
 | Layer | Where to edit |
 | --- | --- |
+| Inbound common-space geometry and type | `filmwork/kit/entrance08.py` and `seam.py` |
 | World frame, shared meshes, material and clock helpers | `filmwork/kit/space08.py` |
 | Staged directions, point field and persistent spherical shell | `filmwork/kit/sphere08.py` |
 | Contour bands, ink and curved letterforms | `filmwork/kit/cartography08.py` |
@@ -28,6 +29,7 @@ Run with Blender 4.3.2, FFmpeg and Python 3.11 or later from the folder containi
 python3 verify.py
 python3 run.py audit
 python3 run.py handoff
+blender -b --factory-startup --disable-autoexec filmwork/unit8-final/Picture-08-GEN.blend --python-exit-code 1 -P seam.py -- filmwork/unit8-build/spec/B079.json
 python3 run.py render shots 1 1331 1460 1799 2000 2096 2502 2763
 python3 run.py edit-test disposable
 ```
@@ -45,5 +47,5 @@ python3 run.py encode frames review.mp4
 
 Picture settings use design seconds. `guide.json` holds the design anchors and `timing.json` supplies measured word times. The scene stores the resolved clock and mode frames. The first frame is time zero. Frame numbers in the render command are one-based and ranges include both endpoints.
 
-The entrance is an independent working pose pending comparison with the preceding unit. The export supplies the evaluated final camera, both origins, thirteen concepts, mean direction, neighboring directions and boat identity for B083. A standalone check cannot certify a joined film.
+The entrance uses the evaluated Unit 7 B079 camera, concepts, labels, origin glow and 28 faint rays. The export supplies the evaluated final camera, both origins, thirteen concepts, mean direction, neighboring directions and boat identity for B083. A standalone check cannot certify a joined film.
 
