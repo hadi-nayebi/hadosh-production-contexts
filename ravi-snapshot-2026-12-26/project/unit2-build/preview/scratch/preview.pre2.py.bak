@@ -1,0 +1,120 @@
+"""Two-pass render order + 15 fps preview assembler (U-PREVIEW-MODE, Hadi H137, Dec 25 2026 05:16).
+
+Hadi: "make intermediate renderings before the final rendering with less frames ... as long as it's a
+continuous movie for a human perception. And not jaggedy."
+
+Method (cited in PREVIEW-METHOD.md): animators block and judge "on twos" (12 new images/s at 24 fps) and
+finish "on ones"; twos read smooth for most motion and strobe only where spacing is wide (fast action,
+camera pans). Our film is 30 fps, so on-twos = 15 new images/s, above the 12/s classic floor.
+  pass A = odd frames 1,3,5,...  -> preview: each odd frame held two frames, 30 fps output, full audio.
+  pass B = even frames 2,4,6,... -> same folder; A+B = the final, no frame rendered twice.
+
+API (plain Python, no Blender):
+  order(n)                         -> [odd..., even...]   (the full two-pass order)
+  remaining(n, done)               -> order(n) minus frames already done, order kept (resume)
+  pass_frames(n, 'A'|'B')
+  done_frames(folder, n, min_bytes=1024) -> set of frames whose f_####.png exists and is >= min_bytes
+  preview_ready(folder, n)         -> (ok, missing_odd)
+  preview_args(folder, n, wav, out_mp4, workdir) -> ffmpeg argv (kit/encode VIDEO/AUDIO, BT.709); refuses on any
+                                      missing odd frame.
+The render command consumes the frame list (e.g. Blender -f per frame, or a frame list file); this module
+never launches Blender.
+"""
+import os, sys
+
+PATTERN = 'f_%04d.png'
+
+
+def _check_n(n):
+    if not isinstance(n, int) or n < 1:
+        raise ValueError('n must be a positive int, got %r' % (n,))
+
+
+def pass_frames(n, which):
+    _check_n(n)
+    if which == 'A':
+        return list(range(1, n + 1, 2))
+    if which == 'B':
+        return list(range(2, n + 1, 2))
+    raise ValueError("pass must be 'A' or 'B'")
+
+
+def order(n):
+    """Full order: all odd frames, then all even frames. Permutation of 1..n."""
+    return pass_frames(n, 'A') + pass_frames(n, 'B')
+
+
+def remaining(n, done):
+    """Frames still to render, in order. done: iterable of frame numbers already written (no-overwrite)."""
+    done = set(done)
+    bad = [f for f in done if not (1 <= f <= n)]
+    if bad:
+        raise ValueError('done frames outside 1..%d: %s' % (n, sorted(bad)[:5]))
+    return [f for f in order(n) if f not in done]
+
+
+def validate_order(seq, n):
+    """Refuse an order that is not a permutation of 1..n with every odd frame before any even frame."""
+    if sorted(seq) != list(range(1, n + 1)):
+        missing = sorted(set(range(1, n + 1)) - set(seq)); dup = len(seq) - len(set(seq))
+        raise ValueError('order is not a permutation of 1..%d (missing %s, duplicates %d)' % (n, missing[:5], dup))
+    seen_even = False
+    for f in seq:
+        if f % 2 == 0:
+            seen_even = True
+        elif seen_even:
+            raise ValueError('odd frame %d after an even frame: pass B started before pass A finished' % f)
+    return True
+
+
+def done_frames(folder, n, min_bytes=1024):
+    """Frames written and not placeholders (0-byte/tiny files are what a killed render leaves; AGENTS.md)."""
+    out = set()
+    for f in range(1, n + 1):
+        p = os.path.join(folder, PATTERN % f)
+        try:
+            if os.path.getsize(p) >= min_bytes:
+                out.add(f)
+        except OSError:
+            pass
+    return out
+
+
+def preview_ready(folder, n):
+    d = done_frames(folder, n)
+    missing = [f for f in pass_frames(n, 'A') if f not in d]
+    return (not missing), missing
+
+
+def preview_args(folder, n, wav, out_mp4, workdir, threads=2):
+    """ffmpeg argv: odd frames as a 15 fps sequence (symlinked 1..k in workdir), output 30 fps (each image
+    shown twice), full audio, kit/encode colour (BT.709 tags) and audio settings."""
+    ok, missing = preview_ready(folder, n)
+    if not ok:
+        raise ValueError('preview refused: %d odd frames missing, e.g. %s' % (len(missing), missing[:5]))
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kit'))
+    import encode
+    os.makedirs(workdir, exist_ok=True)
+    for name in os.listdir(workdir):
+        if name.startswith('p_') and name.endswith('.png'):
+            os.unlink(os.path.join(workdir, name))
+    for k, f in enumerate(pass_frames(n, 'A'), 1):
+        os.symlink(os.path.abspath(os.path.join(folder, PATTERN % f)), os.path.join(workdir, 'p_%05d.png' % k))
+    # Input at 15 images/s; encode.VIDEO carries '-r 30' which repeats each image twice (no blending).
+    return ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-framerate', '15', '-i', os.path.join(workdir, 'p_%05d.png'),
+            '-i', wav, '-map', '0:v', '-map', '1:a', *encode.VIDEO, '-threads', str(threads), *encode.AUDIO,
+            '-shortest', *encode.MUX, out_mp4]
+
+
+if __name__ == '__main__':
+    import argparse, json
+    ap = argparse.ArgumentParser()
+    ap.add_argument('cmd', choices=['order', 'remaining', 'ready'])
+    ap.add_argument('n', type=int); ap.add_argument('--folder')
+    a = ap.parse_args()
+    if a.cmd == 'order':
+        print(' '.join(map(str, order(a.n))))
+    elif a.cmd == 'remaining':
+        print(' '.join(map(str, remaining(a.n, done_frames(a.folder, a.n)))))
+    else:
+        ok, miss = preview_ready(a.folder, a.n); print(json.dumps(dict(ready=ok, missing_odd=len(miss), first=miss[:5])))

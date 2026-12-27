@@ -1,0 +1,21 @@
+COMPARE FAIL frames [1, 2748] compared 1073 object-frames 2029139 camera worst 0.1744 px mapped {'NON-RENDERING': 5, 'PACING-P1': 11, 'U2-DELETE-CLEAR': 424, 'U2-DELETE-LEFTOVER': 125, 'U2-DISSOLVE': 88, 'U2-LABEL-SIZES': 32} fails 144 -> /home/hatch/workspace/projects/section-zero-blender/unit2-build/proof/gen-vs-fix1.json
+ FAIL {'kind': 'deleted object rendered in GEN', 'key': 'B001 | LLM#2', 'frames': [1, 2748], 'detail': 'Clear/leftover/second-layer key must not render in GEN', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'deleted object rendered in GEN', 'key': 'B007 | Google#2', 'frames': [1, 2748], 'detail': 'Clear/leftover/second-layer key must not render in GEN', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'deleted object rendered in GEN', 'key': 'B007 | LANGUAGE MODELS', 'frames': [1, 2748], 'detail': 'Clear/leftover/second-layer key must not render in GEN', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'deleted object rendered in GEN', 'key': 'B007 | LANGUAGE MODELS#2', 'frames': [1, 2748], 'detail': 'Clear/leftover/second-layer key must not render in GEN', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'deleted object rendered in GEN', 'key': 'B007 | On the back bench', 'frames': [1, 2748], 'detail': 'Clear/leftover/second-layer key must not render in GEN', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'deleted object rendered in GEN', 'key': 'Camera rig | aim', 'frames': [1, 2748], 'detail': 'Clear/leftover/second-layer key must not render in GEN', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'deleted object rendered in GEN', 'key': 'Camera rig | controller', 'frames': [1, 2748], 'detail': 'Clear/leftover/second-layer key must not render in GEN', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'matrix', 'key': 'Canoe | Cut board.001', 'frames': [806, 821], 'detail': 'max 0.23 u', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'matrix', 'key': 'Canoe | Cut board.002', 'frames': [1517, 1532], 'detail': 'max 0.23 u', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'matrix', 'key': 'Canoe | Painted cedar and thwarts.001', 'frames': [806, 821], 'detail': 'max 0.23 u', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'matrix', 'key': 'Canoe | Painted cedar and thwarts.002', 'frames': [1517, 1532], 'detail': 'max 0.23 u', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'matrix', 'key': 'Clay | canoe.001', 'frames': [806, 821], 'detail': 'max 0.23 u', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'matrix', 'key': 'Clay | canoe.002', 'frames': [1517, 1532], 'detail': 'max 0.23 u', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'matrix', 'key': 'Clay | galleon', 'frames': [110, 125], 'detail': 'max 0.23 u', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'matrix', 'key': 'Clay | galleon.001', 'frames': [721, 736], 'detail': 'max 0.387 u', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'matrix', 'key': 'Clay | galleon.002', 'frames': [1561, 1576], 'detail': 'max 0.387 u', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'matrix', 'key': 'Clay | yacht.001', 'frames': [751, 766], 'detail': 'max 0.23 u', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'matrix', 'key': 'Clay | yacht.002', 'frames': [1539, 1554], 'detail': 'max 0.23 u', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'deleted object rendered in GEN', 'key': 'Cover | Dictionary#2', 'frames': [1, 2748], 'detail': 'Clear/leftover/second-layer key must not render in GEN', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'deleted object rendered in GEN', 'key': 'Cover | English#2', 'frames': [1, 2748], 'detail': 'Clear/leftover/second-layer key must not render in GEN', 'why': 'UNMAPPED'}

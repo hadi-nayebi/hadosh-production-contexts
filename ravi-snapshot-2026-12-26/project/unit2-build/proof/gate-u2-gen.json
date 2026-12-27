@@ -1,0 +1,70 @@
+{
+ "job": "GATE-U2-GEN-3",
+ "result": "PASS",
+ "frames": [
+  1,
+  2748
+ ],
+ "blend": "unit2-build/Picture-02-GEN.blend",
+ "blend_sha256": "c39583173a972663011bd5573016fc8642aaf313a043388b184d31ee09fd6f46",
+ "dump": "unit2-build/dump/gen.*",
+ "dump_sha256": {
+  "gen.json": "0edff4aabd543d48babcffbe5acd60c4153cb484c765bde21e9182cea6526653",
+  "gen.mw.f32": "4e9b2ced394f9806340dd2805d04a675a8b470f602296ec1369e48ea0c02ae28",
+  "gen.col.f32": "e1ba3fc33f4b026773510578d967bf0a936bfbdb3868ec154d83ce823400fe78",
+  "gen.pres.u8": "2e2e2db3e87153d705fac2ba40dec67dc72b6ebc58fbb08a021b01da7baa0abb",
+  "gen.ch.f32": "e9a2341a151d54ab0d9b75389e469485ffb699393fbd8cbe4808894a4974e9c5",
+  "fix1.json": "0ec6f737b5608e24d26ddf2302ebcf1f835ab159e17b00efc1d8b05de48bf631",
+  "fix1.mw.f32": "81a8b10e31203ed2f6f7e90cb592ed33a46350feed90ffb5fc4bcf29824d9307",
+  "fix1.col.f32": "5b537559fcdd757c5a2ff7d72651998be1e3ed431499d62a2ee0315de9d5426b",
+  "fix1.pres.u8": "43c3ae6a7933c297ba1cd66bedf784b137bdeea89fb5a9cdf094b1db79eb9002",
+  "fix1.ch.f32": "5c54102f4ce3a6d53465b0ffef8e1c627fd7885c11af88945fd9899107dd2753"
+ },
+ "compare_proof": "unit2-build/proof/gen-vs-fix1.json",
+ "method": "GATE.md evaluated gate (depsgraph provenance, fail closed) + builder expectations (kit/check_expect, spec_eval, fades) on the dump + every-frame compare vs FIX1",
+ "checks": [
+  {
+   "check": "G0 provenance/integrity",
+   "ok": true,
+   "detail": "gen+fix1 provenance: frames [1, 2748], gen 1315 keys/368 channels sha c39583173a97, fix1 1705 keys sha c4b010e9f017",
+   "problems": []
+  },
+  {
+   "check": "presence/hide_render",
+   "ok": true,
+   "detail": "3613620 object-frames checked, 0 bad; coverage 1217 hide-spec + 81 instances == base + 17 declared = 1315/1315 keys",
+   "problems": []
+  },
+  {
+   "check": "composition (proof frames)",
+   "ok": true,
+   "detail": "1216 objects x proof frames [1, 688, 1375, 2061, 2748], worst err 4.66e-07 at (1, 'Keypad | +')",
+   "problems": []
+  },
+  {
+   "check": "camera",
+   "ok": true,
+   "detail": "every frame pos err 2.36e-06 (<0.0001) rot err 7.33e-07 rad (<0.001), intrinsics = spec",
+   "problems": []
+  },
+  {
+   "check": "look",
+   "ok": true,
+   "detail": "48 params x 2748 frames, worst err 2.51e-08 at ('look|ID | yacht glaze|Body|0|0', 269)",
+   "problems": []
+  },
+  {
+   "check": "fades",
+   "ok": true,
+   "detail": "1 group(s), control+members every frame, worst sz_fade err 2.03e-07 (tol 0.0001)",
+   "problems": []
+  },
+  {
+   "check": "compare (rerun on hashed dump, every frame vs FIX1)",
+   "ok": true,
+   "detail": "rerun on hashed dump (rehashed equal): PASS, 2195391 object-frames, 42 required ok, camera worst 0.0079 px (tol 0.05), proof unit2-build/proof/gen-vs-fix1.json",
+   "problems": []
+  }
+ ],
+ "seconds": 13.5
+}

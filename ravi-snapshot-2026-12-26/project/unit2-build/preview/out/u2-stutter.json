@@ -1,0 +1,179 @@
+{
+ "pan_limit_px": 7.62,
+ "object_limit_px": 54.2,
+ "ref_cam_max_per_frame": 6.5,
+ "camera_used": "Camera | Wide \u2192 Tray",
+ "cam_max_per_preview_image": 7.2,
+ "obj_max_per_preview_image": 430.1,
+ "camera_stretches": [],
+ "object_stretches": [
+  {
+   "f0": 41,
+   "f1": 43,
+   "peak": 59.1,
+   "who": "ID | print canoe",
+   "t0": 1.33,
+   "t1": 1.4
+  },
+  {
+   "f0": 50,
+   "f1": 52,
+   "peak": 54.2,
+   "who": "Line | Inlaid ink",
+   "t0": 1.63,
+   "t1": 1.7
+  },
+  {
+   "f0": 52,
+   "f1": 57,
+   "peak": 72.0,
+   "who": "Ink | canoe",
+   "t0": 1.7,
+   "t1": 1.87
+  },
+  {
+   "f0": 76,
+   "f1": 92,
+   "peak": 91.1,
+   "who": "Recognition | glint",
+   "t0": 2.5,
+   "t1": 3.03
+  },
+  {
+   "f0": 109,
+   "f1": 127,
+   "peak": 120.7,
+   "who": "ID | print galleon",
+   "t0": 3.6,
+   "t1": 4.2
+  },
+  {
+   "f0": 192,
+   "f1": 196,
+   "peak": 72.7,
+   "who": "Tag | 4",
+   "t0": 6.37,
+   "t1": 6.5
+  },
+  {
+   "f0": 341,
+   "f1": 346,
+   "peak": 74.3,
+   "who": "Tag | 4",
+   "t0": 11.33,
+   "t1": 11.5
+  },
+  {
+   "f0": 720,
+   "f1": 737,
+   "peak": 129.5,
+   "who": "Trade | print galleon",
+   "t0": 23.97,
+   "t1": 24.53
+  },
+  {
+   "f0": 750,
+   "f1": 767,
+   "peak": 102.8,
+   "who": "Trade | print yacht",
+   "t0": 24.97,
+   "t1": 25.53
+  },
+  {
+   "f0": 806,
+   "f1": 810,
+   "peak": 93.0,
+   "who": "Trade | print canoe",
+   "t0": 26.83,
+   "t1": 26.97
+  },
+  {
+   "f0": 815,
+   "f1": 822,
+   "peak": 83.0,
+   "who": "Recognition | glint.001",
+   "t0": 27.13,
+   "t1": 27.37
+  },
+  {
+   "f0": 1422,
+   "f1": 1430,
+   "peak": 77.3,
+   "who": "Porcelain pin.027",
+   "t0": 47.37,
+   "t1": 47.63
+  },
+  {
+   "f0": 1510,
+   "f1": 1513,
+   "peak": 430.1,
+   "who": "Line | Datum",
+   "t0": 50.3,
+   "t1": 50.4
+  },
+  {
+   "f0": 1517,
+   "f1": 1521,
+   "peak": 89.2,
+   "who": "Rank | print canoe",
+   "t0": 50.53,
+   "t1": 50.67
+  },
+  {
+   "f0": 1526,
+   "f1": 1533,
+   "peak": 84.7,
+   "who": "Rank | print canoe",
+   "t0": 50.83,
+   "t1": 51.07
+  },
+  {
+   "f0": 1538,
+   "f1": 1555,
+   "peak": 107.4,
+   "who": "Rank | print yacht",
+   "t0": 51.23,
+   "t1": 51.8
+  },
+  {
+   "f0": 1560,
+   "f1": 1577,
+   "peak": 127.8,
+   "who": "Rank | print galleon",
+   "t0": 51.97,
+   "t1": 52.53
+  },
+  {
+   "f0": 1698,
+   "f1": 1710,
+   "peak": 118.5,
+   "who": "B016 | Growing head",
+   "t0": 56.57,
+   "t1": 56.97
+  },
+  {
+   "f0": 1750,
+   "f1": 1767,
+   "peak": 123.3,
+   "who": "Porcelain pin.061",
+   "t0": 58.3,
+   "t1": 58.87
+  },
+  {
+   "f0": 1805,
+   "f1": 1820,
+   "peak": 69.8,
+   "who": "B017 | Glint.002",
+   "t0": 60.13,
+   "t1": 60.63
+  },
+  {
+   "f0": 2446,
+   "f1": 2452,
+   "peak": 62.6,
+   "who": "Ink | larger",
+   "t0": 81.5,
+   "t1": 81.7
+  }
+ ]
+}

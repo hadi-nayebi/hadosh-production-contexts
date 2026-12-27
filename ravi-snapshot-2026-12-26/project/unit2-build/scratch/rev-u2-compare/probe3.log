@@ -1,0 +1,5 @@
+unknown-channel PASS n_fails 0 fails [] mapped_nonrendering [{'key': 'probe|extra', 'frames': [1, 2748], 'detail': 'channel of a never-rendered key'}]
+dup slots 2 3
+duplicate-key PASS n_fails 0 fails [] mapped_nonrendering []
+provenance-missing PASS n_fails 0 fails [] mapped_nonrendering []
+provenance-no-not-evaluated FAIL n_fails 1 fails [('provenance', None, 'eval_mode/not_evaluated missing', None)] mapped_nonrendering []

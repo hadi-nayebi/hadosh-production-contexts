@@ -1,0 +1,9 @@
+live control sz_fade f1..1452 unique [1.] f1469.. unique [0.]
+control+members 0.5 f1000 old ('PASS', 0, [])
+control+members 0.5 f1000 new ('FAIL', 1, ['UNMAPPED'])
+control+members 0.5 f2000 old ('PASS', 0, [])
+control+members 0.5 f2000 new ('FAIL', 1, ['UNMAPPED'])
+control-only 0.5 f2000 old ('FAIL', 29, ['UNMAPPED'])
+control-only 0.5 f2000 new ('FAIL', 30, ['UNMAPPED'])
+none (live) old ('PASS', 0, [])
+none (live) new ('PASS', 0, [])

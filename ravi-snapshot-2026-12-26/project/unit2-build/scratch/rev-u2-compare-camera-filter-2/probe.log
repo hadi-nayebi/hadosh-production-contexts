@@ -1,0 +1,90 @@
+BASELINE verdict PASS n_fails 0 camfails [] worst 0.0 judged 120
+OK  gen camera|lens differs camfail= True ['GEN camera|lens differs from FIX1 (max diff 15)', 'in-frame projected diff 53.3333 px at f1 > tol 0.05 px'] worst 53.33333333333337
+OK  gen camera|lens nan one frame camfail= True ['GEN camera|lens non-finite'] worst 0.0
+OK  gen camera|lens missing camfail= True ['GEN camera|lens channel missing'] worst 0.0
+OK  gen camera|lens=0.0 camfail= True ['GEN camera|lens non-positive', 'GEN camera|lens differs from FIX1 (max diff 35)'] worst 0.0
+OK  gen camera|lens=-1.0 camfail= True ['GEN camera|lens non-positive', 'GEN camera|lens differs from FIX1 (max diff 36)'] worst 0.0
+OK  ref camera|lens differs camfail= True ['GEN camera|lens differs from FIX1 (max diff 15)', 'in-frame projected diff 53.3333 px at f1 > tol 0.05 px'] worst 53.33333333333337
+OK  ref camera|lens nan one frame camfail= True ['FIX1 camera|lens non-finite'] worst 0.0
+OK  ref camera|lens missing camfail= True ['FIX1 camera|lens channel missing'] worst 0.0
+OK  ref camera|lens=0.0 camfail= True ['FIX1 camera|lens non-positive', 'GEN camera|lens differs from FIX1 (max diff 35)'] worst 0.0
+OK  ref camera|lens=-1.0 camfail= True ['FIX1 camera|lens non-positive', 'GEN camera|lens differs from FIX1 (max diff 36)'] worst 0.0
+OK  gen camera|sensor_width differs camfail= True ['GEN camera|sensor_width differs from FIX1 (max diff 18)', 'in-frame projected diff 124.4444 px at f1 > tol 0.05 px'] worst 124.44444444444446
+OK  gen camera|sensor_width nan one frame camfail= True ['GEN camera|sensor_width non-finite'] worst 0.0
+OK  gen camera|sensor_width missing camfail= True ['GEN camera|sensor_width channel missing'] worst 0.0
+OK  gen camera|sensor_width=0.0 camfail= True ['GEN camera|sensor_width non-positive', 'GEN camera|sensor_width differs from FIX1 (max diff 36)'] worst 0.0
+OK  gen camera|sensor_width=-1.0 camfail= True ['GEN camera|sensor_width non-positive', 'GEN camera|sensor_width differs from FIX1 (max diff 37)'] worst 0.0
+OK  ref camera|sensor_width differs camfail= True ['GEN camera|sensor_width differs from FIX1 (max diff 18)', 'in-frame projected diff 124.4444 px at f1 > tol 0.05 px'] worst 124.44444444444446
+OK  ref camera|sensor_width nan one frame camfail= True ['FIX1 camera|sensor_width non-finite'] worst 0.0
+OK  ref camera|sensor_width missing camfail= True ['FIX1 camera|sensor_width channel missing'] worst 0.0
+OK  ref camera|sensor_width=0.0 camfail= True ['FIX1 camera|sensor_width non-positive', 'GEN camera|sensor_width differs from FIX1 (max diff 36)'] worst 0.0
+OK  ref camera|sensor_width=-1.0 camfail= True ['FIX1 camera|sensor_width non-positive', 'GEN camera|sensor_width differs from FIX1 (max diff 37)'] worst 0.0
+OK  gen camera|shift_x differs camfail= True ['GEN camera|shift_x differs from FIX1 (max diff 0.1)'] worst 0.0
+OK  gen camera|shift_x nan one frame camfail= True ['GEN camera|shift_x non-finite'] worst 0.0
+OK  gen camera|shift_x missing camfail= True ['GEN camera|shift_x channel missing'] worst 0.0
+OK  ref camera|shift_x differs camfail= True ['GEN camera|shift_x differs from FIX1 (max diff 0.1)'] worst 0.0
+OK  ref camera|shift_x nan one frame camfail= True ['FIX1 camera|shift_x non-finite'] worst 0.0
+OK  ref camera|shift_x missing camfail= True ['FIX1 camera|shift_x channel missing'] worst 0.0
+OK  gen camera|shift_y differs camfail= True ['GEN camera|shift_y differs from FIX1 (max diff 0.1)'] worst 0.0
+OK  gen camera|shift_y nan one frame camfail= True ['GEN camera|shift_y non-finite'] worst 0.0
+OK  gen camera|shift_y missing camfail= True ['GEN camera|shift_y channel missing'] worst 0.0
+OK  ref camera|shift_y differs camfail= True ['GEN camera|shift_y differs from FIX1 (max diff 0.1)'] worst 0.0
+OK  ref camera|shift_y nan one frame camfail= True ['FIX1 camera|shift_y non-finite'] worst 0.0
+OK  ref camera|shift_y missing camfail= True ['FIX1 camera|shift_y channel missing'] worst 0.0
+OK  gen camera|clip_start differs camfail= True ['GEN camera|clip_start differs from FIX1 (max diff 0.4)'] worst 0.0
+OK  gen camera|clip_start nan one frame camfail= True ['GEN camera|clip_start non-finite'] worst 0.0
+OK  gen camera|clip_start missing camfail= True ['GEN camera|clip_start channel missing'] worst 0.0
+OK  gen camera|clip_start=0.0 camfail= True ['GEN camera|clip_start non-positive', 'GEN camera|clip_start differs from FIX1 (max diff 0.1)'] worst 0.0
+OK  gen camera|clip_start=-1.0 camfail= True ['GEN camera|clip_start non-positive', 'GEN camera|clip_start differs from FIX1 (max diff 1.1)'] worst 0.0
+OK  ref camera|clip_start differs camfail= True ['GEN camera|clip_start differs from FIX1 (max diff 0.4)'] worst 0.0
+OK  ref camera|clip_start nan one frame camfail= True ['FIX1 camera|clip_start non-finite'] worst 0.0
+OK  ref camera|clip_start missing camfail= True ['FIX1 camera|clip_start channel missing'] worst 0.0
+OK  ref camera|clip_start=0.0 camfail= True ['FIX1 camera|clip_start non-positive', 'GEN camera|clip_start differs from FIX1 (max diff 0.1)'] worst 0.0
+OK  ref camera|clip_start=-1.0 camfail= True ['FIX1 camera|clip_start non-positive', 'GEN camera|clip_start differs from FIX1 (max diff 1.1)'] worst 0.0
+OK  gen camera|clip_end differs camfail= True ['GEN camera|clip_end differs from FIX1 (max diff 500)'] worst 0.0
+OK  gen camera|clip_end nan one frame camfail= True ['GEN camera|clip_end non-finite'] worst 0.0
+OK  gen camera|clip_end missing camfail= True ['GEN camera|clip_end channel missing'] worst 0.0
+OK  gen camera|clip_end=0.0 camfail= True ['GEN camera|clip_end non-positive', 'GEN camera|clip_end differs from FIX1 (max diff 1e+03)'] worst 0.0
+OK  gen camera|clip_end=-1.0 camfail= True ['GEN camera|clip_end non-positive', 'GEN camera|clip_end differs from FIX1 (max diff 1e+03)'] worst 0.0
+OK  ref camera|clip_end differs camfail= True ['GEN camera|clip_end differs from FIX1 (max diff 500)'] worst 0.0
+OK  ref camera|clip_end nan one frame camfail= True ['FIX1 camera|clip_end non-finite'] worst 0.0
+OK  ref camera|clip_end missing camfail= True ['FIX1 camera|clip_end channel missing'] worst 0.0
+OK  ref camera|clip_end=0.0 camfail= True ['FIX1 camera|clip_end non-positive', 'GEN camera|clip_end differs from FIX1 (max diff 1e+03)'] worst 0.0
+OK  ref camera|clip_end=-1.0 camfail= True ['FIX1 camera|clip_end non-positive', 'GEN camera|clip_end differs from FIX1 (max diff 1e+03)'] worst 0.0
+OK  gen lens+sensor compensated x2 camfail= True ['GEN camera|lens differs from FIX1 (max diff 35)', 'GEN camera|sensor_width differs from FIX1 (max diff 36)'] worst 0.0
+OK  gen lens differs last frame only camfail= True ['GEN camera|lens differs from FIX1 (max diff 1)', 'in-frame projected diff 3.5556 px at f120 > tol 0.05 px'] worst 3.555555555555543
+OK  both clip_start>clip_end camfail= True ['GEN camera|clip_end not greater than camera|clip_start', 'FIX1 camera|clip_end not greater than camera|clip_start'] worst 0.0
+OK  gen extra camera|sensor_height camfail= True ["unjudged camera channel 'camera|sensor_height' present in GEN"] worst 0.0
+OK  gen extra camera|lens<space> camfail= True ["unjudged camera channel 'camera|lens ' present in GEN"] worst 0.0
+OK  ref extra camera|sensor_height camfail= True ["unjudged camera channel 'camera|sensor_height' present in FIX1"] worst 0.0
+OK  ref extra camera|lens<space> camfail= True ["unjudged camera channel 'camera|lens ' present in FIX1"] worst 0.0
+BAD gen duplicate camera|lens wrong-first camfail= False [] worst 0.0
+OK  gen duplicate camera|lens wrong-last camfail= True ['GEN camera|lens differs from FIX1 (max diff 64)', 'in-frame projected diff 227.5556 px at f1 > tol 0.05 px'] worst 227.55555555555554
+BAD ref duplicate camera|lens wrong-first camfail= False [] worst 0.0
+OK  ref duplicate camera|lens wrong-last camfail= True ['GEN camera|lens differs from FIX1 (max diff 64)', 'in-frame projected diff 227.5556 px at f1 > tol 0.05 px'] worst 227.55555555555554
+OK  gen res bool camfail= True ['GEN res missing/malformed: [True, 720]'] worst 0.0
+OK  gen res missing camfail= True ['GEN res missing/malformed: None'] worst 0.0
+OK  gen res string camfail= True ["GEN res missing/malformed: ['1280', 720]"] worst 0.0
+OK  gen res zero camfail= True ['GEN res missing/malformed: [0, 720]'] worst 0.0
+OK  gen res negative camfail= True ['GEN res missing/malformed: [-1280, 720]'] worst 0.0
+OK  gen res nan camfail= True ['GEN res missing/malformed: [nan, 720]'] worst 0.0
+OK  gen res inf camfail= True ['GEN res missing/malformed: [inf, 720]'] worst 0.0
+OK  gen res len1 camfail= True ['GEN res missing/malformed: [1280]'] worst 0.0
+OK  gen res len3 camfail= True ['GEN res missing/malformed: [1280, 720, 1]'] worst 0.0
+OK  gen res dict camfail= True ["GEN res missing/malformed: {'w': 1280, 'h': 720}"] worst 0.0
+OK  gen res differs camfail= True ['GEN res [640, 360] differs from FIX1 res [1280.0, 720.0]', 'in-frame projected diff 382.2222 px at f1 > tol 0.05 px'] worst 382.22222222222223
+OK  ref res bool camfail= True ['FIX1 res missing/malformed: [True, 720]'] worst 0.0
+OK  ref res missing camfail= True ['FIX1 res missing/malformed: None'] worst 0.0
+OK  ref res string camfail= True ["FIX1 res missing/malformed: ['1280', 720]"] worst 0.0
+OK  ref res zero camfail= True ['FIX1 res missing/malformed: [0, 720]'] worst 0.0
+OK  ref res negative camfail= True ['FIX1 res missing/malformed: [-1280, 720]'] worst 0.0
+OK  ref res nan camfail= True ['FIX1 res missing/malformed: [nan, 720]'] worst 0.0
+OK  ref res inf camfail= True ['FIX1 res missing/malformed: [inf, 720]'] worst 0.0
+OK  ref res len1 camfail= True ['FIX1 res missing/malformed: [1280]'] worst 0.0
+OK  ref res len3 camfail= True ['FIX1 res missing/malformed: [1280, 720, 1]'] worst 0.0
+OK  ref res dict camfail= True ["FIX1 res missing/malformed: {'w': 1280, 'h': 720}"] worst 0.0
+OK  ref res differs camfail= True ['GEN res [1280.0, 720.0] differs from FIX1 res [640, 360]', 'in-frame projected diff 382.2222 px at f1 > tol 0.05 px'] worst 382.22222222222223
+BAD both res fractional 1280.5x720.5 camfail= False [] worst 0.0
+BAD both res tiny 1x1 camfail= False [] worst 0.0
+BAD both res huge 128000x72000 camfail= False [] worst 0.0
+TOTAL 83 / 88

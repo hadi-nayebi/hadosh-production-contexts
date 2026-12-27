@@ -1,0 +1,7 @@
+VERIFY-COMP-LINKS wrote unit2-build/dump/fix1-comp-verify.json
+VERIFY-COMP-LINKS wrote unit2-build/proof/u2-verify-comp-links.json
+VERIFY-COMP-LINKS PASS nodes={'CompositorNodeComposite': 1, 'CompositorNodeMixRGB': 1, 'CompositorNodeRLayers': 2} links=3 fac_max=0.9977280497550964 fac_nonzero=290 fails=[]
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit2-ravi-v1/work/project/opening/Picture-02-FIX1.blend"
+
+Blender quit

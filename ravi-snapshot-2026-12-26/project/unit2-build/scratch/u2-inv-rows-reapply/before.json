@@ -1,0 +1,3788 @@
+{
+ "job": "INV-U2",
+ "redo": "INV-U2-DRAFT-FIX + INV-U2 dump confirmation",
+ "made": "2026-12-25 ~02:35 EST; corrected ~02:50 EST; confirmed against FIX1 dump 2026-12-25 ~05:30 EST (INV-U2-CONFIRM.json)",
+ "reference": "Picture-02-FIX1.blend (accepted dump unit2-build/dump, sha unchanged, acceptance PASS with 18 out-of-dump Fac intervals)",
+ "frames": 2748,
+ "items": [
+  {
+   "id": "I01",
+   "item": "Workshop set",
+   "layer": "set",
+   "current_build": "~650 meshes frozen duplicate of Unit 1 workshop (Atelier room 390, CRT 173, brush pot 42, bench...), no library links",
+   "verdict": "shortcut",
+   "right_way": "Linked library collection instance kit/workshop_set.blend (Workshop environment + Back bench sign + Ceramic tray), rest pose = Unit 1 f1356.",
+   "citation": "Blender 4.3 manual, Linked Libraries / Library Overrides; Unit 1 REV-INV-U1 set rows right after link (SET-LINK)."
+  },
+  {
+   "id": "I02",
+   "item": "LANGUAGE MODELS sign",
+   "layer": "set",
+   "current_build": "opening/stage.py copy (Cut 14), visible f1-9 of the push",
+   "verdict": "shortcut",
+   "right_way": "Linked library collection instance kit/workshop_set.blend (Workshop environment + Back bench sign + Ceramic tray), rest pose = Unit 1 f1356.",
+   "citation": "Blender 4.3 manual, Linked Libraries / Library Overrides; Unit 1 REV-INV-U1 set rows right after link (SET-LINK)."
+  },
+  {
+   "id": "I03",
+   "item": "Dictionary (closed) + closing hinge",
+   "layer": "set",
+   "current_build": "Local duplicate (Dictionary root 14 + B008 closing hinge 22 objects)",
+   "verdict": "shortcut",
+   "right_way": "Link kit/assets/dictionary.blend, one DICT | controls root, shot keys only controls (closed at rest).",
+   "citation": "Manual: Library Overrides (animate overridden controls); Unit 1 DICT rig reviewed right way."
+  },
+  {
+   "id": "I04",
+   "item": "Unit 1 leftovers (B001 Words, B002 English, B003, B004 prompt card, B006, B007 lamp/back bench)",
+   "layer": "set",
+   "current_build": "Present in file, hidden by scale/hide_render; off screen all unit",
+   "verdict": "shortcut",
+   "right_way": "Linked library collection instance kit/workshop_set.blend (Workshop environment + Back bench sign + Ceramic tray), rest pose = Unit 1 f1356.",
+   "citation": "Blender 4.3 manual, Linked Libraries / Library Overrides; Unit 1 REV-INV-U1 set rows right after link (SET-LINK)."
+  },
+  {
+   "id": "I05",
+   "item": "Tray card (cream tray, overhead)",
+   "layer": "set",
+   "current_build": "Ceramic tray from duplicated set",
+   "verdict": "shortcut",
+   "right_way": "Linked library collection instance kit/workshop_set.blend (Workshop environment + Back bench sign + Ceramic tray), rest pose = Unit 1 f1356.",
+   "citation": "Blender 4.3 manual, Linked Libraries / Library Overrides; Unit 1 REV-INV-U1 set rows right after link (SET-LINK)."
+  },
+  {
+   "id": "I06",
+   "item": "Number row (line, datums, pins, printed 2/4/8, warm-focus glows)",
+   "layer": "props",
+   "current_build": "B009 | Number row: 15 empties, 16 meshes, 3 text; built by calipers.py/sizeguide.py in the shot",
+   "verdict": "shortcut",
+   "right_way": "Unit-2-only prop modelled once in unit2-build/assets/u2_props.blend (one collection per prop), linked into the shot, instanced by a local empty; shot keys only the empty/controls (Unit 1 U1-LLM pattern).",
+   "citation": "Manual: Linked Libraries + Collection instances; Unit 1 REV-U1-LLM-SMOKE right way."
+  },
+  {
+   "id": "I07",
+   "item": "ID cards canoe/yacht/galleon (Transparent carrier)",
+   "layer": "labels",
+   "current_build": "19 empties, 54 meshes, 8 text, 8 curves; boat illustrations as meshes; plaques Lora. \"galleon\" label ~23-24 px vs 20 px standard (FAIL)",
+   "verdict": "shortcut",
+   "right_way": "Unit-2-only prop modelled once in unit2-build/assets/u2_props.blend (one collection per prop), linked into the shot, instanced by a local empty; shot keys only the empty/controls (Unit 1 U1-LLM pattern).",
+   "citation": "Manual: Linked Libraries + Collection instances; Unit 1 REV-U1-LLM-SMOKE right way."
+  },
+  {
+   "id": "I08",
+   "item": "Counter \"4\" + name tag (brass eye, linen loop) + Fit-the-eye socket",
+   "layer": "props",
+   "current_build": "local meshes, B010/B011",
+   "verdict": "shortcut",
+   "right_way": "Unit-2-only prop modelled once in unit2-build/assets/u2_props.blend (one collection per prop), linked into the shot, instanced by a local empty; shot keys only the empty/controls (Unit 1 U1-LLM pattern).",
+   "citation": "Manual: Linked Libraries + Collection instances; Unit 1 REV-U1-LLM-SMOKE right way."
+  },
+  {
+   "id": "I09",
+   "item": "Folding brass rule + \"twice\" token + keeper + hinge",
+   "layer": "props",
+   "current_build": "B013 | Folding rule: 13 empties, 248 meshes, 2 text",
+   "verdict": "shortcut",
+   "right_way": "Unit-2-only prop modelled once in unit2-build/assets/u2_props.blend (one collection per prop), linked into the shot, instanced by a local empty; shot keys only the empty/controls (Unit 1 U1-LLM pattern).",
+   "citation": "Manual: Linked Libraries + Collection instances; Unit 1 REV-U1-LLM-SMOKE right way."
+  },
+  {
+   "id": "I10",
+   "item": "Trade cards galleon/yacht/canoe + \"anything\" plaque",
+   "layer": "labels",
+   "current_build": "B013 | Interchangeable cards: 16 empties, 66 meshes, 8 text",
+   "verdict": "shortcut",
+   "right_way": "Unit-2-only prop modelled once in unit2-build/assets/u2_props.blend (one collection per prop), linked into the shot, instanced by a local empty; shot keys only the empty/controls (Unit 1 U1-LLM pattern).",
+   "citation": "Manual: Linked Libraries + Collection instances; Unit 1 REV-U1-LLM-SMOKE right way."
+  },
+  {
+   "id": "I11",
+   "item": "Setting tool (composing tip)",
+   "layer": "props",
+   "current_build": "B015 | Composing tip",
+   "verdict": "shortcut",
+   "right_way": "Unit-2-only prop modelled once in unit2-build/assets/u2_props.blend (one collection per prop), linked into the shot, instanced by a local empty; shot keys only the empty/controls (Unit 1 U1-LLM pattern).",
+   "citation": "Manual: Linked Libraries + Collection instances; Unit 1 REV-U1-LLM-SMOKE right way."
+  },
+  {
+   "id": "I12",
+   "item": "Ink link 4->8",
+   "layer": "stroke",
+   "current_build": "B015 | 4 to 8: 11 objects grown by scale",
+   "verdict": "shortcut",
+   "right_way": "One curve per drawn line + reveal by Trim Curve/bevel factor end (kit/ink_dash.py Reveal with dashes off), 2 keys; never a scale stretch of the stroke mesh.",
+   "citation": "Manual: Curve Geometry Bevel Start/End, GN Trim Curve; Unit 1 U1-DASH-METHOD (ink stroke, right way)."
+  },
+  {
+   "id": "I13",
+   "item": "Walnut cover",
+   "layer": "props",
+   "current_build": "B016 | Walnut cover: 58 meshes",
+   "verdict": "shortcut",
+   "right_way": "Unit-2-only prop modelled once in unit2-build/assets/u2_props.blend (one collection per prop), linked into the shot, instanced by a local empty; shot keys only the empty/controls (Unit 1 U1-LLM pattern).",
+   "citation": "Manual: Linked Libraries + Collection instances; Unit 1 REV-U1-LLM-SMOKE right way."
+  },
+  {
+   "id": "I14",
+   "item": "Size rail: rank cards, stops 1-3, SIZE guide (smaller/SIZE/larger)",
+   "layer": "props+labels",
+   "current_build": "02.03 origin 53 objects + Stop1-3 + Qualitative size 15. SIZE guide: \"smaller\"/\"larger\" lowercase, oversized vs 16 px CAPS (FAIL)",
+   "verdict": "shortcut",
+   "right_way": "Unit-2-only prop modelled once in unit2-build/assets/u2_props.blend (one collection per prop), linked into the shot, instanced by a local empty; shot keys only the empty/controls (Unit 1 U1-LLM pattern).",
+   "citation": "Manual: Linked Libraries + Collection instances; Unit 1 REV-U1-LLM-SMOKE right way."
+  },
+  {
+   "id": "I15",
+   "item": "Arrow \"Right means larger\"",
+   "layer": "arrow",
+   "current_build": "B016 | Right means larger: 3 empties, 14 meshes",
+   "verdict": "shortcut",
+   "right_way": "Flat 2D arrow on the tray card (2D context allowed), head about twice the old size; shaft length + head position as 2 sparse keys on one rig control; hide_render via add_presence; FA-J22 hold kept.",
+   "citation": "Hadi arrow standard Dec 23 14:26 (flat fine in 2D); FA-J22 right way."
+  },
+  {
+   "id": "I16",
+   "item": "Era ticket \"c. 1600\" + bookmark",
+   "layer": "labels",
+   "current_build": "B017 | Era ticket 42 objects; B020 | Era bookmark. \"c. 1600\" 26 px (PASS, floor 24 px)",
+   "verdict": "shortcut",
+   "right_way": "Unit-2-only prop modelled once in unit2-build/assets/u2_props.blend (one collection per prop), linked into the shot, instanced by a local empty; shot keys only the empty/controls (Unit 1 U1-LLM pattern).",
+   "citation": "Manual: Linked Libraries + Collection instances; Unit 1 REV-U1-LLM-SMOKE right way."
+  },
+  {
+   "id": "I17",
+   "item": "Groove sheen, direction wings, carriage jaw, witnesses",
+   "layer": "props",
+   "current_build": "B017/B018 objects",
+   "verdict": "shortcut",
+   "right_way": "Unit-2-only prop modelled once in unit2-build/assets/u2_props.blend (one collection per prop), linked into the shot, instanced by a local empty; shot keys only the empty/controls (Unit 1 U1-LLM pattern).",
+   "citation": "Manual: Linked Libraries + Collection instances; Unit 1 REV-U1-LLM-SMOKE right way."
+  },
+  {
+   "id": "I18",
+   "item": "Recall tag (second counter + tag)",
+   "layer": "props",
+   "current_build": "B019 | Recall the tag 32 objects",
+   "verdict": "shortcut",
+   "right_way": "Unit-2-only prop modelled once in unit2-build/assets/u2_props.blend (one collection per prop), linked into the shot, instanced by a local empty; shot keys only the empty/controls (Unit 1 U1-LLM pattern).",
+   "citation": "Manual: Linked Libraries + Collection instances; Unit 1 REV-U1-LLM-SMOKE right way."
+  },
+  {
+   "id": "I19",
+   "item": "Order register + brass reader + read marks",
+   "layer": "props",
+   "current_build": "B019 | Order register 43 objects",
+   "verdict": "shortcut",
+   "right_way": "Unit-2-only prop modelled once in unit2-build/assets/u2_props.blend (one collection per prop), linked into the shot, instanced by a local empty; shot keys only the empty/controls (Unit 1 U1-LLM pattern).",
+   "citation": "Manual: Linked Libraries + Collection instances; Unit 1 REV-U1-LLM-SMOKE right way."
+  },
+  {
+   "id": "I20",
+   "item": "\"Other words\" book + oak/key folios + size keeper",
+   "layer": "props",
+   "current_build": "B020 | Other words 35 + Keep size 7",
+   "verdict": "shortcut",
+   "right_way": "Unit-2-only prop modelled once in unit2-build/assets/u2_props.blend (one collection per prop), linked into the shot, instanced by a local empty; shot keys only the empty/controls (Unit 1 U1-LLM pattern).",
+   "citation": "Manual: Linked Libraries + Collection instances; Unit 1 REV-U1-LLM-SMOKE right way."
+  },
+  {
+   "id": "I21",
+   "item": "[8] first-coordinate tag",
+   "layer": "labels",
+   "current_build": "B021 | first coordinate 3 objects",
+   "verdict": "shortcut",
+   "right_way": "Unit-2-only prop modelled once in unit2-build/assets/u2_props.blend (one collection per prop), linked into the shot, instanced by a local empty; shot keys only the empty/controls (Unit 1 U1-LLM pattern).",
+   "citation": "Manual: Linked Libraries + Collection instances; Unit 1 REV-U1-LLM-SMOKE right way."
+  },
+  {
+   "id": "I22",
+   "item": "Camera | Wide -> Tray",
+   "layer": "camera",
+   "current_build": "59 per-frame keys, static after f59",
+   "verdict": "shortcut",
+   "right_way": "kit/rigs.py camera dolly: one eased dolly value on rails + Track To, continuing Unit 1 rig end pose.",
+   "citation": "Manual: Track To constraint; Unit 1 camera rig worst 0.0062 px, reviewed right way."
+  },
+  {
+   "id": "I23",
+   "item": "Light (Window wash) + world",
+   "layer": "look",
+   "current_build": "local light; must equal Unit 1 workshop light (environment rule)",
+   "verdict": "shortcut",
+   "right_way": "Linked library collection instance kit/workshop_set.blend (Workshop environment + Back bench sign + Ceramic tray), rest pose = Unit 1 f1356.",
+   "citation": "Blender 4.3 manual, Linked Libraries / Library Overrides; Unit 1 REV-INV-U1 set rows right after link (SET-LINK)."
+  },
+  {
+   "id": "I24",
+   "item": "Render route",
+   "layer": "render",
+   "current_build": "custom C++ fast rasterizer over Cycles plates (PIPE-UNIFY); 2nd view layer + compositor for dissolves",
+   "verdict": "shortcut",
+   "right_way": "Full Cycles Unit 1 preset, one view layer (fades.py), resumable PNGs, evaluated-state reuse (RENDER-ROUTE.md)",
+   "citation": "U2-RENDER-ROUTE + U2-DISSOLVE-RESEARCH; One production method (Hadi Dec 24 23:33)"
+  },
+  {
+   "id": "I25",
+   "item": "Audio (13 takes + u2-score run)",
+   "layer": "sound",
+   "current_build": "kit audio reproduces u2-v1 mix/bed sample-identical (U2-AUDIO done)",
+   "verdict": "right",
+   "right_way": "kit/audio.build_unit_audio (done)",
+   "citation": "U2-AUDIO proof u2-audio-kit.json"
+  },
+  {
+   "id": "I26",
+   "item": "Clear plate copies + 2nd view layer + compositor blend",
+   "layer": "render",
+   "current_build": "297 duplicate objects (one per Cut-13 faded object), 297 colour + 297 hide_viewport + 297 hide_render curves, view layer \"Under the prints\" (both layers enabled), compositor Mix Fac 326 keys f50-2457 in 18 change intervals (326 frames). SUPERSEDED-BY U2-INV-FADES-18 for which intervals change pixels (INV-U2 dump correction: not only the walnut roll)",
+   "verdict": "shortcut",
+   "right_way": "Delete in the spec: no Clear plate copies, no 2nd view layer/compositor blend, no flat or dead curves; the GEN has only the channels the spec writes (round trip lists every channel).",
+   "citation": "Blender Manual Graph Editor (Bake/Decimate: authored motion is sparse keys, no dead data); kit visibility standard (hide_render only); REV-INV-U2-DRAFT."
+  }
+ ],
+ "animation_rows": [
+  {
+   "id": "U2-01",
+   "layer": "camera",
+   "what": "Camera pushes in from the wide workshop view and tilts down to look straight down on the tray",
+   "cut13": [
+    1,
+    59
+   ],
+   "final": [
+    1,
+    59
+   ],
+   "timing": "mapped",
+   "words": "One number for every word. Say canoe",
+   "driver": "Camera | Wide \u2192 Tray: location + rotation_euler (keys 1\u201359); static after",
+   "current_build": "Object location/rotation keyed every frame 1-59 (59 keys)",
+   "verdict": "shortcut",
+   "right_way": "kit/rigs.py camera dolly: one eased dolly value on rails + Track To, continuing Unit 1 rig end pose.",
+   "citation": "Manual: Track To constraint; Unit 1 camera rig worst 0.0062 px, reviewed right way.",
+   "notes": "per-frame baked push",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-02",
+   "layer": "stroke",
+   "what": "Traced baseline draws across the tray (the number line)",
+   "cut13": [
+    39,
+    62
+   ],
+   "final": [
+    39,
+    62
+   ],
+   "timing": "mapped",
+   "words": "Say canoe",
+   "driver": "B009 | Traced baseline: scale",
+   "current_build": "Mesh/curve stroke grown by object scale (scale-hide 1e-5)",
+   "verdict": "shortcut",
+   "right_way": "One curve per drawn line + reveal by Trim Curve/bevel factor end (kit/ink_dash.py Reveal with dashes off), 2 keys; never a scale stretch of the stroke mesh.",
+   "citation": "Manual: Curve Geometry Bevel Start/End, GN Trim Curve; Unit 1 U1-DASH-METHOD (ink stroke, right way).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-03",
+   "layer": "pop",
+   "what": "Datum tick pops up at the start of the line",
+   "cut13": [
+    40,
+    46
+   ],
+   "final": [
+    40,
+    46
+   ],
+   "timing": "mapped",
+   "words": "",
+   "driver": "Line | Datum: scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-04",
+   "layer": "pop",
+   "what": "Registration pin for 2 pops up",
+   "cut13": [
+    47,
+    54
+   ],
+   "final": [
+    47,
+    54
+   ],
+   "timing": "mapped",
+   "words": "Say",
+   "driver": "Registration | 2: scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-05",
+   "layer": "label",
+   "what": "\"canoe\" sticker + plaque float in  over the line (from nowhere) (v1: 16-frame ballistic arc out of the dictionary/printed number, grows from a 3% dot to full at apex, lands on its word, Unit 1 bounces) [Cut-13 \"fade up\" wording; v1 has no entrance fade: alpha flat 1.0]",
+   "cut13": [
+    50,
+    68
+   ],
+   "final": [
+    41,
+    57
+   ],
+   "timing": "v1 flight",
+   "words": "Say canoe is",
+   "driver": "ID | print canoe + ID | canoe plaque: location/scale; Clay/Ivory glaze | canoe: color[3] fade 50\u201359",
+   "current_build": "Text (FONT) + sticker meshes; v1 flight keyed every frame with LINEAR interpolation (apply_u2v1.py key_loc/key_scl), landing bounces also per frame (C9), pre-launch scale 1e-4 keyed at L-1; v1 fly() set the Cut-13 entrance alpha to a flat 1.0 (no fade left) but the flat colour curve and Clear plate copy remain",
+   "verdict": "shortcut",
+   "right_way": "Sparse Bezier keys: X/Y linear launch->land, Z parabola (keys at launch/apex/land + bounce contacts), scale 0.03->1 at apex; kit/motion.py + kit/sparse_keys.py, as Unit 1 B001 | Words.",
+   "citation": "Manual: F-Curve interpolation/handles; Unit 1 arcs reviewed right way (sparse, within 1.6e-6 of baked).",
+   "notes": "per-frame linear keys; leftovers; arc height not flagged by review; shortcut for per-frame linear keys; FINAL f50: card already full size near top-left while camera moves; no dot phase seen in samples (confirm in dump)",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-06",
+   "layer": "pop",
+   "what": "Registration pin for 4 pops up",
+   "cut13": [
+    51,
+    58
+   ],
+   "final": [
+    51,
+    58
+   ],
+   "timing": "mapped",
+   "words": "canoe",
+   "driver": "Registration | 4: scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-07",
+   "layer": "pop",
+   "what": "Registration pin for 8 pops up",
+   "cut13": [
+    58,
+    65
+   ],
+   "final": [
+    58,
+    65
+   ],
+   "timing": "mapped",
+   "words": "",
+   "driver": "Registration | 8: scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-08",
+   "layer": "pop",
+   "what": "Second datum tick pops up",
+   "cut13": [
+    61,
+    67
+   ],
+   "final": [
+    61,
+    67
+   ],
+   "timing": "mapped",
+   "words": "",
+   "driver": "Line | Datum.001: scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-09",
+   "layer": "pop",
+   "what": "Printed number 2 grows onto the line under canoe",
+   "cut13": [
+    64,
+    74
+   ],
+   "final": [
+    64,
+    74
+   ],
+   "timing": "mapped",
+   "words": "is two,",
+   "driver": "Printed number | 2: scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-10",
+   "layer": "label",
+   "what": "\"yacht\" sticker + plaque float in  (v1: 16-frame ballistic arc out of the dictionary/printed number, grows from a 3% dot to full at apex, lands on its word, Unit 1 bounces) [Cut-13 \"fade up\" wording; v1 has no entrance fade: alpha flat 1.0]",
+   "cut13": [
+    84,
+    102
+   ],
+   "final": [
+    76,
+    92
+   ],
+   "timing": "v1 flight",
+   "words": "yacht is",
+   "driver": "ID | print yacht + ID | yacht plaque; Clay/Ivory glaze | yacht fade 84\u201393",
+   "current_build": "Text (FONT) + sticker meshes; v1 flight keyed every frame with LINEAR interpolation (apply_u2v1.py key_loc/key_scl), landing bounces also per frame (C9), pre-launch scale 1e-4 keyed at L-1; v1 fly() set the Cut-13 entrance alpha to a flat 1.0 (no fade left) but the flat colour curve and Clear plate copy remain",
+   "verdict": "shortcut",
+   "right_way": "Sparse Bezier keys: X/Y linear launch->land, Z parabola (keys at launch/apex/land + bounce contacts), scale 0.03->1 at apex; kit/motion.py + kit/sparse_keys.py, as Unit 1 B001 | Words.",
+   "citation": "Manual: F-Curve interpolation/handles; Unit 1 arcs reviewed right way (sparse, within 1.6e-6 of baked).",
+   "notes": "per-frame linear keys; leftovers; arc height not flagged by review; shortcut for per-frame linear keys",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-11",
+   "layer": "pop",
+   "what": "Printed number 4 grows onto the line under yacht",
+   "cut13": [
+    96,
+    106
+   ],
+   "final": [
+    96,
+    106
+   ],
+   "timing": "mapped",
+   "words": "is four,",
+   "driver": "Printed number | 4: scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-12",
+   "layer": "label",
+   "what": "\"galleon\" sticker + plaque float in  (v1: 16-frame ballistic arc out of the dictionary/printed number, grows from a 3% dot to full at apex, lands on its word, Unit 1 bounces) [Cut-13 \"fade up\" wording; v1 has no entrance fade: alpha flat 1.0]",
+   "cut13": [
+    117,
+    135
+   ],
+   "final": [
+    110,
+    126
+   ],
+   "timing": "v1 flight",
+   "words": "and galleon",
+   "driver": "ID | print galleon + ID | galleon plaque; fade 117\u2013126",
+   "current_build": "Text (FONT) + sticker meshes; v1 flight keyed every frame with LINEAR interpolation (apply_u2v1.py key_loc/key_scl), landing bounces also per frame (C9), pre-launch scale 1e-4 keyed at L-1; v1 fly() set the Cut-13 entrance alpha to a flat 1.0 (no fade left) but the flat colour curve and Clear plate copy remain",
+   "verdict": "shortcut",
+   "right_way": "Sparse Bezier keys: X/Y linear launch->land, Z parabola (keys at launch/apex/land + bounce contacts), scale 0.03->1 at apex; kit/motion.py + kit/sparse_keys.py, as Unit 1 B001 | Words.",
+   "citation": "Manual: F-Curve interpolation/handles; Unit 1 arcs reviewed right way (sparse, within 1.6e-6 of baked).",
+   "notes": "per-frame linear keys; leftovers; MOTION GRAMMAR FAIL: print galleon rises 54.7 px (< 80 px apex); fix = per-asset origin + world-space Z apex that stays in frame, never camera-tuned placement; STUTTER: ID | print galleon peak 120.7 px/preview image f109-127 (>2x limit 54.2); scale full by f116 while location runs to f126; sparse-arc rebuild with grow-to-apex must re-pass the stutter scan; LABEL SIZE FAIL: \"galleon\" @f800 ascender 26 px / x-height 18 px = ~23-24 px cap-equivalent vs 20 px standard (crop rev-draft/crop-galleon800.png); canoe/yacht labels same builder, to measure",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-13",
+   "layer": "pop",
+   "what": "Printed number 8 grows onto the line under galleon",
+   "cut13": [
+    135,
+    145
+   ],
+   "final": [
+    135,
+    145
+   ],
+   "timing": "mapped",
+   "words": "is eight.",
+   "driver": "Printed number | 8: scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-14",
+   "layer": "motion",
+   "what": "Brass counter \"4\" rises up from below the line and grows (v1: 16-frame ballistic arc out of the dictionary/printed number, grows from a 3% dot to full at apex, lands on its word, Unit 1 bounces)",
+   "cut13": [
+    175,
+    196
+   ],
+   "final": [
+    180,
+    196
+   ],
+   "timing": "v1 C5 hop",
+   "words": "the computer a",
+   "driver": "B010 | Carry the four: location y \u22121.024\u2192\u22120.799, scale 0\u21921 (175\u2013189)",
+   "current_build": "v1: hop/flight keyed per frame; Cut13 48 keys; scale-hide 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse Bezier keys: X/Y linear launch->land, Z parabola (keys at launch/apex/land + bounce contacts), scale 0.03->1 at apex; kit/motion.py + kit/sparse_keys.py, as Unit 1 B001 | Words.",
+   "citation": "Manual: F-Curve interpolation/handles; Unit 1 arcs reviewed right way (sparse, within 1.6e-6 of baked).",
+   "notes": "arc height not flagged by review; shortcut for per-frame linear keys",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-15",
+   "layer": "pop",
+   "what": "Counter \"4\" taps (bounce) as \"four\" is said",
+   "cut13": [
+    196,
+    217
+   ],
+   "final": [
+    196,
+    217
+   ],
+   "timing": "mapped",
+   "words": "four and",
+   "driver": "B010 | Carry the four: scale tap 196\u2013217",
+   "current_build": "counter tap: sparse scale keys 196-217; absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "tap motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-16",
+   "layer": "stroke",
+   "what": "\"Match the lookup\" stroke grows in, then shrinks away",
+   "cut13": [
+    228,
+    287
+   ],
+   "final": [
+    228,
+    287
+   ],
+   "timing": "mapped",
+   "words": "list, and it can look up the word yacht.",
+   "driver": "B010 | Match the lookup: scale on 228\u2013239, off 274\u2013287",
+   "current_build": "Mesh/curve stroke grown by object scale (scale-hide 1e-5)",
+   "verdict": "shortcut",
+   "right_way": "One curve per drawn line + reveal by Trim Curve/bevel factor end (kit/ink_dash.py Reveal with dashes off), 2 keys; never a scale stretch of the stroke mesh.",
+   "citation": "Manual: Curve Geometry Bevel Start/End, GN Trim Curve; Unit 1 U1-DASH-METHOD (ink stroke, right way).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-17",
+   "layer": "material",
+   "what": "Yacht label glaze turns dark green (recognised)",
+   "cut13": [
+    268,
+    269
+   ],
+   "final": [
+    268,
+    269
+   ],
+   "timing": "mapped",
+   "words": "up",
+   "driver": "Yacht ID glaze material switch 268/269 (back at 462/463)",
+   "current_build": "Per-object duplicate material, node input (\"Body\"/\"Bounce\") keyed Constant in the shot",
+   "verdict": "shortcut",
+   "right_way": "One shared library material reads an object custom property via Attribute node (Object/Instancer) + Math ADD(old value); 2 Constant keys on the object property. No per-object duplicate materials, no keyed node inputs in the shot.",
+   "citation": "Manual: Attribute node (Object/Instancer types); Unit 1 CRT 11 inputs exposed the same way (reviewed right).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-18",
+   "layer": "accent",
+   "what": "Recognition glint flashes on the yacht label",
+   "cut13": [
+    268,
+    301
+   ],
+   "final": [
+    268,
+    301
+   ],
+   "timing": "mapped",
+   "words": "up the word yacht.",
+   "driver": "Recognition | glint: scale on 268\u2013279, off 292\u2013301",
+   "current_build": "emissive card, 5 sparse keys; scale-hide 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sheen/glint as a small emissive card on the prop with 2-4 sparse location/scale keys + add_presence; acceptable as an object sweep.",
+   "citation": "Manual: Emission shader; sparse-key practice (Unit 1 glint via Attribute node is the alternative).",
+   "notes": "only absence is wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-19",
+   "layer": "motion",
+   "what": "Counter \"4\" slides slowly along a curve up to the yacht label (v1: 16-frame ballistic arc out of the dictionary/printed number, grows from a 3% dot to full at apex, lands on its word, Unit 1 bounces)",
+   "cut13": [
+    312,
+    357
+   ],
+   "final": [
+    341,
+    357
+   ],
+   "timing": "v1 flight",
+   "words": "So one number can serve",
+   "driver": "B010 | Carry the four: location cubic path 312\u2013357",
+   "current_build": "v1: hop/flight keyed per frame; Cut13 48 keys; scale-hide 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse Bezier keys: X/Y linear launch->land, Z parabola (keys at launch/apex/land + bounce contacts), scale 0.03->1 at apex; kit/motion.py + kit/sparse_keys.py, as Unit 1 B001 | Words.",
+   "citation": "Manual: F-Curve interpolation/handles; Unit 1 arcs reviewed right way (sparse, within 1.6e-6 of baked).",
+   "notes": "arc height not flagged by review; shortcut for per-frame linear keys",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-20",
+   "layer": "pop",
+   "what": "Socket \"Fit the eye\" grows on the yacht label",
+   "cut13": [
+    347,
+    358
+   ],
+   "final": [
+    347,
+    358
+   ],
+   "timing": "mapped",
+   "words": "can serve",
+   "driver": "B011 | Fit the eye: scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-21",
+   "layer": "pop",
+   "what": "Brass eye pops on the counter",
+   "cut13": [
+    357,
+    365
+   ],
+   "final": [
+    357,
+    365
+   ],
+   "timing": "mapped",
+   "words": "as a",
+   "driver": "Name tag | brass eye: scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-22",
+   "layer": "pop",
+   "what": "Linen loop ties the counter to the yacht label",
+   "cut13": [
+    361,
+    373
+   ],
+   "final": [
+    361,
+    373
+   ],
+   "timing": "mapped",
+   "words": "as a name tag.",
+   "driver": "Name tag | linen loop: scale",
+   "current_build": "sparse scale keys (3); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-23",
+   "layer": "exit",
+   "what": "Whole card layer (words, stickers, tag, pins) shrinks away (v1: 14-frame shrink, was alpha dissolve in Cut 13)",
+   "cut13": [
+    419,
+    455
+   ],
+   "final": [
+    430,
+    444
+   ],
+   "timing": "v1 exit (shrink 14 f)",
+   "words": "suppose you only had",
+   "driver": "Clay/Ivory glaze/Porcelain pins: color[3] 419\u2013455, hide 455",
+   "current_build": "v1/FINAL: 14-frame shrink = 2 sparse Bezier scale keys full->0 (kit exits.exit_shrink, pre-presence; the per-frame loop in apply_u2v1.py only checks). Motion right. Faults: hide_render left at the old Cut-13 fade end, so the object sits renderable at scale 1e-5 after the shrink; its flattened alpha colour curve and its Clear plate copy + keys are still in the file",
+   "verdict": "shortcut",
+   "right_way": "14-frame Unit 1 slow-fast-slow shrink as 2-3 sparse scale keys into the asset origin, hide_render keyed the frame scale reaches 0 (kit/exits.exit_shrink after KIT-PRESENCE-UNIFY).",
+   "citation": "Unit 1 exits precedent; REV-U1-SCALEHIDE; KIT-PRESENCE-UNIFY (code-done).",
+   "notes": "shrink motion right; absence/leftovers wrong (REV-INV-U2-DRAFT); X1: 35 objects; renderable at scale 1e-5 for 11 frame(s) after the shrink (REV-INV-U2-DRAFT)",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-24",
+   "layer": "material",
+   "what": "Yacht glaze returns to normal",
+   "cut13": [
+    462,
+    463
+   ],
+   "final": [
+    462,
+    463
+   ],
+   "timing": "mapped",
+   "words": "",
+   "driver": "Yacht ID glaze material switch",
+   "current_build": "Per-object duplicate material, node input (\"Body\"/\"Bounce\") keyed Constant in the shot",
+   "verdict": "shortcut",
+   "right_way": "One shared library material reads an object custom property via Attribute node (Object/Instancer) + Math ADD(old value); 2 Constant keys on the object property. No per-object duplicate materials, no keyed node inputs in the shot.",
+   "citation": "Manual: Attribute node (Object/Instancer types); Unit 1 CRT 11 inputs exposed the same way (reviewed right).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-25",
+   "layer": "pop",
+   "what": "Warm focus glow on number 2",
+   "cut13": [
+    465,
+    485
+   ],
+   "final": [
+    465,
+    485
+   ],
+   "timing": "mapped",
+   "words": "What",
+   "driver": "Number | warm focus 2: scale",
+   "current_build": "sparse scale keys (4); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-26",
+   "layer": "pop",
+   "what": "Warm focus glow on number 4",
+   "cut13": [
+    482,
+    502
+   ],
+   "final": [
+    482,
+    502
+   ],
+   "timing": "mapped",
+   "words": "What could they tell",
+   "driver": "Number | warm focus 4: scale",
+   "current_build": "sparse scale keys (4); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-27",
+   "layer": "pop",
+   "what": "Warm focus glow on number 8",
+   "cut13": [
+    499,
+    519
+   ],
+   "final": [
+    499,
+    519
+   ],
+   "timing": "mapped",
+   "words": "you about the meanings",
+   "driver": "Number | warm focus 8: scale",
+   "current_build": "sparse scale keys (4); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-28",
+   "layer": "timing",
+   "what": "Hold under narration: one still 2.77 s",
+   "cut13": [
+    520,
+    589
+   ],
+   "final": [
+    520,
+    602
+   ],
+   "timing": "pixel stills (FINAL MP4)",
+   "words": "of the words?",
+   "driver": "\u2014",
+   "current_build": "hold (v1 shortened per researched pause)",
+   "verdict": "right",
+   "right_way": "No construction: hold under narration.",
+   "citation": "Hadi pause standard (section_zero_standards).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-29",
+   "layer": "pop",
+   "what": "Warm focus glow on 4 (on \"four\")",
+   "cut13": [
+    590,
+    610
+   ],
+   "final": [
+    603,
+    623
+   ],
+   "timing": "mapped",
+   "words": "Look at four and",
+   "driver": "Number | warm focus 4.001: scale",
+   "current_build": "sparse scale keys (4); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-30",
+   "layer": "pop",
+   "what": "First span of the brass rule unfolds 0\u21924",
+   "cut13": [
+    597,
+    620
+   ],
+   "final": [
+    610,
+    633
+   ],
+   "timing": "mapped",
+   "words": "four and eight.",
+   "driver": "B013 | First span: location+scale",
+   "current_build": "sparse scale keys (3); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-31",
+   "layer": "pop",
+   "what": "Warm focus glow on 8 (on \"eight\")",
+   "cut13": [
+    606,
+    626
+   ],
+   "final": [
+    619,
+    639
+   ],
+   "timing": "mapped",
+   "words": "and eight.",
+   "driver": "Number | warm focus 8.001: scale",
+   "current_build": "sparse scale keys (4); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-32",
+   "layer": "pop",
+   "what": "Hinge pops at 4",
+   "cut13": [
+    615,
+    622
+   ],
+   "final": [
+    628,
+    635
+   ],
+   "timing": "mapped",
+   "words": "",
+   "driver": "B013 | Hinge: scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-33",
+   "layer": "pop",
+   "what": "Second span swings out 4\u21928",
+   "cut13": [
+    628,
+    657
+   ],
+   "final": [
+    641,
+    670
+   ],
+   "timing": "mapped",
+   "words": "Eight is twice",
+   "driver": "B013 | Second span: scale",
+   "current_build": "sparse scale keys (3); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-34",
+   "layer": "pop",
+   "what": "Warm focus glow on 8 (on \"Eight\")",
+   "cut13": [
+    638,
+    658
+   ],
+   "final": [
+    651,
+    671
+   ],
+   "timing": "mapped",
+   "words": "Eight is twice",
+   "driver": "Number | warm focus 8.002: scale",
+   "current_build": "sparse scale keys (4); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-35",
+   "layer": "pop",
+   "what": "\"twice\" token grows in, hanging from the hinge",
+   "cut13": [
+    642,
+    664
+   ],
+   "final": [
+    655,
+    677
+   ],
+   "timing": "mapped",
+   "words": "Eight is twice four.",
+   "driver": "B013 | Twice: scale",
+   "current_build": "scale keyed 15 keys (baked pulses)",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "\"twice\" pulses: 5 taps -> sparse per tap",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-36",
+   "layer": "pop",
+   "what": "Keeper clip pops on the rule",
+   "cut13": [
+    643,
+    652
+   ],
+   "final": [
+    656,
+    665
+   ],
+   "timing": "mapped",
+   "words": "is",
+   "driver": "B013 | Keeper: scale",
+   "current_build": "sparse scale keys (3); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-37",
+   "layer": "pop",
+   "what": "Warm focus glow on 4 (on \"four\")",
+   "cut13": [
+    656,
+    676
+   ],
+   "final": [
+    669,
+    689
+   ],
+   "timing": "mapped",
+   "words": "four.",
+   "driver": "Number | warm focus 4.002: scale",
+   "current_build": "sparse scale keys (4); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-38",
+   "layer": "label",
+   "what": "\"galleon\" trade card floats in  (v1: 16-frame ballistic arc out of the dictionary/printed number, grows from a 3% dot to full at apex, lands on its word, Unit 1 bounces) [Cut-13 \"fade up\" wording; v1 has no entrance fade: alpha flat 1.0]",
+   "cut13": [
+    703,
+    720
+   ],
+   "final": [
+    721,
+    737
+   ],
+   "timing": "v1 flight",
+   "words": "in the word",
+   "driver": "B013 | Card galleon: location/scale; glaze fade 703\u2013714",
+   "current_build": "Text (FONT) + sticker meshes; v1 flight keyed every frame with LINEAR interpolation (apply_u2v1.py key_loc/key_scl), landing bounces also per frame (C9), pre-launch scale 1e-4 keyed at L-1; v1 fly() set the Cut-13 entrance alpha to a flat 1.0 (no fade left) but the flat colour curve and Clear plate copy remain",
+   "verdict": "shortcut",
+   "right_way": "Sparse Bezier keys: X/Y linear launch->land, Z parabola (keys at launch/apex/land + bounce contacts), scale 0.03->1 at apex; kit/motion.py + kit/sparse_keys.py, as Unit 1 B001 | Words.",
+   "citation": "Manual: F-Curve interpolation/handles; Unit 1 arcs reviewed right way (sparse, within 1.6e-6 of baked).",
+   "notes": "per-frame linear keys; leftovers; MOTION GRAMMAR FAIL: Card galleon rises 9.8 px (< 80 px apex); fix = per-asset origin + world-space Z apex that stays in frame, never camera-tuned placement; CORNER DROP in FINAL f714-737: appears full size at the tray top-left corner, cut by the frame edge, slides diagonally to land; no apex, no grow from a dot; STUTTER: Trade | print galleon peak 129.5 px f720-737 (>2x limit); card scale full in 4 f (720-724), corner drop; sparse-arc rebuild with grow-to-apex must re-pass the stutter scan",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-39",
+   "layer": "pop",
+   "what": "\"twice\" pulses",
+   "cut13": [
+    737,
+    756
+   ],
+   "final": [
+    750,
+    769
+   ],
+   "timing": "mapped",
+   "words": "meant twice a yacht?",
+   "driver": "B013 | Twice: scale tap",
+   "current_build": "scale keyed 15 keys (baked pulses)",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "\"twice\" pulses: 5 taps -> sparse per tap",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-40",
+   "layer": "label",
+   "what": "\"yacht\" trade card floats in  (v1: 16-frame ballistic arc out of the dictionary/printed number, grows from a 3% dot to full at apex, lands on its word, Unit 1 bounces) [Cut-13 \"fade up\" wording; v1 has no entrance fade: alpha flat 1.0]",
+   "cut13": [
+    738,
+    755
+   ],
+   "final": [
+    751,
+    767
+   ],
+   "timing": "v1 flight",
+   "words": "twice a yacht?",
+   "driver": "B013 | Card yacht",
+   "current_build": "Text (FONT) + sticker meshes; v1 flight keyed every frame with LINEAR interpolation (apply_u2v1.py key_loc/key_scl), landing bounces also per frame (C9), pre-launch scale 1e-4 keyed at L-1; v1 fly() set the Cut-13 entrance alpha to a flat 1.0 (no fade left) but the flat colour curve and Clear plate copy remain",
+   "verdict": "shortcut",
+   "right_way": "Sparse Bezier keys: X/Y linear launch->land, Z parabola (keys at launch/apex/land + bounce contacts), scale 0.03->1 at apex; kit/motion.py + kit/sparse_keys.py, as Unit 1 B001 | Words.",
+   "citation": "Manual: F-Curve interpolation/handles; Unit 1 arcs reviewed right way (sparse, within 1.6e-6 of baked).",
+   "notes": "per-frame linear keys; leftovers; MOTION GRAMMAR FAIL: Card yacht rises 49.0 px (< 80 px apex); fix = per-asset origin + world-space Z apex that stays in frame, never camera-tuned placement",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-41",
+   "layer": "label",
+   "what": "\"canoe\" trade card floats in  (v1: 16-frame ballistic arc out of the dictionary/printed number, grows from a 3% dot to full at apex, lands on its word, Unit 1 bounces) [Cut-13 \"fade up\" wording; v1 has no entrance fade: alpha flat 1.0]",
+   "cut13": [
+    788,
+    805
+   ],
+   "final": [
+    806,
+    822
+   ],
+   "timing": "v1 flight",
+   "words": "Watch",
+   "driver": "B013 | Card canoe",
+   "current_build": "Text (FONT) + sticker meshes; v1 flight keyed every frame with LINEAR interpolation (apply_u2v1.py key_loc/key_scl), landing bounces also per frame (C9), pre-launch scale 1e-4 keyed at L-1; v1 fly() set the Cut-13 entrance alpha to a flat 1.0 (no fade left) but the flat colour curve and Clear plate copy remain",
+   "verdict": "shortcut",
+   "right_way": "Sparse Bezier keys: X/Y linear launch->land, Z parabola (keys at launch/apex/land + bounce contacts), scale 0.03->1 at apex; kit/motion.py + kit/sparse_keys.py, as Unit 1 B001 | Words.",
+   "citation": "Manual: F-Curve interpolation/handles; Unit 1 arcs reviewed right way (sparse, within 1.6e-6 of baked).",
+   "notes": "per-frame linear keys; leftovers; MOTION GRAMMAR FAIL: Card canoe rises 56.0 px (< 80 px apex); fix = per-asset origin + world-space Z apex that stays in frame, never camera-tuned placement",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-42",
+   "layer": "motion",
+   "what": "Canoe and galleon cards swap places along arches",
+   "cut13": [
+    812,
+    879
+   ],
+   "final": [
+    841,
+    908
+   ],
+   "timing": "mapped",
+   "words": "happens if we trade two labels. Now",
+   "driver": "B013 | Card canoe 812\u2013871; B013 | Card galleon + Trade | galleon plaque 820\u2013879",
+   "current_build": "location/scale keyed every frame (64 keys)",
+   "verdict": "shortcut",
+   "right_way": "Follow Path constraint on an arch curve + one eased offset value (2 keys), or sparse Bezier keys; never per-frame keys.",
+   "citation": "Manual: Follow Path constraint; Unit 1 pencil rig (Follow Path/driver) reviewed right way.",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-43",
+   "layer": "accent",
+   "what": "Recognition glint on the canoe card",
+   "cut13": [
+    883,
+    916
+   ],
+   "final": [
+    912,
+    945
+   ],
+   "timing": "mapped",
+   "words": "a canoe is twice a",
+   "driver": "Recognition | glint.001: scale",
+   "current_build": "emissive card, 5 sparse keys; scale-hide 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sheen/glint as a small emissive card on the prop with 2-4 sparse location/scale keys + add_presence; acceptable as an object sweep.",
+   "citation": "Manual: Emission shader; sparse-key practice (Unit 1 glint via Attribute node is the alternative).",
+   "notes": "only absence is wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-44",
+   "layer": "material",
+   "what": "Canoe card glaze turns dark green",
+   "cut13": [
+    883,
+    1009
+   ],
+   "final": [
+    912,
+    1038
+   ],
+   "timing": "mapped",
+   "words": "a canoe is twice a yacht. Did we just discover something about canoes?",
+   "driver": "Canoe glaze material switch 883/884 \u2192 1008/1009",
+   "current_build": "Per-object duplicate material, node input (\"Body\"/\"Bounce\") keyed Constant in the shot",
+   "verdict": "shortcut",
+   "right_way": "One shared library material reads an object custom property via Attribute node (Object/Instancer) + Math ADD(old value); 2 Constant keys on the object property. No per-object duplicate materials, no keyed node inputs in the shot.",
+   "citation": "Manual: Attribute node (Object/Instancer types); Unit 1 CRT 11 inputs exposed the same way (reviewed right).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-45",
+   "layer": "pop",
+   "what": "\"twice\" pulses (\"Now a canoe is twice a yacht\")",
+   "cut13": [
+    894,
+    913
+   ],
+   "final": [
+    923,
+    942
+   ],
+   "timing": "mapped",
+   "words": "twice a",
+   "driver": "B013 | Twice: tap",
+   "current_build": "scale keyed 15 keys (baked pulses)",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "\"twice\" pulses: 5 taps -> sparse per tap",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-46",
+   "layer": "timing",
+   "what": "Hold under narration: two stills 959-1000 + 1002-1037, not one 3.0 s hold",
+   "cut13": [
+    917,
+    1007
+   ],
+   "final": [
+    959,
+    1037
+   ],
+   "timing": "pixel stills (FINAL MP4)",
+   "words": "yacht. Did we just discover something about canoes?",
+   "driver": "\u2014",
+   "current_build": "hold (v1 shortened per researched pause)",
+   "verdict": "right",
+   "right_way": "No construction: hold under narration.",
+   "citation": "Hadi pause standard (section_zero_standards).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-47",
+   "layer": "exit",
+   "what": "Canoe card shrinks away (v1: 14-frame shrink, was alpha dissolve in Cut 13)",
+   "cut13": [
+    1037,
+    1063
+   ],
+   "final": [
+    1088,
+    1102
+   ],
+   "timing": "v1 exit (shrink 14 f)",
+   "words": "We could give anything",
+   "driver": "Clay/Ivory glaze | canoe.001 + Glaze | highlight.001: color[3]",
+   "current_build": "v1/FINAL: 14-frame shrink = 2 sparse Bezier scale keys full->0 (kit exits.exit_shrink, pre-presence; the per-frame loop in apply_u2v1.py only checks). Motion right. Faults: hide_render left at the old Cut-13 fade end, so the object sits renderable at scale 1e-5 after the shrink; its flattened alpha colour curve and its Clear plate copy + keys are still in the file",
+   "verdict": "shortcut",
+   "right_way": "14-frame Unit 1 slow-fast-slow shrink as 2-3 sparse scale keys into the asset origin, hide_render keyed the frame scale reaches 0 (kit/exits.exit_shrink after KIT-PRESENCE-UNIFY).",
+   "citation": "Unit 1 exits precedent; REV-U1-SCALEHIDE; KIT-PRESENCE-UNIFY (code-done).",
+   "notes": "shrink motion right; absence/leftovers wrong (REV-INV-U2-DRAFT); X2: 7 objects; renderable at scale 1e-5 for 6 frame(s) after the shrink (REV-INV-U2-DRAFT)",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-48",
+   "layer": "pop",
+   "what": "\"twice\" pulses (on \"twice\")",
+   "cut13": [
+    1055,
+    1074
+   ],
+   "final": [
+    1100,
+    1119
+   ],
+   "timing": "mapped",
+   "words": "twice yacht's",
+   "driver": "B013 | Twice: tap",
+   "current_build": "scale keyed 15 keys (baked pulses)",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "\"twice\" pulses: 5 taps -> sparse per tap",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-49",
+   "layer": "pop",
+   "what": "Brass setting tool lowers the \"anything\" plaque over 8",
+   "cut13": [
+    1064,
+    1111
+   ],
+   "final": [
+    1109,
+    1156
+   ],
+   "timing": "mapped",
+   "words": "twice yacht's number by putting its name",
+   "driver": "B015 | Composing tip + B015 | anything plaque: location/scale",
+   "current_build": "sparse scale keys (5); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-50",
+   "layer": "pop",
+   "what": "Setting tool rises away and shrinks",
+   "cut13": [
+    1127,
+    1151
+   ],
+   "final": [
+    1172,
+    1196
+   ],
+   "timing": "mapped",
+   "words": "",
+   "driver": "B015 | Composing tip: location/scale",
+   "current_build": "sparse scale keys (5); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-51",
+   "layer": "pop",
+   "what": "\"twice\" pulses (quoted \"twice\")",
+   "cut13": [
+    1159,
+    1178
+   ],
+   "final": [
+    1204,
+    1223
+   ],
+   "timing": "mapped",
+   "words": "That \"twice\" belongs",
+   "driver": "B013 | Twice: tap",
+   "current_build": "scale keyed 15 keys (baked pulses)",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "\"twice\" pulses: 5 taps -> sparse per tap",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-52",
+   "layer": "stroke",
+   "what": "Ink link draws from 4 to 8",
+   "cut13": [
+    1165,
+    1192
+   ],
+   "final": [
+    1210,
+    1237
+   ],
+   "timing": "mapped",
+   "words": "\"twice\" belongs to the",
+   "driver": "B015 | 4 to 8: scale",
+   "current_build": "Mesh/curve stroke grown by object scale (scale-hide 1e-5)",
+   "verdict": "shortcut",
+   "right_way": "One curve per drawn line + reveal by Trim Curve/bevel factor end (kit/ink_dash.py Reveal with dashes off), 2 keys; never a scale stretch of the stroke mesh.",
+   "citation": "Manual: Curve Geometry Bevel Start/End, GN Trim Curve; Unit 1 U1-DASH-METHOD (ink stroke, right way).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-53",
+   "layer": "exit",
+   "what": "Remaining cards (galleon, yacht, anything) shrink (v1: 14-frame shrink, was alpha dissolve in Cut 13)",
+   "cut13": [
+    1228,
+    1260
+   ],
+   "final": [
+    1282,
+    1296
+   ],
+   "timing": "v1 exit (shrink 14 f)",
+   "words": "",
+   "driver": "Clay/Ivory glaze | *.001, anything: color[3]",
+   "current_build": "v1/FINAL: 14-frame shrink = 2 sparse Bezier scale keys full->0 (kit exits.exit_shrink, pre-presence; the per-frame loop in apply_u2v1.py only checks). Motion right. Faults: hide_render left at the old Cut-13 fade end, so the object sits renderable at scale 1e-5 after the shrink; its flattened alpha colour curve and its Clear plate copy + keys are still in the file",
+   "verdict": "shortcut",
+   "right_way": "14-frame Unit 1 slow-fast-slow shrink as 2-3 sparse scale keys into the asset origin, hide_render keyed the frame scale reaches 0 (kit/exits.exit_shrink after KIT-PRESENCE-UNIFY).",
+   "citation": "Unit 1 exits precedent; REV-U1-SCALEHIDE; KIT-PRESENCE-UNIFY (code-done).",
+   "notes": "shrink motion right; absence/leftovers wrong (REV-INV-U2-DRAFT); X3: 30 objects; renderable at scale 1e-5 for 9 frame(s) after the shrink (REV-INV-U2-DRAFT)",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-54",
+   "layer": "accent",
+   "what": "Light sweep runs along the brass rule",
+   "cut13": [
+    1263,
+    1303
+   ],
+   "final": [
+    1308,
+    1348
+   ],
+   "timing": "mapped",
+   "words": "The arithmetic relationship was there",
+   "driver": "B015 | Specular: location/scale",
+   "current_build": "emissive card, 4 sparse keys; scale-hide 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sheen/glint as a small emissive card on the prop with 2-4 sparse location/scale keys + add_presence; acceptable as an object sweep.",
+   "citation": "Manual: Emission shader; sparse-key practice (Unit 1 glint via Attribute node is the alternative).",
+   "notes": "only absence is wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-55",
+   "layer": "accent",
+   "what": "Second light sweep along the rule",
+   "cut13": [
+    1309,
+    1349
+   ],
+   "final": [
+    1354,
+    1394
+   ],
+   "timing": "mapped",
+   "words": "before we put a single word on the",
+   "driver": "B015 | Specular.001",
+   "current_build": "emissive card, 4 sparse keys; scale-hide 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sheen/glint as a small emissive card on the prop with 2-4 sparse location/scale keys + add_presence; acceptable as an object sweep.",
+   "citation": "Manual: Emission shader; sparse-key practice (Unit 1 glint via Attribute node is the alternative).",
+   "notes": "only absence is wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-56",
+   "layer": "timing",
+   "what": "Hold under narration: one still 0.47 s, not 2.9 s",
+   "cut13": [
+    1350,
+    1433
+   ],
+   "final": [
+    1395,
+    1408
+   ],
+   "timing": "pixel stills (FINAL MP4)",
+   "words": "line.",
+   "driver": "\u2014",
+   "current_build": "hold (v1 shortened per researched pause)",
+   "verdict": "right",
+   "right_way": "No construction: hold under narration.",
+   "citation": "Hadi pause standard (section_zero_standards).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-57",
+   "layer": "exit",
+   "what": "Rule, \"twice\" and ink link shrink away (v1: 14-frame shrink, was alpha dissolve in Cut 13)",
+   "cut13": [
+    1434,
+    1469
+   ],
+   "final": [
+    1419,
+    1433
+   ],
+   "timing": "v1 exit (shrink 14 f)",
+   "words": "",
+   "driver": "Cast body/Brass face/Ink | connection: color[3]",
+   "current_build": "v1/FINAL: 14-frame shrink = 2 sparse Bezier scale keys full->0 (kit exits.exit_shrink, pre-presence; the per-frame loop in apply_u2v1.py only checks). Motion right. Faults: hide_render left at the old Cut-13 fade end, so the object sits renderable at scale 1e-5 after the shrink; its flattened alpha colour curve and its Clear plate copy + keys are still in the file",
+   "verdict": "shortcut",
+   "right_way": "14-frame Unit 1 slow-fast-slow shrink as 2-3 sparse scale keys into the asset origin, hide_render keyed the frame scale reaches 0 (kit/exits.exit_shrink after KIT-PRESENCE-UNIFY).",
+   "citation": "Unit 1 exits precedent; REV-U1-SCALEHIDE; KIT-PRESENCE-UNIFY (code-done).",
+   "notes": "shrink motion right; absence/leftovers wrong (REV-INV-U2-DRAFT); X4: 130 objects; renderable at scale 1e-5 for 11 frame(s) after the shrink (REV-INV-U2-DRAFT)",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-58",
+   "layer": "prop",
+   "what": "Walnut cover slides over the number row and hides it",
+   "cut13": [
+    1478,
+    1535
+   ],
+   "final": [
+    1453,
+    1510
+   ],
+   "timing": "mapped",
+   "words": "Maybe we could choose the numbers more carefully.",
+   "driver": "B016 | Walnut cover: location; Walnut | roll + 28 parts: color[3] 1453-1468 (FIX1)",
+   "current_build": "Walnut cover slides (2 location keys, right); roll parts (29 objects) alpha 0->1 f1453-1468 in FIX1 via Clear plate copies + 2nd view layer. SUPERSEDED-BY U2-INV-FADES-18 (INV-U2, dump): the compositor Mix Fac changes in 18 intervals f50-2457 (326 frames), not only here; per-interval object/pixel list is that job",
+   "verdict": "shortcut",
+   "right_way": "kit/fades.py single view layer: material Mix(Transparent) driven by sz_fade on the group control, 2 sparse keys/event + add_presence hide (DISSOLVE-METHOD.md).",
+   "citation": "Manual: Attribute node; Cycles Transparent BSDF shadow behaviour; U2-DISSOLVE-RESEARCH verdict.",
+   "notes": "slide right; fade mechanism wrong; fade scope superseded-by U2-INV-FADES-18; do not build fades from this row alone",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-59",
+   "layer": "exit",
+   "what": "Number row hidden under the cover",
+   "cut13": [
+    1536,
+    1537
+   ],
+   "final": [
+    1511,
+    1512
+   ],
+   "timing": "mapped",
+   "words": "",
+   "driver": "B009 | Number row: scale",
+   "current_build": "Number row hidden by scale 1 -> 1e-5 in one frame under the cover",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "keyed hide_render instead",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-60",
+   "layer": "label",
+   "what": "\"canoe\" size card floats in (v1: 16-frame ballistic arc out of the dictionary/printed number, grows from a 3% dot to full at apex, lands on its word, Unit 1 bounces)",
+   "cut13": [
+    1541,
+    1558
+   ],
+   "final": [
+    1517,
+    1533
+   ],
+   "timing": "v1 flight",
+   "words": "Suppose",
+   "driver": "Rank | canoe: location/scale; glaze fade 1541\u20131552",
+   "current_build": "Text (FONT) + sticker meshes; v1 flight keyed every frame with LINEAR interpolation (apply_u2v1.py key_loc/key_scl), landing bounces also per frame (C9), pre-launch scale 1e-4 keyed at L-1; v1 fly() set the Cut-13 entrance alpha to a flat 1.0 (no fade left) but the flat colour curve and Clear plate copy remain",
+   "verdict": "shortcut",
+   "right_way": "Sparse Bezier keys: X/Y linear launch->land, Z parabola (keys at launch/apex/land + bounce contacts), scale 0.03->1 at apex; kit/motion.py + kit/sparse_keys.py, as Unit 1 B001 | Words.",
+   "citation": "Manual: F-Curve interpolation/handles; Unit 1 arcs reviewed right way (sparse, within 1.6e-6 of baked).",
+   "notes": "per-frame linear keys; leftovers; MOTION GRAMMAR FAIL: Rank canoe rises 66.8 px (< 80 px apex); fix = per-asset origin + world-space Z apex that stays in frame, never camera-tuned placement",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-61",
+   "layer": "pop",
+   "what": "Stop 1 pops up",
+   "cut13": [
+    1554,
+    1567
+   ],
+   "final": [
+    1529,
+    1542
+   ],
+   "timing": "mapped",
+   "words": "we put",
+   "driver": "B016 | Stop 1: scale",
+   "current_build": "sparse scale keys (4); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-62",
+   "layer": "label",
+   "what": "\"yacht\" size card floats in (v1: 16-frame ballistic arc out of the dictionary/printed number, grows from a 3% dot to full at apex, lands on its word, Unit 1 bounces)",
+   "cut13": [
+    1563,
+    1580
+   ],
+   "final": [
+    1539,
+    1555
+   ],
+   "timing": "v1 flight",
+   "words": "we put these three",
+   "driver": "Rank | yacht",
+   "current_build": "Text (FONT) + sticker meshes; v1 flight keyed every frame with LINEAR interpolation (apply_u2v1.py key_loc/key_scl), landing bounces also per frame (C9), pre-launch scale 1e-4 keyed at L-1; v1 fly() set the Cut-13 entrance alpha to a flat 1.0 (no fade left) but the flat colour curve and Clear plate copy remain",
+   "verdict": "shortcut",
+   "right_way": "Sparse Bezier keys: X/Y linear launch->land, Z parabola (keys at launch/apex/land + bounce contacts), scale 0.03->1 at apex; kit/motion.py + kit/sparse_keys.py, as Unit 1 B001 | Words.",
+   "citation": "Manual: F-Curve interpolation/handles; Unit 1 arcs reviewed right way (sparse, within 1.6e-6 of baked).",
+   "notes": "per-frame linear keys; leftovers; MOTION GRAMMAR FAIL: Rank yacht rises 45.5 px (< 80 px apex); fix = per-asset origin + world-space Z apex that stays in frame, never camera-tuned placement",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-63",
+   "layer": "pop",
+   "what": "Stop 2 pops up",
+   "cut13": [
+    1574,
+    1587
+   ],
+   "final": [
+    1549,
+    1562
+   ],
+   "timing": "mapped",
+   "words": "three vessels",
+   "driver": "B016 | Stop 2: scale",
+   "current_build": "sparse scale keys (4); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-64",
+   "layer": "label",
+   "what": "\"galleon\" size card floats in (v1: 16-frame ballistic arc out of the dictionary/printed number, grows from a 3% dot to full at apex, lands on its word, Unit 1 bounces)",
+   "cut13": [
+    1585,
+    1602
+   ],
+   "final": [
+    1561,
+    1577
+   ],
+   "timing": "v1 flight",
+   "words": "vessels in",
+   "driver": "Rank | galleon",
+   "current_build": "Text (FONT) + sticker meshes; v1 flight keyed every frame with LINEAR interpolation (apply_u2v1.py key_loc/key_scl), landing bounces also per frame (C9), pre-launch scale 1e-4 keyed at L-1; v1 fly() set the Cut-13 entrance alpha to a flat 1.0 (no fade left) but the flat colour curve and Clear plate copy remain",
+   "verdict": "shortcut",
+   "right_way": "Sparse Bezier keys: X/Y linear launch->land, Z parabola (keys at launch/apex/land + bounce contacts), scale 0.03->1 at apex; kit/motion.py + kit/sparse_keys.py, as Unit 1 B001 | Words.",
+   "citation": "Manual: F-Curve interpolation/handles; Unit 1 arcs reviewed right way (sparse, within 1.6e-6 of baked).",
+   "notes": "per-frame linear keys; leftovers; MOTION GRAMMAR FAIL: Rank galleon rises 5.1 px (< 80 px apex); fix = per-asset origin + world-space Z apex that stays in frame, never camera-tuned placement; CORNER DROP in FINAL f1561-1577: appears full size at the tray top-left corner, cut by the frame edge, slides diagonally to land; no apex, no grow from a dot; COLLISION: passes over the yacht card at f1573; STUTTER: Rank | print galleon peak 127.8 px f1560-1577 (>2x limit); scale full in 4 f (1560-1564), corner drop; sparse-arc rebuild with grow-to-apex must re-pass the stutter scan",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-65",
+   "layer": "pop",
+   "what": "Stop 3 pops up",
+   "cut13": [
+    1593,
+    1606
+   ],
+   "final": [
+    1568,
+    1581
+   ],
+   "timing": "mapped",
+   "words": "in order",
+   "driver": "B016 | Stop 3: scale",
+   "current_build": "sparse scale keys (6); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-66",
+   "layer": "pop",
+   "what": "\"SIZE\" scale with bars grows in",
+   "cut13": [
+    1600,
+    1619
+   ],
+   "final": [
+    1575,
+    1594
+   ],
+   "timing": "mapped",
+   "words": "order by size.",
+   "driver": "B016 | Qualitative size: scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong; LABEL STANDARD FAIL: \"SIZE\" caps 25 px; end words \"smaller\"/\"larger\" lowercase, x-height 18 / ascender 26 px; standard = axis words CAPITALS 16 px in axis colour, end words too (rev-draft/crop-sizeguide.png)",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-67",
+   "layer": "arrow",
+   "what": "\"Right means larger\" arrow base appears",
+   "cut13": [
+    1638,
+    1646
+   ],
+   "final": [
+    1613,
+    1621
+   ],
+   "timing": "mapped",
+   "words": "Now",
+   "driver": "B016 | Right means larger: scale",
+   "current_build": "Base scale + head location/scale + shaft scale, 2 keys each; scale-hide 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Flat 2D arrow on the tray card (2D context allowed), head about twice the old size; shaft length + head position as 2 sparse keys on one rig control; hide_render via add_presence; FA-J22 hold kept.",
+   "citation": "Hadi arrow standard Dec 23 14:26 (flat fine in 2D); FA-J22 right way.",
+   "notes": "motion right, absence wrong; head size vs standard to measure",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-68",
+   "layer": "arrow",
+   "what": "Arrow head travels right and grows; shaft lengthens",
+   "cut13": [
+    1646,
+    1686
+   ],
+   "final": [
+    1621,
+    1661
+   ],
+   "timing": "mapped",
+   "words": "farther right means larger.",
+   "driver": "B016 | Growing head + Rising length",
+   "current_build": "Base scale + head location/scale + shaft scale, 2 keys each; scale-hide 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Flat 2D arrow on the tray card (2D context allowed), head about twice the old size; shaft length + head position as 2 sparse keys on one rig control; hide_render via add_presence; FA-J22 hold kept.",
+   "citation": "Hadi arrow standard Dec 23 14:26 (flat fine in 2D); FA-J22 right way.",
+   "notes": "motion right, absence wrong; head size vs standard to measure",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-69",
+   "layer": "exit",
+   "what": "Arrow shrinks away (v1: 14-frame shrink, was alpha dissolve in Cut 13)",
+   "cut13": [
+    1704,
+    1721
+   ],
+   "final": [
+    1681,
+    1695
+   ],
+   "timing": "v1 exit in shipped FINAL; FIX1 FA-J22 = 1697-1711 (not rendered)",
+   "words": "",
+   "driver": "Porcelain pin.055/.056 etc: color[3]",
+   "current_build": "v1/FINAL: 14-frame shrink = 2 sparse Bezier scale keys full->0 (kit exits.exit_shrink, pre-presence; the per-frame loop in apply_u2v1.py only checks). Motion right. Faults: hide_render left at the old Cut-13 fade end, so the object sits renderable at scale 1e-5 after the shrink; its flattened alpha colour curve and its Clear plate copy + keys are still in the file",
+   "verdict": "shortcut",
+   "right_way": "14-frame Unit 1 slow-fast-slow shrink as 2-3 sparse scale keys into the asset origin, hide_render keyed the frame scale reaches 0 (kit/exits.exit_shrink after KIT-PRESENCE-UNIFY).",
+   "citation": "Unit 1 exits precedent; REV-U1-SCALEHIDE; KIT-PRESENCE-UNIFY (code-done).",
+   "notes": "shrink motion right; absence/leftovers wrong (REV-INV-U2-DRAFT); FIX1 FA-J22: arrow holds full size to f1697, hidden f1712 (changed f1682-1711); X5: 7 objects; renderable at scale 1e-5 for 1 frame(s) after the shrink (REV-INV-U2-DRAFT); shipped FINAL frames 1681-1695 (full at 1681, gone 1695); FA-J22 hold to f1697 / hidden f1712 exists only in FIX1, unrendered; STUTTER: B016 | Growing head peak 118.5 px f1698-1710 (>2x limit) during the FA-J22 shrink 1697-1711 (parent scale pulls the head origin in); not a flight; sparse-arc rebuild with grow-to-apex must re-pass the stutter scan",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep",
+   "fix1": [
+    1697,
+    1711
+   ]
+  },
+  {
+   "id": "U2-70",
+   "layer": "label",
+   "what": "\"c. 1600\" era ticket drops above the galleon (v1: 16-frame ballistic arc out of the dictionary/printed number, grows from a 3% dot to full at apex, lands on its word, Unit 1 bounces) [Cut-13 \"fade up\" wording; v1 has no entrance fade: alpha flat 1.0]",
+   "cut13": [
+    1752,
+    1777
+   ],
+   "final": [
+    1751,
+    1767
+   ],
+   "timing": "v1 flight",
+   "words": "also brings to mind an",
+   "driver": "B017 | Era ticket: location; Clip | brass: color[3]",
+   "current_build": "era ticket: v1 flight keyed per frame (linear) + per-frame bounces; clip alpha neutralised to flat 1.0 by fly() (lies inside the A-ERA flight window), flat curves + Clear plate copies remain",
+   "verdict": "shortcut",
+   "right_way": "Sparse Bezier keys: X/Y linear launch->land, Z parabola (keys at launch/apex/land + bounce contacts), scale 0.03->1 at apex; kit/motion.py + kit/sparse_keys.py, as Unit 1 B001 | Words.",
+   "citation": "Manual: F-Curve interpolation/handles; Unit 1 arcs reviewed right way (sparse, within 1.6e-6 of baked).",
+   "notes": "STUTTER: Porcelain pin.061 (era ticket part) peak 123.3 px f1750-1767 (>2x limit); ticket scale full f1762, lands f1767; sparse-arc rebuild with grow-to-apex must re-pass the stutter scan; arc height not flagged by review; shortcut for per-frame linear keys; LABEL SIZE PASS: \"c. 1600\" digits 26 px @f1800 vs readout floor 24 px (rev-draft/crop-c1600.png)",
+   "dump_confirms": false,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-71",
+   "layer": "accent",
+   "what": "Sheen runs along the groove",
+   "cut13": [
+    1822,
+    1853
+   ],
+   "final": [
+    1797,
+    1828
+   ],
+   "timing": "mapped",
+   "words": "Where on this size line could",
+   "driver": "B017 | Follow the groove: location/scale",
+   "current_build": "emissive card, 4 sparse keys; scale-hide 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sheen/glint as a small emissive card on the prop with 2-4 sparse location/scale keys + add_presence; acceptable as an object sweep.",
+   "citation": "Manual: Emission shader; sparse-key practice (Unit 1 glint via Attribute node is the alternative).",
+   "notes": "only absence is wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-72",
+   "layer": "pop",
+   "what": "Left/right direction wings open on the galleon stop",
+   "cut13": [
+    1851,
+    1866
+   ],
+   "final": [
+    1826,
+    1841
+   ],
+   "timing": "mapped",
+   "words": "you move",
+   "driver": "B017 | Direction left/right: scale",
+   "current_build": "sparse scale keys (8); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-73",
+   "layer": "timing",
+   "what": "Hold under narration: one still 2.27 s",
+   "cut13": [
+    1867,
+    1943
+   ],
+   "final": [
+    1842,
+    1909
+   ],
+   "timing": "pixel stills (FINAL MP4)",
+   "words": "it to show that?",
+   "driver": "\u2014",
+   "current_build": "hold (v1 shortened per researched pause)",
+   "verdict": "right",
+   "right_way": "No construction: hold under narration.",
+   "citation": "Hadi pause standard (section_zero_standards).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-74",
+   "layer": "pop",
+   "what": "Carriage jaw grips the galleon stop",
+   "cut13": [
+    1936,
+    1949
+   ],
+   "final": [
+    1902,
+    1915
+   ],
+   "timing": "mapped",
+   "words": "",
+   "driver": "B018 | Carriage jaw: scale",
+   "current_build": "sparse scale keys (4); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-75",
+   "layer": "pop",
+   "what": "Left wing flashes",
+   "cut13": [
+    1949,
+    1999
+   ],
+   "final": [
+    1915,
+    1965
+   ],
+   "timing": "mapped",
+   "words": "Move it left and the size",
+   "driver": "B017 | Direction left: scale",
+   "current_build": "sparse scale keys (8); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-76",
+   "layer": "motion",
+   "what": "Galleon (card, stop, ticket) slides left",
+   "cut13": [
+    1951,
+    1998
+   ],
+   "final": [
+    1917,
+    1964
+   ],
+   "timing": "mapped",
+   "words": "Move it left and the size",
+   "driver": "Rank | galleon + Stop 3 + Era ticket: location",
+   "current_build": "identical sparse location keys duplicated on Rank | galleon, Stop 3 and Era ticket (3 objects)",
+   "verdict": "shortcut",
+   "right_way": "Follow Path constraint on an arch curve + one eased offset value (2 keys), or sparse Bezier keys; never per-frame keys.",
+   "citation": "Manual: Follow Path constraint; Unit 1 pencil rig (Follow Path/driver) reviewed right way.",
+   "notes": "right way: one galleon-group control (card+stop+ticket parented), sparse keys on it (same verdict as J10 duplicated keys)",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-77",
+   "layer": "material",
+   "what": "\"smaller\" glows red",
+   "cut13": [
+    1957,
+    2034
+   ],
+   "final": [
+    1923,
+    2000
+   ],
+   "timing": "mapped",
+   "words": "it left and the size number gets smaller.",
+   "driver": "Ink | smaller colour 1957\u20131967, back 2023\u20132034",
+   "current_build": "Per-object duplicate material, node input (\"Body\"/\"Bounce\") keyed Constant in the shot",
+   "verdict": "shortcut",
+   "right_way": "One shared library material reads an object custom property via Attribute node (Object/Instancer) + Math ADD(old value); 2 Constant keys on the object property. No per-object duplicate materials, no keyed node inputs in the shot.",
+   "citation": "Manual: Attribute node (Object/Instancer types); Unit 1 CRT 11 inputs exposed the same way (reviewed right).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-78",
+   "layer": "pop",
+   "what": "Witness mark 1 pops up",
+   "cut13": [
+    1995,
+    2006
+   ],
+   "final": [
+    1961,
+    1972
+   ],
+   "timing": "mapped",
+   "words": "number gets",
+   "driver": "B018 | Witness 1: scale",
+   "current_build": "sparse scale keys (5); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-79",
+   "layer": "pop",
+   "what": "Right wing flashes (twice)",
+   "cut13": [
+    2034,
+    2079
+   ],
+   "final": [
+    2000,
+    2045
+   ],
+   "timing": "mapped",
+   "words": "Move it right and it gets larger.",
+   "driver": "B017 | Direction right: scale",
+   "current_build": "sparse scale keys (8); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-80",
+   "layer": "motion",
+   "what": "Galleon slides right",
+   "cut13": [
+    2036,
+    2078
+   ],
+   "final": [
+    2002,
+    2044
+   ],
+   "timing": "mapped",
+   "words": "Move it right and it gets larger.",
+   "driver": "Rank | galleon + Stop 3 + Era ticket: location",
+   "current_build": "identical sparse location keys duplicated on Rank | galleon, Stop 3 and Era ticket (3 objects)",
+   "verdict": "shortcut",
+   "right_way": "Follow Path constraint on an arch curve + one eased offset value (2 keys), or sparse Bezier keys; never per-frame keys.",
+   "citation": "Manual: Follow Path constraint; Unit 1 pencil rig (Follow Path/driver) reviewed right way.",
+   "notes": "right way: one galleon-group control (card+stop+ticket parented), sparse keys on it (same verdict as J10 duplicated keys)",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-81",
+   "layer": "material",
+   "what": "\"larger\" glows",
+   "cut13": [
+    2040,
+    2101
+   ],
+   "final": [
+    2006,
+    2067
+   ],
+   "timing": "mapped",
+   "words": "it right and it gets larger. Both",
+   "driver": "Ink | larger colour 2040\u20132050, back 2090\u20132101",
+   "current_build": "Per-object duplicate material, node input (\"Body\"/\"Bounce\") keyed Constant in the shot",
+   "verdict": "shortcut",
+   "right_way": "One shared library material reads an object custom property via Attribute node (Object/Instancer) + Math ADD(old value); 2 Constant keys on the object property. No per-object duplicate materials, no keyed node inputs in the shot.",
+   "citation": "Manual: Attribute node (Object/Instancer types); Unit 1 CRT 11 inputs exposed the same way (reviewed right).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-82",
+   "layer": "pop",
+   "what": "Witness mark 2 pops up",
+   "cut13": [
+    2076,
+    2087
+   ],
+   "final": [
+    2042,
+    2053
+   ],
+   "timing": "mapped",
+   "words": "",
+   "driver": "B018 | Witness 2: scale",
+   "current_build": "sparse scale keys (5); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-83",
+   "layer": "motion",
+   "what": "Galleon slides back to its true spot",
+   "cut13": [
+    2110,
+    2152
+   ],
+   "final": [
+    2076,
+    2118
+   ],
+   "timing": "mapped",
+   "words": "change what we're saying about",
+   "driver": "Rank | galleon + Stop 3 + Era ticket: location",
+   "current_build": "identical sparse location keys duplicated on Rank | galleon, Stop 3 and Era ticket (3 objects)",
+   "verdict": "shortcut",
+   "right_way": "Follow Path constraint on an arch curve + one eased offset value (2 keys), or sparse Bezier keys; never per-frame keys.",
+   "citation": "Manual: Follow Path constraint; Unit 1 pencil rig (Follow Path/driver) reviewed right way.",
+   "notes": "right way: one galleon-group control (card+stop+ticket parented), sparse keys on it (same verdict as J10 duplicated keys)",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-84",
+   "layer": "exit",
+   "what": "Carriage jaw, witnesses and wings shrink away",
+   "cut13": [
+    2154,
+    2179
+   ],
+   "final": [
+    2120,
+    2145
+   ],
+   "timing": "mapped",
+   "words": "size.",
+   "driver": "Carriage jaw / Witness 1/2 / Direction wings: scale",
+   "current_build": "jaw/witnesses/wings shrink by sparse scale keys to 1e-5 (no hide_render)",
+   "verdict": "shortcut",
+   "right_way": "14-frame Unit 1 slow-fast-slow shrink as 2-3 sparse scale keys into the asset origin, hide_render keyed the frame scale reaches 0 (kit/exits.exit_shrink after KIT-PRESENCE-UNIFY).",
+   "citation": "Unit 1 exits precedent; REV-U1-SCALEHIDE; KIT-PRESENCE-UNIFY (code-done).",
+   "notes": "shrink motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-85",
+   "layer": "motion",
+   "what": "Counter \"4\" slides in and ties to the yacht card again",
+   "cut13": [
+    2187,
+    2224
+   ],
+   "final": [
+    2168,
+    2205
+   ],
+   "timing": "mapped",
+   "words": "So one number can",
+   "driver": "B019 | Four: location/scale; Name tag | brass eye.001; linen loop.001",
+   "current_build": "v1: hop/flight keyed per frame; Cut13 2 keys; scale-hide 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse Bezier keys: X/Y linear launch->land, Z parabola (keys at launch/apex/land + bounce contacts), scale 0.03->1 at apex; kit/motion.py + kit/sparse_keys.py, as Unit 1 B001 | Words.",
+   "citation": "Manual: F-Curve interpolation/handles; Unit 1 arcs reviewed right way (sparse, within 1.6e-6 of baked).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-86",
+   "layer": "material",
+   "what": "Yacht card glaze turns green; glint",
+   "cut13": [
+    2203,
+    2281
+   ],
+   "final": [
+    2184,
+    2262
+   ],
+   "timing": "mapped",
+   "words": "number can identify a word. And if",
+   "driver": "Yacht Ordinal glaze 2203/2204 \u2192 2280/2281; Recognition | glint.002",
+   "current_build": "Per-object duplicate material, node input (\"Body\"/\"Bounce\") keyed Constant in the shot",
+   "verdict": "shortcut",
+   "right_way": "One shared library material reads an object custom property via Attribute node (Object/Instancer) + Math ADD(old value); 2 Constant keys on the object property. No per-object duplicate materials, no keyed node inputs in the shot.",
+   "citation": "Manual: Attribute node (Object/Instancer types); Unit 1 CRT 11 inputs exposed the same way (reviewed right).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-87",
+   "layer": "exit",
+   "what": "Tag hook shrinks away (v1: 14-frame shrink, was alpha dissolve in Cut 13)",
+   "cut13": [
+    2269,
+    2281
+   ],
+   "final": [
+    2248,
+    2262
+   ],
+   "timing": "v1 exit (shrink 14 f)",
+   "words": "And if",
+   "driver": "Porcelain pin.064/.065: color[3]",
+   "current_build": "v1/FINAL: 14-frame shrink = 2 sparse Bezier scale keys full->0 (kit exits.exit_shrink, pre-presence; the per-frame loop in apply_u2v1.py only checks). Motion right. Faults: hide_render left at the old Cut-13 fade end, so the object sits renderable at scale 1e-5 after the shrink; its flattened alpha colour curve and its Clear plate copy + keys are still in the file",
+   "verdict": "shortcut",
+   "right_way": "14-frame Unit 1 slow-fast-slow shrink as 2-3 sparse scale keys into the asset origin, hide_render keyed the frame scale reaches 0 (kit/exits.exit_shrink after KIT-PRESENCE-UNIFY).",
+   "citation": "Unit 1 exits precedent; REV-U1-SCALEHIDE; KIT-PRESENCE-UNIFY (code-done).",
+   "notes": "shrink motion right; absence/leftovers wrong (REV-INV-U2-DRAFT); X6: 14 objects; renderable at scale 1e-5 for 0 frame(s) after the shrink (REV-INV-U2-DRAFT)",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-88",
+   "layer": "pop",
+   "what": "Stops 1\u20133 shrink away",
+   "cut13": [
+    2277,
+    2290
+   ],
+   "final": [
+    2258,
+    2271
+   ],
+   "timing": "mapped",
+   "words": "if we assign",
+   "driver": "B016 | Stop 1/2/3: scale",
+   "current_build": "sparse scale keys (4); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-89",
+   "layer": "pop",
+   "what": "Three teal order keys pop up one after another",
+   "cut13": [
+    2281,
+    2305
+   ],
+   "final": [
+    2262,
+    2286
+   ],
+   "timing": "mapped",
+   "words": "we assign the numbers by",
+   "driver": "B019 | Order key 1/2/3: scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-90",
+   "layer": "pop",
+   "what": "Brass reader appears, steps across the keys, and leaves",
+   "cut13": [
+    2335,
+    2440
+   ],
+   "final": [
+    2316,
+    2421
+   ],
+   "timing": "mapped",
+   "words": "their order can express one aspect of meaning.",
+   "driver": "B019 | Brass reader: location/scale",
+   "current_build": "sparse scale keys (8); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-91",
+   "layer": "pop",
+   "what": "Read marks 1, 2, 3 pop as the reader passes",
+   "cut13": [
+    2356,
+    2416
+   ],
+   "final": [
+    2337,
+    2397
+   ],
+   "timing": "mapped",
+   "words": "their order can express one aspect",
+   "driver": "B019 | Read 1/2/3: scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-92",
+   "layer": "exit",
+   "what": "\"SIZE\" scale and \"smaller\" shrink away (v1: 14-frame shrink, was alpha dissolve in Cut 13)",
+   "cut13": [
+    2464,
+    2481
+   ],
+   "final": [
+    2442,
+    2456
+   ],
+   "timing": "v1 exit (shrink 14 f)",
+   "words": "",
+   "driver": "Ink | SIZE / smaller: color[3]",
+   "current_build": "v1/FINAL: 14-frame shrink = 2 sparse Bezier scale keys full->0 (kit exits.exit_shrink, pre-presence; the per-frame loop in apply_u2v1.py only checks). Motion right. Faults: hide_render left at the old Cut-13 fade end, so the object sits renderable at scale 1e-5 after the shrink; its flattened alpha colour curve and its Clear plate copy + keys are still in the file",
+   "verdict": "shortcut",
+   "right_way": "14-frame Unit 1 slow-fast-slow shrink as 2-3 sparse scale keys into the asset origin, hide_render keyed the frame scale reaches 0 (kit/exits.exit_shrink after KIT-PRESENCE-UNIFY).",
+   "citation": "Unit 1 exits precedent; REV-U1-SCALEHIDE; KIT-PRESENCE-UNIFY (code-done).",
+   "notes": "shrink motion right; absence/leftovers wrong (REV-INV-U2-DRAFT); X7: 7 objects; renderable at scale 1e-5 for 1 frame(s) after the shrink (REV-INV-U2-DRAFT)",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-93",
+   "layer": "prop",
+   "what": "\"Other words\" book grows in; oak and key leaves fold open",
+   "cut13": [
+    2498,
+    2536
+   ],
+   "final": [
+    2474,
+    2512
+   ],
+   "timing": "mapped",
+   "words": "to build a map of meaning for",
+   "driver": "B020 | Other words: scale; Folio | oak/key: rotation",
+   "current_build": "Book scale grow (2 keys) + folio rotation (2 keys); scale-hide 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "rotation keys right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-94",
+   "layer": "timing",
+   "what": "Hold under narration: one still 2.37 s",
+   "cut13": [
+    2537,
+    2607
+   ],
+   "final": [
+    2513,
+    2583
+   ],
+   "timing": "pixel stills (FINAL MP4)",
+   "words": "all words. What could we add to represent",
+   "driver": "\u2014",
+   "current_build": "hold (v1 shortened per researched pause)",
+   "verdict": "right",
+   "right_way": "No construction: hold under narration.",
+   "citation": "Hadi pause standard (section_zero_standards).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-95",
+   "layer": "pop",
+   "what": "Size keeper latches onto the galleon key",
+   "cut13": [
+    2608,
+    2630
+   ],
+   "final": [
+    2584,
+    2606
+   ],
+   "timing": "mapped",
+   "words": "the galleon's",
+   "driver": "B020 | Keep size: location/scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-96",
+   "layer": "pop",
+   "what": "Red ribbon (era bookmark) drops from c. 1600",
+   "cut13": [
+    2634,
+    2658
+   ],
+   "final": [
+    2610,
+    2634
+   ],
+   "timing": "mapped",
+   "words": "and era",
+   "driver": "B020 | Era bookmark: scale",
+   "current_build": "sparse scale keys (3); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-97",
+   "layer": "timing",
+   "what": "Hold under narration: one still 2.47 s",
+   "cut13": [
+    2659,
+    2742
+   ],
+   "final": [
+    2635,
+    2708
+   ],
+   "timing": "pixel stills (FINAL MP4)",
+   "words": "independently?",
+   "driver": "\u2014",
+   "current_build": "hold (v1 shortened per researched pause)",
+   "verdict": "right",
+   "right_way": "No construction: hold under narration.",
+   "citation": "Hadi pause standard (section_zero_standards).",
+   "notes": "",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep but adjust"
+  },
+  {
+   "id": "U2-98",
+   "layer": "pop",
+   "what": "[8] first-coordinate tag pops in under the register",
+   "cut13": [
+    2743,
+    2760
+   ],
+   "final": [
+    2709,
+    2726
+   ],
+   "timing": "mapped",
+   "words": "You guessed it",
+   "driver": "B021 | first coordinate: scale",
+   "current_build": "sparse scale keys (2); absence = scale 1e-5",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "motion right; absence wrong",
+   "dump_confirms": true,
+   "cut13_verdict": "Keep"
+  },
+  {
+   "id": "U2-99",
+   "layer": "construction",
+   "what": "Scale-hide gap after exits: 6 of 7 exit groups stay renderable at scale 1e-5 for 1-11 frames after the shrink (X1 11, X2 6, X3 9, X4 11, X5 1, X7 1, X6 0; FIX1 dump: 156 of 243 scale curves bottom at 1e-5, 31 at 1e-4, 45 at 0)",
+   "cut13": null,
+   "final": [
+    430,
+    2457
+   ],
+   "timing": "review gap",
+   "words": "",
+   "driver": "",
+   "current_build": "hide_render keyed at the old Cut-13 fade end, not at the shrink end",
+   "verdict": "shortcut",
+   "right_way": "14-frame Unit 1 slow-fast-slow shrink as 2-3 sparse scale keys into the asset origin, hide_render keyed the frame scale reaches 0 (kit/exits.exit_shrink after KIT-PRESENCE-UNIFY).",
+   "citation": "Unit 1 exits precedent; REV-U1-SCALEHIDE; KIT-PRESENCE-UNIFY (code-done).",
+   "notes": "not visible on screen; construction defect; source REV-INV-U2-DRAFT",
+   "dump_confirms": true,
+   "cut13_verdict": null
+  },
+  {
+   "id": "U2-100",
+   "layer": "construction",
+   "what": "Dead alpha colour curves: 268 of 297 non-Clear alpha curves flat at 1.0 in FIX1 (230 in the 7 exit groups + 19 era ticket + 19 rank cards; entrance fades share the same curves, not 76 more objects). Only 29 vary: the walnut parts f1453-1468",
+   "cut13": null,
+   "final": [
+    1,
+    2748
+   ],
+   "timing": "review gap",
+   "words": "",
+   "driver": "",
+   "current_build": "v1 overwrote values instead of deleting the curves",
+   "verdict": "shortcut",
+   "right_way": "Delete in the spec: no Clear plate copies, no 2nd view layer/compositor blend, no flat or dead curves; the GEN has only the channels the spec writes (round trip lists every channel).",
+   "citation": "Blender Manual Graph Editor (Bake/Decimate: authored motion is sparse keys, no dead data); kit visibility standard (hide_render only); REV-INV-U2-DRAFT.",
+   "notes": "source REV-INV-U2-DRAFT",
+   "dump_confirms": true,
+   "cut13_verdict": null
+  },
+  {
+   "id": "U2-101",
+   "layer": "construction",
+   "what": "Clear plate copies never deleted: 297 objects + 297 colour + 297 hide_viewport + 297 hide_render curves on a 2nd enabled view layer; compositor Mix Fac 326 keys, 18 change intervals f50-2457 (superseded-by U2-INV-FADES-18 for per-interval pixels)",
+   "cut13": null,
+   "final": [
+    1,
+    2748
+   ],
+   "timing": "review gap",
+   "words": "",
+   "driver": "",
+   "current_build": "Cut-13 opening/dissolve.py duplicates kept through v1/FINAL",
+   "verdict": "shortcut",
+   "right_way": "Delete in the spec: no Clear plate copies, no 2nd view layer/compositor blend, no flat or dead curves; the GEN has only the channels the spec writes (round trip lists every channel).",
+   "citation": "Blender Manual Graph Editor (Bake/Decimate: authored motion is sparse keys, no dead data); kit visibility standard (hide_render only); REV-INV-U2-DRAFT.",
+   "notes": "keyed hide_viewport breaks the kit visibility standard; 2nd view layer doubles render cost; source REV-INV-U2-DRAFT",
+   "dump_confirms": true,
+   "cut13_verdict": null
+  },
+  {
+   "id": "U2-102",
+   "layer": "motion",
+   "what": "Landing bounces of all 11 flights keyed every frame (changes-log C9, land_bounces; era ticket bounce tail runs to f1786 in FIX1)",
+   "cut13": null,
+   "final": [
+    41,
+    1786
+   ],
+   "timing": "review gap",
+   "words": "",
+   "driver": "",
+   "current_build": "per-frame location keys",
+   "verdict": "shortcut",
+   "right_way": "Sparse Bezier keys: X/Y linear launch->land, Z parabola (keys at launch/apex/land + bounce contacts), scale 0.03->1 at apex; kit/motion.py + kit/sparse_keys.py, as Unit 1 B001 | Words.",
+   "citation": "Manual: F-Curve interpolation/handles; Unit 1 arcs reviewed right way (sparse, within 1.6e-6 of baked).",
+   "notes": "bounce look right (Hadi likes them); construction wrong; source REV-INV-U2-DRAFT",
+   "dump_confirms": true,
+   "cut13_verdict": null
+  },
+  {
+   "id": "U2-103",
+   "layer": "motion",
+   "what": "Flight collision: Rank galleon card passes over the yacht card at f1573",
+   "cut13": null,
+   "final": [
+    1561,
+    1577
+   ],
+   "timing": "review gap",
+   "words": "",
+   "driver": "",
+   "current_build": "flight path from the corner drop crosses a landed card",
+   "verdict": "shortcut",
+   "right_way": "Sparse Bezier keys: X/Y linear launch->land, Z parabola (keys at launch/apex/land + bounce contacts), scale 0.03->1 at apex; kit/motion.py + kit/sparse_keys.py, as Unit 1 B001 | Words.",
+   "citation": "Manual: F-Curve interpolation/handles; Unit 1 arcs reviewed right way (sparse, within 1.6e-6 of baked).",
+   "notes": "fix with the U2-64 origin/apex fix; check every flight path for overlaps in the dump; source REV-INV-U2-DRAFT",
+   "dump_confirms": true,
+   "cut13_verdict": null
+  },
+  {
+   "id": "U2-104",
+   "layer": "label",
+   "what": "Size-guide end words \"smaller\"/\"larger\" lowercase and oversized (x-height 18, ascender 26 px); \"SIZE\" 25 px caps",
+   "cut13": null,
+   "final": [
+    1575,
+    2456
+   ],
+   "timing": "review gap",
+   "words": "",
+   "driver": "",
+   "current_build": "Cut-13 sizeguide.py text, never restyled to style B",
+   "verdict": "shortcut",
+   "right_way": "Label from kit/labels.py builder on style B (boat names lowercase 20 px dark ink on card; axis names CAPITALS 16 px axis colour; readouts 24 px).",
+   "citation": "section_zero_standards label standard (Hadi Dec 23 16:30); kit/labels.py.",
+   "notes": "standard: axis words CAPITALS 16 px axis colour; source REV-INV-U2-DRAFT",
+   "dump_confirms": true,
+   "cut13_verdict": null
+  },
+  {
+   "id": "U2-105",
+   "layer": "exit",
+   "what": "Number-row snap/pop under the walnut cover: parent B009 | Number row scale 1->1e-5 in ONE frame f1511->1512; Line | Datum origin jumps (-1.8,-0.66)->(0.10,-0.58), 430 px per 15 fps preview image (stutter scan, limit 54.2), present + alpha 1 both frames; all 16 row children jump with it. Hiding under the cover (slide ends f1510) is intended; the 1-frame scale snap is the defect (extends U2-59)",
+   "cut13": null,
+   "final": [
+    1511,
+    1512
+   ],
+   "timing": "review gap",
+   "words": "",
+   "driver": "",
+   "current_build": "B009 | Number row: scale 2 keys f1511-1512 (FIX1 dump, frame-by-frame in INV-U2-CONFIRM)",
+   "verdict": "shortcut",
+   "right_way": "Sparse scale keys 0.03->1 (grow) with custom ease; absence = keyed Constant hide_render via asset_place.add_presence (never scale 1e-5).",
+   "citation": "REV-U1-SCALEHIDE (Blender manual Object Visibility: hide_render is the render switch); kit/asset_place.add_presence.",
+   "notes": "spec: hide_render Constant at f1512 via add_presence, scale stays 1; then no origin jump in the preview; source REV-INV-U2-DRAFT",
+   "dump_confirms": true,
+   "cut13_verdict": null
+  }
+ ],
+ "counts": {
+  "rows": 105,
+  "row_verdicts": {
+   "shortcut": 99,
+   "right": 6
+  },
+  "item_verdicts": {
+   "shortcut": 25,
+   "right": 1
+  }
+ },
+ "density": {
+  "method": "stills from pixels on both shipped MP4s (mean frame diff <= 0.02 at 160x90 grey); onsets from F-curves (Unit 2 rerun on the FIX1 dump in INV-U2: 83 onsets, 9.06/10 s, emphasis 31/14/1 unchanged, longest >=3-motion run 0.93 s B009; draft had 84 / 9.17 / 0.90 from remapped Cut-13 curves); emphasis on_time = onset -31..+15 f OR emphasis already active on the word",
+  "unit1": {
+   "frames": 1356,
+   "seconds": 45.2,
+   "onsets": 38,
+   "onsets_per_10s": 8.41,
+   "moving_share": 0.478,
+   "longest_still_s": 3.47,
+   "longest_still_frames": [
+    795,
+    898
+   ],
+   "longest_still_words": "Starting with what you already know about",
+   "max_concurrent": 4,
+   "longest_ge3_s": 0.53,
+   "share_ge3": 0.048,
+   "emphasis": {
+    "on_time": 15,
+    "generic": 2,
+    "none": 1,
+    "total": 18
+   }
+  },
+  "unit2": {
+   "frames": 2748,
+   "seconds": 91.6,
+   "onsets": 84,
+   "onsets_per_10s": 9.17,
+   "moving_share": 0.463,
+   "longest_still_s": 3.1,
+   "longest_still_frames": [
+    2621,
+    2713
+   ],
+   "longest_still_words": "era independently?",
+   "max_concurrent": 4,
+   "longest_ge3_s": 0.9,
+   "share_ge3": 0.052,
+   "emphasis": {
+    "on_time": 31,
+    "generic": 14,
+    "none": 1,
+    "total": 46
+   }
+  },
+  "flags": [
+   {
+    "id": "P1",
+    "type": "too_busy",
+    "unit": 2,
+    "beat": "B009",
+    "frames": [
+     41,
+     67
+    ],
+    "t": "0:01.37\u20130:02.23",
+    "words": "Say canoe is",
+    "measure": "0.90 s with 3\u20134 simultaneous motions (Unit 1 longest 0.53 s): canoe ID card flight 41\u201376 over the number-row build (Traced baseline 39\u201362, Line | Datum 40\u201346 and 61\u201367, Registration ticks 47\u201365, Printed number 2 64\u201374)",
+    "verdict": "fix",
+    "fix": "Spec: retime the number-row build (Traced baseline, Line | Datum \u00d72, Registration | 2/4/8) to start on the word \"number\" (f15) with the same durations (shift \u221224 f, ending by f43), so it lands with \"One number for every word\" (temporal contiguity) and is done before the canoe card launches at f41. Keep Printed number 2 at 64\u201374 and every card flight unchanged; narration and music untouched.",
+    "done_when": "pacing.py on the U2 GEN dump: longest >=3-concurrent run in B009 <= 0.53 s, and the row bbox projected through the camera is inside the frame on every frame it moves (camera push 1\u201359). If the row is outside the frame before ~f39, the alternative is to compress the row build into f39\u201350 (same order, shorter) \u2014 the same <= 0.53 s gate applies."
+   },
+   {
+    "id": "P2",
+    "type": "dense_beat",
+    "unit": 2,
+    "beat": "B013",
+    "frames": [
+     606,
+     828
+    ],
+    "t": "0:20.17\u20130:27.60",
+    "words": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
+    "measure": "13.45 onsets/10 s (Unit 1 beat max 12.59); longest >=3 run 0.57 s (Unit 1 0.53)",
+    "verdict": "keep",
+    "reason": "Every extra onset is one glow pulse exactly on a spoken number (four f612, eight f627, Eight f655, four f676) plus the spans/hinge/twice/keeper that build the \"twice\" relation as it is said; the trade cards land on \"galleon\" and \"yacht?\". This is signaling + temporal contiguity, not decoration; the 0.04 s excess over Unit 1 is within one frame-step of measurement."
+   },
+   {
+    "id": "P3",
+    "type": "dense_beat",
+    "unit": 2,
+    "beat": "B016",
+    "frames": [
+     1453,
+     1700
+    ],
+    "t": "0:48.40\u20130:56.67",
+    "words": "Suppose we put these three vessels in order by size. Now farther right means larger.",
+    "measure": "13.31 onsets/10 s; longest >=3 run 0.47 s (inside Unit 1)",
+    "verdict": "keep",
+    "reason": "Three size cards fly in on \"these three vessels in order\" one by one (1:1 with the words), then the size guide and the growing arrow on \"right means larger\". Overlap stays inside Unit 1's range."
+   },
+   {
+    "id": "P4",
+    "type": "dense_beat",
+    "unit": 2,
+    "beat": "B018",
+    "frames": [
+     1917,
+     2171
+    ],
+    "t": "1:03.87\u20131:12.37",
+    "words": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we're saying about size.",
+    "measure": "12.94 onsets/10 s (+0.35 over Unit 1 max); longest >=3 run under 0.4 s",
+    "verdict": "keep",
+    "reason": "Every motion is the move being narrated (galleon slides left/right, direction arrows, witness marks, size labels pulse on \"smaller\"/\"larger\"). Removing any breaks temporal contiguity."
+   },
+   {
+    "id": "P5",
+    "type": "sparse_beat",
+    "unit": 2,
+    "beat": "B014",
+    "frames": [
+     829,
+     1083
+    ],
+    "t": "0:27.60\u20130:36.10",
+    "words": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
+    "measure": "4.71 onsets/10 s (Unit 1 beat min 5.36); longest still 1.40 s",
+    "verdict": "keep",
+    "reason": "The label trade is one continuous 2 s swap (f849\u2013908) counted as one onset; \"twice\" tag and glints acknowledge \"canoe is twice a yacht\"; the rest is the researched 1.6 s rhetorical-question pause, which stays quiet by standard. Longest still is inside Unit 1."
+   },
+   {
+    "id": "P6",
+    "type": "sparse_beat",
+    "unit": 2,
+    "beat": "B020",
+    "frames": [
+     2470,
+     2716
+    ],
+    "t": "1:22.30\u20131:30.53",
+    "words": "We want to build a map of meaning for all words. What could we add to represent the galleon's size and era independently?",
+    "measure": "4.86 onsets/10 s; stills 2.57 s while speaking (\"all words. What could we add to represent\") and 3.10 s (\"era independently?\" + question pause)",
+    "verdict": "keep",
+    "reason": "Both stills are inside Unit 1's 3.47 s speaking still (B007); \"map\" gets the folio/other-words move and \"size and era\" the era bookmark + keep-size marks on the words; the closing still is the rhetorical-question pause before \"You guessed it right.\" Adding motion here would fill the question pause the standard keeps quiet."
+   },
+   {
+    "id": "P7",
+    "type": "stale_question_pause",
+    "unit": 2,
+    "beat": "B012",
+    "frames": [
+     515,
+     606
+    ],
+    "t": "0:17.13\u20130:20.20",
+    "words": "meanings of the words? Look",
+    "measure": "3.03 s still (question pause 1.62 s inside it)",
+    "verdict": "keep",
+    "reason": "Inside Unit 1's range and it is the question pause plus the first word of the answer; the next beat starts moving on \"four\" (f612)."
+   },
+   {
+    "id": "P8",
+    "type": "emphasis_check",
+    "unit": 2,
+    "beat": "B017",
+    "frames": [
+     1702,
+     1750
+    ],
+    "t": "0:56.70\u20130:58.33",
+    "words": "But a galleon also brings to mind an earlier era.",
+    "measure": "\"galleon\" (f1713) first named in 32 s; 1.63 s low-change stretch; nearest motion: Focus ring fade-in f1727 (+0.47 s); era ticket lands on \"era\" f1767",
+    "verdict": "keep",
+    "reason": "Acknowledged inside the window (focus ring +14 f) and the era ticket lands on the galleon on \"era\"; 1.63 s is inside Unit 1's still range. Builder condition: the INV-U2-DUMP must show \"Focus ring\" belongs to the galleon/era group; if it was part of the Cut 13 early ticket fade that v1 replaced, add one reused warm-focus pulse on the galleon card at f1713 (2 sparse keys, spec only)."
+   }
+  ],
+  "emphasis_words": {
+   "unit1": [
+    {
+     "beat": "B001",
+     "word": "language",
+     "frame": 66,
+     "t": 2.17,
+     "status": "on_time",
+     "matched": "B001 | LLM | phosphor",
+     "offset_f": -5
+    },
+    {
+     "beat": "B001",
+     "word": "model",
+     "frame": 73,
+     "t": 2.4,
+     "status": "on_time",
+     "matched": "B001 | LLM | phosphor",
+     "offset_f": -12
+    },
+    {
+     "beat": "B001",
+     "word": "words",
+     "frame": 95,
+     "t": 3.13,
+     "status": "on_time",
+     "matched": "B001 | Words",
+     "offset_f": -17
+    },
+    {
+     "beat": "B001",
+     "word": "numbers",
+     "frame": 114,
+     "t": 3.77,
+     "status": "on_time",
+     "matched": "B001 | Numbers",
+     "offset_f": -17
+    },
+    {
+     "beat": "B002",
+     "word": "word",
+     "frame": 251,
+     "t": 8.33,
+     "status": "on_time",
+     "matched": "B002 | English",
+     "offset_f": -4
+    },
+    {
+     "beat": "B002",
+     "word": "English,",
+     "frame": 264,
+     "t": 8.77,
+     "status": "on_time",
+     "matched": "B002 | English",
+     "offset_f": -17
+    },
+    {
+     "beat": "B003",
+     "word": "word",
+     "frame": 360,
+     "t": 11.97,
+     "status": "on_time",
+     "matched": "From words to numbers",
+     "offset_f": -5
+    },
+    {
+     "beat": "B003",
+     "word": "numbers",
+     "frame": 375,
+     "t": 12.47,
+     "status": "on_time",
+     "matched": "B003 | First numbers",
+     "offset_f": -17
+    },
+    {
+     "beat": "B003",
+     "word": "computer",
+     "frame": 430,
+     "t": 14.3,
+     "status": "on_time",
+     "matched": "CRT | Bezel chamfer",
+     "offset_f": -10
+    },
+    {
+     "beat": "B005",
+     "word": "idea",
+     "frame": 650,
+     "t": 21.63,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B006",
+     "word": "move.",
+     "frame": 789,
+     "t": 26.27,
+     "status": "on_time",
+     "matched": "B006 | next step",
+     "offset_f": -6
+    },
+    {
+     "beat": "B007",
+     "word": "words",
+     "frame": 903,
+     "t": 30.07,
+     "status": "on_time",
+     "matched": "B001 | Words",
+     "offset_f": -5
+    },
+    {
+     "beat": "B007",
+     "word": "numbers,",
+     "frame": 920,
+     "t": 30.63,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B007",
+     "word": "language",
+     "frame": 1006,
+     "t": 33.5,
+     "status": "on_time",
+     "matched": "B007 | On the back bench",
+     "offset_f": -21
+    },
+    {
+     "beat": "B007",
+     "word": "model",
+     "frame": 1018,
+     "t": 33.9,
+     "status": "none",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B007",
+     "word": "Google",
+     "frame": 1060,
+     "t": 35.3,
+     "status": "on_time",
+     "matched": "B007 | Google | phosphor",
+     "offset_f": -8
+    },
+    {
+     "beat": "B008",
+     "word": "picture",
+     "frame": 1146,
+     "t": 38.17,
+     "status": "on_time",
+     "matched": "B008 | closing hinge",
+     "offset_f": -9
+    },
+    {
+     "beat": "B008",
+     "word": "tools",
+     "frame": 1206,
+     "t": 40.17,
+     "status": "on_time",
+     "matched": "B008 | Tray \u2022 drop",
+     "offset_f": -20
+    }
+   ],
+   "unit2": [
+    {
+     "beat": "B009",
+     "word": "canoe",
+     "frame": 57,
+     "t": 1.87,
+     "status": "on_time",
+     "matched": "ID card canoe (flight + bounces)",
+     "offset_f": -16
+    },
+    {
+     "beat": "B009",
+     "word": "two,",
+     "frame": 72,
+     "t": 2.37,
+     "status": "on_time",
+     "matched": "Printed number | 2",
+     "offset_f": -8
+    },
+    {
+     "beat": "B009",
+     "word": "yacht",
+     "frame": 92,
+     "t": 3.03,
+     "status": "on_time",
+     "matched": "ID card yacht (flight + bounces)",
+     "offset_f": -16
+    },
+    {
+     "beat": "B009",
+     "word": "four,",
+     "frame": 104,
+     "t": 3.43,
+     "status": "on_time",
+     "matched": "Printed number | 4",
+     "offset_f": -8
+    },
+    {
+     "beat": "B009",
+     "word": "galleon",
+     "frame": 126,
+     "t": 4.17,
+     "status": "on_time",
+     "matched": "ID card galleon (flight + bounces)",
+     "offset_f": -16
+    },
+    {
+     "beat": "B009",
+     "word": "eight.",
+     "frame": 144,
+     "t": 4.77,
+     "status": "on_time",
+     "matched": "Printed number | 8",
+     "offset_f": -9
+    },
+    {
+     "beat": "B010",
+     "word": "four",
+     "frame": 197,
+     "t": 6.53,
+     "status": "on_time",
+     "matched": "Counter 4 hop + tap-bounce (C5)",
+     "offset_f": -17
+    },
+    {
+     "beat": "B010",
+     "word": "list,",
+     "frame": 229,
+     "t": 7.6,
+     "status": "on_time",
+     "matched": "B010 | Match the lookup",
+     "offset_f": -1
+    },
+    {
+     "beat": "B010",
+     "word": "yacht.",
+     "frame": 281,
+     "t": 9.33,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B011",
+     "word": "tag.",
+     "frame": 373,
+     "t": 12.4,
+     "status": "on_time",
+     "matched": "Name tag | linen loop",
+     "offset_f": -12
+    },
+    {
+     "beat": "B013",
+     "word": "four",
+     "frame": 612,
+     "t": 20.37,
+     "status": "on_time",
+     "matched": "Number | warm focus 4",
+     "offset_f": -9
+    },
+    {
+     "beat": "B013",
+     "word": "eight.",
+     "frame": 627,
+     "t": 20.87,
+     "status": "on_time",
+     "matched": "Number | warm focus 8",
+     "offset_f": -8
+    },
+    {
+     "beat": "B013",
+     "word": "Eight",
+     "frame": 655,
+     "t": 21.8,
+     "status": "on_time",
+     "matched": "Number | warm focus 8",
+     "offset_f": -4
+    },
+    {
+     "beat": "B013",
+     "word": "twice",
+     "frame": 666,
+     "t": 22.17,
+     "status": "on_time",
+     "matched": "B013 | Twice",
+     "offset_f": -11
+    },
+    {
+     "beat": "B013",
+     "word": "four.",
+     "frame": 676,
+     "t": 22.5,
+     "status": "on_time",
+     "matched": "Number | warm focus 4",
+     "offset_f": -7
+    },
+    {
+     "beat": "B013",
+     "word": "galleon",
+     "frame": 737,
+     "t": 24.53,
+     "status": "on_time",
+     "matched": "Trade card galleon (flight + bounces)",
+     "offset_f": -16
+    },
+    {
+     "beat": "B013",
+     "word": "twice",
+     "frame": 759,
+     "t": 25.27,
+     "status": "on_time",
+     "matched": "B013 | Twice",
+     "offset_f": -9
+    },
+    {
+     "beat": "B013",
+     "word": "yacht?",
+     "frame": 767,
+     "t": 25.53,
+     "status": "on_time",
+     "matched": "Trade card yacht (flight + bounces)",
+     "offset_f": -16
+    },
+    {
+     "beat": "B014",
+     "word": "labels.",
+     "frame": 876,
+     "t": 29.17,
+     "status": "on_time",
+     "matched": "B013 | Card galleon",
+     "offset_f": -27
+    },
+    {
+     "beat": "B014",
+     "word": "canoe",
+     "frame": 913,
+     "t": 30.4,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B014",
+     "word": "twice",
+     "frame": 932,
+     "t": 31.03,
+     "status": "on_time",
+     "matched": "B013 | Twice",
+     "offset_f": -9
+    },
+    {
+     "beat": "B014",
+     "word": "yacht.",
+     "frame": 950,
+     "t": 31.63,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B014",
+     "word": "canoes?",
+     "frame": 1018,
+     "t": 33.9,
+     "status": "none",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B015",
+     "word": "twice",
+     "frame": 1109,
+     "t": 36.93,
+     "status": "on_time",
+     "matched": "B013 | Twice",
+     "offset_f": -9
+    },
+    {
+     "beat": "B015",
+     "word": "yacht's",
+     "frame": 1119,
+     "t": 37.27,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B015",
+     "word": "eight.",
+     "frame": 1171,
+     "t": 39.0,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B015",
+     "word": "\"twice\"",
+     "frame": 1213,
+     "t": 40.4,
+     "status": "on_time",
+     "matched": "B015 | 4 to 8",
+     "offset_f": -3
+    },
+    {
+     "beat": "B016",
+     "word": "order",
+     "frame": 1579,
+     "t": 52.6,
+     "status": "on_time",
+     "matched": "B016 | Qualitative size",
+     "offset_f": -4
+    },
+    {
+     "beat": "B016",
+     "word": "size.",
+     "frame": 1592,
+     "t": 53.03,
+     "status": "on_time",
+     "matched": "B016 | Qualitative size",
+     "offset_f": -17
+    },
+    {
+     "beat": "B016",
+     "word": "right",
+     "frame": 1635,
+     "t": 54.47,
+     "status": "on_time",
+     "matched": "B016 | Right means larger",
+     "offset_f": -22
+    },
+    {
+     "beat": "B016",
+     "word": "larger.",
+     "frame": 1655,
+     "t": 55.13,
+     "status": "on_time",
+     "matched": "B016 | Growing head",
+     "offset_f": -34
+    },
+    {
+     "beat": "B017",
+     "word": "galleon",
+     "frame": 1713,
+     "t": 57.07,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B017",
+     "word": "era.",
+     "frame": 1767,
+     "t": 58.87,
+     "status": "on_time",
+     "matched": "Era ticket c. 1600 (flight + bounces)",
+     "offset_f": -16
+    },
+    {
+     "beat": "B017",
+     "word": "size",
+     "frame": 1807,
+     "t": 60.2,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B018",
+     "word": "left",
+     "frame": 1930,
+     "t": 64.3,
+     "status": "on_time",
+     "matched": "B017 | Era ticket",
+     "offset_f": -13
+    },
+    {
+     "beat": "B018",
+     "word": "size",
+     "frame": 1958,
+     "t": 65.23,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B018",
+     "word": "smaller.",
+     "frame": 1979,
+     "t": 65.93,
+     "status": "on_time",
+     "matched": "Size | smaller",
+     "offset_f": 10
+    },
+    {
+     "beat": "B018",
+     "word": "right",
+     "frame": 2012,
+     "t": 67.03,
+     "status": "on_time",
+     "matched": "B017 | Era ticket",
+     "offset_f": -10
+    },
+    {
+     "beat": "B018",
+     "word": "larger.",
+     "frame": 2038,
+     "t": 67.9,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B018",
+     "word": "size.",
+     "frame": 2122,
+     "t": 70.7,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B019",
+     "word": "order",
+     "frame": 2350,
+     "t": 78.3,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B020",
+     "word": "map",
+     "frame": 2490,
+     "t": 82.97,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B020",
+     "word": "galleon's",
+     "frame": 2598,
+     "t": 86.57,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    },
+    {
+     "beat": "B020",
+     "word": "size",
+     "frame": 2608,
+     "t": 86.9,
+     "status": "on_time",
+     "matched": "B020 | Keep size",
+     "offset_f": -24
+    },
+    {
+     "beat": "B020",
+     "word": "era",
+     "frame": 2629,
+     "t": 87.6,
+     "status": "on_time",
+     "matched": "B020 | Era bookmark",
+     "offset_f": -19
+    },
+    {
+     "beat": "B021",
+     "word": "right.",
+     "frame": 2729,
+     "t": 90.93,
+     "status": "generic_motion",
+     "matched": null,
+     "offset_f": null
+    }
+   ]
+  },
+  "per_beat": {
+   "unit1": [
+    {
+     "beat": "B001",
+     "frames": [
+      1,
+      216
+     ],
+     "seconds": 7.2,
+     "onsets": 5,
+     "onsets_per_10s": 6.94,
+     "moving_share": 0.409,
+     "longest_still_s": 2.07,
+     "max_concurrent": 3,
+     "text": "Have you ever wondered how a language model turns words into numbers without losing their meaning?"
+    },
+    {
+     "beat": "B002",
+     "frames": [
+      217,
+      345
+     ],
+     "seconds": 4.3,
+     "onsets": 4,
+     "onsets_per_10s": 9.3,
+     "moving_share": 0.508,
+     "longest_still_s": 2.07,
+     "max_concurrent": 3,
+     "text": "Suppose I gave you every word in English, and asked you to do one thing."
+    },
+    {
+     "beat": "B003",
+     "frames": [
+      346,
+      514
+     ],
+     "seconds": 5.63,
+     "onsets": 6,
+     "onsets_per_10s": 10.65,
+     "moving_share": 0.435,
+     "longest_still_s": 1.7,
+     "max_concurrent": 3,
+     "text": "Turn each word into numbers in such a way that a computer could understand what they mean."
+    },
+    {
+     "beat": "B004",
+     "frames": [
+      515,
+      591
+     ],
+     "seconds": 2.57,
+     "onsets": 2,
+     "onsets_per_10s": 7.79,
+     "moving_share": 1.0,
+     "longest_still_s": 0.0,
+     "max_concurrent": 2,
+     "text": "Where would you begin?"
+    },
+    {
+     "beat": "B005",
+     "frames": [
+      592,
+      701
+     ],
+     "seconds": 3.67,
+     "onsets": 2,
+     "onsets_per_10s": 5.45,
+     "moving_share": 0.569,
+     "longest_still_s": 0.9,
+     "max_concurrent": 4,
+     "text": "At a few points, we will stop just where that idea runs into trouble."
+    },
+    {
+     "beat": "B006",
+     "frames": [
+      702,
+      839
+     ],
+     "seconds": 4.6,
+     "onsets": 4,
+     "onsets_per_10s": 8.7,
+     "moving_share": 0.088,
+     "longest_still_s": 1.5,
+     "max_concurrent": 3,
+     "text": "Before the answer appears, try to find the next move."
+    },
+    {
+     "beat": "B007",
+     "frames": [
+      840,
+      1125
+     ],
+     "seconds": 9.53,
+     "onsets": 12,
+     "onsets_per_10s": 12.59,
+     "moving_share": 0.421,
+     "longest_still_s": 1.93,
+     "max_concurrent": 3,
+     "text": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built."
+    },
+    {
+     "beat": "B008",
+     "frames": [
+      1126,
+      1293
+     ],
+     "seconds": 5.6,
+     "onsets": 3,
+     "onsets_per_10s": 5.36,
+     "moving_share": 0.545,
+     "longest_still_s": 1.4,
+     "max_concurrent": 2,
+     "text": "And the picture you develop here will be one of our tools throughout the rest of the series."
+    },
+    {
+     "beat": "B009",
+     "frames": [
+      1294,
+      1356
+     ],
+     "seconds": 2.1,
+     "onsets": 0,
+     "onsets_per_10s": 0.0,
+     "moving_share": 0.903,
+     "longest_still_s": 0.2,
+     "max_concurrent": 0,
+     "text": "Let\u2019s try the simplest thing."
+    }
+   ],
+   "unit2": [
+    {
+     "beat": "B009",
+     "frames": [
+      1,
+      172
+     ],
+     "seconds": 5.73,
+     "onsets": 7,
+     "onsets_per_10s": 12.21,
+     "moving_share": 0.83,
+     "longest_still_s": 0.9,
+     "max_concurrent": 4,
+     "text": "One number for every word. Say canoe is two, yacht is four, and galleon is eight."
+    },
+    {
+     "beat": "B010",
+     "frames": [
+      173,
+      319
+     ],
+     "seconds": 4.9,
+     "onsets": 5,
+     "onsets_per_10s": 10.2,
+     "moving_share": 0.158,
+     "longest_still_s": 1.8,
+     "max_concurrent": 2,
+     "text": "Give the computer a four and this list, and it can look up the word yacht."
+    },
+    {
+     "beat": "B011",
+     "frames": [
+      320,
+      416
+     ],
+     "seconds": 3.23,
+     "onsets": 3,
+     "onsets_per_10s": 9.28,
+     "moving_share": 0.25,
+     "longest_still_s": 1.53,
+     "max_concurrent": 3,
+     "text": "So one number can serve as a name tag."
+    },
+    {
+     "beat": "B012",
+     "frames": [
+      417,
+      605
+     ],
+     "seconds": 6.3,
+     "onsets": 5,
+     "onsets_per_10s": 7.94,
+     "moving_share": 0.154,
+     "longest_still_s": 3.03,
+     "max_concurrent": 2,
+     "text": "But suppose you only had the numbers. What could they tell you about the meanings of the words?"
+    },
+    {
+     "beat": "B013",
+     "frames": [
+      606,
+      828
+     ],
+     "seconds": 7.43,
+     "onsets": 10,
+     "onsets_per_10s": 13.45,
+     "moving_share": 0.658,
+     "longest_still_s": 0.67,
+     "max_concurrent": 4,
+     "text": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?"
+    },
+    {
+     "beat": "B014",
+     "frames": [
+      829,
+      1083
+     ],
+     "seconds": 8.5,
+     "onsets": 4,
+     "onsets_per_10s": 4.71,
+     "moving_share": 0.398,
+     "longest_still_s": 1.4,
+     "max_concurrent": 2,
+     "text": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?"
+    },
+    {
+     "beat": "B015",
+     "frames": [
+      1084,
+      1452
+     ],
+     "seconds": 12.3,
+     "onsets": 9,
+     "onsets_per_10s": 7.32,
+     "moving_share": 0.552,
+     "longest_still_s": 0.73,
+     "max_concurrent": 2,
+     "text": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words. The arithmetic relationship was there before we put a single word on the line."
+    },
+    {
+     "beat": "B016",
+     "frames": [
+      1453,
+      1700
+     ],
+     "seconds": 8.27,
+     "onsets": 11,
+     "onsets_per_10s": 13.31,
+     "moving_share": 0.769,
+     "longest_still_s": 0.77,
+     "max_concurrent": 3,
+     "text": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger."
+    },
+    {
+     "beat": "B017",
+     "frames": [
+      1701,
+      1916
+     ],
+     "seconds": 7.2,
+     "onsets": 6,
+     "onsets_per_10s": 8.33,
+     "moving_share": 0.293,
+     "longest_still_s": 2.07,
+     "max_concurrent": 2,
+     "text": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?"
+    },
+    {
+     "beat": "B018",
+     "frames": [
+      1917,
+      2171
+     ],
+     "seconds": 8.5,
+     "onsets": 11,
+     "onsets_per_10s": 12.94,
+     "moving_share": 0.535,
+     "longest_still_s": 1.43,
+     "max_concurrent": 4,
+     "text": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we're saying about size."
+    },
+    {
+     "beat": "B019",
+     "frames": [
+      2172,
+      2469
+     ],
+     "seconds": 9.93,
+     "onsets": 9,
+     "onsets_per_10s": 9.06,
+     "moving_share": 0.492,
+     "longest_still_s": 1.47,
+     "max_concurrent": 4,
+     "text": "So one number can identify a word. And if we assign the numbers by one property, their order can express one aspect of meaning."
+    },
+    {
+     "beat": "B020",
+     "frames": [
+      2470,
+      2716
+     ],
+     "seconds": 8.23,
+     "onsets": 4,
+     "onsets_per_10s": 4.86,
+     "moving_share": 0.224,
+     "longest_still_s": 3.1,
+     "max_concurrent": 2,
+     "text": "We want to build a map of meaning for all words. What could we add to represent the galleon's size and era independently?"
+    },
+    {
+     "beat": "B021",
+     "frames": [
+      2717,
+      2748
+     ],
+     "seconds": 1.07,
+     "onsets": 0,
+     "onsets_per_10s": 0.0,
+     "moving_share": 0.29,
+     "longest_still_s": 0.73,
+     "max_concurrent": 1,
+     "text": "You guessed it right."
+    }
+   ]
+  },
+  "note": "Replaces the INV-U2-DRAFT row-count method (Cut-13 Unit 1 rows vs FINAL Unit 2 rows), which compared different methods and timelines."
+ },
+ "completeness": {
+  "score": 87,
+  "rubric": [
+   [
+    "Every picture change maps to a row",
+    10,
+    10,
+    "Cut-13 inventory 0 unexplained + pixel stills on FINAL"
+   ],
+   [
+    "Every animated curve read",
+    10,
+    10,
+    "FIX1 dump read in full: 1,886 curves; every non-Clear change interval maps to a row (era bounce tail to f1786 now in U2-102)"
+   ],
+   [
+    "v1 changes (C1-C12, FINAL fixes, FA-J22) applied, frames checked",
+    10,
+    9,
+    "18 moved rows agree with changes-log; arrow row now shows FINAL and FIX1 frames separately"
+   ],
+   [
+    "Construction facts right (exits, fades, flights)",
+    10,
+    8,
+    "dump-confirmed exits/flights/snap; fade scope corrected to 18 Fac intervals, per-interval pixels still U2-INV-FADES-18"
+   ],
+   [
+    "Verdict + right way + citation on every row/item",
+    10,
+    10,
+    "0 unsure"
+   ],
+   [
+    "Hidden/leftover data as own rows",
+    10,
+    9,
+    "Clear plates, dead curves, scale-hide gap, per-frame bounces now rows; Unit 1 leftovers one item"
+   ],
+   [
+    "Label/arrow standards measured",
+    10,
+    6,
+    "galleon, c. 1600, SIZE guide measured; canoe/yacht/rank labels and arrow head size not yet"
+   ],
+   [
+    "Motion grammar measured (apex, grow, collisions)",
+    10,
+    7,
+    "11 flight rises measured; grow-from-dot spot-checked on one flight; one collision found by eye, others need the dump"
+   ],
+   [
+    "Density with one method on both units",
+    10,
+    9,
+    "stills pixel both units; Unit 2 onsets rerun on FIX1 curves (83, 9.06/10 s)"
+   ],
+   [
+    "Emphasis listed word by word",
+    10,
+    9,
+    "18 + 46 words; window rule stated incl. already-active; P8 focus ring corrected (present f1751, no fade)"
+   ]
+  ],
+  "previous_claim": 85,
+  "review_score": 73
+ }
+}

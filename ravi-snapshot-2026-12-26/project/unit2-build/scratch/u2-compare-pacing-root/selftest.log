@@ -1,0 +1,42 @@
+PASS synthetic GEN (label factor + Clear deleted + rigid flight subtree) maps clean
+PASS known-bad shifted kept object FAILS unmapped
+PASS known-bad label wrong factor FAILS
+PASS known-bad Clear copy in GEN FAILS
+PASS known-bad empty intended sets FAIL (label diff unmapped)
+PASS flight enumeration members x boundary frames (misses [])
+PASS flight_subtree == ancestor-walk enumeration (76 members)
+PASS malformed flight declarations fail by name (misses [])
+PASS frame range shapes fail by name, boundary/live spans accepted (misses [] [])
+FAIL U2-SET-LINK declaration shapes: malformed fail by name, absent accepted (misses [] [('objects absent', {'Models | fine keyline', 'Models | brass pin.001', 'Models | body', 'Models | inset', 'B007 | On the back bench', 'Set rest | Back bench sign', 'B007 | LANGUAGE MODELS', 'Models | base', 'Models | panel', 'Set rest | Ceramic tray', 'Models | base.001', 'Models | brass pin'})])
+PASS PACING-P1 declaration shapes fail by name; live partition is root + 5 shifted (misses [])
+PASS PACING-P1 required enumeration root vs shifted x first-present (misses [])
+ shape 02.01   /   The assignments • origin#9 bad=[] notes=[]
+ shape 02.01   /   The assignments • origin#3 bad=['presence'] notes=[]
+ shape 02.01   /   The assignments • origin#4 bad=['presence'] notes=[]
+ shape 02.01   /   The assignments • origin#5 bad=[] notes=['NON-RENDERING']
+ shape 02.01   /   The assignments • origin#6 bad=[] notes=['NON-RENDERING']
+ shape 02.01   /   The assignments • origin#7 bad=[] notes=[]
+ shape 02.01   /   The assignments • origin#8 bad=['channel missing'] notes=[]
+ shape Ink | SIZE#2                           bad=[] notes=['U2-LABEL-SIZES']
+ shape Ink | SIZE#3                           bad=['label matrix'] notes=['U2-LABEL-SIZES']
+ shape Declared | sign#2                      bad=[] notes=[]
+ shape Undeclared | sign#2                    bad=['deleted object rendered in GEN'] notes=[]
+ shape Gone | base#2                          bad=[] notes=['U2-DELETE-CLEAR']
+ shape Gone | base#3                          bad=['deleted object rendered in GEN'] notes=[]
+ shape Gone | base#4                          bad=[] notes=['NON-RENDERING']
+ shape Clear plate | 02.01   /   The assignments • origin#2 bad=['deleted object rendered in GEN'] notes=[]
+ shape Clear plate | gen only                 bad=['deleted object rendered in GEN'] notes=[]
+ shape Hash # tag                             bad=[] notes=[]
+ shape Hash # tag#2                           bad=[] notes=[]
+ shape 02.01   /   The assignments • origin empty#2 bad=[] notes=[]
+ shape Camera | Wide → Tray#2                 bad=[] notes=['NON-RENDERING']
+PASS duplicate-instance enumeration: 20 shapes mapped/failed by name
+PASS known-bad shifted duplicate instance #9 FAILS unmapped
+PASS type-pair x side enumeration (misses [])
+PASS colour non-finite enumeration (misses [])
+PASS non-ASCII instance suffix enumeration (misses [])
+PASS duplicate instance under base pacing mapping maps PACING-P1
+PASS duplicate instance under base flight mapping maps U2-FLIGHT-APEX
+PASS real FIX1 vs itself maps clean (fails=0)
+PASS real FIX1 as GEN FAILS required fixes (direction, fails=87)
+SELFTEST FAIL 20/21

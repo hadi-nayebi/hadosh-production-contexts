@@ -1,0 +1,332 @@
+{
+ "job": "U2-SPEC-3+U2-DISSOLVE+U2-FLIGHT-APEX-3",
+ "frames": [
+  1,
+  2748
+ ],
+ "evaluator_vs_sparse_keys": 1.0914858639132774e-07,
+ "channels_checked": 697,
+ "channel_fails": [],
+ "worst_channel": {
+  "owner": "Camera | Wide \u2192 Tray",
+  "path": "location",
+  "index": 0,
+  "fix": "U2-SPARSE-BAKED",
+  "max_diff": 3.514156021455772e-06,
+  "worst_frame": 43,
+  "tol": 1e-05,
+  "ok": true
+ },
+ "composition": {
+  "objects": 1217,
+  "max_diff": 3.514156021455772e-06,
+  "where": [
+   "Camera | Wide \u2192 Tray",
+   43
+  ],
+  "tol": 5e-05,
+  "p1_subtree": [
+   "B009 | Traced baseline",
+   "Line | Datum",
+   "Line | Datum.001",
+   "Line | Inlaid ink",
+   "Porcelain pin",
+   "Porcelain pin.001",
+   "Porcelain pin.002",
+   "Porcelain pin.003",
+   "Porcelain pin.004",
+   "Porcelain pin.005",
+   "Registration | 2",
+   "Registration | 4",
+   "Registration | 8"
+  ],
+  "ok": true
+ },
+ "presence_bad": [],
+ "dead_colour_alpha_max_diff": 0.0,
+ "fades": {
+  "events": 1,
+  "group": {
+   "id": "F-1453-walnut_cover",
+   "control": "B016 | Walnut cover",
+   "kind": "enter",
+   "first": 1453,
+   "last": 1468,
+   "members": 29,
+   "handle": 0.333333
+  },
+  "no_gen_fade_intervals": 17,
+  "opacity_vs_evaluated_alpha_max_diff": 2.0311164861119835e-07,
+  "where": [
+   "Porcelain pin.043",
+   1466
+  ],
+  "problems": []
+ },
+ "flights": {
+  "rows": [
+   {
+    "row": "U2-12",
+    "owner": "ID | print galleon",
+    "launch": 110,
+    "land": 126,
+    "g": 0.014,
+    "g_resolved": 0.014,
+    "apex_frame": 117,
+    "apex_i": 7,
+    "rise_px": 83.8,
+    "rise_before_px": 54.7,
+    "head_px": 137,
+    "origin_dy": -0.09,
+    "origin_dz": -0.23,
+    "launch_px": [
+     71.0,
+     234.5
+    ],
+    "top_y_px": 150.6,
+    "element_top_min_px": 8.3,
+    "element_top_apex_px": 8.3,
+    "old_origin_element_top_min_px": -12.6,
+    "x_range_px": [
+     71.0,
+     933.6
+    ],
+    "scale_launch": 0.03,
+    "scale_apex": 1.0,
+    "landing_err_u": 2.2351741790771484e-08,
+    "origin_err_u": 1.5029716491699041e-05,
+    "held_origin_err_u": 1.302719121465401e-08,
+    "preview_step_peak_px": 115.8,
+    "companions": [
+     {
+      "owner": "ID | galleon plaque",
+      "rest_offset": [
+       0.0,
+       -0.181,
+       -0.001
+      ],
+      "rigidity_max_px": 1.1e-05,
+      "rigidity_worst_frame": 111,
+      "scale_max_diff": 0.0
+     }
+    ]
+   },
+   {
+    "row": "U2-38",
+    "owner": "B013 | Card galleon",
+    "launch": 721,
+    "land": 737,
+    "g": 0.015,
+    "g_resolved": 0.015,
+    "apex_frame": 728,
+    "apex_i": 7,
+    "rise_px": 80.2,
+    "rise_before_px": 9.8,
+    "head_px": 192,
+    "origin_dy": -0.31,
+    "origin_dz": 0.0,
+    "launch_px": [
+     84.9,
+     288.3
+    ],
+    "top_y_px": 208.0,
+    "element_top_min_px": 8.1,
+    "element_top_apex_px": 8.1,
+    "old_origin_element_top_min_px": -32.8,
+    "x_range_px": [
+     84.9,
+     933.3
+    ],
+    "scale_launch": 0.03,
+    "scale_apex": 1.0,
+    "landing_err_u": 2.2351741790771484e-08,
+    "origin_err_u": 9.387731569887592e-08,
+    "held_origin_err_u": 9.536743172944284e-08,
+    "preview_step_peak_px": 116.4
+   },
+   {
+    "row": "U2-40",
+    "owner": "B013 | Card yacht",
+    "launch": 751,
+    "land": 767,
+    "g": 0.018,
+    "g_resolved": 0.018000000000000002,
+    "apex_frame": 757,
+    "apex_i": 6,
+    "rise_px": 83.6,
+    "rise_before_px": 49.0,
+    "head_px": 140,
+    "origin_dy": -0.105,
+    "origin_dz": -0.23,
+    "launch_px": [
+     71.0,
+     238.6
+    ],
+    "top_y_px": 155.0,
+    "element_top_min_px": 8.4,
+    "element_top_apex_px": 8.4,
+    "old_origin_element_top_min_px": -17.4,
+    "x_range_px": [
+     71.0,
+     572.3
+    ],
+    "scale_launch": 0.03,
+    "scale_apex": 1.0,
+    "landing_err_u": 7.450580596923828e-09,
+    "origin_err_u": 3.665685666121021e-08,
+    "held_origin_err_u": 3.814697269177714e-08,
+    "preview_step_peak_px": 96.4
+   },
+   {
+    "row": "U2-41",
+    "owner": "B013 | Card canoe",
+    "launch": 806,
+    "land": 822,
+    "g": 0.018,
+    "g_resolved": 0.018000000000000002,
+    "apex_frame": 812,
+    "apex_i": 6,
+    "rise_px": 80.3,
+    "rise_before_px": 56.0,
+    "head_px": 132,
+    "origin_dy": -0.065,
+    "origin_dz": -0.23,
+    "launch_px": [
+     71.0,
+     229.3
+    ],
+    "top_y_px": 149.1,
+    "element_top_min_px": 10.9,
+    "element_top_apex_px": 10.9,
+    "old_origin_element_top_min_px": -8.8,
+    "x_range_px": [
+     71.0,
+     391.8
+    ],
+    "scale_launch": 0.03,
+    "scale_apex": 1.0,
+    "landing_err_u": 2.2351741790771484e-08,
+    "origin_err_u": 3.665685666121021e-08,
+    "held_origin_err_u": 3.814697269177714e-08,
+    "preview_step_peak_px": 85.7
+   },
+   {
+    "row": "U2-60",
+    "owner": "Rank | canoe",
+    "launch": 1517,
+    "land": 1533,
+    "g": 0.0185,
+    "g_resolved": 0.0185,
+    "apex_frame": 1523,
+    "apex_i": 6,
+    "rise_px": 80.2,
+    "rise_before_px": 66.8,
+    "head_px": 121,
+    "origin_dy": -0.02,
+    "origin_dz": -0.23,
+    "launch_px": [
+     71.0,
+     218.9
+    ],
+    "top_y_px": 138.7,
+    "element_top_min_px": 11.9,
+    "element_top_apex_px": 11.9,
+    "old_origin_element_top_min_px": -0.9,
+    "x_range_px": [
+     71.0,
+     346.7
+    ],
+    "scale_launch": 0.03,
+    "scale_apex": 1.0,
+    "landing_err_u": 2.2351741790771484e-08,
+    "origin_err_u": 3.665685666121021e-08,
+    "held_origin_err_u": 3.814697269177714e-08,
+    "preview_step_peak_px": 86.0
+   },
+   {
+    "row": "U2-62",
+    "owner": "Rank | yacht",
+    "launch": 1539,
+    "land": 1555,
+    "g": 0.0175,
+    "g_resolved": 0.0175,
+    "apex_frame": 1545,
+    "apex_i": 6,
+    "rise_px": 80.3,
+    "rise_before_px": 45.5,
+    "head_px": 142,
+    "origin_dy": -0.11,
+    "origin_dz": -0.23,
+    "launch_px": [
+     71.0,
+     239.7
+    ],
+    "top_y_px": 159.4,
+    "element_top_min_px": 10.9,
+    "element_top_apex_px": 10.9,
+    "old_origin_element_top_min_px": -15.6,
+    "x_range_px": [
+     71.0,
+     640.0
+    ],
+    "scale_launch": 0.03,
+    "scale_apex": 1.0,
+    "landing_err_u": 0.0,
+    "origin_err_u": 3.665685666121021e-08,
+    "held_origin_err_u": 3.814697269177714e-08,
+    "preview_step_peak_px": 100.2
+   },
+   {
+    "row": "U2-64",
+    "owner": "Rank | galleon",
+    "launch": 1561,
+    "land": 1577,
+    "g": 0.0145,
+    "g_resolved": 0.0145,
+    "apex_frame": 1568,
+    "apex_i": 7,
+    "rise_px": 80.4,
+    "rise_before_px": 5.1,
+    "head_px": 197,
+    "origin_dy": -0.35,
+    "origin_dz": 0.0,
+    "launch_px": [
+     84.9,
+     297.5
+    ],
+    "top_y_px": 217.2,
+    "element_top_min_px": 12.2,
+    "element_top_apex_px": 12.2,
+    "old_origin_element_top_min_px": -34.1,
+    "x_range_px": [
+     84.9,
+     933.3
+    ],
+    "scale_launch": 0.03,
+    "scale_apex": 1.0,
+    "landing_err_u": 2.2351741790771484e-08,
+    "origin_err_u": 9.387731569887592e-08,
+    "held_origin_err_u": 9.536743172944284e-08,
+    "preview_step_peak_px": 115.2
+   }
+  ],
+  "problems": [],
+  "companion_known_bad_independent_arc_px": {
+   "ID | galleon plaque": 25.0
+  },
+  "collision_u2_103_clear_px": -33.1,
+  "collision_u2_103_flag": "U2-64 crosses Rank yacht box (clear -33.1 px): rise>=80 + element top>=6 + yacht clearance are mutually impossible to the fixed landing (grid search best clear -13.6 px); card passes above the yacht in Z, overlap flagged for preview daily",
+  "preview_step_limit_px": 54.2
+ },
+ "completeness": {
+  "fix1_objects": 1591,
+  "kept": 1217,
+  "clear_deleted": 297,
+  "leftover_deleted": 77,
+  "fix1_curves": 1886,
+  "problems": []
+ },
+ "known_bads": "perturbed channel + perturbed layout loc + P1 exit shift -24 f + second fade event + shifted fade frames + dropped fade member + fade path instancer/auto/missing + hide_after false/missing + measured_alpha perturbed/shifted/truncated/missing + deleted channel/object/assets member/each assets group/hide object + perturbed layout materials/camera lens/render fps/sound gain/assets library/procedural/layer/render preset/layer + dropped intended flight + perturbed flight gravity/head/origin shift + old origin-only arc element-top clip + independent-arc companion rigidity slide all caught",
+ "verdict": "PASS",
+ "fails": []
+}

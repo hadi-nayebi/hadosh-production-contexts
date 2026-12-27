@@ -1,0 +1,2540 @@
+{
+ "job": "U2-COMPARE",
+ "verdict": "PASS",
+ "frames": [
+  1,
+  2748
+ ],
+ "stats": {
+  "keys_gen": 1315,
+  "keys_ref": 1705,
+  "compared": 1161,
+  "object_frames": 2195391
+ },
+ "camera": {
+  "tol_px": 0.05,
+  "worst_px": 0.007917490753470702,
+  "worst_frame": 37,
+  "filter": "FIX1 depth>0.1 and within frame+100px (fit_cam_rig.proof)",
+  "intrinsics": [
+   "camera|lens",
+   "camera|sensor_width",
+   "camera|shift_x",
+   "camera|shift_y",
+   "camera|clip_start",
+   "camera|clip_end"
+  ],
+  "points_judged": 1060434,
+  "points_excluded": 1654614
+ },
+ "mapped": {
+  "NON-RENDERING": {
+   "count": 14,
+   "rows": [
+    {
+     "key": "B007 | On the back bench",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "EMPTY key not in layout; renders nothing"
+    },
+    {
+     "key": "Camera rig | aim",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "EMPTY key not in layout; renders nothing"
+    },
+    {
+     "key": "Camera rig | aim rail",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key only in GEN, never rendered"
+    },
+    {
+     "key": "Camera rig | camera rail",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key only in GEN, never rendered"
+    },
+    {
+     "key": "Camera rig | controller",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "EMPTY key not in layout; renders nothing"
+    },
+    {
+     "key": "Camera | Wide \u2192 Tray",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "camera that is not scene.camera in gen"
+    },
+    {
+     "key": "DICT | controls",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "EMPTY key not in layout; renders nothing"
+    },
+    {
+     "key": "Models | panel",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "EMPTY key not in layout; renders nothing"
+    },
+    {
+     "key": "Set rest | Back bench sign",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "EMPTY key not in layout; renders nothing"
+    },
+    {
+     "key": "Set rest | Ceramic tray",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "EMPTY key not in layout; renders nothing"
+    },
+    {
+     "key": "Camera rig | aim rail|bevel_end",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "channel of a never-rendered key"
+    },
+    {
+     "key": "Camera rig | aim rail|bevel_start",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "channel of a never-rendered key"
+    },
+    {
+     "key": "Camera rig | camera rail|bevel_end",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "channel of a never-rendered key"
+    },
+    {
+     "key": "Camera rig | camera rail|bevel_start",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "channel of a never-rendered key"
+    }
+   ]
+  },
+  "PACING-P1": {
+   "count": 11,
+   "rows": [
+    {
+     "key": "Line | Datum",
+     "frames": [
+      17,
+      40
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Line | Datum",
+     "frames": [
+      41,
+      45
+     ],
+     "detail": "matrix max 0.926 u"
+    },
+    {
+     "key": "Line | Datum.001",
+     "frames": [
+      38,
+      61
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Line | Datum.001",
+     "frames": [
+      62,
+      66
+     ],
+     "detail": "matrix max 0.926 u"
+    },
+    {
+     "key": "Line | Inlaid ink",
+     "frames": [
+      16,
+      61
+     ],
+     "detail": "matrix max 1.9 u"
+    },
+    {
+     "key": "Porcelain pin",
+     "frames": [
+      48,
+      53
+     ],
+     "detail": "matrix max 0.945 u"
+    },
+    {
+     "key": "Porcelain pin.001",
+     "frames": [
+      48,
+      53
+     ],
+     "detail": "matrix max 0.945 u"
+    },
+    {
+     "key": "Porcelain pin.002",
+     "frames": [
+      52,
+      57
+     ],
+     "detail": "matrix max 0.945 u"
+    },
+    {
+     "key": "Porcelain pin.003",
+     "frames": [
+      52,
+      57
+     ],
+     "detail": "matrix max 0.945 u"
+    },
+    {
+     "key": "Porcelain pin.004",
+     "frames": [
+      59,
+      64
+     ],
+     "detail": "matrix max 0.945 u"
+    },
+    {
+     "key": "Porcelain pin.005",
+     "frames": [
+      59,
+      64
+     ],
+     "detail": "matrix max 0.945 u"
+    }
+   ]
+  },
+  "U2-CAM-RIG": {
+   "count": 1,
+   "rows": [
+    {
+     "key": "Camera | Wide \u2192 Tray#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "in-frame projected diff worst 0.0079 px at f37 (tol 0.05, judged 1060434, excluded 1654614 by rig-proof filter)"
+    }
+   ]
+  },
+  "U2-DELETE-CLEAR": {
+   "count": 424,
+   "rows": [
+    {
+     "key": "B001 | Numbers | brass lip#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B001 | Numbers | enamel#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B001 | Numbers | sides#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B001 | Words | enamel#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B001 | Words | sides#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B002 | English | brass lip#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B002 | English | enamel#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B002 | English | sides#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B003 | First numbers | enamel#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B003 | First numbers | sides#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B004 | A single idea#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 1.1#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 1.2#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 1.3#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 1.4#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 1.5#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 1.6#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 2.1#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 2.2#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 2.3#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 2.4#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 2.5#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 2.6#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Junction#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | B010 | Matched number",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | B016 | arrowhead",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | B016 | arrowhead.001",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | B016 | arrowhead.002",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | B016 | shaft",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | B016 | shaft.001",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Brass case",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Brass edge",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Brass edge.001",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Brass edge.002",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Brass edge.003",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Brass edge.004",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Brass edge.005",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Brass face",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Brass face.001",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Brass face.002",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Brass tie",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Canoe | Cut board",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Canoe | Cut board.001",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Canoe | Cut board.002",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Canoe | Painted cedar and thwarts",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Canoe | Painted cedar and thwarts.001",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Canoe | Painted cedar and thwarts.002",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Cast body",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Cast body.001",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Clear plate | Claw",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    }
+   ]
+  },
+  "U2-DELETE-LEFTOVER": {
+   "count": 125,
+   "rows": [
+    {
+     "key": "B001 | Numbers",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B001 | Numbers | brass lip",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B001 | Numbers | enamel",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B001 | Numbers | profile",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B001 | Numbers | sides",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B001 | Words",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B001 | Words | enamel",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B001 | Words | profile",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B001 | Words | sides",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B002 | English",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B002 | English | brass lip",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B002 | English | enamel",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B002 | English | profile",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B002 | English | sides",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B003 | First numbers",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B003 | First numbers | enamel",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B003 | First numbers | profile",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B003 | First numbers | sides",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B004 | A single idea",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B004 | Pencil \u2022 tip drives the stroke",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B004 | Prompt card",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 1.1",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 1.2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 1.3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 1.4",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 1.5",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 1.6",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 2.1",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 2.2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 2.3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 2.4",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 2.5",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Alternative 2.6",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B005 | Junction",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B006 | Two possibilities",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B006 | next step",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "B007 | Lamp",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Barrel",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Birch",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Brass ferrule",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Cedar pencil",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Direction | head",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Echo | fork",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Echo | fork.001",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Echo | junction",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Echo | opening",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Eraser",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Glint",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Lamp | fitting",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    },
+    {
+     "key": "Lamp | fitting.001",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "deleted-base key; GEN rendering judged by required check"
+    }
+   ]
+  },
+  "U2-DISSOLVE": {
+   "count": 88,
+   "rows": [
+    {
+     "key": "Porcelain pin.043",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Porcelain pin.043",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Porcelain pin.044",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Porcelain pin.044",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Porcelain pin.045",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Porcelain pin.045",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Porcelain pin.046",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Porcelain pin.046",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Porcelain pin.047",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Porcelain pin.047",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Porcelain pin.048",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Porcelain pin.048",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Screw | slot",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Screw | slot",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Screw | slot.001",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Screw | slot.001",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Veneer | flame",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Veneer | flame",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Veneer | flame.001",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Veneer | flame.001",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Veneer | flame.002",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Veneer | flame.002",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Veneer | flame.003",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Veneer | flame.003",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Veneer | flame.004",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Veneer | flame.004",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Veneer | flame.005",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Veneer | flame.005",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Veneer | flame.006",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Veneer | flame.006",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Veneer | flame.007",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Veneer | flame.007",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Veneer | flame.008",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Veneer | flame.008",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Veneer | flame.009",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Veneer | flame.009",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Veneer | flame.010",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Veneer | flame.010",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Veneer | flame.011",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Veneer | flame.011",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Walnut | honey face",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Walnut | honey face",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Walnut | inset rail",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Walnut | inset rail",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Walnut | inset rail.001",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Walnut | inset rail.001",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Walnut | inset rail.002",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Walnut | inset rail.002",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    },
+    {
+     "key": "Walnut | inset rail.003",
+     "frames": [
+      1453,
+      1453
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Walnut | inset rail.003",
+     "frames": [
+      1454,
+      1467
+     ],
+     "detail": "colour max 0.987"
+    }
+   ]
+  },
+  "U2-FLIGHT-APEX": {
+   "count": 52,
+   "rows": [
+    {
+     "key": "Canoe | Cut board.001",
+     "frames": [
+      806,
+      821
+     ],
+     "detail": "rigid with flight root 'B013 | Card canoe' in [806,822)"
+    },
+    {
+     "key": "Canoe | Cut board.002",
+     "frames": [
+      1517,
+      1532
+     ],
+     "detail": "rigid with flight root 'Rank | canoe' in [1517,1533)"
+    },
+    {
+     "key": "Canoe | Painted cedar and thwarts.001",
+     "frames": [
+      806,
+      821
+     ],
+     "detail": "rigid with flight root 'B013 | Card canoe' in [806,822)"
+    },
+    {
+     "key": "Canoe | Painted cedar and thwarts.002",
+     "frames": [
+      1517,
+      1532
+     ],
+     "detail": "rigid with flight root 'Rank | canoe' in [1517,1533)"
+    },
+    {
+     "key": "Clay | canoe.001",
+     "frames": [
+      806,
+      821
+     ],
+     "detail": "rigid with flight root 'B013 | Card canoe' in [806,822)"
+    },
+    {
+     "key": "Clay | canoe.002",
+     "frames": [
+      1517,
+      1532
+     ],
+     "detail": "rigid with flight root 'Rank | canoe' in [1517,1533)"
+    },
+    {
+     "key": "Clay | galleon",
+     "frames": [
+      110,
+      125
+     ],
+     "detail": "rigid with flight root 'ID | galleon plaque' in [110,126)"
+    },
+    {
+     "key": "Clay | galleon.001",
+     "frames": [
+      721,
+      736
+     ],
+     "detail": "rigid with flight root 'B013 | Card galleon' in [721,737)"
+    },
+    {
+     "key": "Clay | galleon.002",
+     "frames": [
+      1561,
+      1576
+     ],
+     "detail": "rigid with flight root 'Rank | galleon' in [1561,1577)"
+    },
+    {
+     "key": "Clay | yacht.001",
+     "frames": [
+      751,
+      766
+     ],
+     "detail": "rigid with flight root 'B013 | Card yacht' in [751,767)"
+    },
+    {
+     "key": "Clay | yacht.002",
+     "frames": [
+      1539,
+      1554
+     ],
+     "detail": "rigid with flight root 'Rank | yacht' in [1539,1555)"
+    },
+    {
+     "key": "Face | canoe.001",
+     "frames": [
+      806,
+      821
+     ],
+     "detail": "rigid with flight root 'B013 | Card canoe' in [806,822)"
+    },
+    {
+     "key": "Face | canoe.002",
+     "frames": [
+      1517,
+      1532
+     ],
+     "detail": "rigid with flight root 'Rank | canoe' in [1517,1533)"
+    },
+    {
+     "key": "Face | galleon",
+     "frames": [
+      110,
+      125
+     ],
+     "detail": "rigid with flight root 'ID | galleon plaque' in [110,126)"
+    },
+    {
+     "key": "Face | galleon.001",
+     "frames": [
+      721,
+      736
+     ],
+     "detail": "rigid with flight root 'B013 | Card galleon' in [721,737)"
+    },
+    {
+     "key": "Face | galleon.002",
+     "frames": [
+      1561,
+      1576
+     ],
+     "detail": "rigid with flight root 'Rank | galleon' in [1561,1577)"
+    },
+    {
+     "key": "Face | yacht.001",
+     "frames": [
+      751,
+      766
+     ],
+     "detail": "rigid with flight root 'B013 | Card yacht' in [751,767)"
+    },
+    {
+     "key": "Face | yacht.002",
+     "frames": [
+      1539,
+      1554
+     ],
+     "detail": "rigid with flight root 'Rank | yacht' in [1539,1555)"
+    },
+    {
+     "key": "Galleon | Cut board",
+     "frames": [
+      110,
+      125
+     ],
+     "detail": "rigid with flight root 'ID | print galleon' in [110,126)"
+    },
+    {
+     "key": "Galleon | Cut board.001",
+     "frames": [
+      721,
+      736
+     ],
+     "detail": "rigid with flight root 'B013 | Card galleon' in [721,737)"
+    },
+    {
+     "key": "Galleon | Cut board.002",
+     "frames": [
+      1561,
+      1576
+     ],
+     "detail": "rigid with flight root 'Rank | galleon' in [1561,1577)"
+    },
+    {
+     "key": "Galleon | Ocean enamel and brass gunports",
+     "frames": [
+      110,
+      125
+     ],
+     "detail": "rigid with flight root 'ID | print galleon' in [110,126)"
+    },
+    {
+     "key": "Galleon | Ocean enamel and brass gunports.001",
+     "frames": [
+      721,
+      736
+     ],
+     "detail": "rigid with flight root 'B013 | Card galleon' in [721,737)"
+    },
+    {
+     "key": "Galleon | Ocean enamel and brass gunports.002",
+     "frames": [
+      1561,
+      1576
+     ],
+     "detail": "rigid with flight root 'Rank | galleon' in [1561,1577)"
+    },
+    {
+     "key": "Galleon | Rigging and square sails",
+     "frames": [
+      110,
+      125
+     ],
+     "detail": "rigid with flight root 'ID | print galleon' in [110,126)"
+    },
+    {
+     "key": "Galleon | Rigging and square sails.001",
+     "frames": [
+      721,
+      736
+     ],
+     "detail": "rigid with flight root 'B013 | Card galleon' in [721,737)"
+    },
+    {
+     "key": "Galleon | Rigging and square sails.002",
+     "frames": [
+      1561,
+      1576
+     ],
+     "detail": "rigid with flight root 'Rank | galleon' in [1561,1577)"
+    },
+    {
+     "key": "Ink | canoe.001",
+     "frames": [
+      806,
+      821
+     ],
+     "detail": "rigid with flight root 'B013 | Card canoe' in [806,822)"
+    },
+    {
+     "key": "Ink | canoe.001#2",
+     "frames": [
+      806,
+      821
+     ],
+     "detail": "rigid with flight root 'B013 | Card canoe' in [806,822)"
+    },
+    {
+     "key": "Ink | canoe.002",
+     "frames": [
+      1517,
+      1532
+     ],
+     "detail": "rigid with flight root 'Rank | canoe' in [1517,1533)"
+    },
+    {
+     "key": "Ink | canoe.002#2",
+     "frames": [
+      1517,
+      1532
+     ],
+     "detail": "rigid with flight root 'Rank | canoe' in [1517,1533)"
+    },
+    {
+     "key": "Ink | galleon",
+     "frames": [
+      110,
+      125
+     ],
+     "detail": "rigid with flight root 'ID | galleon plaque' in [110,126)"
+    },
+    {
+     "key": "Ink | galleon#2",
+     "frames": [
+      110,
+      125
+     ],
+     "detail": "rigid with flight root 'ID | galleon plaque' in [110,126)"
+    },
+    {
+     "key": "Ink | galleon.001",
+     "frames": [
+      721,
+      736
+     ],
+     "detail": "rigid with flight root 'B013 | Card galleon' in [721,737)"
+    },
+    {
+     "key": "Ink | galleon.001#2",
+     "frames": [
+      721,
+      736
+     ],
+     "detail": "rigid with flight root 'B013 | Card galleon' in [721,737)"
+    },
+    {
+     "key": "Ink | galleon.002",
+     "frames": [
+      1561,
+      1576
+     ],
+     "detail": "rigid with flight root 'Rank | galleon' in [1561,1577)"
+    },
+    {
+     "key": "Ink | galleon.002#2",
+     "frames": [
+      1561,
+      1576
+     ],
+     "detail": "rigid with flight root 'Rank | galleon' in [1561,1577)"
+    },
+    {
+     "key": "Ink | yacht.001",
+     "frames": [
+      751,
+      766
+     ],
+     "detail": "rigid with flight root 'B013 | Card yacht' in [751,767)"
+    },
+    {
+     "key": "Ink | yacht.001#2",
+     "frames": [
+      751,
+      766
+     ],
+     "detail": "rigid with flight root 'B013 | Card yacht' in [751,767)"
+    },
+    {
+     "key": "Ink | yacht.002",
+     "frames": [
+      1539,
+      1554
+     ],
+     "detail": "rigid with flight root 'Rank | yacht' in [1539,1555)"
+    },
+    {
+     "key": "Ink | yacht.002#2",
+     "frames": [
+      1539,
+      1554
+     ],
+     "detail": "rigid with flight root 'Rank | yacht' in [1539,1555)"
+    },
+    {
+     "key": "Ivory glaze | canoe.001",
+     "frames": [
+      806,
+      821
+     ],
+     "detail": "rigid with flight root 'B013 | Card canoe' in [806,822)"
+    },
+    {
+     "key": "Ivory glaze | canoe.002",
+     "frames": [
+      1517,
+      1532
+     ],
+     "detail": "rigid with flight root 'Rank | canoe' in [1517,1533)"
+    },
+    {
+     "key": "Ivory glaze | galleon",
+     "frames": [
+      110,
+      125
+     ],
+     "detail": "rigid with flight root 'ID | galleon plaque' in [110,126)"
+    },
+    {
+     "key": "Ivory glaze | galleon.001",
+     "frames": [
+      721,
+      736
+     ],
+     "detail": "rigid with flight root 'B013 | Card galleon' in [721,737)"
+    },
+    {
+     "key": "Ivory glaze | galleon.002",
+     "frames": [
+      1561,
+      1576
+     ],
+     "detail": "rigid with flight root 'Rank | galleon' in [1561,1577)"
+    },
+    {
+     "key": "Ivory glaze | yacht.001",
+     "frames": [
+      751,
+      766
+     ],
+     "detail": "rigid with flight root 'B013 | Card yacht' in [751,767)"
+    },
+    {
+     "key": "Ivory glaze | yacht.002",
+     "frames": [
+      1539,
+      1554
+     ],
+     "detail": "rigid with flight root 'Rank | yacht' in [1539,1555)"
+    },
+    {
+     "key": "Yacht | Cut board.001",
+     "frames": [
+      751,
+      766
+     ],
+     "detail": "rigid with flight root 'B013 | Card yacht' in [751,767)"
+    },
+    {
+     "key": "Yacht | Cut board.002",
+     "frames": [
+      1539,
+      1554
+     ],
+     "detail": "rigid with flight root 'Rank | yacht' in [1539,1555)"
+    }
+   ]
+  },
+  "U2-LABEL-SIZES": {
+   "count": 44,
+   "rows": [
+    {
+     "key": "Ink | SIZE",
+     "frames": [
+      1576,
+      2455
+     ],
+     "detail": "basis scaled by declared factor 0.643176, origin held"
+    },
+    {
+     "key": "Ink | SIZE#2",
+     "frames": [
+      1576,
+      2455
+     ],
+     "detail": "basis scaled by declared factor 0.643176, origin held"
+    },
+    {
+     "key": "Ink | canoe",
+     "frames": [
+      41,
+      443
+     ],
+     "detail": "basis scaled by declared factor 0.797294, origin held"
+    },
+    {
+     "key": "Ink | canoe#2",
+     "frames": [
+      41,
+      443
+     ],
+     "detail": "basis scaled by declared factor 0.797294, origin held"
+    },
+    {
+     "key": "Ink | canoe.001",
+     "frames": [
+      806,
+      1101
+     ],
+     "detail": "basis scaled by declared factor 0.764449, origin held"
+    },
+    {
+     "key": "Ink | canoe.001#2",
+     "frames": [
+      806,
+      1101
+     ],
+     "detail": "basis scaled by declared factor 0.764449, origin held"
+    },
+    {
+     "key": "Ink | canoe.002",
+     "frames": [
+      1517,
+      2748
+     ],
+     "detail": "basis scaled by declared factor 0.773729, origin held"
+    },
+    {
+     "key": "Ink | canoe.002#2",
+     "frames": [
+      1517,
+      2748
+     ],
+     "detail": "basis scaled by declared factor 0.773729, origin held"
+    },
+    {
+     "key": "Ink | galleon",
+     "frames": [
+      110,
+      443
+     ],
+     "detail": "basis scaled by declared factor 0.780090, origin held"
+    },
+    {
+     "key": "Ink | galleon#2",
+     "frames": [
+      110,
+      443
+     ],
+     "detail": "basis scaled by declared factor 0.780090, origin held"
+    },
+    {
+     "key": "Ink | galleon.001",
+     "frames": [
+      721,
+      1295
+     ],
+     "detail": "basis scaled by declared factor 0.795464, origin held"
+    },
+    {
+     "key": "Ink | galleon.001#2",
+     "frames": [
+      721,
+      1295
+     ],
+     "detail": "basis scaled by declared factor 0.795464, origin held"
+    },
+    {
+     "key": "Ink | galleon.002",
+     "frames": [
+      1561,
+      2748
+     ],
+     "detail": "basis scaled by declared factor 0.796899, origin held"
+    },
+    {
+     "key": "Ink | galleon.002#2",
+     "frames": [
+      1561,
+      2748
+     ],
+     "detail": "basis scaled by declared factor 0.796899, origin held"
+    },
+    {
+     "key": "Ink | larger",
+     "frames": [
+      1576,
+      2455
+     ],
+     "detail": "basis scaled by declared factor 0.639843, origin held"
+    },
+    {
+     "key": "Ink | larger#2",
+     "frames": [
+      1576,
+      2455
+     ],
+     "detail": "basis scaled by declared factor 0.639843, origin held"
+    },
+    {
+     "key": "Ink | smaller",
+     "frames": [
+      1576,
+      2455
+     ],
+     "detail": "basis scaled by declared factor 0.639843, origin held"
+    },
+    {
+     "key": "Ink | smaller#2",
+     "frames": [
+      1576,
+      2455
+     ],
+     "detail": "basis scaled by declared factor 0.639843, origin held"
+    },
+    {
+     "key": "Ink | yacht",
+     "frames": [
+      76,
+      443
+     ],
+     "detail": "basis scaled by declared factor 0.770939, origin held"
+    },
+    {
+     "key": "Ink | yacht#2",
+     "frames": [
+      76,
+      443
+     ],
+     "detail": "basis scaled by declared factor 0.770939, origin held"
+    },
+    {
+     "key": "Ink | yacht.001",
+     "frames": [
+      751,
+      1295
+     ],
+     "detail": "basis scaled by declared factor 0.763418, origin held"
+    },
+    {
+     "key": "Ink | yacht.001#2",
+     "frames": [
+      751,
+      1295
+     ],
+     "detail": "basis scaled by declared factor 0.763418, origin held"
+    },
+    {
+     "key": "Ink | yacht.002",
+     "frames": [
+      1539,
+      2748
+     ],
+     "detail": "basis scaled by declared factor 0.773404, origin held"
+    },
+    {
+     "key": "Ink | yacht.002#2",
+     "frames": [
+      1539,
+      2748
+     ],
+     "detail": "basis scaled by declared factor 0.773404, origin held"
+    },
+    {
+     "key": "Ink | larger#2|body_hash",
+     "frames": [
+      1576,
+      2455
+     ],
+     "detail": "label geometry rescaled/case changed"
+    },
+    {
+     "key": "Ink | larger|body_hash",
+     "frames": [
+      1576,
+      2455
+     ],
+     "detail": "label geometry rescaled/case changed"
+    },
+    {
+     "key": "Ink | smaller#2|body_hash",
+     "frames": [
+      1576,
+      2455
+     ],
+     "detail": "label geometry rescaled/case changed"
+    },
+    {
+     "key": "Ink | smaller|body_hash",
+     "frames": [
+      1576,
+      2455
+     ],
+     "detail": "label geometry rescaled/case changed"
+    },
+    {
+     "key": "look|mat|ID | yacht glaze|nodes[\"Body\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    },
+    {
+     "key": "look|mat|ID | yacht glaze|nodes[\"Bounce\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    },
+    {
+     "key": "look|mat|ID | yacht lettering|nodes[\"Body\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    },
+    {
+     "key": "look|mat|ID | yacht lettering|nodes[\"Bounce\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    },
+    {
+     "key": "look|mat|Ordinal | yacht glaze|nodes[\"Body\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    },
+    {
+     "key": "look|mat|Ordinal | yacht glaze|nodes[\"Bounce\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    },
+    {
+     "key": "look|mat|Ordinal | yacht lettering|nodes[\"Body\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    },
+    {
+     "key": "look|mat|Ordinal | yacht lettering|nodes[\"Bounce\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    },
+    {
+     "key": "look|mat|Size | larger|nodes[\"Body\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    },
+    {
+     "key": "look|mat|Size | larger|nodes[\"Bounce\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    },
+    {
+     "key": "look|mat|Size | smaller|nodes[\"Body\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    },
+    {
+     "key": "look|mat|Size | smaller|nodes[\"Bounce\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    },
+    {
+     "key": "look|mat|Trade | canoe glaze|nodes[\"Body\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    },
+    {
+     "key": "look|mat|Trade | canoe glaze|nodes[\"Bounce\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    },
+    {
+     "key": "look|mat|Trade | canoe lettering|nodes[\"Body\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    },
+    {
+     "key": "look|mat|Trade | canoe lettering|nodes[\"Bounce\"].inputs[0].default_value|3",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "FIX1 look alpha constant 1.0; GEN Combine Color alpha = 1"
+    }
+   ]
+  },
+  "U2-SET-LINK": {
+   "count": 9,
+   "rows": [
+    {
+     "key": "B007 | LANGUAGE MODELS",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "B007 | LANGUAGE MODELS#2",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Models | base",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Models | base.001",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Models | body",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Models | brass pin",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Models | brass pin.001",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Models | fine keyline",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Models | inset",
+     "frames": [
+      1,
+      2748
+     ],
+     "detail": "presence gen=True fix1=False"
+    }
+   ]
+  }
+ },
+ "required": [
+  {
+   "fix": "U2-DELETE-CLEAR",
+   "ok": true,
+   "check": "no Clear plate keys or duplicate instances of deleted bases in GEN (0 present)"
+  },
+  {
+   "fix": "PACING-P1",
+   "ok": true,
+   "check": "B009 | Traced baseline (unshifted root) first present GEN f1 = FIX1 f1 +0"
+  },
+  {
+   "fix": "PACING-P1",
+   "ok": true,
+   "check": "Line | Datum (shifted) first present GEN f17 = FIX1 f41 -24"
+  },
+  {
+   "fix": "PACING-P1",
+   "ok": true,
+   "check": "Line | Datum.001 (shifted) first present GEN f38 = FIX1 f62 -24"
+  },
+  {
+   "fix": "PACING-P1",
+   "ok": true,
+   "check": "Registration | 2 (shifted) first present GEN f24 = FIX1 f48 -24"
+  },
+  {
+   "fix": "PACING-P1",
+   "ok": true,
+   "check": "Registration | 4 (shifted) first present GEN f28 = FIX1 f52 -24"
+  },
+  {
+   "fix": "PACING-P1",
+   "ok": true,
+   "check": "Registration | 8 (shifted) first present GEN f35 = FIX1 f59 -24"
+  },
+  {
+   "fix": "U2-FLIGHT-APEX",
+   "ok": true,
+   "check": "B013 | Card canoe differs in flight f806-822 (max 0.23 u) and lands on FIX1 pose f822 (err 0 u)"
+  },
+  {
+   "fix": "U2-FLIGHT-APEX",
+   "ok": true,
+   "check": "B013 | Card galleon differs in flight f721-737 (max 0.387 u) and lands on FIX1 pose f737 (err 0 u)"
+  },
+  {
+   "fix": "U2-FLIGHT-APEX",
+   "ok": true,
+   "check": "B013 | Card yacht differs in flight f751-767 (max 0.23 u) and lands on FIX1 pose f767 (err 0 u)"
+  },
+  {
+   "fix": "U2-FLIGHT-APEX",
+   "ok": true,
+   "check": "ID | galleon plaque differs in flight f110-126 (max 0.23 u) and lands on FIX1 pose f126 (err 0 u)"
+  },
+  {
+   "fix": "U2-FLIGHT-APEX",
+   "ok": true,
+   "check": "ID | print galleon differs in flight f110-126 (max 0.23 u) and lands on FIX1 pose f126 (err 0 u)"
+  },
+  {
+   "fix": "U2-FLIGHT-APEX",
+   "ok": true,
+   "check": "Rank | canoe differs in flight f1517-1533 (max 0.23 u) and lands on FIX1 pose f1533 (err 0 u)"
+  },
+  {
+   "fix": "U2-FLIGHT-APEX",
+   "ok": true,
+   "check": "Rank | galleon differs in flight f1561-1577 (max 0.387 u) and lands on FIX1 pose f1577 (err 0 u)"
+  },
+  {
+   "fix": "U2-FLIGHT-APEX",
+   "ok": true,
+   "check": "Rank | yacht differs in flight f1539-1555 (max 0.23 u) and lands on FIX1 pose f1555 (err 0 u)"
+  },
+  {
+   "fix": "U2-LABEL-SIZES",
+   "ok": true,
+   "check": "Ink | SIZE in GEN with declared factor 0.643176 (matrix checked above)"
+  },
+  {
+   "fix": "U2-LABEL-SIZES",
+   "ok": true,
+   "check": "Ink | canoe in GEN with declared factor 0.797294 (matrix checked above)"
+  },
+  {
+   "fix": "U2-LABEL-SIZES",
+   "ok": true,
+   "check": "Ink | canoe.001 in GEN with declared factor 0.764449 (matrix checked above)"
+  },
+  {
+   "fix": "U2-LABEL-SIZES",
+   "ok": true,
+   "check": "Ink | canoe.002 in GEN with declared factor 0.773729 (matrix checked above)"
+  },
+  {
+   "fix": "U2-LABEL-SIZES",
+   "ok": true,
+   "check": "Ink | galleon in GEN with declared factor 0.780090 (matrix checked above)"
+  },
+  {
+   "fix": "U2-LABEL-SIZES",
+   "ok": true,
+   "check": "Ink | galleon.001 in GEN with declared factor 0.795464 (matrix checked above)"
+  },
+  {
+   "fix": "U2-LABEL-SIZES",
+   "ok": true,
+   "check": "Ink | galleon.002 in GEN with declared factor 0.796899 (matrix checked above)"
+  },
+  {
+   "fix": "U2-LABEL-SIZES",
+   "ok": true,
+   "check": "Ink | larger in GEN with declared factor 0.639843 (matrix checked above)"
+  },
+  {
+   "fix": "U2-LABEL-SIZES",
+   "ok": true,
+   "check": "Ink | smaller in GEN with declared factor 0.639843 (matrix checked above)"
+  },
+  {
+   "fix": "U2-LABEL-SIZES",
+   "ok": true,
+   "check": "Ink | yacht in GEN with declared factor 0.770939 (matrix checked above)"
+  },
+  {
+   "fix": "U2-LABEL-SIZES",
+   "ok": true,
+   "check": "Ink | yacht.001 in GEN with declared factor 0.763418 (matrix checked above)"
+  },
+  {
+   "fix": "U2-LABEL-SIZES",
+   "ok": true,
+   "check": "Ink | yacht.002 in GEN with declared factor 0.773404 (matrix checked above)"
+  },
+  {
+   "fix": "U2-DISSOLVE",
+   "ok": true,
+   "check": "control sz_fade opacity == measured_alpha f1453-1468 (max err 4.48e-07)"
+  },
+  {
+   "fix": "FA-J22",
+   "ok": true,
+   "check": "gold arrow subtree rendered f1697 (7 objects), absent f1712 (0)"
+  },
+  {
+   "fix": "U2-SET-LINK",
+   "ok": true,
+   "check": "B007 | LANGUAGE MODELS restored in GEN at declared basis norms [0.767533004283905, 1.041096810273379, 0.7675329920253503] origin [-0.0075610000640153885, 4.105682849884033, 1.0870260000228882], constant, FIX1 absent"
+  },
+  {
+   "fix": "U2-SET-LINK",
+   "ok": true,
+   "check": "B007 | LANGUAGE MODELS#2 restored in GEN at declared basis norms [0.767533004283905, 1.041096810273379, 0.7675329920253503] origin [-0.0075610000640153885, 4.105682849884033, 1.0870260000228882], constant, FIX1 absent"
+  },
+  {
+   "fix": "U2-SET-LINK",
+   "ok": true,
+   "check": "B007 | On the back bench restored in GEN at declared basis norms [1.0, 1.0, 1.0] origin [0.0, 4.21999979019165, 0.5519999861717224], constant, FIX1 absent"
+  },
+  {
+   "fix": "U2-SET-LINK",
+   "ok": true,
+   "check": "Models | base restored in GEN at declared basis norms [1.0, 1.0, 1.0] origin [-1.909999966621399, 4.21999979019165, 0.6039999723434448], constant, FIX1 absent"
+  },
+  {
+   "fix": "U2-SET-LINK",
+   "ok": true,
+   "check": "Models | base.001 restored in GEN at declared basis norms [1.0, 1.0, 1.0] origin [1.909999966621399, 4.21999979019165, 0.6039999723434448], constant, FIX1 absent"
+  },
+  {
+   "fix": "U2-SET-LINK",
+   "ok": true,
+   "check": "Models | body restored in GEN at declared basis norms [1.0, 0.9999999995881268, 0.9999999995881268] origin [0.0, 4.21999979019165, 1.0139999389648438], constant, FIX1 absent"
+  },
+  {
+   "fix": "U2-SET-LINK",
+   "ok": true,
+   "check": "Models | brass pin restored in GEN at declared basis norms [1.0, 0.9999999995881268, 0.9999999995881268] origin [-2.2119998931884766, 4.118513107299805, 1.0509381294250488], constant, FIX1 absent"
+  },
+  {
+   "fix": "U2-SET-LINK",
+   "ok": true,
+   "check": "Models | brass pin.001 restored in GEN at declared basis norms [1.0, 0.9999999995881268, 0.9999999995881268] origin [2.2119998931884766, 4.118513107299805, 1.0509381294250488], constant, FIX1 absent"
+  },
+  {
+   "fix": "U2-SET-LINK",
+   "ok": true,
+   "check": "Models | fine keyline restored in GEN at declared basis norms [1.0, 0.9999999995881268, 0.9999999995881268] origin [0.0, 4.170196056365967, 1.032127022743225], constant, FIX1 absent"
+  },
+  {
+   "fix": "U2-SET-LINK",
+   "ok": true,
+   "check": "Models | inset restored in GEN at declared basis norms [1.0, 0.9999999995881268, 0.9999999995881268] origin [0.0, 4.14952278137207, 1.0396513938903809], constant, FIX1 absent"
+  },
+  {
+   "fix": "U2-SET-LINK",
+   "ok": true,
+   "check": "Models | panel restored in GEN at declared basis norms [1.0, 0.9999999995881268, 0.9999999995881268] origin [0.0, 4.21999979019165, 1.0139999389648438], constant, FIX1 absent"
+  },
+  {
+   "fix": "U2-SET-LINK",
+   "ok": true,
+   "check": "Set rest | Back bench sign restored in GEN at declared basis norms [1.0, 1.0, 1.0] origin [0.0, 4.21999979019165, 0.5519999861717224], constant, FIX1 absent"
+  },
+  {
+   "fix": "U2-SET-LINK",
+   "ok": true,
+   "check": "Set rest | Ceramic tray restored in GEN at declared basis norms [1.0, 1.0, 1.0] origin [0.10000000149011612, -0.5799999833106995, 0.0010000000474974513], constant, FIX1 absent"
+  }
+ ],
+ "unmapped": [],
+ "fails": [],
+ "n_fails": 0,
+ "gate_binding": {
+  "dump_sha256": {
+   "gen.json": "0edff4aabd543d48babcffbe5acd60c4153cb484c765bde21e9182cea6526653",
+   "gen.mw.f32": "4e9b2ced394f9806340dd2805d04a675a8b470f602296ec1369e48ea0c02ae28",
+   "gen.col.f32": "e1ba3fc33f4b026773510578d967bf0a936bfbdb3868ec154d83ce823400fe78",
+   "gen.pres.u8": "2e2e2db3e87153d705fac2ba40dec67dc72b6ebc58fbb08a021b01da7baa0abb",
+   "gen.ch.f32": "e9a2341a151d54ab0d9b75389e469485ffb699393fbd8cbe4808894a4974e9c5",
+   "fix1.json": "0ec6f737b5608e24d26ddf2302ebcf1f835ab159e17b00efc1d8b05de48bf631",
+   "fix1.mw.f32": "81a8b10e31203ed2f6f7e90cb592ed33a46350feed90ffb5fc4bcf29824d9307",
+   "fix1.col.f32": "5b537559fcdd757c5a2ff7d72651998be1e3ed431499d62a2ee0315de9d5426b",
+   "fix1.pres.u8": "43c3ae6a7933c297ba1cd66bedf784b137bdeea89fb5a9cdf094b1db79eb9002",
+   "fix1.ch.f32": "5c54102f4ce3a6d53465b0ffef8e1c627fd7885c11af88945fd9899107dd2753"
+  },
+  "blend_sha256": "c39583173a972663011bd5573016fc8642aaf313a043388b184d31ee09fd6f46",
+  "bound_by": "gate rerun in-process on the hashed dump, rehashed after compare"
+ }
+}

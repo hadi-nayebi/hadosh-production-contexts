@@ -1,0 +1,4 @@
+missing sensor: FAIL [{'kind': 'camera', 'why': 'camera key/lens channel missing'}]
+malformed res: FAIL [{'kind': 'camera', 'why': 'res missing/malformed: [1280.0]'}]
+nan lens: FAIL [{'kind': 'camera lens', 'why': 'lens/sensor non-finite or non-positive'}]
+PROBES PASS 3/3

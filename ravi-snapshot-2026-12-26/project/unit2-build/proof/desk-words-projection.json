@@ -1,0 +1,94 @@
+{
+ "job": "U2-ASSETS",
+ "decision": "omit desk_words from Unit 2 GEN: FIX1/shipped Unit 2 never show them (evaluated visible 0 frames, world scale ~1e-4 leftover); linking at rest would ADD picture FIX1 does not have. Root points project inside frame, so omission is by evaluated visibility, not geometry (corrects PREP off-screen wording).",
+ "method": "project desk-word root evaluated translations (fix1.mw.f32) through FIX1 camera (roundtrip project convention) every frame 1-2748; root inside 1280x720 count",
+ "caveat": "root point only; PREP.md projection check f1-2748 concurs desk words off-screen all unit",
+ "roots": {
+  "B001 | Words": {
+   "frames_inside": 2748,
+   "frames_front": 2748,
+   "x_range": [
+    28.7,
+    223.5
+   ],
+   "y_range": [
+    515.6,
+    552.4
+   ],
+   "present_frames": 2748
+  },
+  "B001 | Numbers": {
+   "frames_inside": 2748,
+   "frames_front": 2748,
+   "x_range": [
+    757.6,
+    823.4
+   ],
+   "y_range": [
+    122.1,
+    338.3
+   ],
+   "present_frames": 2748
+  },
+  "B002 | English": {
+   "frames_inside": 2748,
+   "frames_front": 2748,
+   "x_range": [
+    814.0,
+    880.1
+   ],
+   "y_range": [
+    508.9,
+    546.2
+   ],
+   "present_frames": 2748
+  },
+  "B003 | First numbers": {
+   "frames_inside": 2748,
+   "frames_front": 2748,
+   "x_range": [
+    757.6,
+    823.5
+   ],
+   "y_range": [
+    122.1,
+    338.1
+   ],
+   "present_frames": 2748
+  }
+ },
+ "visibility": {
+  "B001 | Words": {
+   "visible_frames": 0,
+   "max_world_scale": 9.999999747378752e-05
+  },
+  "B001 | Numbers": {
+   "visible_frames": 0,
+   "max_world_scale": 9.999999747378752e-05
+  },
+  "B002 | English": {
+   "visible_frames": 0,
+   "max_world_scale": 9.999999747378752e-05
+  },
+  "B003 | First numbers": {
+   "visible_frames": 0,
+   "max_world_scale": 9.999999747378752e-05
+  },
+  "B001 | Words | profile": {
+   "visible_frames": 0,
+   "max_world_scale": 9.999999747378752e-05
+  },
+  "B001 | Numbers | profile": {
+   "visible_frames": 0,
+   "max_world_scale": 9.999999747378752e-05
+  },
+  "B002 | English | profile": {
+   "visible_frames": 0,
+   "max_world_scale": 9.999999747378752e-05
+  },
+  "B003 | First numbers | profile": {
+   "visible_frames": 0,
+   "max_world_scale": 9.999999747378752e-05
+  }
+ }
+}

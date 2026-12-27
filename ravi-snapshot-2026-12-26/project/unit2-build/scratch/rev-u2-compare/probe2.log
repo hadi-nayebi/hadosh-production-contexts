@@ -1,0 +1,6 @@
+REQUIRED label rescale undone f200 FAIL n_fails 1 required_bad [] fails [('label rescale absent', 'Ink | galleon', [200, 200], 'GEN label still at FIX1 size, factor 0.780090 not applied')]
+REQUIRED pacing shift removed FAIL n_fails 1 required_bad [('PACING-P1', 'Line | Datum (shifted) first present GEN f41 = FIX1 f41 -24')] fails [('required fix missing', None, None, None)]
+PACING colour magenta f100 PASS n_fails 0 required_bad [] fails []
+FLIGHT landing shift B013 | Card canoe f822 FAIL n_fails 1 required_bad [('U2-FLIGHT-APEX', 'B013 | Card canoe differs in flight f806-822 (max 0.23 u) and lands on FIX1 pose f822 (err 0.5 u)')] fails [('required fix missing', None, None, None)]
+REQUIRED FA-J22 absent f1697 FAIL n_fails 8 required_bad [('FA-J22', 'gold arrow subtree rendered f1697 (0 objects), absent f1712 (0)')] fails [('presence', 'B016 | arrowhead', [1697, 1697], 'gen=False fix1=True'), ('presence', 'B016 | arrowhead.001', [1697, 1697], 'gen=False fix1=True'), ('presence', 'B016 | arrowhead.002', [1697, 1697], 'gen=False fix1=True'), ('presence', 'B016 | shaft', [1697, 1697], 'gen=False fix1=True')]
+restored

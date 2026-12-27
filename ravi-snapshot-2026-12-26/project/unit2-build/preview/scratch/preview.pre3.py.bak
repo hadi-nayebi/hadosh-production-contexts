@@ -1,0 +1,250 @@
+"""Two-pass render order + 15 fps preview assembler (U-PREVIEW-MODE, Hadi H137, Dec 25 2026 05:16).
+
+Hadi: "make intermediate renderings before the final rendering with less frames ... as long as it's a
+continuous movie for a human perception. And not jaggedy."
+
+Method (cited in PREVIEW-METHOD.md): animators block and judge "on twos" (12 new images/s at 24 fps) and
+finish "on ones"; twos read smooth for most motion and strobe only where spacing is wide (fast action,
+camera pans). Our film is 30 fps, so on-twos = 15 new images/s, above the 12/s classic floor.
+  pass A = odd frames 1,3,5,...  -> preview: each odd frame held two frames, 30 fps output, full audio.
+  pass B = even frames 2,4,6,... -> same folder; A+B = the final, no frame rendered twice.
+
+API (plain Python, no Blender):
+  order(n)                         -> [odd..., even...]   (the full two-pass order)
+  remaining(n, done)               -> order(n) minus frames already done, order kept (resume)
+  pass_frames(n, 'A'|'B')
+  png_check(path, w=1280, h=720)   -> (ok, reason): signature, IHDR w x h, every chunk CRC, last chunk IEND
+                                      (plain struct + zlib.crc32; size >= 1 kB only a fast pre-filter)
+  done_frames(folder, n)           -> set of frames whose f_####.png passes png_check
+  damaged_frames(folder, n)        -> {frame: reason} files present but failing png_check (killed mid-write etc.)
+  quarantine(folder, n)            -> moves damaged files to folder/_damaged/ (recoverable) so a no-overwrite
+                                      render re-renders them; returns the list moved
+  apply_reuse(folder, n, reuse)    -> copies src -> dst for every reuse pair whose src is done and dst is not
+  remaining(n, done, reuse=None)   -> frames to render; reuse dsts never rendered; an even source of an odd dst
+                                      is promoted into pass A so the preview can be complete
+  preview_ready(folder, n)         -> (ok, missing_or_damaged_odd)
+  run_preview(argv, n)             -> runs ffmpeg; FAILS on rc != 0, ANY stderr line (-v error), or output frame
+                                      count != n (rc 0 alone is not proof: a truncated PNG gives rc 0 + one line)
+  preview_args(folder, n, wav, out_mp4, workdir) -> ffmpeg argv (kit/encode VIDEO/AUDIO, BT.709); refuses on any
+                                      missing odd frame.
+The render command consumes the frame list (e.g. Blender -f per frame, or a frame list file); this module
+never launches Blender.
+"""
+import os, shutil, struct, subprocess, sys, time, zlib
+
+PATTERN = 'f_%04d.png'
+
+
+def _check_n(n):
+    if not isinstance(n, int) or n < 1:
+        raise ValueError('n must be a positive int, got %r' % (n,))
+
+
+def pass_frames(n, which):
+    _check_n(n)
+    if which == 'A':
+        return list(range(1, n + 1, 2))
+    if which == 'B':
+        return list(range(2, n + 1, 2))
+    raise ValueError("pass must be 'A' or 'B'")
+
+
+def order(n):
+    """Full order: all odd frames, then all even frames. Permutation of 1..n."""
+    return pass_frames(n, 'A') + pass_frames(n, 'B')
+
+
+def remaining(n, done, reuse=None):
+    """Frames still to render, in order. done: frames already valid on disk. reuse: {dst: src} evaluated-identical
+    copies -- dsts are never rendered (apply_reuse copies them); an even src feeding an odd dst moves into pass A
+    so pass A (the preview) can be completed by copying."""
+    done = set(done)
+    bad = [f for f in done if not (1 <= f <= n)]
+    if bad:
+        raise ValueError('done frames outside 1..%d: %s' % (n, sorted(bad)[:5]))
+    reuse = _check_reuse(n, reuse)
+    promote = sorted({s for d, s in reuse.items() if d % 2 == 1 and s % 2 == 0})
+    a = [f for f in pass_frames(n, 'A') if f not in reuse] + promote
+    b = [f for f in pass_frames(n, 'B') if f not in reuse and f not in promote]
+    return [f for f in a + b if f not in done]
+
+
+def validate_order(seq, n):
+    """Refuse an order that is not a permutation of 1..n with every odd frame before any even frame."""
+    if sorted(seq) != list(range(1, n + 1)):
+        missing = sorted(set(range(1, n + 1)) - set(seq)); dup = len(seq) - len(set(seq))
+        raise ValueError('order is not a permutation of 1..%d (missing %s, duplicates %d)' % (n, missing[:5], dup))
+    seen_even = False
+    for f in seq:
+        if f % 2 == 0:
+            seen_even = True
+        elif seen_even:
+            raise ValueError('odd frame %d after an even frame: pass B started before pass A finished' % f)
+    return True
+
+
+PNG_SIG = b'\x89PNG\r\n\x1a\n'
+
+
+def png_check(path, w=1280, h=720, min_bytes=1024):
+    """Structural PNG check (PNG spec, W3C REC-PNG sec. 5: signature, chunks length|type|data|CRC-32 over
+    type+data, IHDR first, IEND last). A render killed mid-write leaves a truncated file that can be far over
+    1 kB and still list normally; this catches it without decoding pixels. Returns (ok, reason)."""
+    try:
+        b = open(path, 'rb').read()
+    except OSError:
+        return False, 'missing'
+    return png_check_bytes(b, w, h, min_bytes)
+
+
+def png_check_bytes(b, w=1280, h=720, min_bytes=1024):
+    if len(b) < min_bytes:
+        return False, 'tiny %d B' % len(b)
+    if b[:8] != PNG_SIG:
+        return False, 'bad signature'
+    i, first, last = 8, None, None
+    while i < len(b):
+        if i + 12 > len(b):
+            return False, 'truncated chunk header at %d' % i
+        ln, = struct.unpack('>I', b[i:i + 4]); typ = b[i + 4:i + 8]
+        if i + 12 + ln > len(b):
+            return False, 'truncated %s chunk at %d' % (typ.decode('latin-1'), i)
+        data = b[i + 8:i + 8 + ln]
+        crc, = struct.unpack('>I', b[i + 8 + ln:i + 12 + ln])
+        if zlib.crc32(typ + data) & 0xffffffff != crc:
+            return False, 'bad CRC in %s at %d' % (typ.decode('latin-1'), i)
+        if first is None:
+            first = typ
+            if typ != b'IHDR' or ln != 13:
+                return False, 'first chunk not IHDR'
+            pw, ph = struct.unpack('>II', data[:8])
+            if (pw, ph) != (w, h):
+                return False, 'size %dx%d, expected %dx%d' % (pw, ph, w, h)
+        last = typ
+        i += 12 + ln
+        if typ == b'IEND':
+            break
+    if last != b'IEND':
+        return False, 'no IEND'
+    if i != len(b):
+        return False, 'bytes after IEND'
+    return True, 'ok'
+
+
+def _path(folder, f):
+    return os.path.join(folder, PATTERN % f)
+
+
+def done_frames(folder, n, w=1280, h=720):
+    """Frames whose PNG passes png_check. 0-byte, tiny, truncated, bad-CRC, wrong-size files are NOT done."""
+    return {f for f in range(1, n + 1) if png_check(_path(folder, f), w, h)[0]}
+
+
+def damaged_frames(folder, n, w=1280, h=720):
+    out = {}
+    for f in range(1, n + 1):
+        p = _path(folder, f)
+        if os.path.lexists(p):
+            ok, why = png_check(p, w, h)
+            if not ok:
+                out[f] = why
+    return out
+
+
+def quarantine(folder, n, w=1280, h=720):
+    """Move damaged frames aside (recoverable, folder/_damaged/) so Blender's no-overwrite re-renders them."""
+    bad = damaged_frames(folder, n, w, h)
+    if bad:
+        q = os.path.join(folder, '_damaged'); os.makedirs(q, exist_ok=True)
+        stamp = time.strftime('%Y%m%d-%H%M%S')
+        for f in sorted(bad):
+            shutil.move(_path(folder, f), os.path.join(q, (PATTERN % f) + '.' + stamp))
+    return sorted(bad)
+
+
+def _check_reuse(n, reuse):
+    reuse = {int(k): int(v) for k, v in (reuse or {}).items()}
+    for d, s in reuse.items():
+        if not (1 <= d <= n and 1 <= s <= n) or d == s:
+            raise ValueError('reuse pair %d<-%d outside 1..%d or self' % (d, s, n))
+        if s in reuse:
+            raise ValueError('reuse source %d is itself a reuse destination (chain)' % s)
+    return reuse
+
+
+def apply_reuse(folder, n, reuse, w=1280, h=720):
+    """Copy evaluated-identical frames (dst <- src) BEFORE remaining() is listed. Copies only from a done
+    source onto a not-done destination; returns the destinations written."""
+    reuse = _check_reuse(n, reuse); done = done_frames(folder, n, w, h); wrote = []
+    for d, s in sorted(reuse.items()):
+        if s in done and d not in done:
+            tmp = _path(folder, d) + '.tmp'
+            shutil.copyfile(_path(folder, s), tmp); os.replace(tmp, _path(folder, d)); wrote.append(d)
+    return wrote
+
+
+def preview_ready(folder, n):
+    """Every odd frame must pass png_check (missing OR damaged -> not ready)."""
+    d = done_frames(folder, n)
+    missing = [f for f in pass_frames(n, 'A') if f not in d]
+    return (not missing), missing
+
+
+def preview_args(folder, n, wav, out_mp4, workdir, threads=2):
+    """ffmpeg argv: odd frames as a 15 fps sequence (symlinked 1..k in workdir), output 30 fps (each image
+    shown twice), full audio, kit/encode colour (BT.709 tags) and audio settings."""
+    ok, missing = preview_ready(folder, n)
+    if not ok:
+        raise ValueError('preview refused: %d odd frames missing, e.g. %s' % (len(missing), missing[:5]))
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kit'))
+    import encode
+    os.makedirs(workdir, exist_ok=True)
+    for name in os.listdir(workdir):
+        if name.startswith('p_') and name.endswith('.png'):
+            os.unlink(os.path.join(workdir, name))
+    for k, f in enumerate(pass_frames(n, 'A'), 1):
+        os.symlink(os.path.abspath(os.path.join(folder, PATTERN % f)), os.path.join(workdir, 'p_%05d.png' % k))
+    # Input at 15 images/s; encode.VIDEO carries '-r 30' which repeats each image twice (no blending).
+    return ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-framerate', '15', '-i', os.path.join(workdir, 'p_%05d.png'),
+            '-i', wav, '-map', '0:v', '-map', '1:a', *encode.VIDEO, '-threads', str(threads), *encode.AUDIO,
+            '-shortest', *encode.MUX, out_mp4]
+
+
+def run_preview(argv, n):
+    """Run the preview ffmpeg argv. ffmpeg exits 0 on a truncated PNG and only prints one error line, then
+    repeats the neighbour frame, so rc is not proof: any stderr line at -v error is a failure, and the output
+    must hold exactly n frames (odd frames held twice; -shortest trims to the audio)."""
+    if '-v' not in argv or argv[argv.index('-v') + 1] != 'error':
+        raise ValueError('preview argv must run ffmpeg at -v error')
+    r = subprocess.run(argv, capture_output=True, text=True)
+    lines = [l for l in r.stderr.splitlines() if l.strip()]
+    if r.returncode != 0 or lines:
+        raise RuntimeError('preview ffmpeg failed rc=%d: %s' % (r.returncode, ' | '.join(lines[:5])))
+    out = argv[-1]
+    got = int(subprocess.check_output(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0',
+                                       '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', out]).strip())
+    if got != n:
+        raise RuntimeError('preview has %d frames, expected %d' % (got, n))
+    return got
+
+
+if __name__ == '__main__':
+    import argparse, json
+    ap = argparse.ArgumentParser()
+    ap.add_argument('cmd', choices=['order', 'remaining', 'ready'])
+    ap.add_argument('n', type=int); ap.add_argument('--folder'); ap.add_argument('--reuse', help='JSON {dst: src}')
+    a = ap.parse_args()
+    reuse = json.load(open(a.reuse)) if a.reuse else None
+    if a.cmd == 'order':
+        print(' '.join(map(str, order(a.n))))
+    elif a.cmd == 'remaining':
+        # resume order (AGENTS.md Dec 25 03:08): quarantine damaged, copy reuse, THEN list what is left
+        moved = quarantine(a.folder, a.n)
+        wrote = apply_reuse(a.folder, a.n, reuse) if reuse else []
+        if moved or wrote:
+            print('quarantined %s; reuse copied %d' % (moved[:10], len(wrote)), file=sys.stderr)
+        print(' '.join(map(str, remaining(a.n, done_frames(a.folder, a.n), reuse))))
+    else:
+        ok, miss = preview_ready(a.folder, a.n)
+        print(json.dumps(dict(ready=ok, missing_or_damaged_odd=len(miss), first=miss[:5],
+                              damaged=damaged_frames(a.folder, a.n))))

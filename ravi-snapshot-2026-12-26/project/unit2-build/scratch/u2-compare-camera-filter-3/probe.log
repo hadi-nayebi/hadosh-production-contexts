@@ -1,0 +1,20 @@
+PASS triplicate GEN lens fails x3 by name, no CAM-RIG map
+PASS duplicate lens both sides fails both by name
+PASS duplicate extra camera channel fails by name
+PASS non-string GEN channel name fails by name, no crash
+PASS res negative fractional GEN
+PASS res 1e2 integral but differs
+PASS res integral floats both
+PASS _valid_res([1280.0, 720.0]) == True
+PASS _valid_res([1280, 720]) == True
+PASS _valid_res([1280.5, 720.5]) == False
+PASS _valid_res([True, 720]) == False
+PASS _valid_res([nan, 720]) == False
+PASS _valid_res([inf, 720]) == False
+PASS _valid_res([10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 720]) == False
+PASS _valid_res([0, 720]) == False
+PASS _valid_res(['1280', 720]) == False
+PASS _valid_res(None) == False
+PASS _valid_res([1280.0]) == False
+PASS _valid_res([1280.0, 720.0, 3]) == False
+PROBE PASS 19/19

@@ -1,0 +1,108 @@
+{
+ "what": "Every intended difference between GEN spec and FIX1, as data. Round-trip (unit2-build/roundtrip.py) allows a difference only where listed here.",
+ "differences": [
+  {
+   "id": "U2-DELETE-CLEAR",
+   "status": "applied",
+   "objects": 297,
+   "channels_deleted": 891,
+   "what": "Clear plate copies, Dissolve collection, Under-the-prints view layer and compositor deleted; one view layer (INVENTORY I26)"
+  },
+  {
+   "id": "U2-DELETE-LEFTOVER",
+   "status": "applied",
+   "objects": 71,
+   "channels_deleted": 0,
+   "what": "Unit 1 leftovers (always hidden in collections 06/07/08, INVENTORY I04, SET-LINK pending) not carried into GEN"
+  },
+  {
+   "id": "U2-DEAD-COLOUR",
+   "status": "applied",
+   "channels": 268,
+   "what": "flat object colour alpha channels become static values; no colour keys in GEN"
+  },
+  {
+   "id": "U2-DEAD-CHANNEL",
+   "status": "applied",
+   "channels": 33,
+   "what": "flat transform channels become static values"
+  },
+  {
+   "id": "U2-SPARSE-BAKED",
+   "status": "applied",
+   "channels": 91,
+   "keys_before": 3479,
+   "keys_after": 879,
+   "what": "per-frame baked location/rotation/scale runs (flights, bounces, camera push) decimated to sparse Bezier keys, max error <=1e-5 every frame in span"
+  },
+  {
+   "id": "PACING-P1",
+   "status": "applied",
+   "objects": [
+    "B009 | Traced baseline",
+    "Line | Datum",
+    "Line | Datum.001",
+    "Registration | 2",
+    "Registration | 4",
+    "Registration | 8"
+   ],
+   "shift_frames": -24,
+   "what": "number-row build retimed -24 f, same durations (pacing/PACING.md P1); presence runs shifted with it"
+  },
+  {
+   "id": "U2-HIDE-PRESENCE",
+   "status": "applied",
+   "objects_with_diff": 475,
+   "frames": 737622,
+   "what": "hide_render keyed wherever evaluated world scale <=1e-3 (scale-hide gap closed); FIX1 left those frames renderable at scale ~1e-5"
+  },
+  {
+   "id": "U2-FADES-PLACEHOLDER",
+   "status": "pending",
+   "jobs": [
+    "U2-INV-FADES-18",
+    "U2-DISSOLVE"
+   ],
+   "intervals": 18,
+   "frames": 326,
+   "what": "18 compositor Mix Fac intervals rebuilt as kit/fades.py events; not guessed here"
+  },
+  {
+   "id": "U2-FLIGHT-APEX",
+   "status": "pending",
+   "jobs": [
+    "U2-FLIGHT-APEX"
+   ],
+   "what": "7 of 11 flights miss the 80 px apex / corner-drop / collision (INVENTORY-DRAFT); re-author arcs from per-asset origins, sparse eased keys"
+  },
+  {
+   "id": "U2-LABEL-SIZES",
+   "status": "pending",
+   "jobs": [
+    "U2-ASSETS"
+   ],
+   "what": "galleon boat name 20 px lowercase (was ~23-24), SIZE/smaller/larger axis words CAPITALS 16 px axis colour (was lowercase oversized, SIZE 25 px caps); geometry in u2_props extraction, style B (INVENTORY I07/I14/U2-104)"
+  },
+  {
+   "id": "U2-SET-LINK",
+   "status": "applied-in-sets.json",
+   "jobs": [
+    "U2-ASSETS"
+   ],
+   "what": "workshop set linked whole (Workshop set), dictionary linked asset; no local set/dictionary copies in GEN (SET-LINK.md)"
+  },
+  {
+   "id": "PACING-P8",
+   "status": "checked-no-change",
+   "what": "Focus ring parent is Era | compass, visible from f1751 (era ticket lands f1767, galleon named f1713): ring belongs to the galleon/era group, so no added focus pulse (pacing/PACING.md P8 condition satisfied from the dump)"
+  },
+  {
+   "id": "U2-CAM-RIG",
+   "status": "pending",
+   "jobs": [
+    "U2-CAM-RIG"
+   ],
+   "what": "camera dolly/Track-To rig replacing decimated keyed camera (Unit 1 pattern)"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+OK   control identical passes + maps -> PASS 
+OK   dup lens wrong-first GEN -> FAIL 
+OK   dup lens wrong-first FIX1 -> FAIL 
+OK   dup shift_x identical both sides -> FAIL 
+OK   triplicate probe|dup GEN -> FAIL 
+OK   dup empty-string channel GEN -> FAIL 
+MISS extra Camera|lens GEN only -> PASS ([], ['NON-RENDERING', 'U2-CAM-RIG'])
+OK   non-string channel 42 GEN -> FAIL 
+OK   non-string channel None FIX1 -> FAIL 
+OK   non-string channel ['x'] GEN -> FAIL 
+OK   dup lens NaN copy GEN -> FAIL 
+OK   res fractional both -> FAIL 
+OK   res tiny fraction GEN -> FAIL 
+OK   res 0.5 width GEN -> FAIL 
+OK   res negative GEN -> FAIL 
+OK   res ints vs floats pass -> PASS 
+OK   res len3 GEN -> FAIL 
+OK   res string GEN -> FAIL 
+OK   res None entry GEN -> FAIL 
+OK   res nested list GEN -> FAIL 
+OK   res dict entry GEN -> FAIL 
+OK   res 10**400 GEN -> FAIL 
+OK   res inf GEN -> FAIL 
+OK   res fractional FIX1 only named -> FAIL 
+OK   res huge integral both (absolute res out of scope) -> PASS 
+MISS res 1e308 both fails named, no crash -> PASS ([], ['U2-CAM-RIG'])
+24/26 as expected
+MISS extra probe|extra GEN only -> PASS ([], ['NON-RENDERING', 'U2-CAM-RIG'])
+MISS extra probe|extra FIX1 only -> PASS ([], ['U2-CAM-RIG', 'U2-DELETE-LEFTOVER'])
+MISS extra probe|extra NaN GEN only -> PASS ([], ['NON-RENDERING', 'U2-CAM-RIG'])
+OK   extra camera|extra GEN only (known round-2 behaviour) -> FAIL 
+MISS probe|extra both sides differing values -> PASS ([], ['U2-CAM-RIG'])
+OK   probe|extra both sides identical -> PASS 

@@ -1,0 +1,19 @@
+{
+ "t": "2026-12-25T19:53:54+0000",
+ "partial": 800,
+ "u2_frames": 800,
+ "u2_video_s": 26.666667,
+ "u2_audio_s": 26.666667,
+ "join_parts": [
+  "/home/hatch/workspace/projects/section-zero-blender/unit2-build/scratch/u2-preview-dryrun/work/u1-video.mp4",
+  "/home/hatch/workspace/projects/section-zero-blender/unit2-build/scratch/u2-preview-dryrun/work/u2-video.mp4"
+ ],
+ "joined_frames": 2156,
+ "joined_video_s": 71.866667,
+ "joined_audio_s": 71.872,
+ "outputs": [
+  "/home/hatch/workspace/projects/section-zero-blender/unit2-build/scratch/u2-preview-dryrun/Unit-02-GEN-preview-partial800.mp4",
+  "/home/hatch/workspace/projects/section-zero-blender/unit2-build/scratch/u2-preview-dryrun/Units-01-02-GEN-preview-partial800.mp4"
+ ],
+ "seconds": 226.2
+}
