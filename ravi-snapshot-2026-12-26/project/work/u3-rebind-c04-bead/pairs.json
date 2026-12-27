@@ -1,0 +1,148 @@
+{
+ "pairs": [
+  {
+   "card": "Rim | houseboat",
+   "point": "Head | coracle",
+   "class": "B",
+   "reason": "transient overlap f2565 while the card flies in at 70-70 px/frame; settled gap 186.1 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | houseboat",
+   "point": "Map pin | canoe",
+   "class": "B",
+   "reason": "transient overlap f2564 while the card flies in at 66-66 px/frame; settled gap 256.4 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | houseboat",
+   "point": "Map pin | coracle",
+   "class": "B",
+   "reason": "transient overlap f2565 while the card flies in at 70-70 px/frame; settled gap 205.3 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | houseboat",
+   "point": "Map pin | kayak",
+   "class": "B",
+   "reason": "transient overlap f2564 while the card flies in at 66-66 px/frame; settled gap 276.2 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Head | hovercraft",
+   "class": "B",
+   "reason": "transient overlap f2557 while the card flies in at 83-83 px/frame; settled gap 118.7 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Head | kayak",
+   "class": "B",
+   "reason": "transient overlap f2552 while the card flies in at 86-86 px/frame; settled gap 528.3 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Head | longship",
+   "class": "B",
+   "reason": "transient overlap f2552 while the card flies in at 86-86 px/frame; settled gap 483.5 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Head | yacht",
+   "class": "B",
+   "reason": "transient overlap f2556 while the card flies in at 88-88 px/frame; settled gap 143.8 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Map pin | canoe",
+   "class": "B",
+   "reason": "transient overlap f2552 while the card flies in at 86-86 px/frame; settled gap 570.7 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Map pin | kayak",
+   "class": "B",
+   "reason": "transient overlap f2552 while the card flies in at 86-86 px/frame; settled gap 569.4 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Map pin | longship",
+   "class": "B",
+   "reason": "transient overlap f2551-2552 while the card flies in at 79-86 px/frame; settled gap 526.0 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Head | hovercraft",
+   "class": "B",
+   "reason": "transient overlap f2578 while the card flies in at 71-71 px/frame; settled gap 52.0 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Head | longship",
+   "class": "B",
+   "reason": "transient overlap f2573 while the card flies in at 74-74 px/frame; settled gap 354.6 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Head | speedboat",
+   "class": "B",
+   "reason": "transient overlap f2577 while the card flies in at 75-75 px/frame; settled gap 95.7 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Head | trireme",
+   "class": "B",
+   "reason": "transient overlap f2573 while the card flies in at 74-74 px/frame; settled gap 314.5 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Head | yacht",
+   "class": "B",
+   "reason": "transient overlap f2577 while the card flies in at 75-75 px/frame; settled gap 78.4 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Map pin | hovercraft",
+   "class": "B",
+   "reason": "landing-bounce apex overlap f2583-2584 (card speed 0.00 px/frame at apex); settled gap 21.2 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Map pin | kayak",
+   "class": "B",
+   "reason": "transient overlap f2573 while the card flies in at 74-74 px/frame; settled gap 433.0 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Map pin | longship",
+   "class": "B",
+   "reason": "transient overlap f2572-2573 while the card flies in at 68-74 px/frame; settled gap 397.8 px once landed (per-pair probe)"
+  },
+  {
+   "card": "Rim | houseboat",
+   "point": "Head | canoe",
+   "class": "C",
+   "reason": "clearance only: worst moving gap 1.2 px at f2564, pixels never overlap (per-pair probe)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Head | trireme",
+   "class": "C",
+   "reason": "clearance only: worst moving gap 0.7 px at f2552, pixels never overlap (per-pair probe)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Map pin | yacht",
+   "class": "C",
+   "reason": "clearance only: worst moving gap 1.2 px at f2557, pixels never overlap (per-pair probe)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Head | houseboat",
+   "class": "C",
+   "reason": "clearance only: worst moving gap 7.4 px at f2577, pixels never overlap (per-pair probe)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Head | kayak",
+   "class": "C",
+   "reason": "clearance only: worst moving gap 5.6 px at f2573, pixels never overlap (per-pair probe)"
+  }
+ ]
+}

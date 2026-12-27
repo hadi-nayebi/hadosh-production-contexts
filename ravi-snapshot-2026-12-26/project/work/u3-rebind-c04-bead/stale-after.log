@@ -1,0 +1,16 @@
+manifest blend c7fe841368f329130ace305b1985734db4713fd122c2b6401dafd494041173d4 live c7fe841368f329130ace305b1985734db4713fd122c2b6401dafd494041173d4
+manifest input /home/hatch/workspace/projects/section-zero-blender/draft/draft_core.py b15d944b81b7 live b15d944b81b7 same
+manifest input /home/hatch/workspace/projects/section-zero-blender/draft/draft_preset.py dd98dc889759 live dd98dc889759 same
+manifest input /home/hatch/workspace/projects/section-zero-blender/kit/assets/dictionary.blend fb2937dfceec live fb2937dfceec same
+manifest input /home/hatch/workspace/projects/section-zero-blender/kit/assets/grid.blend d778f7bafb9c live d778f7bafb9c same
+manifest input /home/hatch/workspace/projects/section-zero-blender/kit/render_preset.py 9ff17a118c6b live 9ff17a118c6b same
+manifest input /home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend ec7ac065122f live ec7ac065122f same
+manifest input /home/hatch/workspace/projects/section-zero-blender/unit3-build/assets/u3_props.blend a81f68daadf0 live a81f68daadf0 same
+pin script 31661ee247f6 live 31661ee247f6 same
+pin input unit3-build/spec/arrows.json fe105b2e7594 live fe105b2e7594 same
+pin input unit3-build/spec/boats_map.json 909664eff141 live 909664eff141 same
+pin input unit3-build/spec/intended-differences.json 8c3186375685 live 8c3186375685 same
+pin input unit3-build/spec/leaders.json 8722c664ea17 live 8722c664ea17 same
+pin input unit3-build/spec/sets.json 9b1c11a79ab4 live 9b1c11a79ab4 same
+classification blend c7fe841368f3 pairs 24 classes {'A': 0, 'B': 19, 'C': 5, 'D': 0}
+live u3_props a81f68daadf0149db63a35d8d5da164a35b4e8a78d2ede2d91b76eadf2f77842
