@@ -1,0 +1,77 @@
+{
+  "words": {
+    "cabin": {
+      "example": "wood",
+      "delta": [
+        0.02799850543794199,
+        0.021564802363503093,
+        -0.02439351722141211
+      ]
+    },
+    "hut": {
+      "example": "wood",
+      "delta": [
+        0.020363675526855893,
+        0.026230358424337692,
+        -0.024387643657526242
+      ]
+    },
+    "bungalow": {
+      "example": "wood",
+      "delta": [
+        0.035633335349028086,
+        0.016899246302668494,
+        -0.02439939078529798
+      ]
+    },
+    "castle": {
+      "example": "stone",
+      "delta": [
+        0.009383532679079314,
+        -0.028395922553480495,
+        0.028383472319896876
+      ]
+    },
+    "palace": {
+      "example": "stone",
+      "delta": [
+        0.01733614174065525,
+        -0.025940065157102943,
+        0.03131776828423599
+      ]
+    },
+    "fortress": {
+      "example": "stone",
+      "delta": [
+        0.001430923617503379,
+        -0.030851779949858046,
+        0.025449176355557757
+      ]
+    },
+    "townhouse": {
+      "example": "brick",
+      "delta": [
+        -0.0373820381170213,
+        0.006831120189977395,
+        -0.0039899550984847645
+      ]
+    },
+    "mansion": {
+      "example": "brick",
+      "delta": [
+        -0.04480353017767634,
+        0.0005518915617018982,
+        -0.0004498845680970128
+      ]
+    },
+    "villa": {
+      "example": "brick",
+      "delta": [
+        -0.029960546056366263,
+        0.013110348818252893,
+        -0.007530025628872516
+      ]
+    }
+  },
+  "context": "Possible materials in a second reading. Each illustrated word is its group center. The two flanking arrows retain a length contrast from their size difference, using 0.0018 scene units per point for each signed offset. This is a designed example. No material claim is universal."
+}

@@ -14,10 +14,13 @@ for q in (*bpy.data.libraries,*bpy.data.fonts):
 strip,=s.sequence_editor.sequences
 assert strip.sound.packed_file and strip.frame_final_duration==s.frame_end
 r['sound']['sha256']=digest(strip.sound.packed_file.data)
-assert s.frame_end==2560 and s.render.fps==30
-assert len(s.timeline_markers)==13
+assert s.frame_end==3340 and s.render.fps==30
+assert len(s.timeline_markers)==22
+assert s.get("unit_revision")=="R5"
+assert r['sound']['sha256']=="f1ae47f03f0fbfff010d1ebeef2ce594c8ef41b39df63871e7123ca2195e1067"
+r["cue_frames"]={m.name:m.frame for m in s.timeline_markers}
 s.frame_set(1);assert s.camera and not s.render.use_sequencer
-s.frame_set(2560);assert len([o for o in s.objects if o.type=='FONT' and not o.hide_render and o.color[3]>.5])==11
+s.frame_set(3340);assert len([o for o in s.objects if o.type=='FONT' and not o.hide_render and o.color[3]>.5])==11
 print('PORTABLE',json.dumps(r))
 if '--' in sys.argv:
  path=Path(sys.argv[sys.argv.index('--')+1])

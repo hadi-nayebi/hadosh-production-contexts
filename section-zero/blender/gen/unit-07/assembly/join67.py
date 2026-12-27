@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Assemble the Direction standalone and the corrected Unit 6 → Unit 7 review.
 
-    python3 join67.py solo Picture-07.mp4 Unit-07.m4a -o Unit-07-R4-review.mp4
-    python3 join67.py join Unit-06-R7.mp4 Unit-07-R4-review.mp4 --pair-wav pair.wav -o Joined.mp4
+    python3 join67.py solo Picture-07.mp4 Unit-07.m4a -o Unit-07-R5-review.mp4
+    python3 join67.py join Unit-06-R8.mp4 Unit-07-R5-review.mp4 --pair-wav pair.wav -o Joined.mp4
 
 Use Python 3.10+, NumPy, FFmpeg and ffprobe 7.1+. Use new output filenames. Each
 successful run writes a verification report beside its MP4. Supply --report to
@@ -24,6 +24,8 @@ from tempfile import TemporaryDirectory
 import argparse, array, hashlib, json, math, os, struct, subprocess, sys
 
 sys.dont_write_bytecode=True
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from bridge67 import N6, N7
 RATE, FPS, TICK, BLOCK = 48000, 30, 512, 1024
 SPF=RATE//FPS
 MOV=['-movie_timescale',RATE,'-movflags','+faststart','-map_metadata','-1']
@@ -277,10 +279,11 @@ def build(opt,work):
     first,second=opt.first,opt.second
     tmp=work/'review.mp4'
     joining=opt.mode=='join'
-    n,header=picture(first,2346 if joining else opt.frames)
+    n,header=picture(first,N6 if joining else opt.frames)
+    if not joining:check(n==N7,f'Expected a {N7}-frame Unit 7 R5')
     if joining:
         m,header2=picture(second,opt.frames)
-        check(m==2560,'Expected a 2560-frame Unit 7 R4')
+        check(m==N7,f'Expected a {N7}-frame Unit 7 R5')
         check(header2==header,'AVC settings differ. Match the Unit 6 libx264 fast preset and BT.709 settings.')
         check(audio(first,n)==audio(second,m),'AAC headers differ')
         mix,keep=join_audio(first,second,n,m,work,opt.pair_wav)

@@ -34,12 +34,19 @@ def captions(record,rate,start,end):
         if groups:
             prev,text=groups[-1]
             onset=max(onset,min(onset+round(.20*rate),prev+round(rate*max(1.,len(text)/19.55))))
+        # Let a long closing caption borrow up to 200 ms before its onset
+        # if there is room and the preceding caption can still be read.
+        if groups and len(groups)+1 == len(record['captions']):
+            remaining=max(0.,min(.55,record['after']-.24))
+            latest=end+round(remaining*rate)-round(rate*len(line)/19.48)
+            least=prev+round(rate*max(1.,len(text)/19.55))
+            onset=min(onset,max(least,latest,onset-round(.20*rate)))
         groups.append((onset,line))
         i += len(line.split())
     for i,(first,line) in enumerate(groups):
         if i+1==len(groups):
             extra=max(0,min(.55,record['after']-.24))
-            last=max(end,min(end+round(extra*rate),first+round(rate*len(line)/18.25)))
+            last=max(end,min(end+round(extra*rate),first+round(rate*max(1.1,len(line)/18.25))))
         else:
             last=groups[i+1][0]
         yield f"{stamp(first,rate)} --> {stamp(last,rate)}\n{line}"

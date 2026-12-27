@@ -1,19 +1,20 @@
 # Direction 07 · Regression checks
 
-A narration change reopens the corresponding picture cues. Record the exact old and new wording, source version, audio identity and visual consequence in the unit review. An earlier editorial lock stays in its own version. Check recognizable spoken phrases against the delivered audio, especially after substitutions. A correct number of words or matching duration cannot establish that the right words were used.
+Use the saved scene, its source data and its timed audio as independent evidence. The native camera, the cinema render and the compressed movie each need a separate check.
 
-Before accepting a new render, inspect the **visible geometry** in the actual Blender file. In a plot that adds a third number, the rendered tip, cone, shaft and its underlying point must agree. A correct hidden point is insufficient. The camera can reveal the new direction but must remain still when the lesson asks the audience to compare the original two values. The numeric table is the source for each coordinate. Keep concept illustrations separate from the measured data.
-
-| Check | What it catches |
+| Check | What must hold |
 | --- | --- |
-| `filmwork/revision07.py` and `audio-work/check07.py` | A stale recording, changed opening or closing, transcript and caption differences, or a soundtrack at the wrong clock. |
-| `filmwork/lesson07.py` | The wrong pair of homes, unequal initial coordinates, premature camera motion, lateral movement, a height disconnected from the table, invisible tips and unreadable prices. |
-| `filmwork/balance07.py` | A hidden proxy, category-only heights, poor tip separation, or a sudden acceleration in the tilt. |
-| `filmwork/audit07.py` | The wrong entrance, motion away from the common origin or a copy that changes direction or shrinks in transit. |
-| `filmwork/storycheck07.py` | A stale narration marker, a gap between the bent shaft and the cone, unequal font scales, a new camera move while brick changes groups, or a frozen ending. |
-| `filmwork/typeaudit.py` | Visible words that overlap one another, cross arrows, crowd tips or touch frame edges. Also inspect drawings, since a clear text box can still cover a roof. |
-| `filmwork/test_edit07.py` and `filmwork/portability07.py` | An edit that spills beyond its cue, a missing relative link or missing packed sound. |
-| `filmwork/proof07.py`, `verify.py` and `assembly/seam.py` | Missing or changed rendered pixels, a stale stream in the MP4 or a sound drop across the joined cut. |
-| `assembly/validate78.py` | A changed final camera, text, bearing, origin, light, further ray or displaced opening picture. |
+| `audio-work/check07.py` | The 22 spoken passages, recorded files, captions, continuous score and start samples agree. |
+| `filmwork/revision07.py` | Compare the new private source with R4. Only B079 keeps both wording and audio. Its start moves forward by 26 seconds. |
+| `filmwork/balance07.py` | Each initial color matches the shared illustration. Inspect actual mesh tips at the settled defense height, minimum spacing, tilt speed and acceleration. |
+| `filmwork/audit07.py` | The thirteen displayed boat directions yield their mean. The copy from houseboat returns to the exact origin, with its bearing unchanged. Cave is farther from the central ray than the other three. The four tips coincide through the local handover. Later copies travel without shrinking. |
+| `filmwork/lesson07.py` | Check the physical heads through the complete first reading, size and era guides, common tip, camera hold, height, all twelve illustrations and speech alignment. Retain clearance between labels, drawings and scores. |
+| `filmwork/storycheck07.py` | Check the shared assets, actual cue frames, word-specific material associations, new group centers, reused artwork, receipts of the moving labels, return of the boat direction, curved necks, family arcs and continuing growth through frame 3340. |
+| `filmwork/typeaudit.py` | Examine each frame for clipped and overlapping text, shaft crossings and arrowheads obscuring lettering. Review on a phone as well. |
+| `filmwork/portability07.py` and `filmwork/test_edit07.py` | Open a copy in isolation, verify the packed mix and relative sources, then edit and restore the castle label. |
+| `filmwork/proof07.py` and `filmwork/verify.py` | Verify the complete native frame set, decoded hashes, the compressed streams, the sample count and the small-screen motion scan. |
+| `assembly/pair67.py` | Reopen the linked sources and compare all cue positions, drawings, source identities and the native mixdown. |
+| `assembly/seam.py` | Measure the decoded pictures across the edit and listen to the continuous paired soundtrack. |
+| `assembly/validate78.py` | Compare the camera, common origin, all 13 bearings, 11 names, lights, growing rays and the actual first image of Unit 8. |
 
-Examine the exported MP4 at full size and phone size, including every corrected transition. Listen to the joined score on both sides of the cut. A Blender mixdown alone cannot establish what is audible in an encoded playback file. Keep the paired Unit 6 edit separate from the prior approved movie.
+A word association and a measurement of a building answer different questions. During the defense lift, the two prior coordinates must stay fixed. During the material comparison, first remove those axis names, then allow regrouping. Match the three local centers to their carried steps before changing the global grouping. At the end, “house” is the word on the next unit’s map. “Houseness” is the temporary name for the inferred shared direction.

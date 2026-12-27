@@ -1,20 +1,30 @@
 {
-  "unit6_revision": "R7",
-  "unit7_revision": "R4",
+  "unit6_revision": "R8",
+  "unit7_revision": "R5",
   "six": {
     "audio-work/Unit-06.m4a": "7e9cb392148339d567b606df6e6e78519398fa54a7730192769ffb7008ffbadb",
-    "filmwork/homes06.py": "c9b5ca636908663ba4863b96f2075485f4703e865742a859c08e29bae87de09f",
-    "filmwork/unit6-build/Picture-06-GEN.blend": "ce75d92f5a06e69594faee4f50b44d7275d3288445942ba822ecf24def3d0f2f",
-    "filmwork/unit6-build/continuity.json": "c9faeee468b239558f13ea6dd4a4a296575466acf26572a38cde296b00bb04fc"
+    "filmwork/homes06.py": "538877b4db9e2d47e8d7318256b2852ac3b69b1e636522905dd78584af7eea97",
+    "filmwork/unit6-build/Picture-06-GEN.blend": "b2631fdf148655c1c9b835b0e48010106d531a3d4ee8226fde599c1371f96aad",
+    "filmwork/unit6-build/continuity.json": "584d5a34097ab60e9971a190cf2cbdebda94105e3378222b1c0a76647d684789",
+    "filmwork/dwellings05.py": "b1f986f5f9addd89422939492a90b70344e45bfc1321d095baf668c7b9f66348",
+    "filmwork/sources/dwellings05.blend": "0e7e89382c625bd8cdbfc3cfae70f2e88ad0bd481861ba5cfff00155c772489f",
+    "filmwork/continuity06.py": "2970df993994edeb76986fe9da59fa038ddd0031f4462f25cb0a677f61fa02aa",
+    "filmwork/unit6-build/spec/house-examples.json": "26ba3df7d71b292537f6c4c040de1fe90708a7180568efb4256f7577193e692e",
+    "filmwork/unit6-build/spec/word-seats.json": "3b300ed267c54ccf39079cde6e7611fadb5c87e353c7ab91799f317457ca09a3"
   },
   "seven": {
-    "filmwork/unit7-build/Picture-07-GEN.blend": "f7158b7343b600af0cada3d98621daa501f23cf9260717cdd61e28d5b86451b0",
-    "filmwork/unit7-build/continuity.json": "f497be764582b27330ef629f7f5fc40c736fe846b98f63ad755cae57c55fdc69",
-    "filmwork/unit7-build/spec/pins.json": "16a37a5e6ce549f4b7afe172768b7f28cb39c366a3f07d65ecfd90de18a8e101",
-    "filmwork/unit7-build/spec/entrance.json": "c9faeee468b239558f13ea6dd4a4a296575466acf26572a38cde296b00bb04fc",
-    "filmwork/unit7-build/spec/map.json": "860fc645ba9ce25e05c4d8f8de6c5afdc4d964e708f6955bf8842841702a6c3e",
-    "audio-work/Unit-07.wav": "b6bb023e0b6161df251378297bbdc2fef6ceeb472b5f090824e72f26be3dfb5d",
-    "audio-work/music07.flac": "bb277281d9b7a99d78a01e56c8490c969ee9c311e3f7d2b5d69237a73b4f41a8",
-    "audio-work/speech.json": "2ab4e5158ad93783b6f389a1c6fc54322b4acbf9fbe58ec1126b77791ae59e11"
+    "filmwork/unit7-build/Picture-07-GEN.blend": "703733fa7c272d0f0ed0aea71782a5478cf51f4fe052d540311ddaf714264230",
+    "filmwork/unit7-build/continuity.json": "f927ed753f5b2339cd9ee3ced934664a69cbf57da38aa6b66f0f8030df8d02aa",
+    "filmwork/unit7-build/spec/pins.json": "25e124ffff08b89f1a76fa4bb7e929d62034c67cf1355f804d1ffa1542798ef0",
+    "filmwork/unit7-build/spec/entrance.json": "584d5a34097ab60e9971a190cf2cbdebda94105e3378222b1c0a76647d684789",
+    "filmwork/unit7-build/spec/map.json": "863d58516b4c17ee82aa27e36e32df5eccf0d715de0595f6253af0e7c642e332",
+    "audio-work/Unit-07.wav": "f1ae47f03f0fbfff010d1ebeef2ce594c8ef41b39df63871e7123ca2195e1067",
+    "audio-work/music07.flac": "e740830d30408b514bacd6200acb04a69542029b454278e7ea3f9fcb4dbd4a6a",
+    "audio-work/speech.json": "ba6596aa264a373f866a275727899c3a0c18c9f093fa4d7cf882c927ac6a57cb",
+    "filmwork/dwellings05.py": "b1f986f5f9addd89422939492a90b70344e45bfc1321d095baf668c7b9f66348",
+    "filmwork/sources/dwellings05.blend": "0e7e89382c625bd8cdbfc3cfae70f2e88ad0bd481861ba5cfff00155c772489f",
+    "filmwork/unit7-build/spec/homes.json": "26ba3df7d71b292537f6c4c040de1fe90708a7180568efb4256f7577193e692e",
+    "filmwork/unit7-build/spec/revision.json": "3f273cdc72fff79a87d2678ece43a93aa195f9bd52048361bf969accdf1a54a0",
+    "audio-work/cues07.json": "f2b02e87e7b75aafab36c13338e2857e18720de18424b8a4a36ca55438fe70bd"
   }
 }

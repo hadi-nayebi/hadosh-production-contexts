@@ -40,11 +40,19 @@ print('13 boats, 3 independent properties, centered mean and house offset verifi
 houses=json.loads((p/'house-examples.json').read_text())
 rows=houses['rows']
 assert len(rows)==len(m['home_spread'])==len(houses['xy'])==len(houses['xyz'])==12
-columns=['m2','years','materials_usd_per_m2']
+columns=['era','size','defense']
+seats=json.loads((p/'word-seats.json').read_text())
+assert len(seats)==len(set(d['word'] for d in seats))==12
+assert [r['word']for r in rows]==[s['word']for s in seats]
+assert rows[0]['word']=='castle' and rows[2]['word']=='palace'
+assert all(0<=r[k]<=10 for r in rows for k in columns)
+assert all(2150<=s['start']<s['end']<=2246 for s in seats)
+assert all(s['size']>0 for s in seats)
+
 means=[sum(r[k] for r in rows)/len(rows) for k in columns]
 assert same(means,houses['mean'])
 for i,row in enumerate(rows):
     point=[(row[k]-avg)*scale for k,avg,scale in zip(columns,means,houses['scale'])]
     assert same(point,houses['xyz'][i]) and same(point[:2],houses['xy'][i]) and same(point[:2],m['home_spread'][i])
 assert same(houses['xy'][0],houses['xy'][2]) and houses['xyz'][0][2]!=houses['xyz'][2][2]
-print('12 homes verified. Each area and age lands on the Unit 7 plane. The cabin and cottage share one point.')
+print('Twelve illustrated words match the Unit 7 map. Castle and palace share the same era and size scores.')

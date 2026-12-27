@@ -12,13 +12,18 @@ if not __debug__:
 SELF=Path(__file__).resolve()
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(SELF.parent))
-from bridge67 import raw_sound
+from bridge67 import raw_sound, N6, N7
 PINS=SELF.with_name('pins67.json')
 RATE=48000
 SPF=1600
 FPS=30
 BLENDER=[os.environ.get('BLENDER','blender'),'-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-t','2']
-N6=2346
+# The local comparison must finish before the camera leaves the neighborhood.
+UNIT7_BEATS=(
+    'B065.1','B065.2','B066','B066.1','B066.2','B067','B067.1',
+    'B068','B068.1','B068.2','B068.3','B070','B076','B071','B071.1',
+    'B073','B074','B078','B081','B081.1','B082','B079',
+)
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 def picture(unit,n):
@@ -31,10 +36,10 @@ def checked_paths(u6,u7,output,building):
     f6,f7=u6/'filmwork',u7/'filmwork'
     spec=f7/'unit7-build/spec'
     # The original incoming rig manifest remains evidence of the R6 source.
-    # R7 has a revised camera and house reveal. The two new scenes, the
+    # R8 uses the twelve new word drawings. The two new scenes, the
     # entrance data and both audio sources have their own immutable pins.
     pins=json.loads(PINS.read_text())
-    assert (pins['unit6_revision'],pins['unit7_revision'])==('R7','R4')
+    assert (pins['unit6_revision'],pins['unit7_revision'])==('R8','R5')
     for label,root in [('six',u6),('seven',u7)]:
         for path,digest in pins[label].items():
             assert sha(root/path)==digest, f'Unexpected {label} source {path}'
@@ -49,9 +54,39 @@ def checked_paths(u6,u7,output,building):
     entrance=json.loads((f6/'unit6-build/continuity.json').read_text())
     assert json.loads((spec/'entrance.json').read_text())==entrance
     assert entrance['next_entrance']['frame']==N6
-    assert len(entrance['next_entrance']['homes'])==12
-    n7=int(json.loads((spec/'map.json').read_text())['frames'])
-    assert n7==2560
+    assert entrance['next_entrance']['axes']==['era','size']
+    # Audit the ordered vocabulary, including the two words with a shared tip.
+    homes=entrance['next_entrance']['homes']
+    words=json.loads((spec/'homes.json').read_text())
+    source=json.loads((f6/'unit6-build/spec/house-examples.json').read_text())
+    assert source['rows']==words['rows'] and source['axes']==words['axes']==['era','size','defense']
+    assert len(homes)==len(words['rows'])==12
+    assert len({h['word'] for h in homes})==len(homes)
+    for i,(drawing,row) in enumerate(zip(homes,words['rows'])):
+        assert drawing['word']==row['word'] and drawing['id']=='Home %02d'%i
+        for j,key in enumerate(words['axes'][:2]):
+            local=(row[key]-words['mean'][j])*words['scale'][j]
+            assert abs(drawing['xy'][j]-local)<1e-8,(key,drawing['word'])
+    assert homes[0]['word']=='castle' and homes[2]['word']=='palace'
+    assert homes[0]['xy']==homes[2]['xy']
+    assert words['rows'][0]['defense']>words['rows'][2]['defense']
+    assert sha(f6/'sources/dwellings05.blend')==sha(f7/'sources/dwellings05.blend')
+    assert sha(f6/'dwellings05.py')==sha(f7/'dwellings05.py')
+    scene=json.loads((spec/'map.json').read_text())
+    cue_data=json.loads((u7/'audio-work/cues07.json').read_text())
+    n7=int(scene['frames'])
+    assert n7==cue_data['frames']==N7, f'Check the {N7}-frame Unit 7 picture and cue clock'
+    assert cue_data['samples_per_channel']==n7*SPF
+    assert cue_data['sha256']==pins['seven']['audio-work/Unit-07.wav']
+    assert scene['cues']=={b['id']:b['start'] for b in cue_data['beats']}
+    assert tuple(b['id'] for b in cue_data['beats'])==UNIT7_BEATS, 'Check the order of Unit 7 cues'
+    assert len(scene['cues'])==len(UNIT7_BEATS)
+    last=0
+    for b in cue_data['beats']:
+        assert last<=b['start_sample']<b['end_sample_exclusive']<=n7*SPF,b['id']
+        last=b['end_sample_exclusive']
+        assert b['start_sample']==round(b['start']*RATE),b['id']
+        assert b['start_frame']==1+b['start_sample']//SPF,b['id']
     return n7
 def save_wav(p,pcm):
     with wave.open(str(p),'wb') as out:
@@ -59,6 +94,15 @@ def save_wav(p,pcm):
         out.writeframes(pcm)
 def rel(a,b):
     return '//'+Path(os.path.relpath(a,b)).as_posix()
+def unit7_track(scene,root):
+    """A pickup can change the recording without moving a single cue."""
+    assert scene['unit_revision']=='R5'
+    track=json.loads((root/'audio-work/cues07.json').read_text())
+    snd,=[s for s in scene.sequence_editor.sequences if s.type=='SOUND']
+    assert (snd.frame_final_start,snd.frame_final_duration,snd.mute,snd.volume)==(1,track['frames'],False,1.)
+    assert snd.sound.packed_file, 'Missing packed Unit 7 recording'
+    assert hashlib.sha256(snd.sound.packed_file.data).hexdigest()==track['sha256'], 'Stale packed Unit 7 recording'
+    return track
 def build(six,seven,output,joined):
     import bpy
     n7=checked_paths(six,seven,output,True)
@@ -94,6 +138,8 @@ def build(six,seven,output,joined):
             dst.scenes=list(src.scenes)
         part=dst.scenes[0]
         assert (part.frame_start,part.frame_end,part.render.fps,part.render.fps_base)==(1,length,FPS,1)
+        if unit==7:
+            unit7_track(part,root)
         strip=ed.sequences.new_scene(part.name,part,2,start)
         strip.scene_input='CAMERA'
         strip.color_tag,strip.select=tag,False
@@ -118,6 +164,47 @@ def build(six,seven,output,joined):
                     bpy.ops.sequencer.view_all()
     bpy.ops.wm.save_as_mainfile(filepath=str(output),compress=True,relative_remap=False)
     print('PAIR CREATED',sc.frame_end)
+def shape(c):
+    """Fingerprint the actual editable strokes, independent of Blender names."""
+    import hashlib,json
+    assert c.splines
+    z=[]
+    for sp in c.splines:
+        assert sp.type=='POLY' and sp.points
+        z.append((sp.use_cyclic_u,[(tuple(pt.co),pt.radius,pt.tilt) for pt in sp.points]))
+    state=[c.dimensions,c.bevel_depth,c.bevel_resolution,c.use_fill_caps,z]
+    return hashlib.sha256(json.dumps(state,separators=(',',':')).encode()).hexdigest()
+
+def reference_bank(path,entries):
+    import bpy
+    keys=[(h['word'],k) for h in entries for k in ('rim','line','detail','gold')]
+    names=['Dwelling | '+word+' | '+k for word,k in keys]
+    # Pull only the reference curves into this disposable check. The paired
+    # timeline and linked scenes are never saved during the inspection.
+    with bpy.data.libraries.load(str(path),link=False) as (src,dst):
+        assert set(names)<=set(src.curves)
+        dst.curves=names
+    table={(c['headword'],c['stroke']):shape(c) for c in dst.curves}
+    assert set(table)==set(keys)
+    return table
+
+def inspect_words(part,anchor,bank,lines):
+    """Prove each displayed word retained its intended illustration."""
+    assert part['dwellings_source_sha256']==bank
+    checks=[]
+    for i,home in enumerate(anchor['homes']):
+        for section in ('rim','line','detail','gold'):
+            stroke=part.objects['Home %02d | %s'%(i,section)]
+            assert stroke['headword']==stroke.data['headword']==home['word']
+            assert stroke['stroke']==stroke.data['stroke']==section
+            assert stroke.parent==part.objects['Home %02d | building'%i]
+            key=home['word'],section
+            observed=shape(stroke.data)
+            assert observed==lines[key],key
+            checks.append(observed)
+    return hashlib.sha256(''.join(checks).encode()).hexdigest()
+
+
 def inspect(output,folder):
     import bpy
     import numpy as np
@@ -147,7 +234,12 @@ def inspect(output,folder):
     for f in bpy.data.fonts:
         if not f.packed_file and f.filepath!='<builtin>':
             assert Path(bpy.path.abspath(f.filepath, library=f.library)).is_file(),f.filepath
+    anchor=json.loads((u6/'filmwork/unit6-build/continuity.json').read_text())['next_entrance']
+    bank=sha(u7/'filmwork/sources/dwellings05.blend')
+    geometry=reference_bank(u7/'filmwork/sources/dwellings05.blend',anchor['homes'])
+    fingerprints=[]
     snaps=[]
+    word_cues={}
     for strip,unit,root,start,count,frame in zip(strips,[6,7],[u6,u7],[1,N6+1],[N6,n7],[N6,1]):
         part=strip.scene
         path=picture(root,unit)
@@ -159,6 +251,18 @@ def inspect(output,folder):
         assert strip.scene_camera is None or strip.scene_camera==part.camera
         assert sc.timeline_markers['Unit '+str(unit)].frame==start
         assert sc[f'source_{unit:02d}_hash']==sha(path)
+        if unit==7:
+            track=unit7_track(part,root)
+            for cue in track['beats']:
+                name=cue['id']
+                # Include the first audible sample even halfway into a frame.
+                f=cue['start_sample']//SPF+1
+                assert f==cue['start_frame'],name
+                assert part.timeline_markers[name].frame==f,name
+                assert sc.timeline_markers[name].frame==f+N6,name
+                word_cues[name]=dict(local_frame=f,paired_frame=f+N6,
+                                     paired_sample=N6*SPF+cue['start_sample'],
+                                     paired_end_sample_exclusive=N6*SPF+cue['end_sample_exclusive'])
         # An inactive linked scene can return identity transforms. Make it
         # active in this disposable verification session before evaluating.
         bpy.context.window.scene=part
@@ -172,7 +276,8 @@ def inspect(output,folder):
             assert graph.scene==part
             def world(key):
                 return part.objects[key].evaluated_get(graph).matrix_world.copy()
-            name=json.loads((u6/'filmwork/unit6-build/continuity.json').read_text())['next_entrance']['grid']['name']
+            name=anchor['grid']['name']
+            fingerprints.append(inspect_words(part,anchor,bank,geometry))
             d=dict(cam=np.array(camera.matrix_world),lens=[camera.data.lens,camera.data.sensor_width,camera.data.shift_x,camera.data.shift_y],
                    plane=np.array(world('Hub | house map')),grid=np.array(world(name)),
                    tips=[list(world('Tip | Home %02d'%i).translation) for i in range(12)],
@@ -180,7 +285,6 @@ def inspect(output,folder):
             print('EVAL',unit,frame,d['cam'][0],d['tips'][0])
         snaps.append(d)
     bpy.context.window.scene=sc
-    anchor=json.loads((u6/'filmwork/unit6-build/continuity.json').read_text())['next_entrance']
     c=anchor['camera']
     truth=dict(cam=c['world'],lens=[c['lens'],c['sensor_width'],*c['shift']],plane=anchor['world'],
                grid=anchor['grid']['world'],tips=[h['tip']for h in anchor['homes']],
@@ -191,6 +295,7 @@ def inspect(output,folder):
     deltas={k:float(np.max(np.abs(np.asarray(snaps[0][k])-np.asarray(snaps[1][k])))) for k in snaps[0]}
     print('JOIN DELTAS',deltas,flush=True)
     assert max(deltas.values())<2e-6,deltas
+    assert len(set(fingerprints))==1
     proof={}
     pcm=raw_sound(u6,u7,n7,proof)
     expected=folder/'expected.wav'
@@ -216,6 +321,9 @@ def inspect(output,folder):
                          for i,s in zip([6,7],strips)],relative_libraries=libraries,
                 sha256_pcm=hashlib.sha256(pcm).hexdigest(),max_error_s16=error,silent_padding_in_test_only=pad,
                 join_abs_max=deltas,sha256_blend=sha(output),
+                word_order=[h['word'] for h in anchor['homes']],drawing_bank_sha256=bank,cue_frames=word_cues,
+                checked_curves_per_unit=len(geometry),word_geometry_sha256=fingerprints[0],
+                packed_unit7_wav_sha256=track['sha256'],
                 source_pins_sha256=sha(PINS),paired_mix=proof,paired_wav_sha256=sha(expected))
     (folder/'results.json').write_text(json.dumps(report,indent=2)+'\n')
     print('PAIR CHECK PASSED',length)

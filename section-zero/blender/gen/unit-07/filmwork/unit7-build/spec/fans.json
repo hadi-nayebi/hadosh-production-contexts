@@ -1,6 +1,17 @@
 {
-  "description": "R4 uses this file only as a readability check. No fan targets, extra display tips or categorical heights are used.",
-  "measure_at": 1040,
-  "coordinates": ["m2", "years", "materials_usd_per_m2"],
-  "bounds": {"min_gap": 32, "min_radius": 55, "min_span": [640, 270]}
+ "description": "Measure visible positions at the defense reveal. Keep the word anchors fixed. Readability never overrides a coordinate.",
+ "measure_at": 1740,
+ "coordinates": [
+  "era",
+  "size",
+  "defense"
+ ],
+ "bounds": {
+  "min_gap": 35,
+  "min_radius": 45,
+  "min_span": [
+   580,
+   300
+  ]
+ }
 }

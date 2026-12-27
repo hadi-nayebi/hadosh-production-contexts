@@ -16,7 +16,7 @@ def spline(rows,t,col):
 QA=Q@rot('Z',22)@rot('X',72)
 QB=Matrix(orbitdata['camera_end']).to_quaternion()
 def pose(t):
- if t<=arc[0][0]:return initial(t)
+ if t<=29.37:return initial(t)
  u,d,h,l,y=[spline(arc,t,i) for i in range(1,6)]
  q=QA.slerp(QB,u)
  if t<35.2:q=initial(29.25)[1].slerp(q,ease(t,29.25,35.2))

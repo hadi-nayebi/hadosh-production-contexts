@@ -10,7 +10,7 @@ seq=[int(f) for f in args[1:]]
 assert seq and seq==sorted(seq) and min(seq)>=1 and max(seq)<=s.frame_end
 start=time.time()
 for n,f in enumerate(seq):
- if f>1190 and s.use_nodes:
+ if f>s['grid_done'] and s.use_nodes:
   # After the grid has disappeared the normal world and foreground use one pass.
   r.use_compositing=False;r.film_transparent=False;s.use_nodes=False;s.view_layers[1].use=False
   s.view_layers[0].layer_collection.children['Origin grid'].exclude=False

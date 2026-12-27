@@ -13,7 +13,11 @@ CUT = N6 * SPF
 LEAD, ATTACK, BLEND, TAIL = 60000, 36000, 12480, 23520
 PIVOT = 2312225  # sample in the local music07 excerpt aligned to the picture cut
 SIX_HASH = '7e9cb392148339d567b606df6e6e78519398fa54a7730192769ffb7008ffbadb'
-MUSIC_HASH = 'bb277281d9b7a99d78a01e56c8490c969ee9c311e3f7d2b5d69237a73b4f41a8'
+MUSIC_HASH = 'e740830d30408b514bacd6200acb04a69542029b454278e7ea3f9fcb4dbd4a6a'
+# The longer score must start at precisely the same sample as the earlier cut.
+PRIOR_PREFIX_FRAMES = 4864000
+PRIOR_PREFIX_HASH = '1921d9f4b891928f0ccde2ce7e9f5f18fe0a35ca0a8390e0efa8e5082953381c'
+N7 = 3340
 # Relative to the incoming cue's nominal level. The swell fills the natural pause.
 GAIN = [(-1.25,-7),(-.82,-6),(-.48,-1),(0,1),(.26,2),(.49,0)]
 
@@ -66,9 +70,11 @@ def raw_sound(six,seven,n7,report=None):
     folder=Path(seven)/'audio-work'
     b=folder/'Unit-07.wav'
     pins=json.loads(Path(__file__).with_name('pins67.json').read_text())
+    require(n7==N7 and pins['unit7_revision']=='R5' and pins['unit6_revision']=='R8',
+            'Check the paired revision and Unit 7 clock')
     for name in ('Unit-07.wav','speech.json','music07.flac'):
         require(sha((folder/name).read_bytes())==pins['seven']['audio-work/'+name],
-                f'Expected the R4 input {name}')
+                f'Expected the R5 input {name}')
     cfg=json.loads((folder/'speech.json').read_text())
     music=cfg['music']
     score=folder/music['path']
@@ -84,7 +90,9 @@ def raw_sound(six,seven,n7,report=None):
     before=lead[-LEAD:].astype(np.float64)
     require(rms_db(before)<-44 and np.max(abs(before))<900,'Recheck outgoing dialogue')
     after=np.frombuffer(tail,'<i2',count=2*TAIL).reshape(-1,2)
-    bed=read_media(score,PIVOT+TAIL)
+    bed=read_media(score,N7*SPF)
+    require(sha(bed[:PRIOR_PREFIX_FRAMES].tobytes())==PRIOR_PREFIX_HASH,
+            'Opening passage no longer matches the original music excerpt')
     amount=10**(float(music['gain_db'])/20)
     opening=bed[:TAIL]*amount
     require(np.max(abs(after-opening*ramp(TAIL)[:,None]))<=1.5,
@@ -116,6 +124,7 @@ def raw_sound(six,seven,n7,report=None):
     if report is not None:
         report.update(unit6_sha256=SIX_HASH,unit7_sha256=sha(b.read_bytes()),
             music_sha256=MUSIC_HASH,stereo_rate=RATE,frames=N6+n7,sample_frames=len(fixed)//4,
+            music_prefix_samples=PRIOR_PREFIX_FRAMES,music_prefix_s16_sha256=PRIOR_PREFIX_HASH,
             pcm_sha256=sha(fixed),original=dict(last_100ms_dbfs=rms_db(before[-4800:]),
             first_100ms_dbfs=rms_db(after[:4800])),continuous=metrics,
             cut_sample=CUT,modified_window=[CUT-LEAD,CUT+TAIL],

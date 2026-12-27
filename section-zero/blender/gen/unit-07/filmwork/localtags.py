@@ -1,72 +1,77 @@
-for j,(i,spot) in enumerate([(0,14.60),(2,14.84)]):
- n='Home %02d'%i
- mount=ob(n+' | building')
- # Shallow timber courses and individual masonry joints on the original facades.
- data=bpy.data.curves.new(n+' • surface','CURVE');data.dimensions='3D';data.bevel_depth=.81;data.bevel_resolution=1
- data.materials.append(ob('Mean • shaft').active_material)
- surf=add(bpy.data.objects.new(n+' | surface',data),'02 • Fleet')
- solid(surf,(*((.98,.53,.18)if i==0 else (.63,.79,.94)),1));surf.parent=mount
- def stroke(points):
-  sp=data.splines.new('POLY');sp.points.add(len(points)-1)
-  for v,(x,y) in zip(sp.points,points):v.co=(x,y,3,1)
- for y in [7,13,19,25]:
-  for l,r in ([(-30,-24),(-12,-6),(7,12),(24,29)] if i==0 else [(-30,-24),(-13,-7),(6,12),(21,26)]):
-   stroke([(l,y),(r,y)])
-   if i==2:
-    x=l+(3 if y%4==1 else 5);stroke([(x,y),(x,y+5)])
- fade(surf,[(spot-.34,0),(spot,.69),(15.08,.73),(15.64,0)])
-# Two quiet glints at the inherited end-on gold point.
-dot('Local average',plane,gold,[(0,.0007),(1.72,.00143),(2.25,.00095),(3.18,.00133),(4,.00098),(15.2,.00098),(18,.00125),(29,.00125),(34,.005)],[(0,0),(1.5,1),(34,1),(37,0)])
-for i in range(3):
- dot('Near glow '+str(i),plane,gold,[(0,.001),(1.68,.0019+.0007*i),(2.4,.001),(3.2,.0025+.0008*i),(4.6,.001)],[(0,0),(1.69,.16/(1+i)),(2.5,0),(3.21,.12/(1+i)),(4.65,0)])
-for i,item in enumerate(start['homes']):
- p=V(item['tip'])
- at=2.84+.41*((i*7)%12)/11
- sweep=point('Local trace %02d'%i,house)
- motionpath=[(at,house),(at+1.31,p)]
- path(sweep,'location',motionpath)
- tint0=mix(homecolors[item['id']+' | rim'],ink,.31)
- dot('Spread %02d'%i,sweep,tint0,[(at,.00012),(at+.59,.00051),(at+1.08,.00061),(at+1.39,.00122),(at+1.78,.00094)],[(at,0),(at+.38,.73),(at+1.31,.83),(at+1.78,0)])
-
-# Pin the same X and Y with two perpendicular guides in the actual plane.
-p=anchors[0]
-outline('Compare | one location',tips[0],ink,.0021,7.98,15.31)
-aura('Compare | shared pin',tips[0],gold,.00286,7.98,15.28,.46)
-# Join each isolated drawing to the very same coordinate, staying outside its silhouette.
-for i,dx,dy in [(0,-32,25),(2,19,-54)]:
- lead=filament('Matching pair | '+str(i),[p+X*.000145*dx-Y*.000145*dy+N*.00042,p+N*.00042],ink,.000093)
- values(lead.data,'bevel_factor_end',0,[(7.88,.001),(8.60,1)])
- fade(lead,[(7.88,0),(8.56,.82),(14.87,.72),(15.19,0)])
-for i,(axis,x,y,body,at) in enumerate([(Y,724,181,str(rows[0]['years'])+' years',9.16),(X,283,398,str(rows[0]['m2'])+' m²',10.97)]):
- end1=house+axis*(p-house).dot(axis)
- line=filament('Readout | '+body,[p+N*.00024,end1+N*.00024],(.93,.86,.62),.000095)
- values(line.data,'bevel_factor_end',0,[(at-.66,.001),(at+.07,1)])
- fade(line,[(at-.66,0),(at-.34,.79),(14.92,.76),(15.22,0)])
- pt=point('Readout | value '+body,end1)
- flash('Tap '+body,pt,ink,.00080,at+.06,.87)
- if i==0:
-  step=filament('Reading the age scale',[end1+N*.00028,end1+Y*.0055+N*.00028,end1+Y*.0077+X*.0022+N*.00028],ink,.000088)
-  fade(step,[(9.12,0),(9.49,.69),(14.87,.68),(15.19,0)])
- label('reading '+str(i),body,(x,y),27,ink,at+.22,15.17)
-dot('Matched point',tips[0],milk,[(12,.0008),(12.95,.00167),(13.45,.00066),(14.1,.00101)],[(12,.0),(12.84,.91),(13.68,.60),(14.12,0)])
-# Name the materials only after the audience has had time to answer.
-for i,caption,pos,at in [(0,'timber cabin',(146,205),14.57),(2,'stone cottage',(308,78),14.82)]:
- label('Material in '+str(i),caption,pos,27,mix(palette[member[i]],milk,.32),at,15.53,enter=.09,leave=.24)
-# Three color samples in the lower margin, followed by direct readouts on the map.
-for g,x,at in [('wood',460,16.02),('brick',640,16.26),('stone',820,16.5)]:
- label('key '+g,g,(x,650),30,mix(palette[g],milk,.19),at,29.5)
-for i in (0,2):
- g=member[i]
- def amount(t):
-  u,v=screen(anchors[i]+N*xyz[i][2]*ease(t,*lift),t)
-  return u-92,v+(-1 if i==2 else -9)
- label('estimate '+g,'$'+str(rows[i]['materials_usd_per_m2']),amount,30,mix(palette[g],milk,.23),24.65,29.25)
-# A small mark at every priced endpoint. The paired tips receive the first pulse.
-for i,tip in tips.items():
- m=member[i];a=25.1 if i in (0,2) else {'wood':26,'stone':26.4,'brick':26.2}[m]
- flash('Price | %02d'%i,tip,mix(palette[m],milk,.25),.00114,a,1.31)
-
-# Follow the measured difference, once, on the word height.
-climb=point('Height | from timber to stone',p)
-path(climb,'location',[(27.16,p+N*xyz[0][2]),(28.32,p+N*xyz[2][2])])
-flash('Height | value',climb,ink,.00108,27.44,1.23)
+"""Read a word where its own drawing emerges. Reveal two distinctions and a tie."""
+# Each drawing is already anchored to a measured point. Reference the transformed base.
+for i,r in enumerate(rows):
+ w=r['word'];x,y=positions[i]
+ if i==5:x,y=342,357
+ pos=(x,y+27)
+ a=14.22+(.067*i)
+ b=(34.38 if i in (0,2) else (23.52 if i in (1,11) else 17.74))
+ if i in (0,2):b=17.62
+ tag5('word '+w,w,pos,inks[i],a,b,enter=.33)
+ if i in (0,2):
+  obj=tag5('word compare '+w,w,pos,inks[i],23.91 if i==0 else 24.68,34.43,enter=.42)
+  # One pointer per word runs to exactly the same head.
+  anchor=point('Above shared tip '+w,house+X*((x-640)/6875.38457)+Y*((360-y-48)/6875.38457))
+  G._line('Term to tip '+w,anchor,tips[i],sc,group('03 • Coordinate guide'),(6,4,0),G._axis_material(),inks[i],[(F(ts(t)),v)for t,v in [(24.67+i*.13,0),(25.4+i*.13,.92),(33.9,.91),(34.24,0)]],pixels=1.9)
+def ruler(id,a,b,c,t0,settle,t1,alpha=.87):
+ a=point('Rule '+id+' start',a)
+ end=point('Rule '+id+' end',a.location)
+ path(end,'location',Q5([(t0,a.location.copy()),(settle,b)]))
+ G._line('Read '+id,a,end,sc,group('03 • Coordinate guide'),(7,6,1),G._axis_material(),c,[(F(ts(t)),v)for t,v in [(t0,0),(t0+.32,alpha),(t1-.32,alpha),(t1,0)]],pixels=1.68)
+ dot('Seat '+id,end,c,Q5([(t0,.0002),(settle,.00094),(settle+.27,.00053),(t1,.0001)]),Q5([(t0,0),(settle,.95),(t1-.31,.92),(t1,0)]))
+mint=(.58,1,.87);ice=(.56,.86,1.)
+# Two separate questions. Follow the size guide, then read each end of era.
+for i,axis,t0,b,c in [(3,X,15.34,17.4,mint),(8,X,15.55,17.4,mint),(1,Y,19.97,23.21,ice),(11,Y,21.33,23.27,ice),(0,X,25.1,29.21,mint),(2,Y,25.98,29.21,ice)]:
+ p=anchors[i];target=p-axis*((p-house).dot(axis))
+ ruler('read '+str(i),p,target,c,t0,t0+.76,b)
+ flash('Match '+str(i),tips[i],c,.00126,ts(t0+.10),ts(t0+1.2)-ts(t0))
+tag5('cue larger','large',(718,89),mint,15.89,17.55)
+tag5('cue smaller','small',(632,663),mint,16.04,17.52)
+tag5('cue earlier','long ago',(152,512),ice,20.48,23.36)
+tag5('cue later','today',(1110,512),ice,21.93,23.36)
+tag5('cue same size','same size',(747,221),mint,25.78,29.22)
+tag5('cue same era','same century',(427,412),ice,26.82,29.22)
+outline('Two words one point',tips[0],ink,.00346,ts(27.34),ts(34.24),.28)
+aura('Shared location',tips[0],gold,.00476,ts(27.63),ts(34.04),.91)
+flash('Thicker walls',tips[0],inks[0],.00142,ts(33.62),.41)
+# Axis labels travel with the plane and stay visible through the new reading.
+for suffix,caption,fixed,goal,c,at in [('Era','ERA',(1193,338),(1080,249),ice,17.74),('Size','SIZE',(640,51),(180,52),mint,15.67)]:
+ def xylabel(t):
+  return tuple(interp(a,b,hinge(t))for a,b in zip(fixed,goal))
+ tag5(suffix,caption,xylabel,c,at,43.94,'Oswald',27)
+# Defense scale is centered on the mean. Only strength, never price or construction data.
+def atlevel(score):return house+N*((score-mean[2])*units[2])
+for sign,score in [(-1,0),(1,10)]:
+ p=point('Defense axis '+str(sign),house)
+ path(p,'location',Q5([(34.71,house+N*.00002*sign),(37.11,atlevel(score))]))
+ G._line('Defense stem '+str(sign),plane,p,sc,group('03 • Coordinate guide'),(10,8,1),G._axis_material(),ink,[(F(ts(t)),v) for t,v in [(34.73,0),(37.14,.89),(43.71,.9),(43.91,0)]],pixels=1.77)
+for j in range(11):
+ w=7 if j%5 else 12
+ pos=atlevel(j)
+ pt=filament('Level '+str(j),[pos-rot('Z',0)@(samples[F(20)][1]@V((w*.00015,0,0))),pos+samples[F(20)][1]@V((w*.00015,0,0))],ink,.000131)
+ fade(pt,Q5([(36.61+.064*j,0),(36.91+.064*j,.92),(43.66,.65),(43.93,0)]))
+ if j%5==0:
+  sx,sy=screen(pos,22.8)
+  tag5('level '+str(j),str(j),(sx+32,sy) if j else (sx-39,sy+16),ink,37.42,43.91,enter=.33)
+tag5('Third axis','DEFENSE',(640,52),ink,36.84,43.91,'Oswald',29)
+for i,dx,dy,at in [(0,-91,-14,35.11),(2,-100,25,35.21),(4,-98,-10,42.33)]:
+ w=rows[i]['word'];score=rows[i]['defense']
+ def unroll(t):
+  z=curve(tips[i],'location',0)
+  p=animated_xyz(tips[i],'location',F(t))
+  sx,sy=screen(p,t)
+  return sx+dx,sy+dy
+ # On the plane the two labels flank the same arrow. Separate the
+ # labels as the camera turns. The numbers follow once the scale is live.
+ if i!=4:
+  def pre(t):
+   u,v=unroll(t);u+=54*ease(t,ts(38.02),ts(39.0))
+   return (u,v-31) if i==0 else (u+133-37*ease(t,ts(37.39),ts(38.38)),v-111)
+  tag5('association preparing '+w,w,pre,inks[i],at,38.61)
+ def settle(t):
+  u,v=unroll(t)
+  if i==0:return (u+36,v-38)
+  if i==2:return (u-20,v-7)
+  return (u-20,v+8)
+ tag5('association score '+w,w+'  '+str(score),settle,inks[i],39.67 if i!=4 else at,43.91)
+ flash('Read defense '+w,tips[i],inks[i],.00116,ts(40.72 if i!=4 else 42.61),ts(43.9)-ts(42.64))

@@ -6,15 +6,15 @@ from review06 import REVISED, RANGES, LENGTH, WIDTH, HEIGHT, PICTURE, decoded, p
 
 
 def compare(picture):
-    groups={key:dict(count=0,mae=0.,worst_y=[0.,None],worst_uv=[0.,None]) for key in ('R6','R7')}
-    starts={a for a,b in RANGES}|{b+1 for a,b in RANGES}
+    groups={key:dict(count=0,mae=0.,worst_y=[0.,None],worst_uv=[0.,None]) for key in ('R6','R7','R8')}
+    starts={a for a,b in RANGES}|{b+1 for a,b in RANGES}|{2086}
     boundary={}
     hashes={k:hashlib.sha256() for k in groups}
     y_size=WIDTH*HEIGHT
     previous=None
     with decoded(['-i',str(picture)]) as actual:
         for f,expected in sequence():
-            kind='R7' if f in REVISED else 'R6'
+            kind='R8' if f>2085 else 'R7' if f in REVISED else 'R6'
             hashes[kind].update(expected)
             a=np.frombuffer(packet(actual,f),dtype=np.uint8)
             b=np.frombuffer(expected,dtype=np.uint8)
@@ -40,7 +40,7 @@ def compare(picture):
     for key,part in groups.items():
         part['mae']/=part['count']
         part['input_yuv420p_sha256']=hashes[key].hexdigest()
-    assert groups['R7']['count']==len(REVISED) and groups['R6']['count']==LENGTH-len(REVISED)
+    assert groups['R7']['count']==785 and groups['R8']['count']==261 and groups['R6']['count']==LENGTH-len(REVISED)
     return dict(frames=LENGTH,fps=30,native_ranges=RANGES,planes=groups,transitions=boundary)
 
 

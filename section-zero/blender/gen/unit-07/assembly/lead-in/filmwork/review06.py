@@ -1,4 +1,4 @@
-"""Rebuild the Unit 6 R7 picture from its editable scene and locked Unit 6 source."""
+"""Rebuild the Unit 6 R8 picture from its editable scene and locked Unit 6 source."""
 from contextlib import contextmanager
 from pathlib import Path
 import argparse, hashlib, json, os, struct, subprocess, tempfile
@@ -6,7 +6,7 @@ import argparse, hashlib, json, os, struct, subprocess, tempfile
 ROOT = Path(__file__).resolve().parent
 SCENE = ROOT / 'unit6-build/Picture-06-GEN.blend'
 BASE = ROOT / 'sources/Picture-06-R6.mp4'
-REFERENCE = ROOT.parent / 'checks/Unit-06-R7-revisions.mkv'
+REFERENCE = ROOT.parent / 'checks/Unit-06-R8-revisions.mkv'
 CHECK = ROOT.parent / 'checks/native-reference.json'
 POSES = ROOT / 'frames/06'
 PICTURE = ROOT / 'export/Picture-06.mp4'
@@ -93,6 +93,7 @@ def archive():
             raise ValueError('The lossless archive changed the rendered RGB planes.')
         target.replace(REFERENCE)
     doc=dict(frame_ranges=RANGES,native_frames=len(FRAMES),source_frames=LENGTH-len(FRAMES),
+             r7_native_frames=sum(f<=2085 for f in FRAMES),r8_native_frames=sum(f>2085 for f in FRAMES),
              scene_sha256=digest(SCENE),reference_sha256=digest(REFERENCE),rgb24=plain,
              size=[WIDTH,HEIGHT],samples=3,engine='Cycles',source_picture_sha256=digest(BASE))
     CHECK.write_text(json.dumps(doc,indent=2)+'\n')

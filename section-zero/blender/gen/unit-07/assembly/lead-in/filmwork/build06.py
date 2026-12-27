@@ -4,6 +4,9 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
 from fleet import *
 import titles06 as titles, drums06
 load_assets(lambda n:not n.startswith(('Mean • shaft edge','Mean • tip edge','ID houseboat •','ID cutter •','House mean point','Houseboat tip')))
+import dwellings05
+entries=B.spec(str(S),'house-examples')['rows']
+dwellings05.install([row['word'] for row in entries])
 night()
 cam=ob('Camera • continuous');cam.data.animation_data_clear()
 cam.data.lens=35;cam.data.sensor_width=36

@@ -1,5 +1,6 @@
 """Independent measurements of the reopened Unit 6 scene, using its local entrance record."""
-import math
+import math, hashlib, json
+from pathlib import Path
 from mathutils import Vector as V
 
 
@@ -299,7 +300,7 @@ class Audit:
         if f>=2252:
             cam=self.sc.camera.matrix_world
             self.check('house head-on',(cam.col[2].xyz-self.H).length,f,1e-5)
-            self.check('house floor area right',(cam.col[0].xyz-right).length,f,1e-5)
+            self.check('era increases to the right',(cam.col[0].xyz-right).length,f,1e-5)
         up = self.H.cross(right).normalized()
         for i,(x,y) in enumerate(self.s['home_spread']):
             end = self.point('Tip | Home %02d'%i)
@@ -318,8 +319,14 @@ class Audit:
                 o=self.o[name]
                 if o.hide_render:continue
                 count+=int(o.color[3]>=.98)
-                x0,x1,y0,y1=self.box(name)
-                for j,tip in enumerate(tips):
+                # Include windows, chimneys, trim and depth lines in the envelope.
+                parts=[self.box('Home %02d | '%i+suffix) for suffix in ['rim','line','detail','gold']]
+                x0,x1,y0,y1=[op(col) for op,col in zip((min,max,min,max),zip(*parts))]
+                self.check('word art in frame',max(0.,35-x0,x1-1245,24-y0,y1-696),f,0)
+                if f<2216:
+                    tips2=tips+[self.projected(self.O)]
+                else:tips2=tips
+                for j,tip in enumerate(tips2):
                     # Clip each projected shaft to the actual frame of the drawing.
                     low,high=0.,1.
                     for x,dx,a,b in [(origin.x,tip.x-origin.x,x0,x1),(origin.y,tip.y-origin.y,y0,y1)]:
@@ -343,7 +350,60 @@ class Audit:
             y = [v.dot(up) for v in offsets]
             det = (sum(a*a for a in x)*sum(b*b for b in y)-sum(a*b for a,b in zip(x,y))**2)/(n*n)
             self.data['home_covariance_determinant'] = det
+            self.verify_words(f)
             self.check('two dimensional spread',int(n!=12 or det<1e-10),f,0)
+
+    def verify_words(self, f):
+        # Test the rendered geometry and word identity. A correct hidden data
+        # anchor would not catch a copied drawing, wrong word or offset cone.
+        root=Path(__file__).resolve().parent
+        spec=root/'unit6-build/spec'
+        positions=json.loads((spec/'word-seats.json').read_text())
+        entries=json.loads((spec/'house-examples.json').read_text())
+        assert len(positions)==len(entries['rows'])==12
+        bank=hashlib.sha256((root/'sources/dwellings05.blend').read_bytes()).hexdigest()
+        self.check('word bank identity',int(self.sc['dwellings_source_sha256']!=bank),f,0)
+        self.data['word_bank_sha256']=bank
+        self.data['word_seats']=[]
+        envelopes=[]
+        for i,(seat,row) in enumerate(zip(positions,entries['rows'])):
+            name='Home %02d'%i
+            pivot=self.o[name+' | building']
+            tip=self.o['Tip | '+name]
+            cone=self.o['House %02d • head'%i]
+            word=seat['word']
+            assert pivot['word']==row['word']==tip['word']==word
+            assert tip['era']==row['era'] and tip['size']==row['size']
+            # The shared cap mesh ends in a 24-vertex ring of radius 0.002.
+            # Its optical center is the centroid of that ring.
+            front=max(v.co.z for v in cone.data.vertices)
+            ring=[v.co for v in cone.data.vertices if abs(v.co.z-front)<1.e-6]
+            assert len(ring)==24 and max(abs(v.xy.length-.002) for v in ring)<1.e-6
+            apex=sum(ring,V())/len(ring)
+            assert abs(apex.z)<1.e-6 and apex.xy.length<1.e-6
+            p=self.projected(cone.matrix_world@apex)
+            q=self.projected(pivot.matrix_world.translation)
+            self.check('visible word tip error px',(p-V(seat['tip_px'])).length,f,.02)
+            self.check('drawing base error px',(q-V(seat['drawing_base_px'])).length,f,.02)
+            parts=[]
+            for suffix in ['rim','line','detail','gold']:
+                part=self.o[name+' | '+suffix]
+                assert not part.hide_render and part.parent==pivot and part.color[3]>.999
+                assert part['headword']==part.data['headword']==word
+                assert part.data['stroke']==suffix and len(part.data.splines)>0
+                parts.append(self.box(part.name))
+            box=[op(col) for op,col in zip((min,max,min,max),zip(*parts))]
+            for other in envelopes:
+                x0,x1,y0,y1=other
+                gap=max(box[0]-x1,x0-box[1],box[2]-y1,y0-box[3])
+                self.check('word art separation deficit px',max(0.,12-gap),f,0)
+            envelopes.append(box)
+            self.data['word_seats'].append(dict(word=word,tip=list(p),base=list(q),bounds=box))
+        projected=[V(s['tip']) for s in self.data['word_seats']]
+        minimum=min((a-b).length for n,a in enumerate(projected)
+                    for m,b in enumerate(projected[:n]) if (m,n)!=(0,2))
+        self.check('nonpaired word spacing deficit px',max(0.,42-minimum),f,0)
+        self.data['minimum_word_tip_spacing_px']=minimum
 
     def box(self, name):
         obj=self.o[name]

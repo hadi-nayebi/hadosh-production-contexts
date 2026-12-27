@@ -2,22 +2,22 @@
 exec((P/'accents07.py').read_text())
 # Inside the tips, a fine partial arc makes membership visible without moving the names.
 for text,items,a,b,xy,enter,leave in [
- ('building materials',['wood','brick','stone'],69.83,72.27,(1026,217),69.84,72.08),
- ('things we make',['boat','brick','house'],73.46,75.94,(197,197),72.74,76.3),
- ('things we do',['patrol','sport','transport'],77.87,80.30,(307,553),76.73,80.32)]:
+ ('build with',['wood','brick','stone'],69.83,72.27,(1026,217),69.84,72.08),
+ ('we make',['boat','brick','house'],73.46,75.94,(197,197),72.74,76.3),
+ ('we do',['patrol','sport','transport'],77.87,80.30,(307,553),76.73,80.32)]:
  bracket(text,items,a,b)
- label('family '+text,text,xy,35,ink,enter,leave,'Caveat',.53,.53)
+ label('ask '+text,{'build with':'What can we build with?', 'we make':'What do we make?', 'we do':'What do we do?'}[text],(264 if text=="we make" else 640,48),30,ink,{'build with':69.13,'we make':72.22,'we do':76.57}[text],leave,'Lora',.25,.24)
 def on_rim(t):
  x,y=loc2('brick',t,0,0)
  a=math.atan2(360-y,x-640)
  rx=math.cos(a);ry=math.sin(a)
  return 640+355*rx,360-309*ry
-label('brick changes family','brick',on_rim,29,mix(palette['brick'],milk,.4),67.78,75.69,enter=.39,leave=.42)
-focuslight(main['brick'],'brick',67.92,1.23)
-aura('Same brick',main['brick'],palette['brick'],.077,67.69,75.73,.87)
+label('brick changes family','brick',on_rim,29,mix(palette['brick'],milk,.4),63.9,75.69,enter=.39,leave=.42)
+focuslight(main['brick'],'brick',65.22,3.0)
+aura('Same brick',main['brick'],palette['brick'],.077,64.0,75.73,.87)
 for k,dx,dy,a,b,at in [
- ('wood',79,8,70.02,72.14,70.73),
- ('stone',92,-6,70.92,72.14,71.27),
+ ('wood',79,8,69.96,71.73,70.18),
+ ('stone',92,-6,70.65,71.73,70.77),
  ('house',-88,7,74.14,75.92,74.38),
  ('boat',-68,-29,74.64,75.94,74.96),
  ('patrol',-85,7,77.01,80.19,77.25),
@@ -28,7 +28,7 @@ for k,dx,dy,a,b,at in [
 # Direct attention to the active question and let the prior group recede.
 for k,ar in arrows.items():
  c=palette[k]
- blendseq=json.loads(ar[0].get("attention","[]"))+[(66.72,1 if k in ('size','age','speed') else .41)]
+ blendseq=json.loads(ar[0].get("attention","[]"))+[(66.72,1 if k in ('brick',) else .36)]
  for group0,a,b in [
    (('brick',),67.5,68.34),
    (('wood','stone','brick'),69.32,71.52),

@@ -33,7 +33,7 @@ assert len(act)==13 and len(seeds)==28 and len(labels)==11,(act.keys(),len(seeds
 assert set(labels)==set(act)-{'glass','water'},list(labels)
 pose=dict(frame=s.frame_end,origin=list(hub),radius=r,camera=camera(),active=act,labels=labels,seeds=sorted(seeds,key=lambda i:i['name']),resolution=[1280,720],fps=30,sample_rate=48000,final_cue='B079',last_voice_end_s=json.loads((P.parent/'audio-work'/'cues07.json').read_text())['beats'][-1]['end'],hold_frames=12,world='Interior • midnight',glow=[dict(name=o.name,color=list(o.color),scale=list(o.scale))for o in obj if o.name.startswith(('One common origin','Origin light'))],motion='The bearing settles and the last fine rays grow into the opening of Unit 8.')
 trail=[]
-for f in [2470,2510,2530,2549,2558,2559,2560]:
+for f in [3250,3290,3310,3329,3338,3339,3340]:
  s.frame_set(f);trail.append(dict(frame=f,camera=camera()))
 for a in trail[-4:]:
  assert a['camera']==pose['camera']

@@ -10,7 +10,7 @@ from proof07 import native
 
 ROOT = Path(__file__).resolve().parent
 SCENE = ROOT / 'unit7-build' / 'Picture-07-GEN.blend'
-N = 2560
+N = 3340
 
 
 def picture(folder, f):

@@ -10,6 +10,6 @@ for b in speech['beats']:
 import math
 m['frames']=math.ceil(t*30-.000001)
 m['cues']=times
-r.update(name='07 • The house map and concept space',frame_end=m['frames'],markers=[[k+'  '+b['text'][:38],round(times[k]*30)+1] for b in speech['beats'] for k in [b['id']]])
+r.update(name='07 • Houseness and concept space',frame_end=m['frames'],markers=[[k+'  '+b['text'][:38],round(times[k]*48000)//1600+1] for b in speech['beats'] for k in [b['id']]])
 for k,v in [('render',r),('map',m)]: (s/(k+'.json')).write_text(json.dumps(v,indent=2,ensure_ascii=False)+'\n')
 print(m['frames'],times)

@@ -8,14 +8,16 @@ import concept_space as stage
 from clock07 import retime, shot_frame
 assert unit==7 and sc.frame_end==end
 revision=B.spec(str(S),"revision")
-assert end==revision["frames"]==2560
-end+=60  # R1 choreography clock until all picture keys have been generated
+assert end==revision["frames"]==3340
+end=2620  # R1 choreography clock until all picture keys have been generated
 E=B.spec(str(S),'entrance'); start=E['next_entrance']; hub=E['shared_scene']
 pin=B.spec(str(S),'pins')
 for k,digest in {**pin["filmwork"],**{k:pin["rig"][k] for k in ["sources/fleet06.blend","fleet.py","hubgrid.py"]}}.items():
  assert hashlib.sha256((P/k).read_bytes()).hexdigest()==digest,k
 load_assets(lambda n:n.startswith(('Shaft | ','Head | ','Pin | ','House 0','House 1','Home 0','Home 1','Mean • shaft','Mean • head','houseboat |','cutter |','carrack |','kayak |')) or n in ('Camera • continuous','Distant | hearth'))
 assert not [o.name for o in sc.objects if o.name.startswith(("Home pin ","Home tie "))], "Unit 6 overlay animation is local to Unit 6"
+import dwellings05
+dwellings05.install([w["word"] for w in start["homes"]])
 night()
 homecolors={o.name:tuple(o.color[:3]) for o in sc.objects if o.name.startswith("Home ")}
 local,far=stage.install()
@@ -28,7 +30,7 @@ cam=solid(ob('Camera • continuous'),(1,1,1,1));sc.camera=cam;cam.data.animatio
 cam.data.sensor_width=36;cam.data.lens=35;cam.data.shift_x=0;cam.data.shift_y=0;cam.data.clip_start=.0005;cam.data.clip_end=80;cam.data.dof.use_dof=False
 sc.frame_set(1);sc.view_layers[0].update()
 # The plane is perpendicular to house. Keep the linked R6 grid fixed on that basis.
-grid=G.occurrence(sc,plane,start['grid']['size'],dict(name="Floor area and age",window=[-152,952],open=59,exit=55,level=.91,z_axis=False,reason="Carry the full R6 exit through material separation."))
+grid=G.occurrence(sc,plane,start['grid']['size'],dict(name="Era and size",window=[-152,952],open=59,exit=55,level=.91,z_axis=False,reason="Carry the full R8 exit into the word association example."))
 plane.rotation_quaternion=Q
 F=lambda t:max(1,round(t*30)+1)
 def time(f):return (f-1)/30
@@ -69,12 +71,12 @@ cam0=V([row[3] for row in start['camera']['world'][:3]])
 def hinge(t):
  # Evaluate tilt in elapsed film time. The denser keys near the axis entrance
  # cannot change angular velocity when the spoken beats have different lengths.
- return ease(shot_frame(t*30+1),shot_frame(15.26*30+1),shot_frame(18.76*30+1))
+ return ease(shot_frame(t*30+1),shot_frame(15.26*30+1),shot_frame(21.70*30+1))
 def initial(t):
  # Hold the inherited projection through the whole question. Then gently
  # hinge the plane to make room for the third dimension.
  turn=hinge(t)
- q=Q@rot('Z',15*turn)@rot('X',57*turn)
+ q=Q@rot('Z',-13*turn)@rot('X',58*turn)
  dist=interp((cam0-house).length,.202,turn)
  return (cam0 if t<15.26 else house+q@V((0,0,dist))),q,35.,(0.,0.)
 exec((P/'orbit07.py').read_text())
@@ -106,6 +108,13 @@ def label(name,text,pos,height,col,a,b,font='Lora',enter=.38,leave=.33):
    family_scale=46 if name.startswith(('reading ','estimate ','same estimate ')) else 51
    if name.startswith(('key ','priced ')): family_scale=55
    if name.startswith(('Material in ','step ')): family_scale=49
+ if name.startswith('word '): family_scale=40 if name!='word villa' else 35
+ if name.startswith('cue '):family_scale=45
+ if name.startswith('association '):family_scale=46
+ if name.startswith('ask '):family_scale=51
+ if name.startswith('level '):family_scale=37
+ if name.startswith('echo '):family_scale=53
+ if name.startswith('keyidea '):family_scale=63
  if family_scale:height=family_scale*h
  center=sum(bb,V())/8;o.location=-center*(height/h);o.scale=(height/h,)*3
  tags.append((name,a,b,w*height/h,height))
@@ -131,11 +140,12 @@ exec((P/'houses07.py').read_text())
 exec((P/'concepts07.py').read_text())
 ga,gd=G._kit();ga.setup_layers(sc)
 retime(bpy.data.actions)
+exec((P/'comparison07.py').read_text())
 for task in turns:solve_turn(*task)
 sc.timeline_markers.clear()
-for cue,sec in spec['cues'].items():sc.timeline_markers.new(cue,frame=F(sec))
+for cue,sec in spec['cues'].items():sc.timeline_markers.new(cue,frame=round(sec*48000)//1600+1)
 end=sc.frame_end
-sc["unit_revision"]="R4"
+sc["unit_revision"]="R5"
 sc["cue_clock"]=json.dumps(revision["design_seconds"])
 track=sc.sequence_editor_create().sequences.new_sound("07 • Stereo",str(P.parent/"audio-work"/"Unit-07.wav"),1,1)
 assert track.frame_final_duration==end
@@ -146,6 +156,7 @@ for k,ar in arrows.items():
  for z in ar:z["concept_id"]=k
 for a in bpy.data.sounds:
  if not a.packed_file:a.pack()
-sc['active_scene']='house · material · shared origin · concept space'
+sc["grid_done"]=round(shot_frame(1189))
+sc['active_scene']='house words · era · size · defense · concept space'
 (D/'type.json').write_text(json.dumps(tags,indent=1))
 save()
