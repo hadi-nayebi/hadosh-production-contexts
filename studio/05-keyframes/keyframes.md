@@ -1,0 +1,383 @@
+# Quadrillion: composed key frames (layout stage, 05-keyframes)
+
+## Progress log (newest last; read this first after a cut)
+- Dec 28: read review-camera-v7 (14/100), PLAN Dec 28 change, script v8 + v8 word timings (film = WAV + 1.600 s), shot plan §1-§4, animatic v7 sheet, style frames v3 sheet, client gate. Started 05-keyframes/.
+- Geography decision: deck base lowered 600 m -> 300 m (top 1,100 m, 800 m thick, strip row 75 m unchanged) so that city, base and the whole wall fit one frame at a readable size; her block moved to face the river (south facade) so the opening crane rises up a real canyon (river + both embankment fronts) toward the afterglow; old town and new town 1.2 km apart on the same (north) bank so Act 4 can read 2017 -> today as one downstream view.
+- Dec 28: shared world + sets + 36 frames built (scripts/: kfw.py library, geo.py geography, world.py city/deck/sky/region, people.py figures, sets.py rooms/office/strip/rain/words, frames.py the frames, run.py render+measure, peek.py review montage). All 36 thumbnails rendered at least once; first-pass self-scores 3-7. Decisions taken while iterating: no break in the deck (line 23 climbs past the cliff face); power station moved to the coast south of the harbour, under the deck's edge (thesis frame from the sea, then the climb starts beside the face); pylon lines end at substations on the city's south edge (no wires across the river canyon); French windows (sill 0.45 m) so people read from the waist up; a rocky headland with a lighthouse south of the harbour as the sea frames' foreground; Act 4 trucks east along the north bank (architecture ages forward) and ends on the opening's canyon frame with "river".
+
+- Dec 28 (end of session): 36 key frames rendered in their final layout state, `keyframes-sheet.jpg` built, `keyframes.blend` saved (43 MB, the shared world with all 36 cameras named KFnn_<time>), path feasibility estimated (`scripts/path_check.py`). Self-scores in section 4; frames under 7/10 and why are listed there.
+
+Files: `thumbs/KFnn_<mss.s>.png` (1920x1080 Workbench), `keyframes-sheet.jpg` (film order, line and shot under each), `measure.json` (every frame's camera and every text's measured em and title-safe), `keyframes.blend`, `scripts/` (rebuild: `MESA_SHADER_CACHE_DISABLE=true python3.13 scripts/run.py [ids] [--save]`, then `python3 scripts/sheet.py`; `python3 scripts/path_check.py` prints the leg table).
+
+Coordinates: metres, x east, y north, z up, origin at the river mouth on the coast line. "Bearing" is the compass direction the camera faces (0 north, 90 east, 270 west). Film clock = WAV + 1.600 s. Lens on a 36 mm-wide sensor.
+
+---
+
+## 1. Geography decisions (what changed from the shot plan, and why)
+
+The one world is built by `scripts/geo.py` (numbers) and `scripts/world.py` (shapes). Every key frame sits in it; nothing is staged per shot except the people's poses, the texts and the moving characters (rain, words, pages, motes).
+
+| # | Decision | Old plan | Why |
+|---|---|---|---|
+| G1 | **Deck base 300 m, top 1,100 m** (800 m thick; strip row 75 m and the 2024 film 2.4 m unchanged) | base 600 m | The wall frames (lines 7-10) need the whole wall, its strip and the city under it in one readable frame; at 600 m the city and base never fit with the wall at a size the strip text survives. A 300 m base is a real low stratocumulus over a coast; the hero line's climb is half as long (lines 1-3) and the ceiling reads as a ceiling over the city, with perspective, in every street-level frame. |
+| G2 | **Her block faces the river** (south facade on the north embankment, top-floor window centre 21.5 m, x -150) | faced east over the quay | The opening crane rises up a real canyon (river below, two embankment fronts converging to the afterglow) instead of past a blank facade; the final word rises over the river she names. The river is the film's spine. |
+| G3 | **French windows on her floor** (sill 0.45 m, slim railing, casements folded back inside) | 0.85 m sill, leaves open outward | People read from the waist up through the opening (hands, laptop, phone, dish); outward leaves read as a second row of windows. |
+| G4 | **The 2017 building on the same (north) bank, 1.2 km upstream** (x -1350), its office on the second floor facing south over a riverside lane; an ochre plaster front among brick neighbours, door case, sign plate, bikes, lamp; a small square in front (no trees) | east-facing brick office, separate lane | Act 4 can travel downstream from 2017 to today along one bank; the building has an identity on the lane; trees no longer block the lane view. |
+| G5 | **Power station on the coast south of the harbour** (turbine hall x -420..-290, y -835..-777, two 140 m stacks, coal heaps, tanks, collier jetty, a cooling-water canal to the sea), under the deck's edge | on the old town's south edge | The thesis frame can be shot from the sea with the station as a large foreground subject, its canal as the leading line, its lines running into the city under the rain; the climb of line 23 then starts beside the cliff face, not under the deck. Its plume stays under 260 m (base 300 m). |
+| G6 | **Pylon lines end at substations on the city's south edge**; inside the city the current runs underground and on the lamps | three corridors into the city | Wires crossed the river canyon's vanishing point in the opening frames. |
+| G7 | **No break in the deck**; line 23 climbs beside the cliff face | a break over the meadows | A hole in the ceiling showed as a pale blob in the opening frames; the climb beside the wall shows "this scale" directly. |
+| G8 | **A rocky headland with a lighthouse** south of the harbour (x ~470, y -1780), a ferry on the bay approach | breakwater light only | A near foreground plane and a human-scale object for the sea frames (lines 4-5). |
+| G9 | **Deck footprint organic** (west edge ~9-12 km inland on a wavering line, south edge ~-15 km, north edge on the bay shore at ~8 km), its land and bay edges taper down to the base over 1.4 km | rectangle to 25 km inland, bay at 3 km | From above (lines 23-25) it reads as one cloud field over this coast, not a slab; from the sea the east face still runs past both frame edges. |
+| G10 | **City variety**: districts with their own heights, colours and roofs (old brick gables and chimneys, mid-city plaster, new-town stone with set-backs and roof plant), four landmark towers, river trees, bridges, lamps, harbour cranes and containers, meadows with paths | uniform grey boxes | The client's skyline note; the review's detail list (section 3). Far blocks still lack signs, awnings, cars; see section 5. |
+| G11 | **Rain: one faint shaft per large roof within 1 km, beads only near**; far rain left to haze | a thread per roof everywhere | Thousands of bright threads made a bead curtain that competed with every subject. Layout keeps this density rule; style frames decide the far curtain. |
+
+These change numbers the shot plan, boards and style frames rely on (base height, word law, rain fall time, the strip's height above the quay, the plant's place). Layout should adopt them or say which it rejects; the style frames SF1, SF2 and SF4 were made at the 600 m base.
+
+---
+
+## 2. The key frames
+
+Common to the four room frames (KF01, KF11-KF14, KF34-KF35): camera 6.9 m off the facade, 25° off its normal from the south-east, 21.75 m up (0.3 m over the sitter's eye), 30 mm, the window right of centre; the near pier is the right frame edge, the next window to the left is the soft second plane; texts sit in the opening's upper half at em 64-71 px, inside title-safe. Text em values are measured from the render (`measure.json`).
+
+### Act 1: the fact
+
+**KF01, 0:01.2, line 1 "Did you know?"** (pre-roll from 0:00.0)
+- Idea: one person types one question.
+- Subject: her, at her laptop in her lit room; her question lifting into the opening.
+- Camera: (-148, 50, 21.8), bearing 336, pitch -5, 30 mm.
+- Composition: her window right of centre (right third), facade lines converging left to the neighbours' windows; foreground the near pier (right edge) and the string course; mid her room; background the next room. 
+- Moves: her hands typing; "hamburger / near me?" (em 66 px) rising off the screen into the opening; lamp, plant.
+- Scale: the railing, the desk, the next windows.
+- People: her, seated facing the window, laptop light on her face; she reads, then lifts her eyes as the line leaves.
+- Dressing needed: mug, book, plant on the sill, shelves on the east wall, picture, lamp, the lower-floor windows (curtains, plants, different lamps), the cafe sign below (unreadable).
+- Connection: the camera is already easing back and left; it swings out over the river and turns 47° left to KF02 while the line rises (2.8 s; see section 3).
+
+**KF02, 0:04.0, line 2 "Three point two quadrillion tokens are processed every month."**
+- Idea: her one question is one drop among words rising from every window into one immense ceiling.
+- Subject: the hero line "hamburger near me?" (em 64 px), upper middle third.
+- Camera: (-133, 24, 24) over the river's north half, bearing 288, pitch +7, 24 mm.
+- Composition: one-point river canyon; her block's front as the right foreground wall, the south bank as the left wall, converging to the afterglow under the far base (lower-left third); the underside fills the top 45 % and recedes; small words rise from windows on both banks (mid-ground, 20-40 px).
+- Moves: the line rises (crane up with it), other words rise, trees sway; the camera cranes up behind the line.
+- Scale: windows, trees, bridges receding, the landmark tower.
+- Dressing: embankment lamps, cars on the quay road, boats moored, lit windows with life, bridge arches.
+- Connection: crane up along the line, exponential (0.61/s in log height) to KF03 (3.6 s).
+
+**KF03, 0:07.6, line 3 "A token is a word, or a piece of one."**
+- Idea: at the cloud a word comes apart into its pieces.
+- Subject: six honey capsules "ham bur ger near me ?" (em 64 px), upper middle.
+- Camera: (-63, -97, 215), 40 m under the base, bearing 315, pitch +7, 24 mm.
+- Composition: the underside recedes in perspective from the frame top to the afterglow band (lower third); the city's lights and river below the band; neighbouring words arrive at their own pockets (mid-ground, smaller).
+- Moves: the split; the capsules rise into a glow pocket; other words arriving.
+- Scale: the city below, the river's curve.
+- Dressing (style): a lit glow pocket above the capsules; the underside's seams.
+- Connection: one exponential pull-back east and down, out from under the cliff's edge (camera faces back west-north-west the whole time), to KF04.
+
+**KF04, 0:11.0, line 4 "And that number is Google alone, by Google's own count."**
+- Idea: the whole cloud is one company's month, and its end cannot be seen.
+- Subject: the deck's cliff face, towering at left and receding north along the coast to the horizon.
+- Camera: (840, -2080, 28) over the sea by the headland, bearing 345, pitch +10, 24 mm.
+- Composition: the wall's top and base lines are two diagonals converging right of centre; foreground the headland (lower left) with its lighthouse; mid the harbour, cranes and the city under the base; background the wall running into haze; the underside a dark band beneath the wall.
+- Moves: the pull-back; the ferry; the lighthouse.
+- Scale: lighthouse (30 m), cranes, towers under a 800 m wall.
+- Connection: the pull-back continues, rising and widening out to KF05 (2.6 s). KF03 to KF05 is one exponential move (section 3).
+
+**KF05, 0:13.6, line 5 "Its monthly processing grew by more than three hundred times in two years."**
+- Idea: May 2024's month was a thin bright film; it swells into today's wall over the line.
+- Subject: the 2024 film, a thin bright sheet at 300 m over the whole coast, receding north; the empty sky above it is the room it will fill.
+- Camera: (1500, -3400, 130), bearing 342, pitch +5, 28 mm.
+- Composition: the film's edge a long diagonal from upper left to the horizon at right of centre; the headland and the lit coast under it; sea foreground.
+- Moves: over the line the film swells upward in one continuous growth to the full wall (the KF04 silhouette); the camera keeps backing slowly.
+- Scale: towers and the lighthouse under the film; once grown, the wall is 32 tower heights.
+- Doubt: the 2.4 m film is under a pixel; it must be drawn as a bright lit edge (style frame).
+- Connection: truck north-west along the coast and in, 2.6 km in 7.4 s, to KF06 (0.35/s against the face).
+
+**KF06, 0:21.0, lines 6-7 "To understand the scale, consider this: the usable public text written by people is estimated at three hundred trillion tokens."**
+- Idea: everything people have written in public rises from real windows and gathers into one band.
+- Subject: hundreds of pages leaving the coast's windows and drifting up to the cliff's foot, where the strip's band is forming.
+- Camera: (1000, -900, 230), bearing 318, pitch +1, 32 mm.
+- Composition: the face's foot with the strip band as a strong diagonal across the top third; the underside dark above the city; the coast and its lit facades along the bottom third; the pages as a rising diagonal field between.
+- Moves: pages rising (each from a window), the band's fill front travelling along the coast, its top feathering (the estimate).
+- Scale: page (6-11 m at height) against facades and windows.
+- Connection: rise to the wall's mid-height and pull back, 1.2 km in 4.9 s, to KF07.
+
+**KF07, 0:25.9, line 8 "That's about a tenth of Google's monthly volume."** (hero frame)
+- Idea: people's text is one tenth of the wall's height.
+- Subject: the whole wall, top silhouette and base in frame, with the strip at its foot catching a glint along its top edge.
+- Camera: (1700, -1720, 700), mid-height of the wall, 40° off its normal, bearing 311, level, 24 mm.
+- Composition: wedge perspective, the wall's top and base converging to the right; the strip along the bottom of the wall, its snippets (Ishmael, новости, 2 cups flour, мир, x = 42;, λόγος, STORM HITS, ...) large at left and receding; the city a band below.
+- Moves: the glint runs along the strip's top; the camera drifts north.
+- Scale: the city's towers under the wall's foot.
+- Text: recognition only (strip em 40-70 px across the frame; the near half over 63).
+- Connection: drift north 1.2 km in 7.1 s (0.24/s) to KF08 while the copies climb.
+
+**KF08, 0:33.0, lines 9-10 "Let me say that again. Every month, Google alone processes more than ten times the estimated usable public text written by people."** (hero frame)
+- Idea: the month holds ten and two-thirds copies of all public text.
+- Subject: one column of 10 identical strips plus two-thirds, standing on the face from the base to the top, beside the untouched cloud face.
+- Camera: (1500, -520, 700), bearing 305, level, 22 mm.
+- Composition: the column fills the left-centre two-thirds at 3/4; untouched face to the right; the original strip runs on along the coast at the foot; the city below. The rows are identical, so the same snippet stands in a vertical line (counting is easy).
+- Moves: copies climb as one fill front (0:28.1-0:34.9); camera keeps drifting.
+- Connection: push in along the column, 1.15 km in 4.4 s (0.87/s against the face at the end; ease out), to KF09.
+
+**KF09, 0:37.4, line 11 "The same words, passing through again and again."**
+- Idea: it is the same words coming round, not new text.
+- Subject: the rows at very oblique angle: "flour", "мир", "x = 42;", "λόγος", "STORM HITS" repeating row on row, converging right.
+- Camera: (520, 60, 560), bearing 330, pitch +6, 28 mm.
+- Composition: the column fills the left 80 %, its rows as converging leading lines; the cloud face beyond at right; the sea horizon.
+- Moves: the push carries the rows past; snippets slide.
+- Connection: the camera descends below the base and turns west under the deck's edge to KF10 (0.74/s in log height).
+
+### Act 2: what it means now
+
+**KF10, 0:41.2, lines 12-13 "And here is what it does: every token of it goes to work."**
+- Idea: the cloud starts to rain, and the rain lands on a real roof: hers.
+- Subject: her block's roof with its skylights in the lower right; the first shafts arriving on it and its neighbours.
+- Camera: (-112, 22, 34) over the river by her block, bearing 310, pitch +4, 24 mm.
+- Composition: her roof as the right foreground plane, the river's north quay as a diagonal into the left; new-town roofs receding to the landmark tower; the underside's ceiling in the top 40 % with the afterglow band under it.
+- Moves: beads sliding down the shafts; skylights warming as they land.
+- Scale: skylights, roof plant, trees on the quay.
+- Connection: exponential approach down to her floor (0.74/s), 3.1 s, turning 25° right to KF11.
+
+**KF11, 0:44.3, line 14 "A search comes back as a written answer."**
+- Idea: her question comes back answered.
+- Subject: her; "Quay Diner / 400 m" (em 66 px) formed in the opening above her.
+- Camera: room recipe at her window. People: she looks up from the screen to the answer and smiles (needs the face rig).
+- Connection: truck west 4.5 m in 2 s (0.4/s against the facade) to KF12.
+
+**KF12, 0:46.3, line 15 "A voice becomes text;"**
+- Subject: the woman next door, standing at her French window, phone at her ear, mouth moving; three sound rings rising to the opening become "Running / late." (em 66 px).
+- Dressing: her kitchen counter and cupboard behind, a lamp. Connection: truck west to KF13.
+
+**KF13, 0:48.3, line 16 "a long document, a summary."**
+- Subject: the young man at his desk; ten lease pages lifting off his laptop one after another and fanning up into the opening; the two-line summary "12-month lease, / 60 days' notice" (em 65 px) above.
+- Connection: truck west to KF14 (2.6 s).
+
+**KF14, 0:50.9, line 17 "Words written in one language are read in another."**
+- Subject: the older man in his armchair holding a handwritten postcard toward the window light; "Llego el martes." (handwriting, recognition) lifting off it and, above, "I arrive / on Tuesday." (em 71 px).
+- Dressing: bookshelf, side lamp, framed photos, tablet on his knee.
+- Connection: the camera lifts and backs out across the river, turning left, to KF15 (4.1 s; 0.5/s).
+
+**KF15, 0:55.0, lines 18-19 "And it all adds up: millions of hours of speech become text."**
+- Idea: the four rooms multiply into every window on both banks.
+- Subject: the north bank's fronts at 3/4, many windows with speech arcs (cream) and small rising words.
+- Camera: (-112, -8, 46), bearing 298, pitch -10, 26 mm.
+- Composition: her block's front as the right foreground; the river and both quays as diagonals into the left; towers and bridges receding; the ceiling in a band at the top.
+- Connection: rise and back out over the river mouth to KF16 (3.6 s, 0.35/s).
+
+**KF16, 0:58.6, lines 20-21 "Billions of searches are answered in written words. One stream does all of this."**
+- Idea: one ceiling feeds every roof in the city.
+- Subject: the whole city along the river under one ceiling, shafts on every roof.
+- Camera: (150, -15, 165) over the river mouth, bearing 271, pitch -4, 24 mm.
+- Composition: the river as the central leading line to the afterglow; both banks' roofs receding; the ceiling the top third with the bright band of the far gap under it.
+- Doubt: "one stream" is shown as one ceiling, not one source point; the far rain needs the style frames' curtain treatment.
+- Connection: descend and slide south over the sea toward the station, exponential (0.54/s), 5.6 s, to KF17.
+
+**KF17, 1:04.2, line 22 "If the electron stream was a general form of energy, the token stream is a general form of intelligence."** (hero frame)
+- Idea: two utilities side by side: the station's current and the cloud's rain both reach the same block.
+- Subject: the power station (brick turbine hall with lit windows, two stacks, plume bending away under the ceiling), left third, 37 % of frame height; its pylon lines running right into the city; in the right two-thirds the rain under the ceiling; one block centre-right lit by the current (blue feeder from the substation) with a bright honey shaft on its roof.
+- Camera: (115, -835, 8) low over the sea at the canal mouth, bearing 289, pitch +5, 28 mm.
+- Composition: the cooling-water canal leads from the bottom into the station; the wires make the diagonal from the station to the block; sea foreground, station and city mid, rain and ceiling behind.
+- Moves: pulses along the wires (blue-white), the plume, beads in the shafts; on "the token stream" the hero shaft brightens.
+- Scale: tanks, coal heaps, collier, pylons (46 m).
+- Connection: rise straight up beside the cliff face while turning north, exponential (0.78/s), 5.8 s, to KF18.
+
+**KF18, 1:10.0, line 23 "And so humanity, with its machines, is now processing language at this scale."**
+- Idea: this scale: the whole wall beside us, the city a sliver under it.
+- Subject: the cliff face from end-on, running north along the coast; the sea to the right.
+- Camera: (420, -1500, 720), bearing 357, level, 24 mm.
+- Doubt: a passing frame (5.5/10); see section 4.
+- Connection: exponential climb (0.63/s) above the deck to KF19.
+
+**KF19, 1:13.4, lines 23-24 "...at this scale. Think about it."**
+- Idea: from above, the deck is one cloud field over our coast; the bay and its lit towns beyond.
+- Camera: (5000, -13000, 6200), bearing 335, pitch -17, 18 mm.
+- Composition: the deck lower left, its east edge a diagonal along the coast; the bay's shore with towns upper middle; the limb and the afterglow band at the top.
+- Connection: keep climbing and backing to 25 km (0.41/s).
+
+**KF20, 1:16.8, line 25 (first half) "If the industrial revolution multiplied humanity's physical power,"**
+- Idea: electric light spread across the land.
+- Subject: blue-white town clusters along the coast, rivers and roads to the limb; our coast and its deck small, centre right.
+- Camera: (16000, -42000, 25000), bearing 324, pitch -22, 18 mm.
+- Connection: the climb turns over into the descent (no hold).
+
+**KF21, 1:21.2, line 25 (second half) "...a cognitive revolution, an era that multiplies humanity's cognitive power."**
+- Idea: honey lights grow inside the same towns.
+- Camera: (7000, -19000, 9000), bearing 336, pitch -22, 18 mm, descending.
+- Connection: the descent toward the old town, tracking the last thread, 1.2/s in log height (section 3).
+
+### Act 3: how it started
+
+**KF22, 1:24.6, line 26 "What set this in motion?"**
+- Idea: time runs back: the deck breaks up and lifts, the rain climbs back, one thread stays.
+- Subject: the one bright thread descending into the old town by the river.
+- Camera: (-1000, -120, 150), bearing 288, pitch -14, 30 mm; cooler light, the sky opening.
+- Composition: the river as the leading line from the bottom into the old town; meadows left; the thread at the centre-right; cloud remnants at the top.
+- Connection: descend along the thread to the lane, 2.2 s (1.28/s, tracking class).
+
+**KF23, 1:26.8, line 27 "The trail leads back to a paper from twenty seventeen:"**
+- Idea: one building, one lit window, in 2017.
+- Subject: the ochre 2017 building on its lane at 3/4, its two lit second-floor windows (the team visible), the thread entering the east one.
+- Camera: (-1326, -24, 9) on the riverside lane at lamp height, bearing 298, level, 35 mm.
+- Composition: the lane and the old town's brick fronts recede to the left (leading lines); the building right; lamp posts mark depth.
+- Dressing: door case, sign plate (texture), three bikes, lit windows in the neighbours (the sources of line 33's text), 2017 cars and signs.
+- Connection: dolly into the window and over his shoulder, 3.4 s, braking (exponential, ~1.05/s).
+
+**KF24, 1:30.2, line 28 "Attention Is All You Need."**
+- Subject: the paper in his hands, the title (em 64 px) over the author block and the two columns.
+- Camera: over his left shoulder, 0.7 m from the paper, 85 mm. His head and shoulder soft in the right foreground.
+- Dressing: lamp, coffee mug with a ring, pen, margin notes. Cheat: the title is set 2.3 x its real size so it reaches 63 px without a macro lens (noted).
+- Connection: rise and pull back, widening 85 to 22 mm, 4.4 s.
+
+**KF25, 1:34.6, line 29 "By then, building AI models that could understand and translate language had long been a holy grail."**
+- Subject: the room opening up: the reading table of dictionaries (open and stacked), a colleague reading with his chin on his hand, the third at the board with three translations.
+- Camera: from beside the east window, (-1350, -7, 8.9), bearing 300, pitch -6, 22 mm.
+- Composition: his desk and shoulder foreground; the long table a diagonal; the board at the far end in the left third.
+- Connection: glide toward the board 4 m in 6 s.
+
+**KF26, 1:40.6, line 30 "And learning to predict the next word offered a way into the patterns of language."**
+- Subject: she writes "cup" (honey) into the blank of "She poured coffee into her ___" (em 68 px); the translations above.
+- Camera: 3.6 m from the board, 30° off it, 35 mm.
+- Dressing: marker tray and markers, eraser, ghosting, printout under a magnet; a real mug on the table.
+
+**KF27, 1:44.6, line 31 "So a team at Google built a new architecture around attention."**
+- Subject: the team at the board: she draws two stacks of blocks and the arrow between them; he points; the third watches from his laptop.
+- Camera: 4.7 m from the board, 26 mm.
+
+**KF28, 1:49.6, line 32 "It could learn which earlier words mattered, and pay more attention to them when predicting the next word."** (hero frame)
+- Subject: the callout: the sentence (em 71 px) with honey arcs from "coffee" and "poured" to "cup"; her hand drawing the last arc.
+- Camera: 2.9 m from the board, 25° off, 38 mm.
+
+**KF29, 1:54.0, line 33 "The Transformer was born: a model of language that could learn from vast collections of text."**
+- Subject: the board glowing honey, the light on the team's faces; words from the lane's windows streaming in past the lens toward the board.
+- Camera: near the west window, (-1355, -7, 8.7), bearing 316, 24 mm.
+- Connection: back out through the west window and across the lane, 4.4 s (0.6/s), turning right 45°.
+
+**KF30, 1:58.4, line 34 "Today, it is the T in ChatGPT."**
+- Subject: motes rising off the building (lower left) on a diagonal into a newborn flat-based cloud (upper right).
+- Camera: (-1318, -62, 10) over the river, bearing 0, pitch +21, 16 mm.
+- Doubt: "today" and "ChatGPT" have no picture of their own here (section 5).
+
+### Act 4: the invitation
+
+**KF31, 2:02.6, line 35 "In this series, we will learn how one ability grew into another:"**
+- Subject: the newborn cloud grown into a cumulus over the mid city; the motes' line feeding it; downstream on the horizon, today's towers.
+- Camera: (-1400, -190, 70), bearing 52, pitch +16, 24 mm.
+
+**KF32, 2:06.6, line 36 "how predicting the next word became agentic systems doing jobs."**
+- Subject: the deck spreading east over the whole city, its rain going to work on every roof to the coast; the harbour at the far end.
+- Camera: (-1060, -40, 185), bearing 86, pitch -4, 24 mm.
+- Doubt: "agentic systems doing jobs" is only rain on roofs here (5.5/10); see section 5.
+
+**KF33, 2:11.2, line 37 "We will trace how it matured from twenty seventeen to today..."**
+- Subject: trucking east along the north bank: mid-city plaster gives way to new-town stone and towers (time read as architecture).
+- Camera: (-600, -90, 62), bearing 20, pitch -6, 24 mm.
+
+**KF34, 2:15.3, line 38 "how to use it, and how to live through it."**
+- Subject: her neighbours at dinner (room 2): the mother passes a dish to the father; the son reads his phone, whose reply "Bus 12 / at 7:40." (em 69 px) forms in the opening.
+- Camera: room recipe at room 2. Her room (lit) just right of frame.
+
+**KF35, 2:17.6, line 39 "And we'll begin with a simple question:"**
+- Subject: her again, on her phone; "Meet me by the river / at six." (em 64 px); the family a second plane to the left.
+
+**KF36, 2:21.6, line 40 "how could a computer turn a word into numbers, and still keep its meaning?"** (hero frame)
+- Idea: one word rises toward the cloud over the river it names; the question stays open.
+- Subject: "river" (em 74 px), upper middle; the real river below leading to the afterglow.
+- Camera: the opening's canyon frame (KF02) repeated later in the evening: (-133, 24, 23), bearing 288, pitch +2, 24 mm, more lit windows, fainter rain.
+- Connection: the camera pulls back over the river and turns 47° left from KF35 (4.0 s), then cranes with the word into the fade.
+
+---
+
+## 3. Can one camera pass through all of them? (feasibility)
+
+`scripts/path_check.py` measures each leg between consecutive frames: time, straight-line travel, mean speed, a rate against the nearer frame's nearest surface, heading rate, pitch rate, and the log-height rate (an exponential move's rate). Caps quoted from shot plan §2.5: lateral 0.5/s, axial 0.7/s, tracking 1.4/s, yaw 8°/s.
+
+| Leg | dt s | travel m | mean m/s | rate /s vs nearest | heading deg/s | pitch deg/s | log-height /s |
+|---|---|---|---|---|---|---|---|
+| KF01->KF02 | 2.8 | 30 | 11 | 1.94 | -17.0 | +4.2 | 0.04 |
+| KF02->KF03 | 3.6 | 237 | 66 | 3.65 | +7.5 | -0.1 | 0.61 |
+| KF03->KF04 | 3.4 | 2187 | 643 | 22.97 | +8.7 | +0.9 | 0.60 |
+| KF04->KF05 | 2.6 | 1479 | 569 | 20.32 | -0.9 | -1.7 | 0.59 |
+| KF05->KF06 | 7.4 | 2551 | 345 | 2.65 | -3.3 | -0.6 | 0.08 |
+| KF06->KF07 | 4.9 | 1176 | 240 | 1.04 | -1.4 | +0.1 | 0.23 |
+| KF07->KF08 | 7.1 | 1217 | 171 | 0.24 | -0.9 | -0.0 | 0.00 |
+| KF08->KF09 | 4.4 | 1147 | 261 | 0.87 | +5.8 | +1.0 | 0.05 |
+| KF09->KF10 | 3.8 | 823 | 217 | 3.94 | -5.3 | -0.4 | 0.74 |
+| KF10->KF11 | 3.1 | 47 | 15 | 2.76 | +8.2 | -2.8 | 0.14 |
+| KF11->KF12 | 2.0 | 4 | 2 | 0.41 | +0.0 | +0.0 | 0.00 |
+| KF12->KF13 | 2.0 | 4 | 2 | 0.41 | +0.0 | +0.0 | 0.00 |
+| KF13->KF14 | 2.6 | 4 | 2 | 0.31 | +0.0 | +0.0 | 0.00 |
+| KF14->KF15 | 4.1 | 80 | 19 | 3.54 | -9.2 | -1.4 | 0.18 |
+| KF15->KF16 | 3.6 | 288 | 80 | 1.78 | -7.3 | +1.8 | 0.35 |
+| KF16->KF17 | 5.6 | 836 | 149 | 18.65 | +3.1 | +1.5 | 0.54 |
+| KF17->KF18 | 5.8 | 1021 | 176 | 22.00 | +11.8 | -1.0 | 0.78 |
+| KF18->KF19 | 3.4 | 13537 | 3982 | 8.85 | -6.5 | -4.6 | 0.63 |
+| KF19->KF20 | 3.4 | 36269 | 10667 | 1.72 | -3.1 | -1.5 | 0.41 |
+| KF20->KF21 | 4.4 | 29428 | 6688 | 0.74 | +2.7 | +0.1 | 0.23 |
+| KF21->KF22 | 3.4 | 22333 | 6569 | 43.79 | -14.3 | +2.4 | 1.20 |
+| KF22->KF23 | 2.2 | 368 | 167 | 9.29 | +4.7 | +6.5 | 1.28 |
+| KF23->KF24 | 3.4 | 30 | 9 | 12.74 | -0.4 | -2.7 | 0.03 |
+| KF24->KF25 | 4.4 | 1 | 0 | 0.35 | +0.7 | +0.6 | 0.02 |
+| KF25->KF26 | 6.0 | 4 | 1 | 0.23 | -0.2 | +0.8 | 0.01 |
+| KF26->KF27 | 4.0 | 1 | 0 | 0.09 | -0.3 | -0.8 | 0.00 |
+| KF27->KF28 | 5.0 | 2 | 0 | 0.15 | +1.1 | +0.9 | 0.00 |
+| KF28->KF29 | 4.4 | 1 | 0 | 0.09 | +3.0 | -0.9 | 0.00 |
+| KF29->KF30 | 4.4 | 66 | 15 | 4.99 | +10.0 | +5.6 | 0.03 |
+| KF30->KF31 | 4.2 | 163 | 39 | 0.86 | +12.5 | -1.2 | 0.46 |
+| KF31->KF32 | 4.0 | 389 | 97 | 1.39 | +8.3 | -4.9 | 0.24 |
+| KF32->KF33 | 4.6 | 479 | 104 | 1.68 | -14.3 | -0.5 | 0.24 |
+| KF33->KF34 | 4.1 | 471 | 115 | 19.14 | -10.9 | +0.2 | 0.26 |
+| KF34->KF35 | 2.3 | 4 | 2 | 0.36 | +0.0 | +0.5 | 0.00 |
+| KF35->KF36 | 4.0 | 30 | 7 | 1.36 | -11.9 | +1.6 | 0.01 |
+
+Reading it:
+- **Every leg can be one eased move with no stop.** Where the straight-line rate looks impossible (KF03-KF05, KF16-KF17, KF17-KF18, KF21-KF23, KF33-KF34), the move is an exponential change of distance from the nearest surface, so it is slow near surfaces and fast far from them; its true rate is the log-height column, between 0.24 and 1.28/s.
+- **Over the axial cap (0.7/s):** the pull-back KF03-KF05 (about 0.6 in height, about 0.9/s in distance from the face; it leaves from under the deck), KF17-KF18 (0.78), KF21-KF22 (1.2) and KF22-KF23 (1.28). The last two are descents that track the thread (tracking class, cap 1.4) and pass. KF03-KF05 needs about 0.6 s more: start the pull-back during line 3's tail, or move KF04 to 0:11.6.
+- **Over the yaw cap (8°/s):** KF01-KF02 (17°/s: a 47° turn while craning with the line), KF17-KF18 (12), KF21-KF22 (14), KF29-KF31 (10-12.5), KF32-KF34 (11-14), KF35-KF36 (12). Each is a turn around a centred subject (the line, the thread, the motes, her window, "river"). I recommend layout keep them as orbits with the subject held centred and allow 15°/s at the peak; if the reviewers hold 8°/s, the fixes are: KF02 at 0:04.6, KF36 at 2:22.0, KF33 facing 345 instead of 20, and KF30 turned 20° less.
+- **Room frames** (KF11-KF14) are a truck of 4.5 m per room at 0.3-0.4/s against the facade: comfortable, never still.
+- **Office** (KF24-KF29): 1-4 m moves over 4-6 s each: slow; the stillness gate needs the people and the drawing to carry those stretches, plus a slow drift.
+- **Height range:** 8 m to 25 km. Above 2 km the city geometry is hidden and the region mesh shows; layout should keep the same split.
+
+---
+
+## 4. Self-review (full size and 480 px), against the review's 7/10 bar
+
+| KF | Score | Why not higher |
+|---|---|---|
+| 01 | 6.5 | Good 3/4 and size; her face cannot act in grey box; the near pier is a flat plane (needs reveal, drainpipe, sill plants). |
+| 02 | 7 | Defensible: canyon leading lines, line on the third, words from both banks. |
+| 03 | 6.5 | Readable split; the underside is a placeholder look; needs the glow pocket. |
+| 04 | 6.5 | Strong recession and foreground; the city under the base is small. |
+| 05 | 5.5 | The 2024 film is sub-pixel; reads only once the swell runs. |
+| 06 | 6 | The strip band dominates as a slab; pages read. |
+| 07 | 6.5 | The tenth reads; wall surface placeholder. |
+| 08 | 7 | The column of ten reads at a glance. |
+| 09 | 7 | Same words row on row. |
+| 10 | 6 | Her roof is a roof among roofs; needs a stronger hero shaft and skylight glow. |
+| 11-14 | 6.5-7 | Rooms read with people, objects and texts; faces and hands are the next step. |
+| 15 | 6 | Speech arcs read near; mid-ground busy. |
+| 16 | 6 | Big and clear, but the far rain is noise. |
+| 17 | 6 | Composition right (station, canal, wires, rain); the hero block is small (36 px) and the sea foreground empty. |
+| 18 | 5.5 | A passing frame; the wall end-on is abstract. |
+| 19-21 | 5.5-6 | Land, lights and limb read; the deck from above reads as sand (a look item: style frames). |
+| 22 | 6 | The one thread reads; the rewind needs the cool light and lifting threads made visible. |
+| 23 | 6.5 | Lane, identity, lit window; the window is small for the brightest point. |
+| 24-28 | 6.5-7 | The office reads: title, room, team, board, arcs; faces needed. |
+| 29 | 6.5 | Glow reads; the incoming words compete with the board. |
+| 30-31 | 6-6.5 | Motes and the cloud's birth read; sky dominant. |
+| 32-33 | 5.5-6 | Clear but generic; "agentic jobs" and "2017 to today" need their own images. |
+| 34-35 | 7 | Family and her read. |
+| 36 | 7 | The bookend works. |
+
+Twelve frames reach 7 by my own bar (02, 08, 09, 12, 13, 24, 25, 26, 28, 34, 35, 36); twenty-four are under it. Most of the gap is what a grey box cannot carry (faces, the cloud surface, light); the composition faults I still see are listed in section 5. A fresh cinematographer should score these frames before layout locks.
+
+---
+
+## 5. Honest doubts and open items
+
+1. **Base 300 m** is the biggest change; it ripples into the boards, the word law, the style frames and the rain timing. If the team rejects it, lines 4-10 need a new composition (the whole wall and the city do not fit together at 600 m with readable strip text).
+2. **Strip text size:** in the whole-wall frames (KF07, KF08) the strip's em is 40-70 px across the frame; only the near half reaches 63 px. It is recognition text, not must-read, but the client gate might be applied to it.
+3. **Line 34 "Today, it is the T in ChatGPT"** and **line 36 "agentic systems doing jobs"** have no picture of their own. Candidates: for 34, a lit window across the lane in today's light where someone types to a chat, as the motes rise; for 36, the deck's rain landing on the harbour cranes, a hospital's windows, a moving train, each starting to work.
+4. **Turn rates** (section 3): six legs exceed 8°/s; they are orbits around a centred subject, but they need checking in layout motion, not stills.
+5. **The deck from above (KF19-KF21)** reads as sand at region scale in flat light; this is the style frames' "deck top as cumulus" test, unchanged.
+6. **Detail not yet in the world** (from review §3): cars and the bus on the quay roads, shopfront signs and awnings, cafe tables under her block, curtains and plants in windows, cats, boats on the river, the bridge's identity, 2017-era cars and signs in the old town, the paper's real layout, sticky notes and a second board in the office, jackets on chairs. They are listed per frame above as dressing; they belong in the assets stage.
+7. **People** are rough rigid figures; faces, hands and expressions (her smile, mouths moving, the dish passed) are needed before any score above 7.
+8. **No review by a fresh cinematographer yet**; my scores are the builder's.
