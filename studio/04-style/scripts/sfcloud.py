@@ -235,3 +235,195 @@ def gap_wall_puffs(gaps, Zfn, step=170.0, seed=0):
             w2 = 140.0+120.0*h3
             out.append((p.x-nx_*(30.0*h1), p.y-ny_*(30.0*h1), rimz-0.35*w2*0.55, w2, w2*0.6, 6.283*h1, 0.9, j+3))
     return out
+
+
+# ------------------------------------------------------------------ revision v2: the deck top at region scale (SF2)
+def streets_field(X, Y, wind_deg=45.0, cell=1800.0, stretch=3.0, seed=0.0):
+    """cumulus clump into cloud streets along the wind (the wind blows toward the north-east, shot plan 2.1): an fbm
+    stretched stretch x along the wind; 0-1"""
+    a = math.radians(wind_deg)
+    u = X*math.cos(a)+Y*math.sin(a); v = -X*math.sin(a)+Y*math.cos(a)
+    return L.fbm(u/stretch, v, cell, 3, 0.55, 61.0+seed)
+
+
+def deck_top_near(name, cam, mat, region=None, gaps=None, base_top=1400.0, r0=800.0, r1=8000.0, half_fov=72.0, na=720,
+                  growth=1.003, near=(3600.0, 6800.0), town_pts=(), city_box=None):
+    """the billowed deck top near the camera only (shot plan line 23: 'billowed cloud only near the camera'), revision v2
+    (review-style-v1 SF2 3): heads at four scales (3,000 / 1,100 / 380 / 130 m) gathered into towers and cloud streets
+    along the wind, with clear gaps between the streets where the cloud runs thin (never an even quilt), the heads'
+    alpha fading over near[0]-near[1] into the translucent glow beyond. Attributes as deck_top (hrel, eglow, tglow,
+    fade)."""
+    import shapely
+    X, Y = L.polar_xy(cam.pos[0], cam.pos[1], r0, r1, math.pi-math.radians(half_fov), math.pi+math.radians(half_fov), na, growth)
+    d = np.hypot(X-cam.pos[0], Y-cam.pos[1])
+    st = streets_field(X, Y)
+    s = np.clip((st-0.38)/0.30, 0.0, 1.0)
+    s = s*s*(3-2*s)                                            # 0 between streets, 1 on a street
+    # billows as soft merged cells (sflib.cloud_thickness), never hemispheres: big masses 1.2 km, heads 420 m, small
+    # heads 140 m; the towers where a street is strongest
+    b1 = L.soft_cells(X, Y, 1300.0, warp=0.55, seed=11.0, lo=0.15, hi=0.85)
+    b2 = L.soft_cells(X, Y, 430.0, warp=0.55, seed=12.0, lo=0.15, hi=0.80)
+    b3 = L.soft_cells(X, Y, 150.0, warp=0.5, seed=13.0, lo=0.15, hi=0.80)
+    H = (330.0*s**1.4*b1**0.6+120.0*(0.25+0.75*s)*b2**0.6+22.0*(0.3+0.7*s)*b3**0.6/(1.0+(d/6000.0)**2))
+    Z = base_top-120.0*(1.0-s)+H                               # between streets the top sinks: thin cloud
+    hs = 0.6*b2+0.4*b3
+    hrel = np.clip(hs/max(np.quantile(hs, 0.95), 1e-6), 0, 1)*(0.5+0.5*s)
+    fade = np.clip(1.0-(d-near[0])/(near[1]-near[0]), 0.0, 1.0)
+    fade = fade*fade*(3-2*fade)
+    fade *= 0.95+0.05*s                                         # (thick cloud: opaque near the camera)
+    if region is not None:
+        fade *= shapely.contains_xy(region, X, Y)
+    if gaps is not None:
+        dist = shapely.distance(gaps.boundary, shapely.points(X.ravel(), Y.ravel())).reshape(X.shape)
+        gin = shapely.contains_xy(gaps, X, Y)
+        wisp = L.fbm(X, Y, 220.0, 3, 0.6, 79.0)
+        gg = np.clip((dist-500.0*wisp)/1100.0, 0, 1)
+        fade *= np.where(gin, 0.0, gg*gg*(3-2*gg))
+    Z = Z-d*d/(2*R_E)
+    eg = np.zeros_like(X)
+    for (tx, ty, tr) in town_pts:
+        eg += np.exp(-((X-tx)**2+(Y-ty)**2)/(tr*tr))
+    if city_box is not None:
+        x0, x1, y0, y1 = city_box
+        sx = 1.0/(1.0+np.exp(-(X-x0)/250.0))*1.0/(1.0+np.exp((X-x1)/250.0))
+        sy = 1.0/(1.0+np.exp(-(Y-y0)/250.0))*1.0/(1.0+np.exp((Y-y1)/250.0))
+        eg += sx*sy*(0.75+0.25*L.lowfreq(X, Y, 0.6, 1.0))
+    eg = np.clip(eg, 0, 1)
+    tg = eg*np.clip(0.5+0.5*L.lowfreq(X, Y, 0.35, 2.0), 0, 1)
+    F = L.grid_faces(X.shape[0], na)
+    keep = fade.ravel()[F].max(1) > 0.0
+    return L.mesh_obj(name, np.stack([X, Y, Z], -1).reshape(-1, 3), F[keep][:, ::-1].copy(),
+                      attrs={'hrel': ('POINT', hrel.ravel()), 'eglow': ('POINT', eg.ravel()), 'tglow': ('POINT', tg.ravel()),
+                             'fade': ('POINT', fade.ravel())}, mat=mat, smooth=True)
+
+
+def mat_glow_shell(name='deck_glow', lit='#6E5E66', thin='#4C4250', honey='#B47C3A', haze='#B8A0A8', haze_D=90000.0,
+                   haze_max=0.6):
+    """the deck top at region scale as a translucent honey glow over the land (shot plan line 23 and R8-13: cover
+    0.35-0.5, the land's relief, rivers, roads, coast and towns reading through at 3:1 or more): emission over
+    transparency; colour from the cloud's thickness (thick: honey-peach lit by the low western sky; thin: lavender),
+    alpha per vertex ('a': the cover, feathered at the deck's edges and the gaps)"""
+    m, b = L.new_material(name)
+    a = b.attr('a').outputs['Fac']
+    th = b.attr('th').outputs['Fac']
+    tg = b.attr('tg').outputs['Fac']
+    c = b.mix(b.smooth(0.2, 0.8, th), thin, lit)                # the top, dimly lit by the dusk sky
+    c = b.mix(b.clamp01(b.mul(tg, 0.75)), c, honey)                 # honey pooling over the towns
+    c = L.hazed(b, c, haze=haze, D=haze_D, mx=haze_max)
+    b.out_emission(c, alpha=a)
+    return m
+
+
+def glow_shell(name, cam, mat, region, gaps=None, base_top=1400.0, r0=1600.0, r1=230000.0, half_fov=72.0, na=700,
+               growth=1.004, cover=(0.35, 0.5), edge_w=1800.0, gap_w=1300.0, near=(3600.0, 6800.0), town_pts=()):
+    """the translucent glow shell over the deck region (see mat_glow_shell). Near the camera it starts where the
+    billowed heads fade (near), so the two hand over; its cover follows the cloud's thickness at 2.5 km cells; it thins
+    over its last edge_w toward every outer edge and over gap_w round each gap, in wisps (the thickness breaks the
+    feather), never a cut line"""
+    import shapely
+    X, Y = L.polar_xy(cam.pos[0], cam.pos[1], r0, r1, math.pi-math.radians(half_fov), math.pi+math.radians(half_fov), na, growth)
+    d = np.hypot(X-cam.pos[0], Y-cam.pos[1])
+    th = L.cloud_thickness(X, Y, cell=2500.0, warp=0.6, clump_cell=9000.0)
+    a = cover[0]+(cover[1]-cover[0])*th
+    inside = shapely.contains_xy(region, X, Y)
+    din = np.zeros_like(X)
+    din[inside] = shapely.distance(region.boundary, shapely.points(X[inside], Y[inside]))
+    e = np.clip((din-600.0*(1.0-th))/edge_w, 0.0, 1.0)
+    a *= np.where(inside, e*e*(3-2*e), 0.0)
+    if gaps is not None:
+        dist = shapely.distance(gaps.boundary, shapely.points(X.ravel(), Y.ravel())).reshape(X.shape)
+        gin = shapely.contains_xy(gaps, X, Y)
+        wisp = L.fbm(X, Y, 260.0, 3, 0.6, 77.0)
+        g = np.clip((dist-700.0*(1.0-th)*wisp)/gap_w, 0.0, 1.0)
+        a *= np.where(gin, 0.0, g*g*(3-2*g))
+    nf = np.clip((d-near[0])/(near[1]-near[0]), 0.0, 1.0)
+    a *= 0.55+0.45*nf                                           # under the near heads the glow is thinner
+    a *= np.clip((d-r0)/1800.0, 0.0, 1.0)                        # and it starts with no edge
+    tg = np.zeros_like(X)
+    for (tx, ty, tr) in town_pts:
+        tg += np.exp(-((X-tx)**2+(Y-ty)**2)/(tr*tr))
+    tg = np.clip(tg, 0, 1)
+    Z = base_top+40.0*th-d*d/(2*R_E)
+    F = L.grid_faces(X.shape[0], na)
+    keep = a.ravel()[F].max(1) > 0.003
+    return L.mesh_obj(name, np.stack([X, Y, Z], -1).reshape(-1, 3), F[keep][:, ::-1].copy(),
+                      attrs={'a': ('POINT', a.ravel()), 'th': ('POINT', th.ravel()), 'tg': ('POINT', tg.ravel())}, mat=mat, smooth=True)
+
+
+# ------------------------------------------------------------------ revision v2: the wall's face and the cliff base (SF6)
+FACE_STOPS = [(0.0, '#E2AC5E'), (0.18, '#E3B36C'), (0.45, '#DDB48A'), (0.75, '#D3B7A8'), (1.0, '#CDBBC0')]   # world.FACE_STOPS
+
+
+def face_wall(name, cam, mat, face_x, base=600.0, top=1400.0, y0=-2000.0, y1=2000.0, ny=900, nz=360):
+    """the deck's cliff face over the quay as a cloud bank (style item 2): a heightfield standing on the face plane, its
+    bulge toward the sea built of soft merged heads at four scales (520 / 210 / 90 / 35 m, sflib.soft_cells, never
+    hemispheres or rows), stacked as cumulus columns with clear creases between them (cells stretched 1.6 x upward); its
+    top edge billowed against the sky (heads 30-140 m tall, never a flat band); its foot the underside's pouches carried
+    to the edge: hanging lobes 20-70 m below the base, round-bottomed, so the cliff base is never a ruled line.
+    Attributes: f (height fraction 0-1 for the face gradient), crease (0 on a head, 1 in a crease), rim (near the top
+    silhouette), foot (near the base)."""
+    ys = np.linspace(y0, y1, ny)
+    zs = np.linspace(base-90.0, top+170.0, nz)
+    Yg, Zg = np.meshgrid(ys, zs)
+    c1 = L.soft_cells(Yg, Zg/1.25, 520.0, warp=0.55, seed=31.0, lo=0.1, hi=0.85)
+    c2 = L.soft_cells(Yg, Zg/1.2, 210.0, warp=0.55, seed=32.0, lo=0.1, hi=0.85)
+    c3 = L.soft_cells(Yg, Zg/1.1, 90.0, warp=0.5, seed=33.0, lo=0.1, hi=0.85)
+    c4 = L.soft_cells(Yg, Zg, 35.0, warp=0.5, seed=34.0, lo=0.1, hi=0.85)
+    bul = 95.0*c1**0.7+42.0*c2**0.7+16.0*c3**0.7+5.0*c4**0.7
+    crease = 1.0-np.clip(0.55*c1+0.3*c2+0.15*c3, 0, 1)
+    # the billowed top: heads on the skyline
+    tb = top-85.0+85.0*L.soft_cells(ys, np.zeros_like(ys), 260.0, warp=0.4, seed=35.0, lo=0.1, hi=0.85)**0.8 \
+        + 35.0*L.soft_cells(ys, np.full_like(ys, 7.0), 95.0, warp=0.4, seed=36.0, lo=0.1, hi=0.85)**0.8
+    # the foot: hanging lobes (the underside's pouches carried to the edge)
+    fb = base-20.0-50.0*L.soft_cells(ys, np.full_like(ys, 3.0), 150.0, warp=0.4, seed=37.0, lo=0.1, hi=0.85)**0.7
+    tbG = np.broadcast_to(tb, Yg.shape); fbG = np.broadcast_to(fb, Yg.shape)
+    # rounded top and bottom: the bulge closes toward the silhouettes so heads curl over (never a cut edge)
+    ut = np.clip((tbG-Zg)/240.0, 0.0, 1.0); ub = np.clip((Zg-fbG)/60.0, 0.0, 1.0)
+    roll = np.sqrt(ut*(2-ut))*np.sqrt(ub*(2-ub))
+    strip_k = np.clip((Zg-(base+80.0))/120.0, 0.0, 1.0)            # the strip's band (600-675 m) stays flat, in front
+    strip_k = strip_k*strip_k*(3-2*strip_k)
+    Xg = face_x+bul*roll*np.maximum(strip_k, (Zg < base)*1.0)+25.0*roll
+    Zc = np.clip(Zg, fbG, tbG)
+    f = np.clip((Zc-base)/(top-base), 0.0, 1.0)
+    rim = 1.0-np.clip((tbG-Zg)/80.0, 0, 1)
+    foot = 1.0-np.clip((Zg-fbG)/90.0, 0, 1)
+    F = L.grid_faces(nz, ny)
+    inside = (Zg <= tbG+1e-3) & (Zg >= fbG-1e-3)
+    keep = inside.ravel()[F].all(1)
+    return L.mesh_obj(name, np.stack([Xg, Yg, Zc], -1).reshape(-1, 3), F[keep][:, ::-1].copy(),
+                      attrs={'f': ('POINT', f.ravel()), 'crease': ('POINT', crease.ravel()), 'rim': ('POINT', rim.ravel()),
+                             'foot': ('POINT', foot.ravel())}, mat=mat, smooth=True)
+
+
+def mat_face(name='deck_face', haze='#B4A2B4', haze_D=30000.0, haze_max=0.6, sky_light=(0.35, 0.0, 1.0), wrap=0.5):
+    """the face's look: the plan's FACE_STOPS gradient (honey glowing from within at the base, lavender toward the top),
+    lit softly by the sky in front and above (it faces east, away from the afterglow), the creases between heads a step
+    darker and cooler, a silver-gold rim where the billowed top is backlit by the afterglow behind it, and the foot's
+    hanging lobes deep honey (the underside carried to the edge)"""
+    m, b = L.new_material(name)
+    f = b.attr('f').outputs['Fac']; cr = b.attr('crease').outputs['Fac']
+    rim = b.attr('rim').outputs['Fac']; foot = b.attr('foot').outputs['Fac']
+    ramp = b.node('ShaderNodeValToRGB')
+    cr_ = ramp.color_ramp
+    cr_.interpolation = 'EASE'
+    cr_.elements[0].position = 0.0; cr_.elements[0].color = lin(FACE_STOPS[0][1])
+    cr_.elements[1].position = 1.0; cr_.elements[1].color = lin(FACE_STOPS[-1][1])
+    for (p_, h_) in FACE_STOPS[1:-1]:
+        e = cr_.elements.new(p_); e.color = lin(h_)
+    b.nt.links.new(f, ramp.inputs[0])
+    base_c = ramp.outputs[0]
+    geo = b.geo()
+    N = geo.outputs['Normal']
+    sl = b.vec(tuple(np.array(sky_light)/np.linalg.norm(sky_light)))
+    lit = b.smooth(0.0, 1.0, b.math('DIVIDE', b.add(b.dot(N, sl), wrap), 1.0+wrap))
+    c = b.cscale(base_c, b.add(0.80, b.mul(0.26, lit)))
+    c = b.mix(b.mul(b.smooth(0.35, 0.9, cr), 0.55), c, b.cmul(c, '#B7A3B8'))          # creases: darker, cooler
+    I = geo.outputs['Incoming']
+    facing = b.math('ABSOLUTE', b.dot(N, I))
+    edge = b.mul(b.sub(1.0, facing), b.sub(1.0, facing))
+    c = b.cadd(c, b.cscale('#FFE2B8', b.mul(b.mul(edge, rim), 0.55)))               # the backlit rim on the top billows
+    c = b.mix(b.mul(foot, 0.75), c, '#7A5A44')                                       # the foot: the underside's lit bellies
+    c = L.hazed(b, c, haze=haze, D=haze_D, mx=haze_max)
+    alpha = b.smooth(0.0, 0.25, facing)
+    b.out_emission(c, alpha=alpha)
+    return m

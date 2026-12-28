@@ -3,6 +3,12 @@
 Holds, with fake users so they survive linking: the shared node groups (SF_Haze, SF_Cloud), every material the style
 frames use with the values they were approved with, the puff prototypes (8 small cumulus meshes), and a palette text
 block. Asset scripts link from here (bpy.data.libraries.load(..., link=True)) instead of re-creating looks.
+
+v2 (after review-style-v1): the underside is LK_deck_underside (revision 8.3: mauve-grey cloud, honey in the seams and
+lit bellies; it reads the per-vertex attributes th and belly that sfstage.underside2 writes); LK_deck_underside_v1 is
+kept for reference only. New: the deck top near the camera and its glow shell (SF2), the wall's face (SF6), the night
+land (SF2, SF3), the region's rivers, the water with the slit's reflection, the quay line, the stone pre-lit surface of
+the window-level facade and its room walls (SF7), the rain shaft veil (SF4), the landing glow.
 """
 import sys
 import os
@@ -18,10 +24,17 @@ import sfstage as S
 import sfcloud as K
 import sfchar as C
 
+import sfregion as R
 mats = [
-    S.mat_underside('LK_deck_underside'),
-    K.mat_cloud_top('LK_deck_top'),
-    K.mat_puff('LK_film_puff', light=(-0.96, 0.0, 0.28), shadow='#BE968A', glow='#F0AA4E', glow_amt=0.9),
+    S.mat_underside3('LK_deck_underside'),
+    S.mat_underside('LK_deck_underside_v1'),
+    K.mat_cloud_top('LK_deck_top_near', lit='#F2C793', shadow='#8A7896', trough='#DC984C', eglow_amt=0.40, tglow_amt=0.55, rim_amt=0.5),
+    K.mat_glow_shell('LK_deck_glow_shell'),
+    K.mat_face('LK_deck_face'),
+    K.mat_puff('LK_film_puff', light=(-0.96, 0.0, 0.28), shadow='#B89088', lit='#F5D2A4', glow='#F0A646', glow_amt=1.25,
+               haze='#B39CA8', haze_D=9000.0, haze_max=0.75, rim_amt=0.5, wrap=0.6, edge_soft=0.85),
+    R.mat_night_land('LK_night_land', haze='#2A2C3A', haze_D=70000.0, haze_max=0.85, fpx=1205.0, relief_k=0.6),
+    S.mat_water2('LK_water_underdeck_slit', haze='#6F6274'),
     S.mat_stage('LK_stage_city_underdeck', haze='#6F6274', haze_D=5200.0, haze_max=0.82, honey_from_above=0.30),
     S.mat_stage('LK_stage_city_open_dusk', haze='#8E7E90', haze_D=9000.0, haze_max=0.8, honey_from_above=0.06, sky=0.34, roof_sky=0.06),
     S.mat_ground('LK_ground_underdeck', haze='#6F6274', haze_D=6500.0, haze_max=0.86),
@@ -37,6 +50,12 @@ mats = [
     L.mat_emit('LK_ink', PAL['ink']),
     L.mat_emit('LK_ink_honey', PAL['txt_honey']),
     L.mat_emit('LK_arc', PAL['arc']),
+    L.mat_emit('LK_river_night', '#262A36'),
+    L.mat_emit('LK_quay_line', '#8A8178'),
+    C.mat_sprite('LK_landing_glow', halo=0.5, core=0.18, soft=0.12),
+    C.mat_sprite('LK_town_glow', halo=0.9, core=0.0, soft=0.01),
+    L.mat_prelit('LK_stone_dusk_shade', '#625C56', amb=0.92, sky_k=0.18, down_k=0.35, noise=0.05),
+    L.mat_prelit('LK_room_wall', '#4E4038', lamp=(0.0, 0.0, 0.0), lamp_r=1.3, lamp_k=0.55, amb=0.95, sky_k=0.0, down_k=0.0),
 ]
 for m in mats:
     m.use_fake_user = True

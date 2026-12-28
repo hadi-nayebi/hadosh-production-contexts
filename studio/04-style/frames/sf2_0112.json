@@ -1,13 +1,14 @@
 {
  "tag": "sf2_0112",
  "t": 72.5,
- "build_s": 14.9,
+ "build_s": 28.1,
  "render": {
-  "cold": 24.47,
-  "warm": 19.74
+  "cold": 34.13,
+  "warm": 25.72
  },
- "blend_mb": 58.8,
- "lights": 3244,
+ "blend_mb": 74.1,
+ "lights": 19814,
+ "settlements_in_view": 910,
  "camera": {
   "pos": [
    700.0,

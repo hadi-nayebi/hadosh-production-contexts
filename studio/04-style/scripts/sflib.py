@@ -519,6 +519,93 @@ def worley_lobes(X, Y, cell, rad=(0.55, 0.8), depth=(15.0, 40.0), seed=0, shape=
     return acc**(1.0/p)
 
 
+def worley_lobes_q(X, Y, cell, rad=(0.55, 0.8), depth=(15.0, 40.0), seed=0, shape=0.5, p=4.0):
+    """worley_lobes, also returning q: the nearest lobe's interior fraction (1 at its centre, 0 at its rim and in the
+    seams between lobes) and its cell's hash, for shading pouches (a darker core, a lit rim, honey in the seams)"""
+    ix = np.floor(X/cell).astype(np.int64)
+    iy = np.floor(Y/cell).astype(np.int64)
+    acc = np.zeros_like(X)
+    qm = np.zeros_like(X)
+    hm = np.zeros_like(X)
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            cx_, cy_ = ix+dx, iy+dy
+            fx = (cx_+0.15+0.7*hsh_np(cx_, cy_, 11.0+seed))*cell
+            fy = (cy_+0.15+0.7*hsh_np(cx_, cy_, 12.0+seed))*cell
+            rr = cell*(rad[0]+(rad[1]-rad[0])*hsh_np(cx_, cy_, 13.0+seed))
+            dd = depth[0]+(depth[1]-depth[0])*hsh_np(cx_, cy_, 14.0+seed)
+            q = np.clip(1.0-((X-fx)**2+(Y-fy)**2)/(rr*rr), 0.0, 1.0)
+            v = dd*q**shape
+            acc += v**p
+            better = q > qm
+            qm = np.where(better, q, qm)
+            hm = np.where(better, hsh_np(cx_, cy_, 15.0+seed), hm)
+    return acc**(1.0/p), qm, hm
+
+
+def value_noise(X, Y, cell, seed=0.0):
+    """smooth value noise in [0, 1] on a fixed world lattice (quintic fade), deterministic"""
+    gx, gy = X/cell, Y/cell
+    ix, iy = np.floor(gx), np.floor(gy)
+    fx, fy = gx-ix, gy-iy
+    ux = fx*fx*fx*(fx*(fx*6-15)+10); uy = fy*fy*fy*(fy*(fy*6-15)+10)
+    a = hsh_np(ix, iy, 41.0+seed); b = hsh_np(ix+1, iy, 41.0+seed)
+    c = hsh_np(ix, iy+1, 41.0+seed); d = hsh_np(ix+1, iy+1, 41.0+seed)
+    return a+(b-a)*ux+(c-a)*uy+(a-b-c+d)*ux*uy
+
+
+def fbm(X, Y, cell, octaves=4, rough=0.55, seed=0.0):
+    acc, amp, tot, c = np.zeros_like(X), 1.0, 0.0, cell
+    for o in range(octaves):
+        acc += amp*value_noise(X, Y, c, seed+7.0*o)
+        tot += amp; amp *= rough; c *= 0.5
+    return acc/tot
+
+
+def cloud_thickness(X, Y, cell=340.0, warp=0.55, k=0.12, seed=0.0, clump_cell=1400.0):
+    """the cloud's thickness on a world grid (numpy; the same recipe the shader version used, now per vertex so a
+    shot pays nothing per sample): soft cells (a smooth minimum of the distances to the 3x3 neighbouring jittered
+    points, in cell units), domain-warped by a slow noise, broken by an fbm so cell edges are fuzzy, clumped by a 1.4 km
+    noise. 1 thick core, 0 thin seam. Deterministic, fixed in the world (no swimming with a moving camera)."""
+    wx = (fbm(X, Y, 2.2*cell, 2, 0.5, seed+1.0)-0.5)*2.0*warp*cell
+    wy = (fbm(X, Y, 2.2*cell, 2, 0.5, seed+2.0)-0.5)*2.0*warp*cell
+    gx, gy = (X+wx)/cell, (Y+wy)/cell
+    ix, iy = np.floor(gx), np.floor(gy)
+    acc = np.zeros_like(X)
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            cx, cy = ix+dx, iy+dy
+            px = cx+0.05+0.9*hsh_np(cx, cy, 51.0+seed); py = cy+0.05+0.9*hsh_np(cx, cy, 52.0+seed)
+            dd = np.sqrt((gx-px)**2+(gy-py)**2)
+            acc += np.exp(-dd/k)
+    dmin = -k*np.log(np.maximum(acc, 1e-30))
+    core = 1.0-np.clip((dmin-0.36)/(0.80-0.36), 0.0, 1.0)
+    core = core*core*(3-2*core)
+    fb = fbm(X+wx, Y+wy, cell/3.1, 4, 0.6, seed+3.0)
+    t = np.clip(0.85*core+0.55*(fb-0.5), 0.0, 1.0)
+    clump = fbm(X, Y, clump_cell, 2, 0.5, seed+4.0)
+    return np.clip(t*(0.55+0.9*clump)+0.25*(clump-0.5), 0.0, 1.0)
+
+
+def soft_cells(X, Y, cell, warp=0.5, k=0.12, seed=0.0, lo=0.30, hi=0.75):
+    """rounded merged cells (the smooth minimum of the distances to the 3x3 jittered points, in cell units), domain
+    warped; 1 at a cell's centre, 0 between cells; no fine noise (for cloud heads seen from above: soft puffs, never
+    hemispheres or crumpled paper)"""
+    wx = (fbm(X, Y, 2.2*cell, 2, 0.5, seed+1.0)-0.5)*2.0*warp*cell
+    wy = (fbm(X, Y, 2.2*cell, 2, 0.5, seed+2.0)-0.5)*2.0*warp*cell
+    gx, gy = (X+wx)/cell, (Y+wy)/cell
+    ix, iy = np.floor(gx), np.floor(gy)
+    acc = np.zeros_like(X)
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            cx, cy = ix+dx, iy+dy
+            px = cx+0.05+0.9*hsh_np(cx, cy, 51.0+seed); py = cy+0.05+0.9*hsh_np(cx, cy, 52.0+seed)
+            acc += np.exp(-np.sqrt((gx-px)**2+(gy-py)**2)/k)
+    dmin = -k*np.log(np.maximum(acc, 1e-30))
+    c = 1.0-np.clip((dmin-lo)/(hi-lo), 0.0, 1.0)
+    return c*c*(3-2*c)
+
+
 def lowfreq(X, Y, scale=1.0, k=0.0):
     """a smooth deterministic field in [-1, 1] at 300-900 m scales (sums of sines at incommensurate frequencies)"""
     X = X/scale; Y = Y/scale
@@ -730,3 +817,61 @@ def disc_obj(name, centres, radii, mat, flat_n=(1.0, 0, 0), seg=16, coll=None):
         for k in range(seg):
             T.append((c0, c0+1+k, c0+1+(k+1) % seg))
     return mesh_obj(name, np.array(V), np.array(T, np.int32), mat=mat, coll=coll)
+
+
+def shaped_text_obj(name, body, font_path, em_m, origin, u, v, mat, align='left', coll=None, index=0):
+    """real public text correctly written in any script (Arabic joined right to left, Devanagari with its conjuncts,
+    Chinese from a .ttc): shaped by HarfBuzz (boards/shaped.ShapedFont, the animatic's own shaper), its glyph outlines
+    filled as a 2D curve (holes by Blender's curve fill), at font size em_m metres (the units-per-em square), baseline
+    starting at origin on the plane spanned by u (reading direction) and v (up)"""
+    from mathutils import Matrix
+    from shapely.geometry import Polygon
+    from shapely.affinity import translate
+    import shaped
+    sf = shaped.ShapedFont(font_path, index)
+    glyphs, wem = sf.shape(body)
+    x0 = {'left': 0.0, 'center': -wem/2, 'right': -wem}[align]
+    cu = bpy.data.curves.new(name, 'CURVE')
+    cu.dimensions = '2D'
+    cu.fill_mode = 'BOTH'
+    cu.resolution_u = 1
+    for gid, gx, gy in glyphs:
+        g = sf.geom(gid)
+        if g is None:
+            continue
+        g = translate(g, x0+gx, gy)
+        polys = [g] if isinstance(g, Polygon) else [p for p in getattr(g, 'geoms', []) if isinstance(p, Polygon)]
+        for pg in polys:
+            for ring in [pg.exterior]+list(pg.interiors):
+                c = np.array(ring.coords[:-1])*em_m
+                sp = cu.splines.new('POLY')
+                sp.points.add(len(c)-1)
+                for k, (x, y) in enumerate(c):
+                    sp.points[k].co = (x, y, 0.0, 1.0)
+                sp.use_cyclic_u = True
+    ob = bpy.data.objects.new(name, cu)
+    (coll or bpy.context.scene.collection).objects.link(ob)
+    u = np.asarray(u, float); v = np.asarray(v, float); n = np.cross(u, v)
+    ob.matrix_world = Matrix(((u[0], v[0], n[0], origin[0]), (u[1], v[1], n[1], origin[1]), (u[2], v[2], n[2], origin[2]), (0, 0, 0, 1)))
+    cu.materials.append(mat)
+    return ob, wem*em_m
+
+
+def mat_prelit(name, col, lamp=None, lamp_col='#E8B878', lamp_r=1.6, lamp_k=0.55, amb=0.62, sky=(0.0, 0.0, 1.0), sky_k=0.25,
+            down_k=0.30, noise=0.04, alpha=None):
+    """a pre-lit surface: ambient + a soft sky term from above + faces that look down shaded; inside, a lamp's warm pool
+    falling off with distance (no rays: the bake's equivalent, as the stage)"""
+    m, b = new_material(name)
+    geo = b.geo()
+    N = geo.outputs['Normal']; P = geo.outputs['Position']
+    nx, ny, nz = b.sep(N)
+    lt = b.add(amb, b.add(b.mul(sky_k, b.math('MAXIMUM', nz, 0.0)), b.mul(down_k, b.math('MINIMUM', nz, 0.0))))
+    c = b.cscale(col, lt)
+    if noise:
+        c = b.cscale(c, b.add(1.0-noise, b.mul(2*noise, b.noise(P, 3.0, detail=2.0))))
+    if lamp is not None:
+        dl = b.vmath('DISTANCE', P, b.vec(lamp))
+        pool = b.math('EXPONENT', b.mul(b.math('POWER', b.math('DIVIDE', dl, lamp_r), 2.0), -1.0))
+        c = b.cadd(c, b.cscale(b.cmul(col, lamp_col), b.mul(lamp_k, pool)))
+    b.out_emission(c, alpha=alpha)
+    return m

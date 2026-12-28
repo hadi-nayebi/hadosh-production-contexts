@@ -12,7 +12,8 @@ import sflib as L
 from sflib import PAL, lin, hsh
 
 WORDS8 = ['rain?', 'hola', 'translate this', '2 cups', 'bus times', 'merci', 'is it open?', 'ok!', 'danke',
-          'how far?', 'thanks!', 'recipe', 'on my way']
+          'how far?', 'thanks!', 'recipe', 'on my way', 'gracias', 'tickets', 'see you at 6', 'bonjour', 'what time?',
+          'ciao', 'summary?', 'late again', 'pharmacy', 'grazie', 'how do I']
 
 
 def _ss(x):
@@ -39,8 +40,9 @@ def mat_sprite(name, halo=0.35, core=0.22, soft=0.08):
     return m
 
 
-def sprites(name, cam, P, size_m, cols, strength, mat, lift=0.0):
-    """P (n,3) world points; size_m (n,) half size in metres; cols (n,3) linear; strength (n,)"""
+def sprites(name, cam, P, size_m, cols, strength, mat, lift=0.0, elong=1.0):
+    """P (n,3) world points; size_m (n,) half size in metres; cols (n,3) linear; strength (n,); elong stretches the
+    quad along the screen's vertical (a falling drop's drawn smear)"""
     P = np.asarray(P, float)
     n = len(P)
     R = cam.right[None, :]; U = cam.up[None, :]
@@ -51,7 +53,7 @@ def sprites(name, cam, P, size_m, cols, strength, mat, lift=0.0):
         dv = cam.pos[None, :]-P
         dl = np.linalg.norm(dv, axis=1, keepdims=True)
         P = P+dv/dl*np.minimum(lift*s, 0.5*dl)
-    V = np.concatenate([P-R*s-U*s, P+R*s-U*s, P+R*s+U*s, P-R*s+U*s], 0)
+    V = np.concatenate([P-R*s-U*s*elong, P+R*s-U*s*elong, P+R*s+U*s*elong, P-R*s+U*s*elong], 0)
     idx = np.arange(n)
     F = np.stack([idx, idx+n, idx+2*n, idx+3*n], 1).astype(np.int32)
     ob = L.mesh_obj(name, V, F, attrs={'scol': ('FACE', np.asarray(cols, np.float32)), 'sk': ('FACE', np.asarray(strength, np.float32))}, mat=mat)
@@ -187,3 +189,44 @@ def build_words(cam, items, prefix='words', col=PAL['cream']):
         b.out_emission(col, alpha=a)
         objs.append(L.text_obj(f'{prefix}_word{n}', wd, 'lora', lh/1.28, p, cam.right, up, m))
     return objs
+
+
+def declutter(cam, items, margin=0.35, edge=6.0):
+    """review-style-v1 SF1 5: no two words, and no word and a mote, overlap at any size, and a word is never cut by
+    the frame edge in a still (in motion words may cross the edge; the asset stage keeps them whole by fading them
+    over the last em before the edge). Greedy by strength: the stronger item stays, a weaker one that would overlap is
+    dropped. Deterministic."""
+    def box(kind, data):
+        if kind == 'word':
+            wd, p, lh = data
+            c = cam.to_cam(p); z = c[2]
+            em = lh/1.28*cam.fpx/z
+            sx, sy = c[0]/z*cam.fpx+960, 540-c[1]/z*cam.fpx
+            hw = 0.27*len(wd)*em+margin*em; hh = 0.55*em+margin*em
+            return sx-hw, sy-hh, sx+hw, sy+hh
+        if kind == 'mote':
+            p, r = data
+            c = cam.to_cam(p); z = c[2]
+            rp = 1.3*r*cam.fpx/z
+            sx, sy = c[0]/z*cam.fpx+960, 540-c[1]/z*cam.fpx
+            return sx-rp, sy-rp, sx+rp, sy+rp
+        p = data[0]
+        c = cam.to_cam(p); z = c[2]
+        sx, sy = c[0]/z*cam.fpx+960, 540-c[1]/z*cam.fpx
+        return sx-10, sy-5, sx+10, sy+5
+    order = sorted(range(len(items)), key=lambda i: (items[i][0] != 'word', -items[i][2]))
+    keep, boxes, seen = [], [], set()
+    for i in order:
+        kind, data, a = items[i]
+        if kind == 'word':
+            if data[0] in seen:              # one of each word in a frame: repeats read as a template
+                continue
+        bx = box(kind, data)
+        if kind == 'word' and (bx[0] < edge or bx[1] < edge or bx[2] > L.W-edge or bx[3] > L.H-edge):
+            continue
+        if any(bx[0] < q[2] and bx[2] > q[0] and bx[1] < q[3] and bx[3] > q[1] for q in boxes):
+            continue
+        keep.append(i); boxes.append(bx)
+        if kind == 'word':
+            seen.add(data[0])
+    return [items[i] for i in sorted(keep)]

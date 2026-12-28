@@ -5,7 +5,7 @@ ring  python3 measure.py ring <render.png> <mask.png> [--encoded]
       glyphs are known exactly. Core = median luminance of the glyph pixels eroded by 1 px; ring = pixels 2-6 px out
       from the glyphs (and 3-7 px, reported beside it), its 95th percentile (the shot plan's G4 measure, revision 8.2);
       ratio = (Lmax+0.05)/(Lmin+0.05). --encoded measures the delivered path too: the frame encoded to H.264 at 720p
-      (CRF 18, yuv420p), decoded and scaled back to 1080p bicubic.
+      (CRF 23 by default, the reviewer's path; SF_CRF overrides, yuv420p), decoded and scaled back to 1080p bicubic.
       Also reports the glyph box, the em from the cap height of the mask (by the font's cap/em ratio given), and
       whether the ring is darker than the frame's same-rows surround beyond 2-7 em (the patch check: a dark halo or
       clear zone shows as ring mean / surround mean < 0.97).
@@ -35,7 +35,7 @@ def encoded(path):
     mp4 = f'{tmp}/e.mp4'
     out = f'{tmp}/d.png'
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-loop', '1', '-i', path, '-t', '0.5', '-r', '30', '-vf',
-                    'scale=1280:720:flags=bicubic,format=yuv420p', '-c:v', 'libx264', '-crf', '18', mp4], check=True)
+                    'scale=1280:720:flags=bicubic,format=yuv420p', '-c:v', 'libx264', '-crf', os.environ.get('SF_CRF', '23'), mp4], check=True)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '0.2', '-i', mp4, '-frames:v', '1', '-vf',
                     'scale=1920:1080:flags=bicubic', out], check=True)
     return Image.open(out)

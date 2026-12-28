@@ -33,12 +33,14 @@ L.world_gradient([(-4.0, '#C9A79A'), (0.0, PAL['afterglow_hot']), (0.7, '#E2BBA0
 # ---- the stage
 haze_city = '#6F6274'          # the air under the deck: shaded, a warm dark mauve (the far land a silhouette against the slit)
 m_city = S.mat_stage('stage_city', haze=haze_city, haze_D=5200.0, haze_max=0.82, honey_from_above=0.30)
-blds = S.visible_buildings(cam, maxd=9500.0)
-S.city_mesh('city', blds, m_city, chamfer=1.2)
+blds = S.visible_buildings(cam, maxd=9500.0, pool=S.with_landmarks(Wd.CITY))
+S.city_mesh('city', blds, m_city, chamfer=1.2, cam=cam)
 m_ground = S.mat_ground('stage_ground', haze=haze_city, haze_D=6500.0, haze_max=0.86)
 S.terrain('terrain', cam, m_ground, r0=15.0, r1=46000.0, half_fov=40.0, na=360, growth=1.010)
-m_water = S.mat_water('stage_water', refl_far=PAL['afterglow_hot'], far=(1500.0, 7000.0), haze=haze_city, haze_max=0.35)
+m_water = S.mat_water2('stage_water', haze=haze_city, cam_z=cam.pos[2])
 S.river('river', m_water)
+m_quay = L.new_material('quay'); mq, b = m_quay; b.out_emission(L.hazed(b, b.rgb('#8A8178'), haze=haze_city, D=5200.0, mx=0.82))
+S.quay_lines('quay', mq)
 m_tree = S.mat_trees('stage_trees', haze=haze_city, haze_D=5200.0, haze_max=0.82)
 S.river_trees('river_trees', m_tree)
 m_kerb = L.new_material('kerb'); mk, b = m_kerb; b.out_emission(L.hazed(b, b.rgb('#6E6A6A'), haze=haze_city, D=5200.0, mx=0.82))
@@ -47,9 +49,8 @@ S.promenade('promenade', mk, m_lamp, step=1e9)
 
 # ---- the deck's underside, its three hill gaps (seen as shaded slits), and their walls
 ENV = os.environ
-m_under = S.mat_underside('deck_underside', light=tuple(float(v) for v in ENV.get('SF_LIGHT', '-0.3,0,-1').split(',')),
-                          wrap=float(ENV.get('SF_WRAP', '0.3')), edge_amt=float(ENV.get('SF_EDGE', '0.85')))
-S.underside('deck_underside', cam, m_under, gaps=Wd.GAPS_U)
+m_under = getattr(S, ENV.get('SF_UMAT', 'mat_underside3'))('deck_underside', edge_amt=float(ENV.get('SF_EDGE', '0.85')))
+S.underside2('deck_underside', cam, m_under, gaps=Wd.GAPS_U, r0=float(ENV.get('SF_UNDER_R0', '1200')))
 
 # ---- the hero line: one line at t 2.6-7.28, at (XW, 0, h), line height h/45, light cream, facing east
 h = P12.h(T)
@@ -72,24 +73,29 @@ box = (float(sx.min()), float(sy.min()), float(sx.max()), float(sy.max()))
 clear = (box[0]-em_px, box[1]-em_px, box[2]+em_px, box[3]+em_px)
 
 # ---- far words rising over the streets (density 0.95 at 0:03), by their em
-items = C.rising_words(cam, T, Wd.LANES, 0.95, clear_box=clear)
+items = C.declutter(cam, C.rising_words(cam, T, Wd.LANES, 0.95, clear_box=clear))
 wobjs = C.build_words(cam, items, prefix='words')
 nw = dict(word=sum(1 for k in items if k[0] == 'word'), block=sum(1 for k in items if k[0] == 'block'),
           mote=sum(1 for k in items if k[0] == 'mote'))
 
 t_build = time.time()-t0
 if ENV.get('SF_TEST'):
-    sc.render.resolution_percentage = 50
+    sc.render.resolution_percentage = int(ENV.get("SF_PCT", "50"))
     sc.cycles.samples = 8
     sc.render.filepath = '/tmp/sf/test_'+ENV['SF_TEST']+'.png'
     bpy.ops.render.render(write_still=True)
     raise SystemExit
-frame = f'{L.OUT}/frames/{TAG}.png'
-times = L.render_timed(frame, warm=True)
-L.render_mask(f'{L.OUT}/frames/masks/{TAG}_hero.png', [hero])
-size = L.save_blend(f'{L.OUT}/{TAG}.blend')
-info = dict(tag=TAG, t=T, build_s=round(t_build, 1), render=times, blend_mb=round(size, 1), hero_box=box, hero_em_px=round(em_px, 1),
-            hero_pos=hero_pos.tolist(), words=nw, buildings=len(blds),
-            camera=dict(pos=cam.pos.tolist(), pitch=cam.pitch, yaw=cam.yaw, focal=cam.focal))
-L.log_json(f'{L.OUT}/frames/{TAG}.json', info)
-print(info)
+def finish():
+    frame = f'{L.OUT}/frames/{TAG}.png'
+    times = L.render_timed(frame, warm=True)
+    L.render_mask(f'{L.OUT}/frames/masks/{TAG}_hero.png', [hero])
+    size = L.save_blend(f'{L.OUT}/{TAG}.blend')
+    info = dict(tag=TAG, t=T, build_s=round(t_build, 1), render=times, blend_mb=round(size, 1), hero_box=box, hero_em_px=round(em_px, 1),
+                hero_pos=hero_pos.tolist(), words=nw, buildings=len(blds),
+                camera=dict(pos=cam.pos.tolist(), pitch=cam.pitch, yaw=cam.yaw, focal=cam.focal))
+    L.log_json(f'{L.OUT}/frames/{TAG}.json', info)
+    print(info)
+
+
+if not ENV.get('SF_BUILD_ONLY'):
+    finish()

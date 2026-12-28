@@ -1,298 +1,234 @@
 # Quadrillion: style guide (stage 3, style frames)
 
-Dec 28, 2026. The art director's lock on the film's look. Five style frames are real Blender scenes. Each is rendered in Cycles at 1920x1080 from the film's own camera (`scripts/boards/campath.cam_at(t)`, with the boards' 36 mm sensor across 1920 px) and built by the scripts in `04-style/scripts/`. Each one is reproducible: run `MESA_SHADER_CACHE_DISABLE=true python3.13 sfN_*.py`.
+## Progress log, v2 (art director, Dec 28): working notes, kept so the work survives a cut
 
-The five frames were built by the render rules in shot plan section 5.0: no volumetrics, the deck as a displaced surface shell, a pre-lit (emission-only) stage, cards and sprites for far things, Cycles CPU at 16 spp with OIDN, and every value seeded or taken from the world functions. So the frames promise nothing that the render can't deliver.
+- Brief: fix SF1-SF4 per `review-style-v1.md`; add SF6 (wall face, strip, cliff base, 0:25) and SF7 (window-level facade, room answer, 0:45); a moving test; the underside's colour rule changes (production lead's decision, shot plan Revision 8.3).
+- v1 frames and v1 contact sheet copied to `frames/v1/`.
+- Done (08:15): SF1-SF4 fixed, SF6 and SF7 added, all seven rendered and measured; moving test (frames/move/); timings at the shot settings; look library, contact sheet, shot plan Revision 8.3 row and §2 colour rule. v1 guide text is superseded by the sections below (its evidence is in frames/v1/ and review-style-v1.md).
 
-Contact sheet: `style-frames-sheet.jpg`. Frames: `frames/sfN_*.png`, with 480x270 and 390 px copies beside each. Glyph masks: `frames/masks/`. Measures and timings: `frames/sfN_*.json`. Scene files: `sf1_0003.blend` (29.6 MB), `sf2_0112.blend` (58.8 MB), `sf3_0120.blend` (41.2 MB), `sf4_0205.blend` (20.1 MB), `sf5_0150.blend` (0.2 MB). There are no `.blend1` backups. Each file was re-opened and re-rendered, and matched its frame (mean absolute difference 0.7-2.0 of 255 at 480x270). The shared look is `look_library.blend`, described in section 10.
+Dec 28, 2026, v2. The art director's look for the film, after the fresh review of v1 (`review-style-v1.md`: FIX; SF5 LOCK) and the production lead's decision on the underside (shot plan Revision 8.3). Seven style frames are real Blender scenes, each rendered in Cycles at 1920x1080 from the film's own camera (`scripts/boards/campath.cam_at(t)`, the boards' 36 mm sensor across 1920 px) and built by the scripts in `04-style/scripts/`. Each is reproducible: `MESA_SHADER_CACHE_DISABLE=true python3.13 sfN_*.py`.
 
-## 1. The five frames and what each locks
+They follow the render rules of shot plan §5.0: no volumetrics, the deck as surface shells, a pre-lit (emission-only) stage, cards and sprites for far things, Cycles CPU, every value seeded or taken from the world functions. So the frames promise nothing the render can't deliver.
 
-| # | Film time, camera | Locks |
-|---|---|---|
-| SF1 | 0:03.0, C1, 38 m, 35 mm, pitch +1.2 | The underside as a lit cloud base. The afterglow slit under the deck's far edge, in the river's valley. The soft skyline. The river as water, lined with trees. The hero line's treatment. Far rising words by their em. |
-| SF2 | 1:12.5, C8, 3.3 km, 20.5 mm, pitch -20.8 | Cloud from above, as cumulus heads: lit caps, cool shadows, honey creases, backlit rims. The hill openings as gaps onto lit hamlets. The deck's far edge and coast as cloud thinning out. The night land beyond the deck. The dusk sky from 3 km. |
-| SF3 | 1:20.5, C10, 4.3 km, 18.8 mm, pitch -38.7 | "Cognitive revolution": the land stays at night, the white-blue lights stay lit, and honey points grow among them. The region map's relief, rivers and coast. The light-sprite treatment. |
-| SF4 | 2:05.3, C13, 900 m, 24 mm, pitch +1.15 | Act 4's layer as many small clouds: rounded lit crowns, soft bases, ragged and open. The first rain as honey threads with beads. The city at open dusk. The large dusk sky and a horizon that dissolves into it. |
-| SF5 | 1:50.6, C11, 5.5 m from the board, 65 mm | The 2017 room's board: the enamel whiteboard in its frame and tray, marker handwriting at em 0.11 m, the honey grammar (arcs #B9772A, the words they left and "cup" in #6A481B), the ghosting, the two stacks and the motif. |
+- Contact sheet: `style-frames-sheet.jpg` (all seven, and the palette). The v1 frames and sheet are kept in `frames/v1/`.
+- Frames: `frames/sfN_*.png`, with 480x270 and 390 px copies beside each. Glyph masks: `frames/masks/`. Measures and timings: `frames/sfN_*.json`.
+- Scene files (no `.blend1` backups, each under 90 MB): `sf1_0003.blend` 36.0 MB, `sf2_0112.blend` 74.1 MB, `sf3_0120.blend` 45.3 MB, `sf4_0205.blend` 31.7 MB, `sf5_0150.blend` 0.2 MB, `sf6_0025.blend` 19.0 MB, `sf7_0045.blend` 0.4 MB.
+- The shared look: `look_library.blend` (section 10).
+- The moving test: `frames/move/` (section 9.2).
 
-**Why these five.** Each brief-required frame carries the largest misread risk in its act:
+## 1. The seven frames: what changed in v2, and my cold read
 
-- 0:03 is the opening image and the hero line on the underside (mud or smog, and the 4.5:1 ring).
-- 1:12.5 is the deck top (sand, pebbles, leopard print, pools).
-- 1:20.5 is the cognitive test (fog, dawn, the lights going out).
-- 2:05.3 is Act 4's layer (saucer, tray, mushroom caps, jellyfish).
+My own cold reads were made at full size, 480 px and 390 px before measuring. They are a check, not a verdict: the v1 reads I wrote here were too kind (the reviewer read sand, craters, popcorn and a stadium where I did not). A fresh reviewer must read these cold.
 
-The fifth is the 2017 board rather than a window interior. The board is the interior surface the film holds longest (1:37-1:52). It carries the only must-read handwriting and the honey-on-white contrast, and its arcs are the film's picture of "attention".
+| # | Film time, camera | Locks | What changed from v1 (review item) | My cold read; the risk I still see |
+|---|---|---|---|---|
+| SF1 | 0:03.0, C1, 38 m up, 35 mm | The underside as a lit cloud base; the slit; the soft skyline; the river; the hero line; far rising words | Underside rebuilt to Revision 8.3 (fix 1): mauve-grey cloud, honey only in seams, glow pockets and lit bellies; the pattern is the cloud's thickness (soft warped cells, 340 m) per vertex, no Voronoi bands; far off it eases to a smooth gradient. Near facades (fix 2): each building its own window rhythm and groups with solid piers, dark windows at 0.87 of the facade (about 1.15:1), string courses, shop band, a thin cornice, balconies on the new town; no bright roof line. Skyline (fix 3): pitched roofs and chimneys on the old town, attics and roof huts in the mid city, set-back top floors and plant rooms on the new town, four landmark towers (a church spire). River (fix 4): darker and cooler than the street, the slit's reflection as a warm streak broken by ripples up the far river, lit quay lines on both banks. Words (fix 5): no overlaps, none cut by the frame, no word twice | "A cloudy dusk sky over a city and its river; a question in the sky." At 390 px: still a cloudy evening sky, never a brown lid. Risk: the honey seams are strongest near the frame top and could read as fire-glow at sunset; the near facade still carries a regular grid of small windows on its far part |
+| SF6 (new) | 0:25.0, C3, 1.13 km from the face, 1,000 m up, 24 mm | The wall's face as a cloud bank; the strip; the cliff base | New. The face is a heightfield standing on the face plane, its bulge built of soft merged heads at four scales (520/210/90/35 m) in columns; the plan's FACE_STOPS gradient (honey glowing from within at the base, lavender at the top); creases darker and cooler; the billowed top backlit; the foot's hanging lobes carry the underside to the edge. The strip: cream paper-light at 60 % opacity, feathered top, one row of the eleven snippets in dark ink, every script shaped by HarfBuzz (Arabic joined, Devanagari conjuncts) through `sflib.shaped_text_obj` | "A huge cloud bank, glowing gold at its foot, with a strip of writing along it." No curtain, domes, lampshades or jellyfish. Risk: faint vertical shading streaks in the flat band just above the strip (where the face is held flat for the strip); the top silhouette is smooth, more ridge than cauliflower |
+| SF7 (new) | 0:45.0, C5, 13.5 m out, 22 m up, 45 mm | The near city at its closest; her answer in the window; room 2's voice | New. The east face in dusk shade (#625C56, luminance 0.11); window openings with rounded stone surrounds, deep reveals, sills that catch the sky, the floor below's openings at the frame foot; casements open inward; rooms dim and warm (back wall #4E4038, a lamp pool); her answer "Quay Diner" / "400 m" in light cream at em 68 px; room 2's three speech arcs (about 100 deg each) rising out of the window | "An answer appearing in a lit window at dusk; next door someone on the phone." Risk: the people are crude rigid-part puppets (the asset stage owes proper figures); the arcs are small (53 px, the plan's size) and could read as eyebrows in a still |
+| SF2 | 1:12.5, C8, 3.3 km up, 20.5 mm | The deck top from above at "at this scale" | Rebuilt to plan line 23 (fixes 1-5): billowed cloud only near the camera (heads at four scales gathered into towers and cloud streets along the wind, smooth merged cells, never hemispheres; honey in the creases; the towns' light pattern through them), fading over 3.6-6.8 km into a translucent glow shell (cover 0.35-0.5) over real land: relief, rivers, roads as strings of light, organic towns, the coast, the bay's dark water with its lit south shore; the three gaps where the cloud thins out over 1.3 km in wisps (no walls, no streaks); the deck's west edge with lit land beyond to a hazy horizon; no box silhouettes on the horizon. Lights read through the glow at 3:1 (section 6) | "Flying over clouds at dusk above a lit landscape; town lights through a thin layer of cloud." Risks: the gaps are dark over the uninhabited hills and can read as dark lakes; the lower right (the break's rim at the frame foot, where the cloud thins) reads as mist; the roads' strings of light are regular |
+| SF3 | 1:20.9 (was 1:20.5), C10, 3.2 km up, 22.6 mm | "Cognitive": the land at night, the lights on, honey growing among them | Moved inside the reviewer's window (fix 8) so the city fills more of the frame. Coast (fix 1) feathered over 2.5 px by a signed distance; no light on the sea (fix 2); towns as settlements (fix 3): each on its own street grid, a dense bright core thinning outward, arms along its roads; the city from its own street grid, densest and brightest in the old town, its outline ragged, its park with lit paths; light sizes fall with distance, the halo at most 2.8 x the core (fix 4); honey at its own positions inside the clusters (fix 5); relief baked as hill shading at 6-10 % (fix 6); continuous rivers from their sources to the sea (fix 7) | "A city at night seen from a plane, white and warm lights mixed, a park and a river through it." Never fog, dawn or lights out. Risks: the city's block grid still gives the lit area straight sides with the dark park as a notch (a "stadium" read is weaker but possible); the upper half is mostly dark hills (the world's uninhabited crest) |
+| SF4 | 2:05.3, C13, 900 m up, 24 mm | Act 4's layer of small clouds and the first rain | Puffs (fix 1) placed by cloud streets along the wind: strong scale contrast (a few large heads with two to four smaller heads merging into them, many small), base heights varied, softer edges, honey bellies stronger. Rain (fix 2) as soft striated veils about 16 px wide fading in toward the roofs, drops drawn with their 1.8 x smear, a landing glow on each roof, and only shafts whose roof is in frame. City (fix 3): roof forms, landmark towers, street trees and the park's trees. Sky (fix 4) kept: the swell's face enters it about 1.1 s later (its top at the cliff line crosses y 590 px at about 2:06.4) | "Little clouds raining golden rain on a city at dusk." Risks: at 390 px the small puffs can still read as cotton balls; the city at the frame foot still reads as a block grid (quiet, but gridded) |
+| SF5 | 1:50.6, C11, 5.5 m, 65 mm | The 2017 board | Unchanged (LOCK). The reviewer's notes are for the shot team: a warm-white glint on "cup" as it lands, the left stack cropped through a gap, secondary life partly in the blank lower third | As v1: "a diagram of words paying attention to cup" |
 
 ## 2. Rendering decisions (for every stage after this one)
 
 | Decision | Value | Reason |
 |---|---|---|
-| Engine | Cycles CPU, 16 spp, OIDN with albedo and normal passes, Blackman-Harris 1.5 px, seed 0 (not animated) | The plan's measured route (Eevee is 68 s a frame here). A fixed seed keeps the denoiser stable from frame to frame. |
-| Stage lighting | **Emission only (0 diffuse or glossy bounces).** Every surface is pre-lit in its shader from its normal and position: a sky dome from above, honey from the deck above, the afterglow from the west, a height falloff for street-level shade, then haze. | This is the bake's equivalent, with no texture bake to manage for procedural assets. It has no noise, and its cost is camera rays plus transparency. Shadows are replaced by the occlusion falloff and haze, which suits the overcast, sun-below-horizon light of every scene. The asset stage may keep these shaders as they are; a bake is no longer needed. |
-| View transform | **Standard**, look None, exposure 0 | Hex in = hex out, so the palette and every contrast figure in the plan hold on the render. AgX and Filmic would shift the honey and lower text contrast. |
-| Haze (the mist pass) | Computed in the shader from the Camera Data view distance (`SF_Haze`: Beer-Lambert toward a haze colour, with a cap and an optional start distance). | No volumes (rule 5.0.1). Working at the surface, it stays correct behind transparent cloud edges, where a compositor mist pass would not. |
-| Earth curvature | Far geometry drops d²/2R | The horizon from 3-4 km sits at its true dip. |
-| Text | Real glyph geometry (Blender text objects), emissive, never graded. **The size is set with `sflib.em_factor`.** | Blender scales a font so that its head-table yMax-yMin spans the size. Lora's cap height came out at 0.488 of the size, not 0.70, so an uncorrected 87 px em was really 61 px. The correction is `size = em x (yMax - yMin)/unitsPerEm`: 1.433 for Lora, 1.334 for Nothing You Could Do. After the correction, the em measured on the renders from the glyph masks is 86.7 px for the hero line (computed 87.1) and 72.7 px for the board (computed 69.8, plus the stroke weight). **Every later stage must use `em_factor`.** |
+| Engine | Cycles CPU, Blackman-Harris 1.5 px, seed 0 (not animated). **Shots: the denoiser off; 16 spp, and 32 spp where small moving words or motes are in frame (C1 0:01.7-0:09.5, C15 2:19.3-2:25.4)** (the frames here are 16 spp with OIDN; section 9.2) | The moving test showed that on this emission-only stage OIDN does not reduce the flicker of moving glyphs (16 spp with and without it: 40 % and 39 % of their contrast) and changes the still image by at most 0.009-0.029 of luminance (p99.9, SF2 and SF4), while it costs 7-8 s of every frame (SF2 25.7 → 17.4 s, SF4 17.9 → 10.4 s). 32 spp without it cuts glyph flicker to 23 %. |
+| Stage lighting | Emission only (0 diffuse or glossy bounces), every surface pre-lit in its shader | No noise, no bake to manage; its cost is camera rays plus transparency. |
+| View transform | Standard, look None, exposure 0 | Hex in = hex out: the palette and every contrast figure hold. |
+| Haze | In the shader from the Camera Data view distance (`SF_Haze`) | No volumes; correct behind transparent cloud edges. |
+| Static geometry | Every heightfield (underside, deck top, face, land) is built once per shot from a fixed anchor, and its pattern (thickness, bellies, shade) is stored per vertex | Static in the world, so a moving camera sees fixed geometry: no swimming (section 9.2). |
+| Text | Real glyphs, emissive, never graded, sized with `sflib.em_factor`; scripts that need shaping (the strip's Arabic and Devanagari, its Chinese from a .ttc) through `sflib.shaped_text_obj` (HarfBuzz) | Blender does not shape complex scripts: its own text would write Arabic unjoined and Devanagari without conjuncts. |
 
 ## 3. Palette (hex, relative luminance)
 
-One meaning per colour (shot plan 2.2). The stage sits at about 0.4 of the source saturation. Characters are never graded.
+One meaning per colour (shot plan §2.2). Characters are never graded. Changed in v2: the underside (Revision 8.3).
 
 | Role | Hex | L | Note |
 |---|---|---|---|
-| Hero and window text | `#FCF3E0` cream light | 0.902 | Every word set against the underside |
+| Hero and window text | `#FCF3E0` cream light | 0.902 | |
 | Rising words, human text | `#F3E6C8` cream | 0.798 | |
-| Tokens, the cloud's light | `#E8A94A` honey | 0.460 | Honey points, threads, beads, the puffs' bellies |
-| Token centre, glints | `#FFF4E0` warm white | | The brightest pixel only while a token or glint runs |
-| Electricity | `#CFE0F2` electric | | Lights from altitude; current |
-| Board words with arcs, "cup" | `#6A481B` ink honey | 0.070 | 6.8:1 on the board (measured) |
-| Attention arcs | `#B9772A` arc | | 3.2:1 (a graphic object) |
+| Tokens, the cloud's light | `#E8A94A` honey | 0.460 | |
+| Token centre, glints | `#FFF4E0` warm white | | |
+| Electricity | `#CFE0F2` electric | | Lights from altitude are drawn at 1.6 x this where they must read through the glow (SF2) |
+| Board words, "cup" | `#6A481B` ink honey | 0.070 | |
+| Attention arcs | `#B9772A` | | |
 | Ink | `#3A2E26` | 0.028 | |
-| Underside, cell cores | `#5A3A14` | 0.053 | |
-| Underside, seams (thin cloud) | `#8A5A14` | 0.128 | Plan's #8A5A14 "or darker" ceiling |
-| Underside, glow | `#A46F20` | | Only as 0.22 x thin² |
-| Underside, far (mist cap) | `#6E5560` | 0.107 | |
+| **Underside, pouch core** | `#3E3239` to `#584852` | 0.03-0.07 | Revision 8.3: mauve-grey cloud |
+| **Underside, seam** (thin cloud, light from within) | `#6A4818` to `#86591A` | 0.07-0.12 | The brightest the underside gets behind text |
+| **Underside, lit belly** (the side the afterglow lights) | `#7A5A3C` | 0.11 | |
+| Underside, gap patch | `#4F4350` | | |
+| Underside, far (haze) | `#6E5560` | 0.107 | |
 | Underside, lit far edge | `#D9A07C` | 0.413 | Only under 2.5 deg of elevation |
-| Cloud top, lit cap | `#F4CFA6` | | |
-| Cloud top, shadow | `#867494` | | Cool, never brown: the anti-sand cue |
-| Cloud top, crease glow | `#D8954A` | | |
-| Cloud rim | `#FFE2B8` | | |
-| Puff shadow | `#BE968A` | | |
-| Puff belly glow | `#F0AA4E` | | |
-| Afterglow | `#E9C3A2` | | |
-| Sky low / mid / top | `#B5AAC0` / `#958FB3` / `#6F6B92` | | |
-| Air under the deck | `#6F6274` | | Distant land reads as a silhouette against the slit |
-| Open dusk air over land | `#8E7E90` | | |
-| Far horizon haze | `#C9A99E` | | |
-| Night land / sea / haze | `#3D3833` / `#1F2433` / `#2E3242` | | |
-| Stage (from world.P) | stone `#9C958D`, brick `#7E5749`, plaster `#A89C84` `#A08A66` `#8C9581`, street `#4E4B4E`, meadow `#5F6A5E`, river `#3F4560`, trees `#4E5A48` | | |
-| Room | board `#F2F0EA` (warmed to `#F5ECDD` toward the lamp), frame `#8E8C88`, wall `#A59A8C`, floor `#6B5B4E`, table `#6A5444` | | |
-
-The palette is also stored as `PALETTE.json` inside `look_library.blend`, and as `sflib.PAL`.
+| Deck top near, lit cap / shadow / crease | `#F2C793` / `#8A7896` / `#DC984C` | | Cool shadows: the anti-sand cue |
+| Deck glow shell, lit / thin / honey over towns | `#6E5E66` / `#4C4250` / `#B47C3A` | | Dim, so the land reads through at 3:1 |
+| Face gradient (world.FACE_STOPS) | `#E2AC5E` → `#E3B36C` → `#DDB48A` → `#D3B7A8` → `#CDBBC0` | | Base to top; creases x `#B7A3B8`; foot `#7A5A44` |
+| Puff lit / shadow / belly | `#F5D2A4` / `#B89088` / `#F0A646` | | |
+| Night land / its light / sea / river | `#37322E` / `#4D4640` / `#1F2433` / `#262A36` | | Rivers a step darker and cooler than the land |
+| Afterglow, sky, air | as v1: `#E9C3A2`; sky `#B5AAC0` / `#958FB3` / `#6F6B92`; air under the deck `#6F6274`; open dusk `#8E7E90`; horizon `#C9A99E` | | |
+| Stage | stone `#9C958D` (in dusk shade `#625C56`), brick `#7E5749`, plaster `#A89C84` `#A08A66` `#8C9581`, street `#4E4B4E`, water near `#2C3044` with the slit `#E9C3A2`/`#F1D2B0`, quay `#8A8178`, trees `#4E5A48` | | |
+| Rooms | back wall `#4E4038` (0.06), floor `#3E332D`, lamp pool `#E8B878` | | |
 
 ## 4. The cloud (no volumes anywhere)
 
-The approach is one shader group, `SF_Cloud`, with three geometry types.
+### The underside, seen from below (SF1; Revision 8.3)
 
-**`SF_Cloud`** works as follows:
+- **Geometry** (`sfstage.underside2`): a polar heightfield built once per shot from a fixed anchor: pouches on a 320 m world grid hanging 25-55 m, on 1.1 km billows, flattened with distance.
+- **Pattern** (`sflib.cloud_thickness`, per vertex): soft cells about 340 m across (a smooth minimum of the distances to jittered points), domain-warped so no two match, broken by an fbm so their edges are fuzzy, clumped by a 1.4 km field. The lit belly is where the cloud is thinner 40 m to the west (the side the afterglow lights from below).
+- **Shading** (`sfstage.mat_underside3`): thick → mauve-grey core; thin → honey seam; west edge → honey-amber belly; glow pockets where words enter; 5-14 km out the contrast eases to a smooth gradient and hazes to `#6E5560`; the rose-amber under-lighting under 2.5 deg.
+- **Tried and rejected in v2**: pouch geometry shaded by its normals (read as an underwater surface or silk), a thin-dominant pattern (honey with dark lumps), the thickness in the shader (two Voronoi evaluations: 25.6 s a frame, over budget). The per-vertex thickness costs nothing per sample: SF1 renders in 17.3 s warm.
+- **Measured** (section 6): hero ring p95 0.111, 5.93:1 (6.18:1 encoded), no patch (near/far 1.03).
 
-- One key direction, with wrap-around diffuse (soft terminator).
-- Shadow and lit colours.
-- A rim term, (1-|N.I|)² x backlight, for the silver-gold lining where a lobe's edge is backlit. Every outdoor camera faces west, into the afterglow, so the rims are always backlit.
-- A honey glow from within, masked.
-- A soft silhouette alpha from the facing ratio.
+### The deck top near the camera, and the glow beyond (SF2)
 
-### The underside, seen from below (SF1)
+- **Near** (`sfcloud.deck_top_near`): heads as merged soft cells at 1.3 km, 430 m and 150 m (never hemispheres, which read as bubble wrap, or fbm detail, which read as crumpled paper), on cloud streets along the wind (the wind blows to the north-east): towers on the streets, thin cloud between. Opaque near the camera; alpha falls over 3.6-6.8 km. Shading as v1 (`mat_cloud_top`), warmer caps.
+- **Beyond** (`sfcloud.glow_shell`, `mat_glow_shell`): a translucent shell at 1,400 m over the deck region, cover 0.35-0.5 from the cloud's thickness at 2.5 km cells; dim lavender lit by the dusk; honey pooling over the towns beneath; thinning over 1.8 km toward every outer edge and over 1.3 km round each gap in wisps; starting with no edge under the near heads.
+- **The gaps**: holes in both layers whose edges thin out in wisps; the ground, its relief and its lights seen through the thinning edge.
 
-**Geometry.** A camera-adaptive polar heightfield at 600 m (`sfstage.underside`). It has lobes 70-150 m wide (110 m world grid, hanging 12-32 m) on soft billows (420 m grid), joined smoothly (a p-norm, so the creases are rounded), clustered by a 300-900 m field, and flattened with distance.
+### The wall's face and the cliff base (SF6)
 
-**Shading.** The shading is cells, not slopes. Two Voronoi scales (520 m and 150 m, distance to edge) and a slow noise give thick cell cores (#5A3A14) and thin seams where the honey light leaks through (#8A5A14, plus glow). Perspective stretches the cells into soft horizontal bands. The pouches are lit gently from below, and everything hazes toward #6E5560. The underside warms to rose-amber over the last 13 km before its far edge, where the afterglow lights it from beneath. That is the sunset under-lighting cue, and it sits below 2.5 deg of elevation, under every must-read text.
-
-**Tried and rejected, as evidence for the reviewers.**
-
-| Variant | Read |
-|---|---|
-| Lobes lit from the west with backlit rims | Hammered copper, then dunes or a choppy sea (renders 1-3) |
-| Flat colour with low relief | A muddy ceiling (test a/b) |
-| Bright thin seams | Pool caustics or a leopard print (test d/e) |
-| The final soft cells (test f) | An overcast sunset deck |
-
-**Measured.**
-
-- Underside luminance over the frame's top half: median 0.109, 95th percentile 0.129.
-- Hero line ring (2-6 px, 95th percentile): 0.1256, so 5.42:1 on the render and 5.55:1 on the encoded 720p path.
-- The ring is no darker than the underside 2-7 em away (near/far 1.02), so there is no patch.
-
-**The hill gaps from below.** At 4-6 deg up, the far wall of a gap is shaded cloud, so the gaps are drawn as soft thin patches (flattened lobes, a cooler shade), never bright holes. A bright gap would sit 50 px under "me?" and would break the ring.
-
-### The deck top, seen from above (SF2)
-
-**Geometry.** A heightfield of cumulus heads on world grids of 2,000, 650 and 200 m, summed so that heads stand on heads; the small scale fades with distance (`sfcloud.deck_top`).
-
-**Shading.**
-
-- The key light is the afterglow from the west at 8 deg, wrap 0.55.
-- Caps are lifted by their height among the small heads. Shadows are cool lavender (#867494). Honey glows only in the narrow creases between heads (`hrel` < 0.38), never on a whole slope: on whole slopes it read as sand.
-- Over the city and the coast towns, a pale-blue and honey light pattern shows through the creases (the towns beneath).
-
-**The openings.** The cloud sinks 650 m over the last 900 m outside an opening, its heads intact, then drops to the base and opens. This is "the wall falling away in two soft strokes". With full-thickness walls, the far wall filled the opening from 18-25 deg down, and the openings read as craters (test a-b). With heads flattened on the slope, they read as dune sinkholes (test c-d). The ground below is the night land, with hamlets on a 1.2 km grid in cream and electric points and the hill village.
-
-**The far edge and the coast.** The heads sink and thin over 4 km, so there is no cut line.
-
-**Measured luminance on the deck:** 5th percentile 0.21, median 0.39, 95th percentile 0.59.
+- **Geometry** (`sfcloud.face_wall`): a heightfield on the face plane, bulging toward the sea by up to about 160 m in soft merged heads at four scales, cells stretched 1.25 x upward (cumulus columns; at 1.6 x they read as vertical streaks); the top edge billowed (heads 85-120 m on 260 m and 95 m cells) and rolled over; the foot's hanging lobes 20-70 m below the base. The band of the strip (600-680 m) is held flat so the strip lies on the face, easing into the bulge over 120 m (over 45 m it left a ledge line).
+- **Shading** (`sfcloud.mat_face`): FACE_STOPS by height, a soft sky light, darker cooler creases, a backlit rim on the top billows, the foot in lit-belly honey.
 
 ### Act 4's puffs (SF4)
 
-**Geometry.** Eight puff prototypes (`sfcloud.puff_proto`). Each has a body ring of 7 lobes, a crown of 4 smaller lobes set off-centre, and an underside that is rounded and tucked in (z x 0.7 below each lobe's centre), so it is never a flat-bottomed half-dome or a cap on a stem. They are instanced as linked meshes on the plan's 110 m world grid inside the film's ragged outline (`timeline._film_shape`, `film_puffs`' 900 m edge dropout). Sizes are clustered by a slow field, and 35 % of cells get a smaller companion, so the layer is never a lattice.
-
-**Material** (`mat_puff`). The silhouette is very soft (alpha rises over 75 % of the facing ratio, broken by noise). The base dissolves over the lower 30 %. The belly glows honey from within (#F0AA4E). Bun-like puffs with dark bellies read as bread rolls or mushroom caps (test a-b); the soft crowned puffs read as many small clouds.
+As v1 (`sfcloud.puff_proto`, `mat_puff`), placed by cloud streets (`streets_field`, 700 m cells stretched 2.6 x along the wind) on the plan's 110 m grid: 5-17 % large heads (1.9-2.6 x) on the streets, each with two to four smaller heads merging into it; the rest small (0.45-1.1 x, skewed small); base heights varied by 22 m; softer silhouettes (edge 0.85), belly glow 1.25.
 
 ## 5. The stage
 
 ### The city (`sfstage.city_mesh`, `mat_stage`)
 
-**Soft edges.** Every building is a block with chamfered vertical corners and a chamfered roof edge, 1.2 m (24 vertices), so the edges catch light softly. There are no outlines. A cornice line catches the light under every roof.
+- **Soft blocks** with chamfered corners and roof edge, as v1.
+- **Facade rhythm per building** (`bparams`, face attributes): floor height by kind, window pitch 1.0-1.45 x its kind's, half width 0.15-0.23, windows in groups of 3-5 with a solid pier between groups, a shop band on the ground floor of 60 % of buildings.
+- **Dark windows** at 0.87 of the facade (about 1.15:1); lit windows in clusters at 45 %, dimmer than any character; windows dissolve into the facade tone beyond 1.2-2.2 km.
+- **Relief that reads**: a string course at every floor line (+9 % with a shade line under it), the shop band 16 % darker, faces that look down shaded; within 900 m a thin cornice under every flat roof and stacked balconies on some new-town columns.
+- **Roof forms** within 4-5 km: gable roofs (3-6 m) and chimneys on the old town, attics (half) or roof huts on the mid city, set-back top floors (55 %) and plant rooms on the new town. Roofs vary 0.62-1.24 in tone.
+- **Landmarks** (`sfstage.LANDMARKS`, a proposal for layout and the asset stage): the old town's church tower with a spire (30 m + 16 m), a mid-city tower (44 m), two new-town towers (52 and 46 m), standing in for the blocks they overlap. Layout must place them clear of every camera path.
+- **Street trees** along the mid-city and new-town streets and tree clumps on the meadows (`street_trees`), for the aerial shots.
 
-**Windows.**
+### The river and the quay (SF1)
 
-- They are a procedural pattern by facade coordinates. Floor height and pitch depend on the building type (old 2.9/2.4 m, mid 3.2/3.0 m, new 3.3/3.2 m), with no windows on the ground floor.
-- They are lit in clusters at 45 %, by a building, floor-pair and column-triple hash, with a finer hash so clusters are ragged.
-- Lit windows are warm grey-gold, at most luminance 0.21: dimmer than any character.
-- Dark windows are only one step below the facade, so a facade never reads as a grid of holes.
-- Beyond 1.2-2.2 km (2.6-5.2 km from the air), the windows dissolve into the facade's average tone. There are no individual windows far off, so the city is never a sea of windows.
+`sfstage.mat_water2`: near water reflects the shaded underside (dark mauve) and is darker and cooler than the street; the far water reflects the slit (the view ray dipping 0-1.3 deg), brightest toward due west, broken into flecks by ripples stretched across the line of sight. `quay_lines`: a pale stone kerb along both banks.
 
-**Tone and light.**
+### The region at night (`sfregion.py`, SF2 and SF3)
 
-- Every building has its own tone (+-9 %), and roofs vary more (0.72-1.14).
-- Light: sky 0.34-0.42, plus a roof term, plus honey from the deck above (0.30 under the deck, 0.06 in open dusk), plus the afterglow on west faces, times the street-level falloff (0.70-1.0 up the facade).
+- **Land**: the western hills, a regional relief inland (0-320 m), river valleys carved in; hill shading baked per vertex from a 3 x exaggerated relief, lit low from the west-north-west (6-10 % luminance); field tone varying at 3-7 km.
+- **Coast**: `world.shore_x` as a table; a signed distance to the coast (by the coastline's local slope) feathers land into sea over 2.5 px on screen at every distance.
+- **Rivers**: the city's river from its source 70 km inland through the hills and the city to the sea, and four regional rivers from their sources to their mouths; ribbons at least 2.2 px wide.
+- **Settlements**: the world's town list (`scenes.TOWNS`, unchanged) plus villages on a jittered 2 km grid within 16 km and 3 km beyond, likelier near rivers and the coast, rarer on high ground except in valleys, none in the hill-crest gaps but the one lit village. Each is its own street grid (90-160 m blocks, turned), kept with a probability falling from its core, with arms along 3-5 roads.
+- **The city** from its own street grid and blocks by a density field (`city_density`): densest at the old town's core, a second soft peak over the mid city, a ragged edge (fbm, 1.1 km), the park ragged with three lit paths.
+- **Roads**: curved routes between neighbouring settlements as strings of small dim lights about 2.5-5 px apart.
+- **Lights**: sized in pixels, falling with distance (cores 1.1-3.2 px; honey 1.8-3.4 px), the quad 2.8 x the core, thinned so no two are closer than 2.6 px; far towns get one faint shared glow.
+- **Honey** (SF3): at its own positions on the half-block lattice between the white points, densest at the cores; in the city by the density field (the old town first).
 
-**Haze.** The air under the deck is #6F6274: the far city and hills go dark, and stand as silhouettes against the bright slit. Open dusk air is #8E7E90, plus a far haze toward #C9A99E from 9 km, so the horizon dissolves into the sky.
+## 6. Characters and text (measured)
 
-### The rest of the stage
+Measures: em from the glyph mask with the font's own outline heights (`measure.em_from_mask`); ring contrast is the WCAG ratio of the glyph core against the ring 2-6 px out at its worst 5 % (95th percentile behind light text, 5th behind dark text), on the PNG and after a 1080 → 720p H.264 (CRF 23, yuv420p) → 1080 round trip.
 
-- **River.** Water with no ray tracing: it reflects the shaded air near and the afterglow far, by view distance and Schlick angle, broken by ripples stretched across the line of sight. Trees line both banks (soft crowns of two lobes every 8.4-12.6 m). This is what made it read as a river, not a road.
-- **Hills.** The western hills (world.draw_hills' two ridges) are cut by the river's valley, so the afterglow slit shows through the valley and the river leads the eye into it. This is SF1's composition.
-- **Open land from the air.** A Voronoi patchwork of fields (+-8 %, muted sage, ochre and brown).
-- **The city's edge.** It thins out into suburbs (`sfstage.suburbs`), so it is not a straight-edged slab.
+| Text | em (px) | Ring, frame | Ring, encoded | Title-safe | Patch |
+|---|---|---|---|---|---|
+| SF1 hero line "hamburger near me?" (light cream on the underside) | 86.7 | 5.93:1 (ring p95 0.111) | 6.18:1 | yes | none: near/far 1.03 |
+| SF6 strip "STORM HITS" (ink on the strip; recognition text) | 72.0 (cap height) | 6.62:1 | 6.70:1 | yes | n/a |
+| SF6 the whole strip in frame (eleven kinds, all scripts) | - | 7.44:1 | 7.59:1 | the strip runs past both edges, as the coast does | n/a |
+| SF7 her answer "Quay Diner" / "400 m" (light cream; the room behind) | 68.9 | 9.14:1 (ring p95 0.054) | 8.57:1 | yes | the room is darker than the facade 2-7 em away (0.71): that is the opening, not a halo; nothing is shaped round the text |
+| SF5 board (unchanged) | 74.5 | 6.83:1 | 7.2:1 | yes | - |
 
-## 6. Characters and text
+**Lights reading through the glow (SF2, plan line 23: 3:1 or more).** Each light core against its local median (25 px), over the land under the glow (y 230-420): WCAG median 3.2:1 (luminance ratio 3.9); over the nearer land under the glow (y 420-700) 3.3:1 (luminance 4.5). The quartile below the median is 2.7:1 and 2.1:1: the dimmest road lights and village edges. SF3's lights against the night land: WCAG median 4.4:1 (luminance 7.0).
 
-- **Must-read text.** Light cream #FCF3E0 on the underside. There is no clear zone, darkening, halo, shadow or glyph copy: nothing is shaped round any text. Contrast comes from the underside's own tone ceiling (seams at #8A5A14).
-  - Hero line at 0:03: em 86.7 px measured on the mask; title-safe; ring 5.42:1 on the render and 5.55:1 encoded; no patch (near/far 1.02).
-- **Board handwriting.** Nothing You Could Do at em 0.11 m: 69.8 px at 5.465 m, 72.7 px measured, including a 1.1 px stroke offset, because the face's hairline strokes are thinner than marker.
-  - The words the arcs left, and "cup", in #6A481B: 6.83:1 against the ring's darkest 5 % (6.97:1 encoded); "cup" alone 6.9:1.
-  - Ink #3A2E26 strokes at the plan's pixel widths: boxes 4 px (6.3 mm), callout 5 px, arcs 6-17 px.
-  - The ghosting is 64 smears at 70 % alpha, 6-10 % below the board, laid under the drawing. It is never over the drawing (the eraser scratches of V7, item 7).
-- **Rising words by their em** (`sfchar.rising_words`, world.draw_rising_words' lanes, heights and fades).
-  - Decision: **real Lora glyphs from em 8 px up**, cross-faded to soft motes over 7-9 px; the word-shaped blocks are retired.
-  - Reason: in Cycles a real short word at 8-20 px renders cleanly and reads as a small word. The blocks read as boats or ships (render 1: "ships on a muddy sea").
-  - Motes are faint (strength 0.16), or they read as stars or snow.
-  - 33 real words and 307 motes at 0:03, and none inside the hero box plus one em.
-- **Lights from altitude** (`sfchar.sprites`, `mat_sprite`). Camera-facing soft sprites (a core disc and a Gaussian halo), sized in pixels.
-  - **Each sprite is pulled toward the lens by three of its own sizes.** Half-buried in the ground, they read as half-domes.
-  - Electric cores are about 1.5-3 px with a halo of 0.22. Honey cores are 1-2.5 px with a halo of 0.38, set *beside* the white lights, so neither covers the other.
-- **Rain** (SF4). Honey threads at 22 % strength, 2 px minimum, at least 10 px apart at the base line. Beads have a honey core with a warm-white centre and follow `world.fall_profile`. Threads appear only under the ragged layer itself (0.36 of the roofs at 2:05.3).
+Rising words (SF1): 20 real words and 276 motes; no overlaps, none cut by the frame, no word twice (`sfchar.declutter`); 24 short queries (was 13).
 
 ## 7. Depth cues, per frame
 
-The plan requires at least four per shot.
-
 | Frame | Cues |
 |---|---|
-| SF1 | Occlusion (buildings, trees, hills over the slit); relative scale (lobes, cells, blocks receding); aerial haze to the dark mauve; perspective cell compression; light falloff toward the horizon glow; the river's converging banks |
-| SF2 | Head scale by distance (three grids fading); haze to the horizon; earth curvature; parallax depth through the openings (the ground 1.4 km below); cast-like shading of the cool shadows |
-| SF3 | Light size and density by distance; night haze at the top; relief shading; the coast's curve |
-| SF4 | Puff size by distance and occlusion of the city below; threads converging; the field patchwork receding; two-stage haze; the city's window fade |
-| SF5 | The board's plane receding (pitch -3); the north wall's angle and darker value; the lamp's falloff across the board (warm south-east, cooler north); DOF at f/5.6 focused at 5.47 m |
+| SF1 | Occlusion (buildings, trees, hills over the slit); relative scale of cells and blocks; aerial haze; perspective compression of the cells; the slit's reflection on the far water; the river's converging banks |
+| SF6 | Occlusion of heads over heads; the face's gradient with height; the top silhouette against the sky; the strip in front of the face; the city under the base hazed to a silhouette |
+| SF7 | The reveals' depth and their shade; the rooms behind the openings (back wall 4.5 m in, lamp falloff); the casements' angle; the sills and surrounds catching the sky; the floor below at the frame foot |
+| SF2 | Head scale by distance; the near heads over the glow shell over the land (three layers, the land through the glow); haze to the horizon; the earth's curvature; light size by distance |
+| SF3 | Light size and density by distance; relief shading; the coast's curve; the rivers' convergence |
+| SF4 | Puff size by distance and their overlaps in clumps; rain veils converging; the field patchwork and street trees receding; two-stage haze |
+| SF5 | As v1 |
 
-## 8. Style-frame items, resolved with evidence
+## 8. Style-frame items, resolved with evidence (v2)
 
-Items 1-18 come from the shot plan's lists (revisions 8, 8.1 and 8.2). The additions come from review-story-v7 section 6 and review-rules-v7. "Evidence" names the frame and the test. The cold-viewer tests ("what is this?") were run by me, the art director, at full size, at 480x270 and at 390 px wide; the fresh reviewers still have to run them.
-
-| Item | Status | Evidence and decision |
+| Item | Status | Evidence |
 |---|---|---|
-| 1. Underside as a lit cloud base, never smog, mud or sea | **Resolved** | SF1: soft cells, honey seams, rose-amber under-lighting toward the slit. Rejected variants listed in section 4. Ring 5.42:1, no patch. At 390 px it still reads as a cloudy sunset sky over a city. |
-| 2. The wall's face as a cloud bank, never a curtain | **Approach set, not framed** | The face uses `SF_Cloud` on a vertical heads field: the deck-top heads turned onto the face, honey glowing from within at the base (the plan's FACE_STOPS gradient), lavender toward the top, backlit rims along the top billows. This is the asset stage's first test shot (section 11). |
-| 3. Line 19's rings as speech arcs | Not framed | Draw as three soft cream arcs of about 100 deg each, never nested quarter circles. Asset stage. |
-| 4. Flat fills get form | **Resolved where framed** | Deck top (SF2), film (SF4), reading table grain and planks (SF5), ground fields and noise (SF4), the promenade kerb (SF1). |
-| 5. Cliff base as cloud; sky a smooth gradient | Sky **resolved**; base not framed | Every sky is an EASE ramp by elevation, and Cycles dithering is on: there are no bands (SF2, SF4). The cliff base is to be the underside's lobes and cells carried to the cliff edge, never a ruled line. |
-| 6. Region deck top as weather over lit land; town halos never bubbles | **Resolved** | SF2 (lit pattern through the creases, lights through the openings); SF3 (halos are Gaussian, sprites pulled toward the lens, so there are no half-domes). |
-| 7. The thin film from below as lit cloud | **Approach set** | Use the SF4 puff and belly material from below: honey bellies, soft bases. |
-| 8. The facade column dark and soft; board secondary life | Partly | The board look is SF5. Secondary life (lamp flicker, dust) is owed by the shot team. |
-| 9 and 16. The valley's puffs as cloud, never bubbles | **Approach set** | SF4's puffs (soft crowns, alpha silhouettes, honey bellies) are the valley wall's building block. Bubble risk is low because no puff has a hard outline. Not framed at 1:21.5. |
-| 10 and 14. Deck top from above as cumulus; openings as gaps, never pools | **Resolved** | SF2. At 480 px the openings can still read as broad craters (doubt 2). |
-| 11 and 17, plus review section 6.5. Act 4's layer: lots of little clouds, rounded lit tops, soft bases, never a tray, mushrooms or jellyfish | **Resolved** | SF4. Crowned, soft, ragged and open, with companions breaking the lattice. Bun shapes rejected (test a-b). |
-| 12 and 13. "Cognitive": land at night, white lights on, honey growing among them | **Resolved** | SF3. Land median luminance 0.032 (dark); electric lights at full strength; honey at strength 0.51, beside the white. **The plan's `alt_k` palette key lifts the land to #77707F by 1:20.5 (the reviewers' "grey wash"). It must stay at the night palette until the city handover (1:21.0-1:22.8). This is a layout fix.** |
-| 15. Funnel walls and break rim as cloud lobes | Not framed | At 1:12.5 the break's west rim sits at the frame's foot; it takes the opening treatment (heads intact on the sinking slope). |
-| 18, carried: a few real words near the camera in every rising stretch | **Resolved at 0:03** | Real words from em 8 px; at 0:03, "translate this", "hola", "bus times" and others at about 9-15 px. |
-| Review section 6.6: the rising face's top as a soft cloud top, never a bright line | Not framed (2:05.4+) | The face rises out of the puffs: the swell lifts the puff field's own heads (the same instances, z scaled), never a pane in front. |
-| Review section 6.7: the eraser | Not framed | Wave marks under the pad, by depth order as in SF5's ghosting; the streak as true motion blur on the pad (Cycles 180 deg), not stacked shapes. |
-| V7-05: the swell's top as a white line | Not framed | Same as section 6.6. |
-| V7-07 / V7-08 / V7-09 / V7-11 | 07 and 11 (blocks) resolved; 08 resolved by SF3 plus the `alt_k` note; 09 not framed | |
+| 1. Underside a lit cloud base, never smog, mud, sand or sea | Framed (SF1), to re-test cold | Revision 8.3 colours; thickness-driven cells; no stripes |
+| 2. The wall's face a cloud bank, never a curtain, domes, lampshades or jellyfish | **Framed (SF6)**, to re-test cold | Merged heads in columns, FACE_STOPS, backlit billowed top |
+| 3. Line 19's rings as speech arcs | **Framed (SF7)**: about 100 deg arcs, three rising, 53 px | Never nested quarter circles |
+| 4. Flat fills get form | Framed where visible | The face, the glow shell (thickness), the land (relief), the meadows (trees) |
+| 5. Cliff base as cloud; sky a smooth gradient | **Framed (SF6)** | Hanging lobes at the foot, never a ruled line (a 45 m flattening ramp left one: fixed with 120 m) |
+| 6. Region deck top as weather over lit land; halos never bubbles | Framed (SF2, SF3) | Glow shell over land at 3:1; halo at most 2.8 x the core |
+| 8. Facade column at window level dark and soft | **Framed (SF7)** | Stone in dusk shade, rounded surrounds |
+| 10, 14. Deck top as cumulus; openings as gaps, never pools or craters | Framed (SF2), to re-test cold | Wispy thinning edges, no walls; doubt 2 |
+| 11, 17. Act 4's layer of small clouds | Framed (SF4), to re-test cold | Streets, clumps, scale contrast; doubt 4 |
+| 12, 13. "Cognitive" | Framed (SF3) at 1:20.9 | Night land kept dark; honey inside the clusters |
+| 18. A few real words near the camera | Framed (SF1) | 20 real words |
+| 7, 9, 15, 16; story §6.6-6.7; V7-05 | Not framed | Approaches as v1 (section 10); the valley's puffs and the funnel walls should take SF4's clumped puffs and SF2's wispy gap edges |
 
-**Misread check** (fog, sand, pebbles, saucer, tray, mushroom caps, bubbles, mesh), checked at full size, 480 px and 390 px:
+## 9. Render times, the projection, and the moving test
 
-- SF1: no fog (the deck has cells and a lit edge); no sand (after the cell shader); no mesh.
-- SF2: no sand (cool shadows, crowned heads); no pebbles (heads are 200-2,000 m, merged); no pools (the openings show lit ground and cloud walls). A weak crater read remains at 480 px.
-- SF3: no fog, no dawn, no lights out; no bubbles (no half-domes).
-- SF4: no tray or saucer (no closed outline; a ragged edge breaking into puffs); a weak cotton-ball read; no mushrooms (tucked, glowing bellies). The city at the frame's foot reads as a grid of roofs from 900 m (doubt 3).
-- SF5: none.
+### 9.1 Stills
 
-## 9. Render times and the projection
+4 CPU cores, 1920x1080, 16 spp + OIDN (the frames as rendered). Cold = scene sync + BVH + render; warm = the second render with Persistent Data.
 
-Times are for 4 CPU cores, 1920x1080, 16 spp plus OIDN. Cold covers scene sync, BVH and render. Warm is the second render with Persistent Data: the per-frame cost once the static stage is built.
-
-| Frame | Cold (s) | Warm (s) | Build, once per shot (s) | Main cost |
+| Frame | Cold (s) | Warm (s) | Build (s) | Main cost |
 |---|---|---|---|---|
-| SF1 0:03 | 24.9 | 18.7 | 6.5 | 420k-vertex underside, 1,961 blocks, alpha words and motes |
-| SF2 1:12.5 | 24.5 | 19.7 | 14.9 | 780k-vertex deck top, 230 km night terrain, 3,244 light sprites |
-| SF3 1:20.5 | 19.7 | 14.2 | 31.5 (relief polygons) | 18,800 alpha sprites |
-| SF4 2:05.3 | 21.9 | 18.0 | 5.9 | 869 puff instances (soft alpha layers), 2,841 blocks |
-| SF5 1:50.6 | 17.6 | 15.7 | 3.8 | Board strokes (light) |
-| **Mean** | **21.7** | **17.3** | | |
+| SF1 0:03 | 21.7 | 17.3 | 9.5 | Underside (per-vertex thickness), 2,000 blocks with roof forms and balconies, words |
+| SF6 0:25 | 17.8 | 14.9 | 7.6 | Face heightfield, the strip's shaped glyphs |
+| SF7 0:45 | 14.2 | 14.6 | 3.1 | Light |
+| SF2 1:12.5 | 34.1 | 25.7 | 28.1 | Near heads (550k vertices), the glow shell and the land over 230 km (alpha layers), 20,000 light sprites |
+| SF3 1:20.9 | 23.8 | 17.8 | 10.7 | Land and 7,800 light sprites |
+| SF5 1:50.6 | 17.6 | 15.7 | 3.8 | Board strokes |
+| SF4 2:05.3 | 22.1 | 17.9 | 7.5 | 600 puff instances, 2,800 blocks with roof forms, street trees, rain veils |
+| **Mean** | | **17.7** | | |
 
-**No frame is over 25 s.**
+### 9.2 The moving test (`scripts/moving_test.py`; output in `frames/move/`)
 
-Projection for the full film, 4,362 frames:
+2.0 s of C1 at 10 fps (0:03.0-0:04.9, 20 frames) through SF1's camera move with the real materials: the underside and the stage built once for the shot from a fixed anchor, the camera, the hero line and the rising words updated per frame. `move_c1_10fps.mp4` and `strip.png`.
 
-| Basis | Total |
-|---|---|
-| Warm mean (17.3 s) | 20.9 h |
-| Worst warm frame (19.7 s) everywhere | 23.9 h |
-| Cold mean (21.7 s), if Persistent Data saved nothing | 26.3 h |
-| Budget, 25 s a frame | 30.3 h |
+- **Swimming surfaces: none.** The geometry is static in the world and its pattern stored per vertex; the underside's pattern holds its place frame to frame (the strip of every second frame), and its seed-to-seed difference is nil (mean 0.0001, p95 0.001 of luminance): an emission-only surface has no sampling noise. The frame-to-frame change over the underside band is smooth (steps 0.015-0.027, largest change between steps 0.006).
+- **Glyph and mote flicker.** A moving element samples a fresh noise pattern every frame, so the difference between seeds 0 and 1 of the same frame is the flicker it will show. On the small words and motes at 0:04.5 (contrast 0.019): 16 spp + OIDN 40 % of their contrast (p95 0.044); 16 spp without OIDN the same (39 %); **32 spp without OIDN 23 % (p95 0.024)**; 64 spp 13 % (p95 0.016). The hero line flickers 1.2 % of its contrast (edge antialiasing only). Against a 64 spp reference (p99.9 of the whole frame): 16 spp + OIDN 0.039, 16 spp alone 0.048, 32 spp alone 0.028: OIDN smooths the still slightly but not the flicker.
+- **Cost.** At 0:04.5 (SF1's scene): 16 spp + OIDN 16.0 s, 16 spp alone 8.3 s, 32 spp alone 16.1 s, 64 spp alone 32 s. The stills re-rendered from their .blend files at 32 spp without OIDN (`frames/shot_settings_times.json`, warm): SF1 19.4, SF6 15.1, SF7 12.3, SF2 38.1, SF3 20.2, SF5 14.0, SF4 20.4 s; at 16 spp without OIDN (`frames/move/nodn16_times.json`): SF2 17.4, SF4 10.4 s, and the image differs from the 16 spp + OIDN frame by p99.9 0.009 (SF2) and 0.029 (SF4), not visible side by side. Per-frame cost in the sequence (camera, hero and words updated, their objects re-synced): median 21.1 s against the still's 17.3 s warm, **+22 %**.
+- **Thin threads.** SF4's rain veils (about 16 px wide, striated) at 16 spp + OIDN differ between seeds by 10 % of their contrast (p95 0.007): no crawl. A 2 px thread would crawl; the plan's thread minimum stays 2 px but the rain is drawn as veils of several striations, never single 2 px lines.
+- **Render settings the shots must use**: Cycles, denoiser off, 16 spp (32 spp in the two rising-word stretches, 0:01.7-0:09.5 and 2:19.3-2:25.4, 465 frames, and in any shot whose review sees small text twinkle), seed 0 (not animated), Blackman-Harris 1.5 px, Persistent Data on, every heightfield built once per shot from a fixed anchor with its pattern per vertex, rain as veils of several striations (never single 2 px lines).
 
-Margin over the warm mean is 31 %. Two things are not in these stills:
+### 9.3 Projection for the film (4,362 frames)
 
-- **Motion blur.** It is used on the moving layers only. Rain beads keep their drawn-in smear, per rule 5.0.6.
-- **Per-frame re-sync** of animated instances (words, puffs, rain).
+| Basis | Per frame | Total |
+|---|---|---|
+| As the frames were rendered: 16 spp + OIDN, stills' warm mean | 17.7 s | 21.4 h |
+| Same, + 22 % per-frame re-sync (measured) | 21.6 s | 26.2 h |
+| Same, the worst still (SF2, 25.7 s) everywhere + 22 % | 31.4 s | 38.0 h (over) |
+| **The shot settings: denoiser off, 16 spp** (measured SF2 17.4, SF4 10.4; the others their warm time less the 7.5 s OIDN costs), mean | 10.1 s | 12.2 h |
+| Shot settings + 22 % re-sync, + 465 frames at 32 spp (+9.6 s each) | 12.3 s + | 16.1 h |
+| Shot settings, the worst still (SF2) everywhere + 22 % | 21.2 s | 25.7 h |
+| Budget (§5.0 rule 8) | 25 s | 30.3 h |
 
-Allow +15-25 % for both. The film then lands at about 24-26 h on the warm basis, still inside budget, with room for one partial re-render rather than a full one.
-
-**What costs, and the levers if a shot runs over.** Transparency depth is the main cost: overlapping alpha puffs, sprites and motes. In order:
-
-1. Shrink sprite quads to 2.2x the core (the halo is mostly empty quad).
-2. Merge distant sprites into one emission texture on the ground (lights from altitude are on the ground).
-3. Lower `transparent_max_bounces` from 12 to 8 where puffs do not stack.
-4. Cull puffs beyond 7 km, as the boards do.
-
-Meshes are not a cost at these sizes.
+At the frames' own settings SF2 is over the 25 s budget (25.7 s warm, 34.1 s cold); at the shot settings every frame is under it, with a 47 % margin on the mean. Motion blur on the moving layers is still not in these figures (rule 5.0.6 keeps the rain's smear drawn), and needs the stage-5 test shot. SF2's further levers: thin the 20,000 light sprites beyond 60 km (2.6 → 3.5 px spacing); ending the land at 150 km and transparent bounces 12 → 6 did not change its time (tried: 25.5 → 25.7 s).
 
 ## 10. What the asset stage must build (and may take as is)
 
-**Take as is.**
+**Take as is.** `look_library.blend`: the node groups `SF_Haze` and `SF_Cloud`; the materials prefixed `LK_` with their approved values: `LK_deck_underside` (Revision 8.3; reads the per-vertex `th` and `belly` that `sfstage.underside2` writes; `LK_deck_underside_v1` kept for reference only), `LK_deck_top_near`, `LK_deck_glow_shell`, `LK_deck_face`, `LK_film_puff`, `LK_night_land`, `LK_water_underdeck_slit`, the city (under the deck and in open dusk), grounds, trees, lights (electric, honey, rain bead, landing glow, town glow), words and text, ink, ink honey, arc, the night river, the quay line, the stone in dusk shade and the room wall; 8 puff prototypes; the palette. Scripts: `sflib.py` (now with `cloud_thickness`, `soft_cells`, `fbm`, `shaped_text_obj`, `mat_prelit`), `sfstage.py`, `sfcloud.py`, `sfchar.py` (with `declutter`), `sfregion.py`, `measure.py`, `moving_test.py`.
 
-- `look_library.blend` holds:
-  - the node groups `SF_Haze` and `SF_Cloud`;
-  - 17 materials prefixed `LK_`, with their approved values: underside, deck top, puff, city (under-deck and open-dusk), ground (2), water, trees, electric, honey and bead sprites, word, text, ink, ink honey, arc;
-  - 8 puff prototypes;
-  - the palette.
-- `04-style/scripts/`: `sflib.py` (scene, camera, node builder, haze and cloud groups, meshes, text with `em_factor`, strokes, render and save), `sfstage.py` (city, terrain, hills with the valley, river, trees, underside, suburbs), `sfcloud.py` (deck top, openings, puffs), `sfchar.py` (rising words, sprites), and `measure.py` (ring with glyph masks; em from the mask; encoded path; patch check; small views).
-
-**Build** (the shot plan's 5.1 assets, with these looks):
-
-1. `token_deck.blend`:
-   - the underside (heightfield plus the cell shader);
-   - the top (heads plus creases plus the light pattern);
-   - the openings (sinking slope plus base drop);
-   - **the cliff face** (vertical heads field, `SF_Cloud`, FACE_STOPS gradient, backlit billows), and the cliff base as underside lobes carried to the edge;
-   - the break's walls as heads on the slope;
-   - the swell as the puff field rising (Act 4).
-2. `words_gn.blend`: real glyphs from em 8 px, motes below; text sizes always through `em_factor`.
-3. `tokens_gn.blend`: threads and beads as in SF4; curtain cards beyond 2.5 km (striated alpha at 0.35 at most).
-4. `planet.blend`: the SF3 treatment (relief softened by averaging, rivers, coastline thread, sprites pulled to the lens), and a night `alt_k` until 1:21.0.
-5. `city.blend`: soft blocks, procedural windows, suburbs. **Add roofscape detail for the aerial shots** (roof structures, courtyard trees, height variation within blocks). From 900 m the roofs still read as a grid (doubt 3).
-6. `room2017.blend`: the SF5 room (pre-lit plaster, planked floor, enamel board, frame and tray, table and books) and a lamp pool for the desk shots.
-7. First test shot (rule 5.0.8): C3's wall at 0:24-0:27. It is the one major look not framed here, and the heaviest (face plus strip plus city).
+**Build** (shot plan §5.1, with these looks):
+1. `token_deck.blend`: the underside (`underside2` + `mat_underside3`); the near deck top and the glow shell (`deck_top_near`, `glow_shell`); the gaps as wispy thinning edges; **the face and the cliff base** (`face_wall`, `mat_face`); the break's walls and the valley's puffs from SF4's clumped puffs; the swell as the puff field rising.
+2. `words_gn.blend`: real glyphs from em 8 px, motes below, `declutter` rules (no overlaps, no repeats in a frame); the strip's snippets through HarfBuzz.
+3. `tokens_gn.blend`: rain as striated veils with smeared drops and a landing glow; curtain cards beyond 2.5 km.
+4. `planet.blend`: `sfregion`'s land, coast, rivers, settlements, roads and honey at region scale; the night palette until 1:21.0 (layout's `alt_k` fix, v1 doubt 5).
+5. `city.blend`: the v2 blocks (rhythm, piers, string courses, cornices, balconies, roof forms), the landmark towers once layout has placed them, street and park trees.
+6. `her_block.blend` (new, from SF7): the stone face with rounded surrounds and reveals, sills, the floor below, the rooms (`mat_prelit`), and proper figures (the puppets here are placeholders).
+7. `room2017.blend`: as v1 (SF5).
+8. First test shot (rule 5.0.8): C3's wall at 0:24-0:27, now with SF6's look, at 32 spp without the denoiser, measuring motion blur and per-frame cost.
 
 ## 11. Remaining doubts
 
-1. **The wall's face and the cliff base (items 2, 5, 18) are not framed.** They are the longest-held look in Act 1. The approach is set, but no render has proved it; it should be the asset stage's first look test, before any other shot.
-2. **The SF2 openings can still read as broad craters at small size.** From 18-25 deg down, a physical opening in an 800 m deck shows mostly its far wall. The sinking-slope treatment shows the lit hamlets, but the bowl shape remains. If the cold viewer says "crater", the next step is to lower the deck top around the hill crest further (the deck thinner over the hills), rather than to paint the floor.
-3. **The city from the air (SF4's foot) reads as a grid of roofs.** It is quiet, as the stage should be, but stylised. It needs the roofscape detail listed in section 10.5.
-4. **SF4's puffs lean toward "cotton balls".** They read as small clouds, but uniformly lit. More scale contrast inside the field (a few larger heads where the seed was) would help. That is a growth-curve question for the shot team.
-5. **The `alt_k` grey wash at 1:19-1:21** has to be fixed in layout, not in assets. SF3 shows the fixed look.
-6. **The underside's horizon glow sits below 2.5 deg in C1 only.** In C15 ("river" at 2:20-2:25) the word is higher, but the camera rises to 253 m. Layout must check that the warm band never enters "river"'s ring as the horizon drops. The mist cap rule stands: 0.13 or less behind any text.
-7. **Times are for stills.** Motion blur and per-frame instance sync are estimated (+15-25 %), not measured. The stage-5 test shot must measure them.
+1. **My cold reads are not the test.** v1 showed that I under-read misreads. Every frame here needs a fresh cold reviewer, SF2, SF3 and SF4 first.
+2. **SF2's gaps** are dark over the uninhabited hills and can still read as dark lakes or pools at 480 px; the lower right, where the cloud thins toward the break's rim at the frame foot, reads as mist. If the cold read says "lake", give the gap floors the glow's warm light near their rims (the plan's "rims lit by the glow") rather than more lights.
+3. **SF3's city** is built on the world's rectangular block grid with the meadows in its middle: the ragged edge and the old town's lead soften it, but the lit area keeps straight sides with the park as a notch. A stronger fix is in the world (an irregular city edge), not in the look.
+4. **SF4's puffs** can still read as cotton balls at phone width: they are separate, crisp, rounded objects. The next step is merging neighbours into shared bases (one mesh per clump) rather than more variation.
+5. **SF6's flat band above the strip** shows faint vertical shading streaks; the face is held flat there so the strip lies on it. The asset stage should give that band its own soft-cell pattern at a lower amplitude instead of flattening the heads.
+6. **The skyline's landmark towers** are a proposal: they change the world, and layout must check them against every camera path and the plan's counts.
+7. **SF2 is over the 25 s budget at the frames' own settings** (25.7 s warm with OIDN); at the shot settings (denoiser off) it is 17.4 s. The projection still lacks motion blur.
+8. **People and props** in SF7 are placeholders; the window text's 9:1 depends on the room staying at 0.06 behind it, so any figure or lamp behind a text keeps its luminance under 0.12.

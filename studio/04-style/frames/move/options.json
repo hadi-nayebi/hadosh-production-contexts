@@ -1,0 +1,11 @@
+{
+ "frame": "0:04.5, C1 (SF1's scene), small rising words and motes (mask: all word and mote objects)",
+ "measure": "seed 0 vs seed 1, mean |dL| on the mask over the words' contrast against a 1-4 px ring",
+ "16spp_OIDN": {"flicker_rel": 0.396, "p95_dL": 0.0444, "render_s": 16.0},
+ "16spp_noDN": {"flicker_rel": 0.387, "p95_dL": 0.0443, "render_s": 8.3},
+ "32spp_noDN": {"flicker_rel": 0.233, "p95_dL": 0.0237, "render_s": 16.1},
+ "64spp_noDN": {"flicker_rel": 0.134, "p95_dL": 0.0161, "render_s": 32.2},
+ "vs_64spp_reference_whole_frame_p99.9": {"16spp_OIDN": 0.0385, "16spp_noDN": 0.0479, "32spp_noDN": 0.0278},
+ "sf4_rain_veils_16spp_OIDN": {"flicker_rel": 0.102, "p95_dL": 0.0067},
+ "sequence_frame_times_s": {"median": 21.1, "mean": 21.6, "still_warm_sf1": 17.27, "overhead": "+22 %"}
+}
