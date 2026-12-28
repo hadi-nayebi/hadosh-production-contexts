@@ -5,12 +5,13 @@ Run from the checked-out r3 folder after the tree and motion steps:
 
 The public Unit 5 scene supplies the six actual profiles and the four wire
 curves for this integration test. The survey uses the GEN grid generator
-and its own screen ruler implementation. Production requires a separate
+and the archived FA-J32 ruler implementation. Production requires a separate
 check against the editable delivery's original linked files.
 """
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -79,7 +80,19 @@ def prepare(dest, blender):
         copy(ROOT / 'opening/fonts' / font, file)
         if digest(file) != manifest['kit/fonts/' + font]:
             raise ValueError('Font differs from Unit 10 source ' + font)
-    copy(HERE / 'stage_dash.py', work / 'origin-grid/stability/dashes/gn_screen_dash.py')
+    target=work / 'origin-grid/stability/dashes/gn_screen_dash.py'
+    if os.getenv('D10_RULER'):
+        ruler=Path(os.environ['D10_RULER'])
+        if ruler.is_symlink() or digest(ruler)!='ca10d0be74c0d4f755e4eb33015f2206165f2b2f2feced011184315d5efe82b2':
+            raise ValueError('Unverified archived ruler')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ruler,target)
+        provenance['grid']='GEN grid with archived FA-J32 lens-aware rulers'
+        provenance['ruler_sha256']=digest(target)
+        print('Restored FA-J32 ruler',digest(target),flush=True)
+    else:
+        copy(HERE / 'stage_dash.py',target)
+        provenance['grid']='Development fallback only, no archived ruler supplied'
 
     # The extractor checks the input SHA and the reader checks the curve SHA.
     # Bind both to the verified older master only in this temporary survey.
@@ -148,6 +161,23 @@ def native(dest):
     curves = yacht09._curves()
     if len(curves) != 4 or not all(c.library and c.splines for c in curves):
         raise ValueError('Missing public yacht splines')
+    # Check the local geometry independently of object colors and parent transforms.
+    import importlib.util
+    path=ORIGINAL.parent / 'wireboats.py'
+    spec=importlib.util.spec_from_file_location('wireboats_u5',path)
+    wb=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wb)
+    count=0
+    for curve in curves:
+        role=curve['source_object'].split(' | ')[-1]
+        expected=[line for label,line in wb.paths('yacht') if label==role]
+        assert len(expected)==len(curve.splines)>0,(role,len(expected),len(curve.splines))
+        for line,poly in zip(expected,curve.splines):
+            assert poly.type=='POLY' and len(poly.points)==len(line)
+            for (x,y,z),point in zip(line,poly.points):
+                assert max(abs(a-b) for a,b in zip(point.co[:3],(-x,y,z)))<1.e-4,(role,count)
+                count+=1
+    print('Verified original yacht coordinates',count,flush=True)
     if set(s.profiles) != set(PROFILES):
         raise ValueError('Incomplete profile library')
     print('Survey libraries •', len(s.profiles), 'profiles,', len(curves),

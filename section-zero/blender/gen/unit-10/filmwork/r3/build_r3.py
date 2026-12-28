@@ -657,7 +657,10 @@ def widen(graph,stations):
         for i,p in enumerate(points):go(lamp,first+(last-first)*i/(len(points)-1),p)
         exposed(lamp,fade(first,first+.11,last+.09,last+.38))
     copy_lamp(primary[:-1],164.53,165.37,'boat')
-    copy_lamp(house,166.02,166.46,'house')
+    # The second origin belongs to the local map, not the individual word.
+    house_hub,=[k for k in tr.maps(graph) if k.endswith('/house')]
+    assert graph['nodes'][house_hub]['parent']==house[-2] and house_hub!=house[-1]
+    copy_lamp([*house[:-1],house_hub],166.02,166.46,'house')
     copy_lamp(primary,171.3,172.36,'complete route')
     for j,(k,axes) in enumerate(tr.maps(graph).items()):
         # Disjoint coordinate triples. Reuse the linked chart around these
@@ -699,6 +702,11 @@ def widen(graph,stations):
         v=o.location.copy()
         dx,dy=view['houseWide']
         keys(o,'location',[(145,v),(155.7,v+V((dx,dy+36,0))/36)])
+    for label,hub,arrival in [('house',house_hub,166.46),('boat',primary[-2],165.37)]:
+        sc.frame_set(frame(arrival))
+        gap=(byname['Phantom | '+label].matrix_world.translation-tree.joints[hub].matrix_world.translation).length
+        assert gap<.0002,(label,hub,gap)
+    print('Two copied origins arrived at the linked grid hubs')
     return tree
 
 def native_checks(shell,traveler,sh,hd,stations):

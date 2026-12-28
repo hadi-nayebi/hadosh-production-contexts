@@ -38,6 +38,16 @@ for(let j=0;j<names.length;j++){
   const firstNames=labels(Math.round(first*30)).map(a=>a.name);
   check(names.every((w,k)=>firstNames.includes(w)===(k<=j)),'opening names out of order');
 }
+const back=opening.paragraphs[10], gaze=opening.paragraphs[57];
+back.words=['canoe','kayak','houseboat'].map((word,i)=>({word,start:back.start+[.1,.55,.92][i]}));
+gaze.words=[{word:'boat?',start:gaze.start+.91}];
+const stamped=conform(opening);
+for (const [time,index] of [[44.25,0],[46.55,1],[48.8,2]]){
+  check(close(stamped.knots.find(([t])=>t===time)[1],back.words[index].start),'boat return word timing');
+  check(labels(Math.round(time*30)).some(b=>b.name===back.words[index].word),'lost returning boat');
+}
+check(names.every(w=>labels(1464).some(q=>q.name===w)),'last word missing from reunion');
+check(close(stamped.knots.find(([t])=>t===145.2)[1],gaze.words[0].start),'look outward on the word');
 let witness=0;
 for(let i=0;i<5280;i++){
   const a=state(i/30),names=labels(i).map(b=>b.name);
