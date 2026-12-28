@@ -14,7 +14,6 @@ import subprocess
 import sys
 import tempfile
 import wave
-import zipfile
 
 HERE=Path(__file__).resolve().parent
 GEN=HERE.parent
@@ -133,12 +132,13 @@ def relocate_study(dest,origin):
         extracted=root/'moved copy'
         files={p.relative_to(origin).as_posix():digest(p) for p in origin.rglob('*')
                if p.is_file() and '__pycache__' not in p.parts and not p.name.endswith('.blend1')}
-        with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED,compresslevel=1) as z:
-            for name in sorted(files):
-                z.write(origin/name,name)
-        with zipfile.ZipFile(archive,'r') as z:
-            assert sorted(z.namelist())==sorted(files)
-            z.extractall(extracted)
+        from release09 import clone,seal,extract,checked_files
+        staging=root/'clean'
+        staging.mkdir()
+        clone(origin,staging,files)
+        names=seal(staging,archive)
+        extract(archive,names,extracted)
+        shutil.rmtree(staging)
         for name,sha in files.items():
             assert digest(extracted/name)==sha
         # This is the test's own temporary directory. Never rename a production source.
@@ -167,6 +167,7 @@ def relocate_study(dest,origin):
             check('audit',negative=True)
             shutil.copyfile(offline/'filmwork/audio/Unit-09.wav',mix)
             assert not origin.exists()
+            assert checked_files(extracted)==set(files)
             for name,sha in files.items():
                 assert digest(extracted/name)==sha,name
             print('PORTABLE09 verified',len(files),'files',archive.stat().st_size,

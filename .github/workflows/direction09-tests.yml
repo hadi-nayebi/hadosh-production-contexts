@@ -31,7 +31,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil
           /usr/bin/python3 -m unittest discover -v -s filmwork/audio -p 'test_*09.py'
-          /usr/bin/python3 -m unittest -v test_through08
+          /usr/bin/python3 -m unittest -v test_through08 test_release09
   rail:
     runs-on: ubuntu-24.04
     timeout-minutes: 28

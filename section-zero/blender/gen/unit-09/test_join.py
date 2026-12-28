@@ -42,7 +42,7 @@ def audit(previous,film,joined,bridge,evidence,reference,six,seven,original,revi
   assert mae<5,mae
   sp.run([*FF,'-y','-ss',str((start-3.25)/30),'-i',str(file),'-vf','scale=412:232:flags=lanczos,tile=5x1','-frames:v','1','-threads','1',str(stage/(file.stem+f'-join-{start}.png'))],check=True)
   return mae
- result={'master_sha256':digest(joined),'locked_prefix_frames':SIX,'locked_unit8_frames':END-EIGHT,'pickup_check':sound,
+ result={'master_sha256':digest(joined),'unit_sha256':digest(film),'bridge_sha256':digest(bridge),'locked_prefix_frames':SIX,'locked_unit8_frames':END-EIGHT,'pickup_check':sound,
  'mean_delta_5_to_6_rgb_255':joint(joined,SIX),'mean_delta_6_to_7_rgb_255':joint(joined,SEVEN),
  'mean_delta_7_to_8_rgb_255':joint(joined,EIGHT),'prior_frames_verified':len(a),'unit_frames_verified':len(b),'joined_frames_verified':len(c),'bridge_identical_suffix':d[360:]==b,
  'longest_static_frames_at_phone_size':longest,'mean_delta_8_to_9_rgb_255':joint(joined,len(a)),'bridge_delta_rgb_255':joint(bridge,360),

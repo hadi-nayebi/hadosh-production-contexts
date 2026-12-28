@@ -26,9 +26,9 @@ The integration test also compresses a temporary scene, extracts it elsewhere an
 
 ## Host and media verification
 
-Set BLENDER to the Blender executable. Run `python3 preflight09.py --destination "$INTERVALS"` on the intended host. Read the free space and memory figures before allocating render batches. These readings describe the machine running the command. Host checks alone do not validate any production files. After restoring the working copy, add `--assets` to verify the original 41 files and their manifest before staging sound. Keep the verified source copy intact. For the two earlier units run `export PATH="$(dirname "$BLENDER"):$PATH"` in the working shell and verify `blender --version` also reports 4.3.2. Those launchers use the plain executable name. Check that `flock` is installed.
+Set BLENDER to the Blender executable. Run `python3 preflight09.py --destination "$INTERVALS"` on the intended host. Read the free space and memory figures before allocating render batches. These readings describe the machine running the command. Host checks alone do not validate any production files. From this source snapshot, add `--assets "$R2/filmwork"` to verify the original 41 files and their manifest before staging sound. Keep the verified source copy intact. For the two earlier units run `export PATH="$(dirname "$BLENDER"):$PATH"` in the working shell and verify `blender --version` also reports 4.3.2. Those launchers use the plain executable name. Check that `flock` is installed.
 
-After the split, ingest, overlay and mix, run `python3 preflight09.py --destination "$INTERVALS" --inputs "$APPROVED" "$SESSION" "$STAGE09/private"`. SESSION is the split output, and STAGE09 is the separate ingest output. This checks the master, word alignments, pickup, dialogue, linked files, mix and measured frame count. Listen to the recording and both splice points. Retain all private evidence outside the viewer package.
+From the clean working directory after the split, ingest, stage and mix, run `python3 preflight09.py --destination "$INTERVALS" --inputs "$APPROVED" "$SESSION" "$STAGE09/private"`. SESSION is the split output, and STAGE09 is the separate ingest output. This checks the master, word alignments, pickup, dialogue, linked files, mix and measured frame count. Listen to the recording and both splice points. Retain all private evidence outside the viewer package.
 
 ## Optional local listening aid
 
@@ -50,13 +50,13 @@ Compare the independent decoding to the recording and listen through the final w
 
 ## Working copy and clock
 
-Use Blender 4.3.2, Python 3.12, NumPy, SciPy for the Unit 7 pickup, Pillow, FFmpeg and ffprobe. Start from a fresh duplicate of the verified R2 production package. Run its verification first. Overlay this folder on the duplicate, keeping all linked assets, local fonts, the common grid, original recordings and music intact. Work outside the protected package. Keep one separate directory for each build and its render cache.
+Use Blender 4.3.2, Python 3.12, NumPy, SciPy for the Unit 7 pickup, Pillow, FFmpeg and ffprobe. Verify the original R2 production package with its own verifier first. Use its directory as R2 and a separate clean source snapshot as the current working directory. Set SOURCE09 to the absolute path of that generator directory. The regression fixtures stay there. Set REVISION to the exact 40-character commit ID checked against the source on GitHub. The staging tool records that ID and hashes the copied files for later comparison. It does not contact GitHub. Keep the originals intact and use absolute paths for inputs and outputs. Keep one separate directory for each build and its render cache.
 
 The editable staging rail remains in filmwork/unit9-build/spec/staging.json and camera.json. The output frame count follows timing.json. A timing guide can produce a working picture only. The release verifier refuses that guide.
 
 1. Reuse the existing continuous performance. Preserve the raw master privately. For a combined recording, use filmwork/audio/split_session09.py with the measured words and a checked Unit 7 splice. This preserves the original, isolates the Unit 7 pickup at the end and verifies the decoded samples. Keep the original and both lossless parts private.
 2. Use filmwork/audio/ingest09.py with the approved cue file, a lossless Unit 9 performance and measured word intervals. Its header describes the inputs. Run filmwork/audio/test_ingest09.py and filmwork/audio/test_session09.py first. Check all foreign terms by ear. Keep B085.1 silent.
-3. Overlay the staged filmwork on the working copy. Keep the stage's private folder outside the viewer tree. Run remix.py to check every sample. Inside the duplicate only, run `python3 filmwork/audio/mix09.py --source "$SCORE" --replace` to replace the old bed and mix using the original score at its existing offset. Run `python3 filmwork/audio/mix09.py --verify` and after encoding repeat with `--film "$OUT/Direction-Unit-09-R3.mp4"`. The recorded clock controls the timing of the source examples and arithmetic. The clock09 module applies a monotone curve to the animation keys. Finish with the original approach speed.
+3. Run `python3 release09.py stage "$R2" "$STAGE09" "$WORK09" --revision "$REVISION"`. This copies the pinned libraries, verified scripts, selected takes, subtitle file and current clock into an unused work directory. The dialogue must reconstruct exactly. Keep the original take, private notes and alignment evidence outside this tree. Change to WORK09. Run `python3 filmwork/audio/mix09.py --source "$SCORE"` to create the new mix from the original score at its existing offset. SCORE can point to the original MP3 or the saved offline Section Zero player HTML. The mixer reads only that player’s embedded score, checks the original SHA-256 and uses a temporary private copy. No player code runs. Run `python3 filmwork/audio/mix09.py --verify` and after encoding repeat with `--film "$OUT/Direction-Unit-09-R3.mp4"`. The recorded clock controls the timing of the source examples and arithmetic. The clock09 module applies a monotone curve to the animation keys. Finish with the original approach speed.
 4. Run the scene checks below. Inspect at native size and phone width. Follow the yacht with sound off. Listen across both ends at normal speed. Check sources, name positions, reading time and motion through each handoff. Inspect the full sequence during the trial rotations and word operations.
 5. Prepare the revised through-8 master as described below. Rebuild the 360-frame bridge with bridge09.py from Unit 8 R7. Supply the independently verified prefix and bridge digests to cumulative_audio.py with --source-sha and --bridge-sha. Use the revised through-8 film with unchanged total frame count and the verified protected segments. Compare the decoded video, AAC prefix and mixed bridge. Reissue the receipts, hashes and archives from the actual outputs.
 
@@ -73,11 +73,11 @@ python3 assemble09.py /path/to/new-intervals /path/to/new-output
 
 ## Word timing and render checks
 
-Run `python3 test_clock09.py "$APPROVED"` with the approved cue file. It simulates uneven speech and long pauses without generating audio. Inspect the actual take separately. Subtraction begins on “calculate”. The boat direction remains visible on “keep”, and “change” begins the Spanish leg. The last syllable of “language” completes the sum. Let the Spanish sentence remain fully visible for at least 42 frames before the paper appears. Inspect the 2017 date, Google credit and second transfer at their measured words. Follow the same physical idea through both operations at phone width.
+Run `python3 "$SOURCE09/test_clock09.py" "$APPROVED"` with the approved cue file. It simulates uneven speech and long pauses without generating audio. Inspect the actual take separately. Subtraction begins on “calculate”. The boat direction remains visible on “keep”, and “change” begins the Spanish leg. The last syllable of “language” completes the sum. Let the Spanish sentence remain fully visible for at least 42 frames before the paper appears. Inspect the 2017 date, Google credit and second transfer at their measured words. Follow the same physical idea through both operations at phone width.
 
 A fresh batch records its scene, source, linked assets, mix, timing and render settings. Resume only with the same inputs. Keep render-inputs.json and the interval receipts with their numbered movie segments. The assembler checks the source and each interval again. Use the same GLOW, SIZE and SAMPLES values for rendering and assembly. Each completed still has a matching pose receipt. A restart redraws only missing or mismatched poses and sets aside any interrupted, unpaired interval. A complete pair with a wrong digest stops the job. For a changed scene or performance, rebuild in a separate directory and keep the earlier cache intact.
 
-Set BLENDER to the absolute Blender 4.3.2 executable and run `python3 test_batch09.py` to check recovery and muxing with three temporary frames. Run `python3 run.py encode` only on a full set of individually verified, full-resolution frames from the same build.
+Set BLENDER to the absolute Blender 4.3.2 executable and run `python3 "$SOURCE09/test_batch09.py"` to check recovery and muxing with three temporary frames. Run `python3 run.py encode` only on a full set of individually verified, full-resolution frames from the same build.
 
 ## Revised through-8 master
 
@@ -86,7 +86,7 @@ Use the original 22,106-frame R7 review as the reference. It is a compact encode
 Run the following from this directory. The two audio directories are the original R7 and revised R8 Unit 7 audio-work folders. Keep the new stage outside both. The first command uses only synthetic fixtures.
 
 ```sh
-python3 test_through08.py
+python3 "$SOURCE09/test_through08.py"
 python3 prepare_through08.py "$REFERENCE" "$SIX" "$SEVEN" "$ORIGINAL" "$REVISED" "$STAGE"
 ```
 
@@ -115,3 +115,13 @@ python3 review09.py "$MASTER" "$EVIDENCE/pictures.json" "$EVIDENCE/audio.json" "
 ```
 
 The phone copy uses two passes and retains the master AAC. The receipt identifies the twelve lowest luma similarity measurements for visual inspection. Check those frames in motion as well as all marked passages on the final phone copy. Listen through the full movie. Keep master and distribution hashes distinct. Reopen a fresh archive and run the package verifier with its matching film. Require a different film to fail.
+
+## Private source package
+
+Run the following from WORK09 after checking the review. Keep the film folder, evidence directory, phone output directory and fresh ZIP destination outside WORK09.
+
+```sh
+python3 release09.py package "$OUT" "$EVIDENCE" "$PHONE" "$ARCHIVE"
+```
+
+The packager compares the scene and current inputs with the exact assembly, the checked pictures and packet measurements with the master, and the phone copy with its report. It copies only the listed files, creates a new receipt, hashes every member and opens a separate extraction. It rebuilds the dialogue and checks the mix, reopens the scene, checks the handoff, edits a temporary title, renders frame one and verifies all four films against the receipt. The completed archive remains private. It includes editable voice takes and the matched musical excerpt. Preserve the working documents, raw combined performance and source recording separately. Before delivery, compare the destination bytes and checksums against the inspected files. The technical receipt records the inputs and checks. Human viewing and listening are separate review steps.

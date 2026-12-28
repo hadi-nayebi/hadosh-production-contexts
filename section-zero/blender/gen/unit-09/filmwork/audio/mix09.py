@@ -6,17 +6,20 @@ music09.flac. Python 3.11+, NumPy and FFmpeg with ffprobe are required.
 
     python3 mix09.py                         # fresh mix from supplied FLAC
     python3 mix09.py --verify                # recompute and compare
-    python3 mix09.py --verify --film R2.mp4  # also check the encoded sound
+    python3 mix09.py --verify --film Unit09.mp4  # also check the encoded sound
 
 To change duration, align the voice and timing first, then extract a fresh
 excerpt using the original private workshop-underscore.mp3, in a clean copy.
 
     python3 mix09.py --source /path/to/workshop-underscore.mp3
+    python3 mix09.py --source /path/to/Section-Zero-Player.html
 
 Add --replace to replace mix outputs in an editable copy. Dialogue.wav and
 timing.json always stay intact. See bridge09.py for a separate 8/9 join.
 """
 import argparse
+import base64
+import mmap
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -44,6 +47,25 @@ def require(ok, msg):
 
 def digest(path):
     return sha256(path.read_bytes()).hexdigest()
+
+
+def original(path, folder):
+    """Locate a single original score in the saved offline player without running it."""
+    if path.suffix.lower() not in ('.htm','.html'):
+        return path
+    key=re.compile(br'"assets/audio/workshop-underscore\.mp3"\s*:\s*\[\s*"audio/mpeg"\s*,\s*"')
+    with path.open('rb') as handle,mmap.mmap(handle.fileno(),0,access=mmap.ACCESS_READ) as raw:
+        entry=key.search(raw)
+        require(entry is not None and key.search(raw,entry.end()) is None,'Need exactly one workshop score')
+        start=entry.end()
+        stop=raw.find(b'"',start)
+        require(stop>start and re.match(br'\s*\]',raw[stop+1:stop+80]),'Truncated score entry')
+        data=base64.b64decode(raw[start:stop],validate=True)
+    require(sha256(data).hexdigest()==SCORE_SHA,'Wrong embedded score')
+    target=folder/'workshop-underscore.mp3'
+    with target.open('xb') as f:
+        f.write(data)
+    return target
 
 
 def capture(*args, data=None):
@@ -257,7 +279,7 @@ def main():
         music=BED
         if a.source:
             music=loc/BED.name
-            extract(a.source,n,music)
+            extract(original(a.source,loc),n,music)
         require(probe(music)['codec_name']=='flac','Expected FLAC excerpt')
         raw=pcm(music)
         require(len(raw)==n,'Music duration mismatch, extract a new excerpt')

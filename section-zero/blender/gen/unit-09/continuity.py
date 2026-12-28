@@ -311,7 +311,9 @@ max_free=max(d for f,d in shift if 1300<=f<=1450)
 min_free=max(d for f,d in shift if 1681<=f<=1705)
 assert max_free>2.7 and min_free<.18,(max_free,min_free)
 assert leader_gap<1e6
-check={'minimum_yacht_or_pin_alpha':lowest_signal,'carrier_position_error':carrier_error,
+with Path(bpy.data.filepath).open('rb') as blend:
+ scene_sha=hashlib.file_digest(blend,'sha256').hexdigest()
+check={'scene_sha256':scene_sha,'minimum_yacht_or_pin_alpha':lowest_signal,'carrier_position_error':carrier_error,
  'meaning_clearance_px':leader_gap,'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
 if '--write' in sys.argv:(P/'checks'/'visual-story.json').write_text(json.dumps(check,indent=2)+'\n')
 print('STORY',json.dumps({k:v for k,v in check.items() if k!='sampled_views'}),flush=True)
@@ -340,6 +342,7 @@ if '--write' in sys.argv:
  (P/'checks'/'geometry.json').write_text(json.dumps(audit,indent=2,ensure_ascii=False)+'\n')
 if '--verify' in sys.argv:
  assert not checks,checks[:2]
+ assert json.loads((P/'checks/visual-story.json').read_text())['scene_sha256']==scene_sha,'Re-export the current scene'
  saved=json.loads((P/'exit.json').read_text())
  assert diff(data['camera']['next_sample']['optical_world'],saved['camera']['next_sample']['optical_world'])<.00002
  assert data['active']==saved['active'] and data['labels']==saved['labels']

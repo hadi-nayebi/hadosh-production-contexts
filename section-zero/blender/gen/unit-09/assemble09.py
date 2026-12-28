@@ -58,7 +58,14 @@ def join(directory,stage,previous=None,joined_sound=None,lead=None,lead_sound=No
  directory=directory.resolve();stage=stage.resolve();stage.mkdir(exist_ok=True,parents=True)
  if any(stage.iterdir()):raise FileExistsError('Use an empty assembly folder')
  import render_stamp09
- render_stamp09.verify(directory)
+ settings=render_stamp09.verify(directory)
+ if settings['SIZE']!=100:raise ValueError('Assemble full-size frames')
+ inputs=render_stamp09.sources()
+ def audio_sources():
+  return {key:render_stamp09.digest(path) for key,path in
+          [('previous_sha256',previous),('lead_sound_sha256',lead_sound)] if path}
+ sound=audio_sources()
+ written=[]
  files=sorted(directory.glob('[0-9][0-9][0-9][0-9][0-9].mp4'))
  here=1
  for p in files:
@@ -73,6 +80,7 @@ def join(directory,stage,previous=None,joined_sound=None,lead=None,lead_sound=No
  review=stage/'Direction-Unit-09-R3.mp4'
  if not review.exists():mux(v,P/'filmwork/audio/Unit-09.wav',review)
  movie(review,count)
+ written.append(review)
  for stem,before,size,sound,copy in [('Units-01-09',previous,22106,joined_sound,True),('08-into-09',lead,360,lead_sound,False)]:
   if not before:continue
   first=0 if copy else 3294-size
@@ -84,6 +92,13 @@ def join(directory,stage,previous=None,joined_sound=None,lead=None,lead_sound=No
   movie(out,size+count)
   print('Joined',out.name,flush=True)
   temp.unlink()
+  written.append(out)
+ if inputs!=render_stamp09.sources() or sound!=audio_sources():
+  raise ValueError('Scene or mix changed during assembly')
+ manifest=dict(inputs=inputs,settings=settings,frames=count,
+               films={p.name:render_stamp09.digest(p) for p in written},**sound)
+ with (stage/'assembly.json').open('x') as receipt:
+  json.dump(manifest,receipt,sort_keys=True,indent=2)
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__)
  for k in ['directory','stage','--previous','--joined-sound','--lead','--lead-sound']:p.add_argument(k,type=Path)

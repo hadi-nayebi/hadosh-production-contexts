@@ -1,20 +1,15 @@
 """Verify the scene's local dependencies and the decoded movie, not just its filename."""
 from pathlib import Path
 import subprocess as sp,sys,hashlib,json,argparse,os
+sys.dont_write_bytecode=True
 os.environ['OPENBLAS_NUM_THREADS']='1'
+from release09 import validate
 P=Path(__file__).resolve().parent
 from assemble09 import movie
 def digest(p):
  with p.open('rb') as h:return hashlib.file_digest(h,'sha256').hexdigest()
 def verify(film=None):
- for line in (P/'SHA256SUMS').read_text().splitlines():
-  want,key=line.split('  ',1);p=(P/key).resolve()
-  assert p.is_relative_to(P) and digest(p)==want,key
- dep=json.loads((P/'filmwork/unit9-build/dependencies.json').read_text())
- for k,v in dep.items():assert digest(P/'filmwork'/k)==v,k
- receipt=json.loads((P/'checks/receipt.json').read_text())
- assert receipt['scene_sha256']==digest(P/'filmwork/unit9-final/Picture-09-GEN.blend')
- assert receipt['mix_sha256']==digest(P/'filmwork/audio/Unit-09.wav')
+ receipt=validate(P)
  t=json.loads((P/'filmwork/unit9-build/spec/timing.json').read_text())
  a=json.loads((P/'filmwork/unit9-build/spec/approved.json').read_text())
  r=json.loads((P/'filmwork/unit9-build/spec/render.json').read_text())

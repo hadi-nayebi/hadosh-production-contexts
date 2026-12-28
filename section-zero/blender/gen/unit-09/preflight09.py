@@ -116,13 +116,14 @@ def production(approved,session,private):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--destination',type=Path,default=ROOT)
-    parser.add_argument('--assets',action='store_true',help='Check the original libraries before the voice is staged')
+    parser.add_argument('--assets',type=Path,nargs='?',const=WORK,help='Original filmwork directory before staging')
     parser.add_argument('--inputs',nargs=3,type=Path,metavar=('APPROVED','SESSION','PRIVATE'))
     args=parser.parse_args()
     resources(args.destination)
     if args.inputs:
         production(*args.inputs)
     elif args.assets:
-        print('Verified production files',len(assets(WORK)),'Voice and pictures still require inspection.')
+        check(pinned_inputs(WORK)==pinned_inputs(args.assets),'Original manifest mismatch')
+        print('Verified production files',len(assets(args.assets)),'Voice and pictures still require inspection.')
     else:
         print('Host checks only. Production inputs have not been checked.')
