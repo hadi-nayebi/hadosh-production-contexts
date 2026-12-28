@@ -1,0 +1,49 @@
+'use strict';
+// Regression suite. All timing marks in this file are invented, not recordings.
+const {conform}=require('./clock.cjs');
+const {result,state,labels}=require('./motion.cjs');
+const check=(a,msg)=>{if(!a)throw Error(msg)};
+const close=(a,b,eps=1e-6)=>Math.abs(a-b)<eps;
+const reject=f=>{let failed=false;try{f()}catch(e){failed=true}check(failed,'bad clock accepted')};
+function fixture(i=1) {
+  let t=2.2,pars=[];
+  for(let n=1;n<=83;n++){
+    let h=n<=2?3.5:1+(1+Math.sin(i*3.31*n))*(1+(i%6));
+    pars.push({id:'D10.'+String(n).padStart(3,'0'),start:t,end:t+h});
+    t+=h+.6;
+  }
+  return {fps:30,paragraphs:pars,totalFrames:Math.ceil((t+1.6)*30)};
+}
+let cases=0;
+for(let i=0;i<64;i++){
+  const input=fixture(i),v=conform(input);
+  check(v.map.length===5701 && close(v.map[18],19) && close(v.map.at(-1),v.totalFrames+1),'lost entrance or tail');
+  for(const [t,id] of [[51,12],[73,20],[96,26],[110,33],[124,49],[145.2,58],[150,60],[155.7,61],[171.35,79]]){
+    const sec=(v.frames[t]-1)/30,line=input.paragraphs[id-1];
+    check(line.start-.017<=sec && sec<=line.end+.017,'lost voice cue '+id);
+  }
+  cases++;
+}
+for(const mutate of [p=>p.paragraphs.pop(),p=>{p.fps=25},p=>{p.paragraphs[33].id='D10.042'},
+  p=>{p.paragraphs[4].start=0},p=>{p.totalFrames-=300},p=>{p.paragraphs[2].start=7}]){
+  const input=fixture();mutate(input);reject(()=>conform(input));
+}
+let witness=0;
+for(let i=0;i<5280;i++){
+  const a=state(i/30),names=labels(i).map(b=>b.name);
+  if(a.t>=40&&a.t<124){
+    const tags=['boat','invention','idea','noun'].filter(x=>names.includes(x));
+    check(tags.join(',')===['boat','invention','idea','noun'].slice(0,1+result.view.family.filter(v=>i>=Math.round(v[1]*30)).length).join(','),'lost cumulative tags');
+  }
+  if(a.t<=110)check(!names.some(w=>['new','useful','clever','adjectives','verbs'].includes(w)),'entered grammar early');
+  if(a.t>=145.2&&a.t<149.8)check(names.includes('boat'),'lost the inside name');
+  for (let j=0;j<result.readings.length;j++){
+    const [word,z]=result.readings[j], at=j?124:73;
+    if(i<at*30||i>at*30+24)continue;
+    const k=result.contacts[word].find(q=>close(q[0],a.t));
+    check(k && close(k[1],0) && close(k[2],0) && close(k[3]+z,a.s),'wrong suffix contact');
+    witness++;
+  }
+}
+check(witness===100,'insufficient contact coverage');
+console.log({cases,rejected:6,witness,inside:result.checks.insideSamples,axisIncidence:result.checks.incidence});
