@@ -49,9 +49,9 @@ BP = dict(
     haze_dusk='#A99CB4',       # atmosphere
     sky_zen='#5F5B86', sky_mid='#8E86AE', sky_low='#C2A9B6', glow_low='#F0BE98', glow_hot='#F7D3AE', sky_east='#6E6789',
     # districts
-    brick='#9A604E', brick_b='#8E5848', mortar='#A88676', slate='#5C5A66', slate_b='#6A6674',
+    brick='#A86C5A', brick_b='#9C6252', mortar='#A88676', slate='#5C5A66', slate_b='#6A6674',
     plaster_cream='#D6C6A8', plaster_ochre='#C4A682', plaster_sage='#A9B298', plaster_rose='#C8A39A',
-    tile='#A8604A', tile_b='#94543F', stone='#C8BCA8', stone_b='#B5A893', stone_joint='#A39684',
+    tile='#9E6A5A', tile_b='#8C5E50', stone='#C8BCA8', stone_b='#B5A893', stone_joint='#A39684',
     cobble='#7C7280', cobble_b='#6E6574', pave='#9A9196', kerb='#A79D98', asphalt='#5E5862',
     sash='#E6DCC8', frame_green='#4F6A5A', frame_dark='#3E3A40', door_red='#8E3F36',
     glass_dark='#3B3A4C', glass_sky='#8E87AA', curtain='#C9A27A', room_warm='#F4CE98', room_deep='#BE8358',
@@ -157,6 +157,11 @@ LOOK_DUSK = dict(
     brush_n=0.32,                   # brushed-normal strength
     brush_t=0.10,                   # brush jitter added to the terminator
 )
+
+
+# round 2 (review-bible-v1 4.1.6): a lighter value key. The shade colour is raised so shaded walls sit near L* 40-48
+# and the frame mean near L* 45-50 (v1: 35, read gloomy); the sky fill is stronger, the occlusion lighter.
+LOOK_DUSK2 = dict(LOOK_DUSK, shadow='#B8A8C4', fill_k=0.40, occl_k=0.24, key_k=1.12)
 
 
 # ------------------------------------------------------------------ painted texture fields
@@ -357,6 +362,37 @@ ALB = dict(brick=alb_brick, plaster=alb_plaster, stone=alb_stone, tile=alb_rooft
            cloth=alb_cloth, hair=alb_hair, skin=alb_skin)
 
 
+def alb_cloth2(b, co, p):
+    """round 2 cloth (review-bible-v1 4.4.3): a flat dyed colour, broad painted fold values (the folds themselves are
+    in the geometry), a few soft dabs; no weave, fine grain under 2 %, low bump (no fuzz)"""
+    base = b.rgb(p['c'])
+    x, y, z = b.sep(co)
+    fn = b.noise(b.comb(b.mul(x, 1.0), b.mul(y, 1.0), b.mul(z, 0.5)), p.get('fold_scale', 2.2), detail=0.0, rough=0.4)
+    col = vary(b, base, b.smooth(0.40, 0.65, fn), p.get('fold', 0.05))
+    bf = brush_field(b, co, scale=p.get('bscale', 3.0), aniso=(1.0, 1.0, 2.0), seed=p.get('seed', 0.0), detail=1.0, fine=0.0)
+    col = vary(b, col, bf, p.get('dab', 0.035))
+    return col, b.mul(bf, 0.3), bf
+
+
+def alb_hair2(b, co, p):
+    """round 2 hair (review-bible-v1 4.4.1): one smooth painted mass, a soft sheen band across the crown (lighter,
+    warmer, broken by the lock shapes), no strand grooves at any distance"""
+    base = b.rgb(p['c'])
+    x, y, z = b.sep(co)
+    zc = p.get('sheen_z', 1.5)
+    w = p.get('sheen_w', 0.035)
+    band = b.mul(b.smooth(zc-2*w, zc-w*0.3, z), b.sub(1.0, b.smooth(zc+w*0.3, zc+2*w, z)))
+    lk = b.noise(b.comb(b.mul(x, 1.0), b.mul(y, 1.0), b.mul(z, 0.3)), p.get('lock_scale', 9.0), detail=0.0, rough=0.4)
+    band = b.mul(band, b.smooth(0.30, 0.60, lk))
+    col = b.mix(b.mul(band, p.get('sheen', 0.45)), base, b.rgb(p.get('sheen_c', '#C8A890')))
+    bf = brush_field(b, co, scale=p.get('bscale', 6.0), aniso=(1.0, 1.0, 2.6), seed=p.get('seed', 0.0), detail=1.0, fine=0.0)
+    col = vary(b, col, bf, 0.04)
+    return col, b.mul(bf, 0.2), bf
+
+
+ALB.update(cloth2=alb_cloth2, hair2=alb_hair2)
+
+
 _TI = [None]
 
 
@@ -448,17 +484,23 @@ def painted(name, kind, p, mode, look=LOOK_DUSK, emit_add=None, rough=0.85):
         lam = b.dot(N, Lk)
         half = b.add(0.5, b.mul(0.5, lam))
         t0, t1 = look['term']
-    jit = b.mul(look['brush_t'], b.sub(bf, 0.5))
+    jit = b.mul(p.get('brush_t', look['brush_t']), b.sub(bf, 0.5))
     k = b.smooth(t0, t1, b.add(half, jit))
     if look.get('keyvis') and mode == 'paint':
-        kv = b.attr('keyvis', 'GEOMETRY').outputs['Fac']
+        kv = b.attr('keyvis', look.get('keyvis_kind', 'GEOMETRY')).outputs['Fac']
         # painted cast shadow: soft, a little brush breakup at its edge
         kv = b.smooth(0.15, 0.85, b.add(kv, b.mul(0.25, b.sub(bf, 0.5))))
         k = b.mul(k, kv)
     up = b.clamp01(b.add(0.5, b.mul(0.5, b.sep(N)[2])))
     shade = b.cmul(col, b.rgb(look['shadow']))
     shade = b.cadd(shade, b.cscale(b.cmul(col, b.rgb(look['fill'])), b.mul(look['fill_k'], up)))
-    lit = b.cscale(b.cmul(col, b.rgb(look['key'])), look['key_k'])
+    kc = look['key']
+    if p.get('key_desat'):
+        kl = np.array(L(kc)[:3]); g = float(0.2126*kl[0]+0.7152*kl[1]+0.0722*kl[2])
+        kl = kl*(1.0-p['key_desat']) + g*p['key_desat']
+        lit = b.cscale(b.cmul(col, b.rgb_lin(tuple(kl))), look['key_k'])
+    else:
+        lit = b.cscale(b.cmul(col, b.rgb(kc)), look['key_k'])
     if mode == 'toon':
         c_sh = shade
     else:

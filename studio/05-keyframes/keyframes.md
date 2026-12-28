@@ -7,13 +7,149 @@
 
 - Dec 28 (end of session): 36 key frames rendered in their final layout state, `keyframes-sheet.jpg` built, `keyframes.blend` saved (43 MB, the shared world with all 36 cameras named KFnn_<time>), path feasibility estimated (`scripts/path_check.py`). Self-scores in section 4; frames under 7/10 and why are listed there.
 
+### Round 2 (Dec 28, after review-keyframes-v1: 27/100, 0 of 36 at 7)
+- v1 kept whole in `v1/` (thumbs, sheet, measure-v1.json, scripts-v1/). Round 2 works in place in `scripts/`, `thumbs/`.
+- Round-2 geography (decided before rebuilding; reasons in section 1b):
+  - G12 her block moves to the river mouth (north bank, x -26..29; her window x 0), so lines 1-5 are one continuous retreat from her window out over the sea (axial, never sideways past a surface), and Act 4 ends at the harbour beside her.
+  - G13 deck footprint: west edge ~2.8 km inland, south edge ~2.6 km south, the face runs north past the bay (40 km: no end from the sea); land edges curl up into a lit rim seen from below, so every westward city frame has the cloud's edge and a gap of afterglow sky under it.
+  - G14 underside massing: 150-220 m cumulus cells with smooth form shading (no blotches); G15 three breaks in the deck (lobed walls, sky through).
+  - G16 (G6 rejected by review) a feeder line on poles from the station to the port office on the quay: the one block fed by current and by the rain (line 22), reused for line 36.
+  - G17 the column of ten and two-thirds rows flush on the face, its top on the wall's top line (heads trimmed behind it).
+  - G18 skyline: a harbour tower at the face's foot, a new-town tower cluster, a mid-city dome, an old-town spire and town-hall tower; mid-city courtyard blocks.
+- Path rule for round 2: legs measured by image speed of what is in frame (new `scripts/path_check.py`), yaw 8 deg/s target (10 only for a qualified orbit), forward/backward along the view preferred to sideways.
+- Progress (one line per frame as it is redone):
+  - World rebuilt for round 2 (geo.py, world.py, sets.py): her block at the mouth; deck footprint 2.8 km x 2.6 km south x 40 km north with a rounded, lit rim and three breaks; smooth per-vertex cloud shading (no blotches, no stair facets); wall top flattened near the face; column flush, 9 + 1 + two-thirds rows; station moved onto the coast; feeder + port office; skyline towers, dome, spire, town hall; district grain (old small blocks, mid courtyards); railing 0.9 m; quieter lower floors.
+  - First pass of all 36 frames rendered with round-2 cameras (frames.py rewritten: Act 1-2 retreat from her window out to sea, the rooms as a closing arc, the thesis from the sea beside the station on the shore, Act 4 retreating east from the 2017 lane to the harbour and her block).
+  - Second pass done: per-frame faults fixed at full size (KF28 arcs, KF26/KF25 marker on the word, KF34 text off the lamp, KF32 re-sited, KF20 stray plate and sea-crossing line, the dark sky triangles traced to the depth range and fixed); all 36 re-rendered, sheet rebuilt, `keyframes.blend` saved (no .blend1), path re-measured. Round-2 record: section R2 below. Sections 1-5 are the v1 record (v1 frames in `v1/`).
+
 Files: `thumbs/KFnn_<mss.s>.png` (1920x1080 Workbench), `keyframes-sheet.jpg` (film order, line and shot under each), `measure.json` (every frame's camera and every text's measured em and title-safe), `keyframes.blend`, `scripts/` (rebuild: `MESA_SHADER_CACHE_DISABLE=true python3.13 scripts/run.py [ids] [--save]`, then `python3 scripts/sheet.py`; `python3 scripts/path_check.py` prints the leg table).
 
 Coordinates: metres, x east, y north, z up, origin at the river mouth on the coast line. "Bearing" is the compass direction the camera faces (0 north, 90 east, 270 west). Film clock = WAV + 1.600 s. Lens on a 36 mm-wide sensor.
 
 ---
 
-## 1. Geography decisions (what changed from the shot plan, and why)
+## R2. Round 2 (after review-keyframes-v1: 27/100)
+
+### R2.1 Geography changes and why
+
+| # | Decision | Why |
+|---|---|---|
+| G12 | Her block moves to the river mouth (north bank, block x -26..29, her window x 0, the four room windows 4.5 m apart west of it) | Lines 1-5 become one retreat straight back from her window out over the sea (along the view axis, never sideways past a facade); Act 4 ends at the harbour beside her block, so 2017 -> today is one move downstream. |
+| G13 | Deck footprint: west edge ~2.8 km inland, south edge ~2.6 km south, face at x 60 running 40 km north; edges are rounded noses (ZC base+130, top radius 650, base radius 320) lit by the afterglow | Every westward city frame keeps the cloud's edge and a gap of sky in view (the review's "literal cloud" rule); from the sea the face still has no end. |
+| G14 | Underside massing: cumulus cells at 190 m spacing, 55 m deep plus a ripple, smooth per-vertex shading, cells fading within ~770 m of the edge | v1's underside was a flat blotched ceiling with stair facets; the review's 35% rule. The surface itself is the art team's redesign; this is a placeholder with real massing. |
+| G15 | Three breaks in the deck (lobed ellipses over the old and mid city) | Sky through the cloud in the high city frames; a cloud, not a lid. |
+| G16 | A feeder pole line from the station to the port office on the quay (replaces v1's G6 underground ending, rejected by the review) | Line 22 needs one block fed by both streams; line 36 reuses the same block. One continuous electron path: stacks, substation, feeder, office. |
+| G17 | The column of ten and two-thirds rows sits flush on the face, its top on the wall's top line; cloud heads trimmed behind it | v1's column floated in front of the wall. |
+| G18 | Skyline: a harbour tower at the face's foot, a new-town tower cluster with set-back crowns, a mid-city dome hall, an old-town church spire, a town hall with clock tower; per-district grain (old town 46x40 m blocks and 9 m streets, mid-city courtyard blocks with trees, new town 72x60 m) | The review's "skyline of districts and landmarks"; v1 read as a sea of boxes. |
+| G19 | The station moves onto the coast (turbine hall x -120..10, y -835..-777, stacks at x -145), coal yard inland, jetty and collier | Line 22 seen from the sea: station, feeder and rain in one frame. |
+| G20 | The strip exists only for lines 4-11; after line 11 it and its copies have "passed into the cloud" and are hidden | Lines 12-40 never show the strip again; it would compete with the city. |
+| - | Railing 0.9 m above the floor; lower floors' lit windows dimmed (22% lit) | The review: the railing hid the action; the hero floor must lead. |
+
+Path rule this round: legs are measured by the image speed of what is in frame (`scripts/path_check.py`, p95 over the frame's sampled world points, cap 700 px/s) and peak yaw (8 deg/s target, 10 only for an orbit around a centred subject).
+
+Depth range fix (found this round): frames with a 0.02 m near clip and a 30 km far clip lost sky faces (the dark "flag" triangles in v1 KF16/KF32/KF33). Near/far is now 0.02/15 km in the office, 0.2/30 km for low exteriors, 0.5/60 km above 60 m; under the horizon the sky takes the horizon colour so a far land seam never shows dark.
+
+### R2.2 Per-frame changes and self-scores (builder's own scores, full size and 480 px; not a review)
+
+| KF | Line | What changed in round 2 | Self-score | What still holds it under 7 |
+|---|---|---|---|---|
+| 01 | 1 | Her window at the river mouth, 35 mm, railing below her hands; query em 84 | 6 | Grey-box figure, no face acting; flat pier. |
+| 02 | 2 | Pull-back over the mouth facing 298: her line rises, words leave windows on both banks | 6.5 | Words small at 480 px; facade repetitive. |
+| 03 | 3 | Capsules under the cloud's lowest lobes, the line splitting into tokens (em 64) | 5 | The lip is a large dark mass; the split is small in frame. |
+| 04 | 4 | Out at sea: the face runs north into haze, headland and lighthouse foreground | 6.5 | Cloud surface placeholder. |
+| 05 | 5 | May 2024 as a thin bright film three tower-heights over the coast, the 300x growth as the film's thickness | 5 | The film still reads as a line until it swells in motion. |
+| 06 | 6-7 | Seven parallel page streams rise from coastal windows to the strip's front (no crossings) | 4.5 | Still a band layout; the strip dominates the sky. |
+| 07 | 8 | Whole wall at 3/4, top row inside, strip at its foot | 6.5 | Wall surface placeholder. |
+| 08 | 9-10 | Ten and two-thirds copies flush on the face, top on the wall's top line | 6.5 | Strip text below 63 px on the far half (texture text). |
+| 09 | 11 | Along the rows; a cumulus swallows the rows' far end | 6 | The swallowing cloud is a sphere cluster. |
+| 10 | 12-13 | Her roof: hero threads land on three skylights; the far rim under the cloud's edge | 6 | Her roof among many; threads thin at 480 px. |
+| 11 | 14 | Her room closer, answer in the opening (em 115), railing under the desk | 6 | Figure rigidity. |
+| 12 | 15 | Next door: she speaks at the railing in profile; rings then words (em 101) | 6 | Rings read as a symbol. |
+| 13 | 16 | Lower angle: lease pages leave past the window head (em 81) | 5.5 | Page stream reads as a column of cards. |
+| 14 | 17 | He holds the card to the light (pose card_up); Spanish lifts, English forms (em 148) | 6 | Seated figure blocky. |
+| 15 | 18-19 | Lifting off: rings become words along the north bank | 5 | Busy mid-ground; words small. |
+| 16 | 20-21 | Over the mouth: one cloud raining on every roof, far rim lit, gap of sky; sky seam fixed | 5.5 | The far rain is a curtain of hairlines. |
+| 17 | 22 | From the sea: station on the shore, feeder line and pulse into the port office, rain shaft into the same roof | 5 | The underside still reads as a lid from sea level; the hero block is small. |
+| 18 | 23 | Climbing: the wall over city, harbour, station, ships | 6.5 | The climb's "humanity below" is small. |
+| 19 | 23-24 | Above: the deck along the coast, its edge, a break, lights beyond | 5 | Deck top reads as sand (art team's cloud). |
+| 20 | 25 | The industrial grid as blue-white lines between towns at night; this pass removed a flat 4.5x40 km plate (the local hill ridge, now hidden at region scale) and every grid segment that crossed open water | 5.5 | Town lights are blocky clusters; one grid line ends at the frame edge without a visible town. |
+| 21 | 25 | "Cognitive": honey threads rise from every town to its own small cloud, visibly unlike the blue grid | 5.5 | Small clouds are sphere clusters. |
+| 22 | 26 | The rewind: comet threads climb away; one stays on the 2017 building | 6 | Comet threads thin. |
+| 23 | 27 | The lane: the thread into the two lit windows, ochre front among brick | 6.5 | Window small for the brightest point. |
+| 24 | 28 | Over his shoulder: title (em 64), his thumb, a pencil mark | 6 | Paper layout generic. |
+| 25 | 29 | The room: she writes the third translation, marker tip at its full stop (fixed this pass); the team reacts | 6.5 | Translations em ~45 px (recognition text, not must-read). |
+| 26 | 30 | `reach` puts her marker on the "p" of "cup" (em 83) | 6.5 | Faces. |
+| 27 | 31 | The attention motif first, then the stacks; she draws at the second stack's top block | 6.5 | Faces. |
+| 28 | 32 | Arcs from "poured", "coffee", "her" land on "cup"; the ellipse 0.6 em clear of the words; her hand at the arc's end (em 63.3) | 6.5 | The sentence em is at the floor (63.3). |
+| 29 | 33 | The board glows; words stream in over their heads | 6 | Incoming words compete with the board. |
+| 30 | 34 | The motes and the stack glyph rise into a newborn cloud; a thread lands on a present-day flat with an unbranded chat window | 6 | The chat window is small. |
+| 31 | 35 | One thread to the lane, then a branching flow to hand-picked roofs north of it (no crossings); turned to 294 for the path | 5 | The new cloud is a sphere cluster. |
+| 32 | 36 | Re-sited over the water south-east of the harbour (24 mm, 322): threads land on the port office's checklist screen, crane 3 lifting a box over a truck, a truck at the open gate, a train pulling out west; skyline and cloud edge behind | 5.5 | Each job is small; the checklist screen ~70 px. |
+| 33 | 37 | Up the river from the mouth (turned to 300): her block near and lit, the old town far | 5.5 | Empty water band at the foot of the frame. |
+| 34 | 38 | Her neighbours at dinner; text moved off the lamp (em 95) | 6 | Figures. |
+| 35 | 39 | Her, closer: one word typed, "river" (em 174) | 6 | Figure. |
+| 36 | 40 | From the south quay: "river" rises over the water (em 81) | 5.5 | Her window small; the word is the only event. |
+
+Builder's tally: 0 of 36 at 7 (v1 review: 0 of 36). Mean about 5.8. Every must-read text is em >= 63 px and inside title-safe (`measure.json`).
+
+### R2.3 Path feasibility (round 2, `python3 scripts/path_check.py`)
+
+| Leg | dt s | travel m | peak m/s | near A m | near B m | peak yaw deg/s | peak pitch deg/s | image speed p95 px/s (peak) | flag |
+|---|---|---|---|---|---|---|---|---|---|
+| KF01->KF02 | 3.4 | 57 | 33 | 4.7 | 63.1 | 8.3 | 3.3 | 875 | yaw img |
+| KF02->KF03 | 3.0 | 270 | 177 | 63.1 | 412.0 | 4.1 | 5.3 | 463 | ok |
+| KF03->KF04 | 4.0 | 2421 | 798 | 412.0 | 1116.8 | 7.9 | 1.8 | 503 | ok |
+| KF04->KF05 | 2.0 | 1077 | 861 | 1116.8 | 1738.9 | 5.2 | 3.5 | 631 | ok |
+| KF05->KF06 | 7.4 | 3100 | 500 | 1738.9 | 1468.6 | 5.7 | 0.5 | 357 | ok |
+| KF06->KF07 | 4.9 | 2296 | 702 | 1468.6 | 2205.8 | 8.2 | 1.3 | 356 | yaw |
+| KF07->KF08 | 7.1 | 995 | 279 | 2205.8 | 2705.2 | 1.9 | 0.9 | 160 | ok |
+| KF08->KF09 | 4.4 | 2506 | 685 | 2705.2 | 484.2 | 7.9 | 3.5 | 318 | ok |
+| KF09->KF10 | 3.8 | 905 | 311 | 484.2 | 55.1 | 8.1 | 5.5 | 880 | yaw img |
+| KF10->KF11 | 3.1 | 52 | 33 | 55.1 | 3.9 | 10.5 | 2.8 | 2252 | yaw img |
+| KF11->KF12 | 2.0 | 4 | 2 | 3.9 | 4.9 | 8.7 | 4.1 | 1307 | yaw img |
+| KF12->KF13 | 2.0 | 5 | 3 | 4.9 | 5.2 | 3.5 | 9.8 | 1307 | img |
+| KF13->KF14 | 2.6 | 6 | 4 | 5.2 | 3.3 | 6.7 | 12.8 | 975 | img |
+| KF14->KF15 | 4.1 | 82 | 40 | 3.3 | 78.4 | 8.8 | 4.9 | 674 | yaw |
+| KF15->KF16 | 3.6 | 166 | 59 | 78.4 | 237.1 | 4.4 | 1.4 | 265 | ok |
+| KF16->KF17 | 5.4 | 1117 | 271 | 237.1 | 689.3 | 1.7 | 2.3 | 585 | ok |
+| KF17->KF18 | 6.0 | 1153 | 383 | 689.3 | 1206.8 | 1.7 | 3.0 | 123 | ok |
+| KF18->KF19 | 3.4 | 8188 | 4559 | 1206.8 | 8410.8 | 1.6 | 10.8 | 381 | ok |
+| KF19->KF20 | 3.4 | 41328 | 18156 | 8410.8 | 49091.4 | 2.5 | 4.1 | 304 | ok |
+| KF20->KF21 | 3.6 | 34799 | 18328 | 49091.4 | 14489.2 | 5.9 | 2.8 | 231 | ok |
+| KF21->KF22 | 4.8 | 17023 | 7066 | 14489.2 | 268.3 | 3.4 | 2.2 | 1952 | img |
+| KF22->KF23 | 2.6 | 362 | 242 | 268.3 | 20.7 | 4.8 | 5.3 | 801 | img |
+| KF23->KF24 | 2.8 | 22 | 15 | 20.7 | 0.5 | 4.3 | 5.3 | 5605 | img |
+| KF24->KF25 | 4.4 | 1 | 1 | 0.5 | 5.3 | 3.8 | 2.8 | 4027 | img |
+| KF25->KF26 | 5.0 | 3 | 1 | 5.3 | 3.8 | 3.6 | 0.9 | 179 | ok |
+| KF26->KF27 | 4.4 | 0 | 0 | 3.8 | 4.1 | 2.3 | 0.2 | 136 | ok |
+| KF27->KF28 | 4.6 | 1 | 0 | 4.1 | 4.7 | 3.2 | 0.4 | 253 | ok |
+| KF28->KF29 | 5.0 | 3 | 1 | 4.7 | 3.2 | 7.5 | 1.7 | 446 | ok |
+| KF29->KF30 | 4.4 | 36 | 16 | 3.2 | 34.6 | 2.9 | 4.8 | 914 | img |
+| KF30->KF31 | 4.2 | 587 | 180 | 34.6 | 396.7 | 5.4 | 2.7 | 241 | ok |
+| KF31->KF32 | 4.3 | 911 | 270 | 396.7 | 232.9 | 8.5 | 4.4 | 747 | yaw img |
+| KF32->KF33 | 3.7 | 414 | 161 | 232.9 | 243.1 | 9.5 | 2.9 | 669 | yaw |
+| KF33->KF34 | 5.0 | 295 | 117 | 243.1 | 3.3 | 8.8 | 3.1 | 5162 | yaw img |
+| KF34->KF35 | 1.8 | 4 | 4 | 3.3 | 3.4 | 8.0 | 3.4 | 2921 | yaw img |
+| KF35->KF36 | 4.6 | 105 | 34 | 3.4 | 105.5 | 3.3 | 6.0 | 1303 | img |
+
+Reading it: 17 of 35 legs pass both caps. Yaw: 7 legs are over 8 deg/s; 6 are 8.0-9.5 (inside the 10 deg/s orbit allowance only where the subject is centred: 31-34 are turns around the harbour and her block), and one is over 10 (KF10->KF11, 10.5, the drop from her roof to her window). Image speed fails in three families:
+- **The room truck (KF11-KF14)**: 4.5 m between windows in 2.0-2.6 s with people at 35-45% of frame height is 975-1307 px/s whatever the path; fixes are geometric (two rooms per window pair, or a slower truck with KF12/KF13 merged) and need the story team's nod because they change what each line shows.
+- **Pushes that end on a near surface** (KF10->11, 23->24, 24->25, 33->34, 34->35): the last metre into a window or the paper. Under 700 px/s needs either more time on the leg's end or a dissolve-free "through the glass" move; not solved this round.
+- **The long dive** KF21->KF22 (1952): 17 km in 4.8 s ending 270 m from roofs.
+KF05->KF06 and the sea legs are now comfortable; the v1 yaw spikes (17, 14, 12.5 deg/s) are gone.
+
+### R2.4 Honest doubts
+
+1. The underside still reads as a lid from sea level (KF17) and the cloud tops as sand from above (KF19-KF21); both wait for the art team's cloud surface.
+2. Half the legs fail the image-speed cap; the room truck and the push-ins need geometry or timing changes beyond this frame pass.
+3. KF06 is still a band layout; KF31's and KF21's clouds are sphere clusters; KF32's jobs read only at full size.
+4. People are rigid placeholder figures: no faces, hands or acting. No frame can reach 7 on that alone.
+5. KF20/KF21 were fixed late in this pass (a stray plate, a line over the sea); KF21's honey threads cross the deck's end at the right.
+6. All scores are the builder's self-scores; a fresh reviewer should score before layout locks.
+
+---
+
+## 1. Geography decisions (v1 record: what changed from the shot plan, and why)
 
 The one world is built by `scripts/geo.py` (numbers) and `scripts/world.py` (shapes). Every key frame sits in it; nothing is staged per shot except the people's poses, the texts and the moving characters (rain, words, pages, motes).
 
@@ -35,7 +171,7 @@ These change numbers the shot plan, boards and style frames rely on (base height
 
 ---
 
-## 2. The key frames
+## 2. The key frames (v1 record; round-2 changes in R2.2)
 
 Common to the four room frames (KF01, KF11-KF14, KF34-KF35): camera 6.9 m off the facade, 25° off its normal from the south-east, 21.75 m up (0.3 m over the sitter's eye), 30 mm, the window right of centre; the near pier is the right frame edge, the next window to the left is the soft second plane; texts sit in the opening's upper half at em 64-71 px, inside title-safe. Text em values are measured from the render (`measure.json`).
 
@@ -286,7 +422,7 @@ Common to the four room frames (KF01, KF11-KF14, KF34-KF35): camera 6.9 m off th
 
 ---
 
-## 3. Can one camera pass through all of them? (feasibility)
+## 3. Can one camera pass through all of them? (v1 record; round 2 in R2.3)
 
 `scripts/path_check.py` measures each leg between consecutive frames: time, straight-line travel, mean speed, a rate against the nearer frame's nearest surface, heading rate, pitch rate, and the log-height rate (an exponential move's rate). Caps quoted from shot plan §2.5: lateral 0.5/s, axial 0.7/s, tracking 1.4/s, yaw 8°/s.
 
@@ -338,7 +474,7 @@ Reading it:
 
 ---
 
-## 4. Self-review (full size and 480 px), against the review's 7/10 bar
+## 4. Self-review (v1 record; round 2 in R2.2)
 
 | KF | Score | Why not higher |
 |---|---|---|
@@ -371,7 +507,7 @@ Twelve frames reach 7 by my own bar (02, 08, 09, 12, 13, 24, 25, 26, 28, 34, 35,
 
 ---
 
-## 5. Honest doubts and open items
+## 5. Honest doubts and open items (v1 record; round 2 in R2.4)
 
 1. **Base 300 m** is the biggest change; it ripples into the boards, the word law, the style frames and the rain timing. If the team rejects it, lines 4-10 need a new composition (the whole wall and the city do not fit together at 600 m with readable strip text).
 2. **Strip text size:** in the whole-wall frames (KF07, KF08) the strip's em is 40-70 px across the frame; only the near half reaches 63 px. It is recognition text, not must-read, but the client gate might be applied to it.

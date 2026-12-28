@@ -20,7 +20,8 @@ def tname(t):
 def render(f):
     F.reset()
     F.resolve(f)
-    clip = f.get('clip', (0.02, 30000.0) if f.get('room') or f['cam'][2] < 60 else (0.5, 60000.0))
+    # near/far kept within the depth buffer's range: at 0.02/30000 the sky sphere at 24 km lost faces (dark triangles in the sky)
+    clip = f.get('clip', (0.02, 15000.0) if f.get('room') else (0.2, 30000.0) if f['cam'][2] < 60 else (0.5, 60000.0))
     cam = K.set_camera(f['cam'], f['tgt'], f['lens'], clip=clip)
     f['fn'](f)
     R = clip[1] * 0.8

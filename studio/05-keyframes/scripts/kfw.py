@@ -203,6 +203,26 @@ def to_mesh(name, g, haze=True, coll=None):
     return ob
 
 
+def to_mesh_loops(name, quads, loopcols, haze=True, coll=None):
+    """quads (N,4,3) with a colour per corner (N,4,4): smooth colour across faces (round 2, for the cloud)"""
+    N = len(quads)
+    P = np.asarray(quads, np.float32).reshape(-1, 3)
+    me = bpy.data.meshes.new(name)
+    me.vertices.add(len(P)); me.vertices.foreach_set('co', P.ravel())
+    me.loops.add(len(P)); me.loops.foreach_set('vertex_index', np.arange(len(P), dtype=np.int32))
+    me.polygons.add(N); me.polygons.foreach_set('loop_start', (np.arange(N) * 4).astype(np.int32))
+    me.update(calc_edges=True)
+    cols = np.asarray(loopcols, np.float32).reshape(-1, 4).copy(); cols[:, 3] = 1.0
+    at = me.color_attributes.new('Col', 'FLOAT_COLOR', 'CORNER')
+    at.data.foreach_set('color', cols.ravel())
+    me.color_attributes.active_color = at
+    ob = bpy.data.objects.new(name, me)
+    (coll or bpy.context.scene.collection).objects.link(ob)
+    if haze:
+        HAZE[name] = (cols.copy(), P.copy())
+    return ob
+
+
 def recolour(ob, cols):
     ob.data.color_attributes['Col'].data.foreach_set('color', np.asarray(cols, np.float32).ravel())
 

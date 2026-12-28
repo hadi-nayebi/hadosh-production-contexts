@@ -40,6 +40,7 @@ ARMS = {
     'point':     dict(el_l=(0.05, 0.24, 1.10), wr_l=(0.10, 0.22, 0.88), el_r=(0.26, -0.22, 1.22), wr_r=(0.55, -0.20, 1.34)),
     'arms_crossed': dict(el_l=(0.12, 0.22, 1.08), wr_l=(0.16, -0.10, 1.14), el_r=(0.12, -0.22, 1.08), wr_r=(0.16, 0.10, 1.12)),
     'laptop':    dict(el_l=(0.15, 0.22, 0.74), wr_l=(0.40, 0.12, 0.79), el_r=(0.15, -0.22, 0.74), wr_r=(0.40, -0.12, 0.79)),
+    'card_up':   dict(el_l=(0.20, 0.24, 0.80), wr_l=(0.36, 0.14, 0.88), el_r=(0.26, -0.30, 0.92), wr_r=(0.44, -0.30, 1.06)),
     'chin':      dict(el_l=(0.22, 0.20, 0.80), wr_l=(0.30, 0.06, 1.05), el_r=(0.18, -0.22, 0.74), wr_r=(0.40, -0.12, 0.78)),
 }
 
@@ -50,7 +51,7 @@ def figure(g, who, pos, yaw, pose='seated', arms='rest', head_turn=0.0, head_til
     s = c['h'] / 1.65 * scale
     J = dict(SEATED if pose == 'seated' else STAND)
     a = ARMS[arms]
-    SEATED_ARMS = ('typing', 'laptop', 'paper', 'postcard', 'dish', 'phone_hold', 'phone_ear', 'chin')
+    SEATED_ARMS = ('typing', 'laptop', 'paper', 'postcard', 'dish', 'phone_hold', 'phone_ear', 'chin', 'card_up')
     if pose != 'seated' and arms in SEATED_ARMS:
         a = {k: (v[0], v[1], v[2] + 0.42) for k, v in a.items()}
     if pose == 'seated' and arms not in SEATED_ARMS:
@@ -108,7 +109,7 @@ def figure(g, who, pos, yaw, pose='seated', arms='rest', head_turn=0.0, head_til
 def hand_pos(who, pos, yaw, side='r', pose='seated', arms='rest', scale=1.0):
     c = CAST[who]; s = c['h'] / 1.65 * scale
     a = ARMS[arms]['wr_' + side]
-    if pose != 'seated' and arms in ('typing', 'laptop', 'paper', 'postcard', 'dish', 'phone_hold', 'phone_ear', 'chin'):
+    if pose != 'seated' and arms in ('typing', 'laptop', 'paper', 'postcard', 'dish', 'phone_hold', 'phone_ear', 'chin', 'card_up'):
         a = (a[0], a[1], a[2] + 0.42)
     cy, sy = math.cos(yaw), math.sin(yaw)
     return (pos[0] + (a[0] * cy - a[1] * sy) * s, pos[1] + (a[0] * sy + a[1] * cy) * s, pos[2] + a[2] * s)
@@ -119,3 +120,22 @@ def head_pos(who, pos, yaw, pose='seated', scale=1.0):
     a = (SEATED if pose == 'seated' else STAND)['head']
     cy, sy = math.cos(yaw), math.sin(yaw)
     return (pos[0] + (a[0] * cy - a[1] * sy) * s, pos[1] + (a[0] * sy + a[1] * cy) * s, pos[2] + a[2] * s)
+
+
+def reach(who, pos, yaw, target, side='r', pose='standing', tip=0.10, scale=1.0):
+    """an arms preset whose wrist on 'side' puts a held marker's tip (tip m beyond the wrist, along the facing) at target"""
+    c = CAST[who]; sc = c['h'] / 1.65 * scale
+    cy, sy = math.cos(yaw), math.sin(yaw)
+    w = (target[0] - tip * cy - pos[0], target[1] - tip * sy - pos[1], target[2] - pos[2])
+    bx = (w[0] * cy + w[1] * sy) / sc; by = (-w[0] * sy + w[1] * cy) / sc; bz = w[2] / sc
+    J = SEATED if pose == 'seated' else STAND
+    sh = J['sh_' + side]
+    el = ((sh[0] + bx) / 2 + 0.06, (sh[1] + by) / 2 + (0.08 if side == 'l' else -0.08), (sh[2] + bz) / 2 - 0.12)
+    other = 'l' if side == 'r' else 'r'
+    rest = ARMS['rest']
+    a = {'el_' + side: el, 'wr_' + side: (bx, by, bz), 'el_' + other: rest['el_' + other], 'wr_' + other: rest['wr_' + other]}
+    if pose == 'seated':
+        a = {k: (v[0] - 0.03, v[1], v[2] + 0.42) if k.endswith(other) else v for k, v in a.items()}
+    name = 'dyn_%s_%s' % (who, side)
+    ARMS[name] = a
+    return name

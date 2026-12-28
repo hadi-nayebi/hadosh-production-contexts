@@ -8,3 +8,10 @@ scratch/
 scratch.video.json
 studio/03-animatic/frames/
 studio/02-boards/boards.blend
+# bakes and frame sequences are rebuilt by script (bible/scripts); keep sheets, logs and the moving-test mp4
+studio/04-style/bible/renders/v2/hero/bake_act1/
+studio/04-style/bible/renders/v2/mt/run1/
+studio/04-style/bible/renders/v2/mt/abl/
+studio/04-style/bible/renders/v2/mt/dbg/
+studio/04-style/bible/renders/v2/mt/run2/bake/
+studio/04-style/bible/renders/v2/mt/run2/frames/

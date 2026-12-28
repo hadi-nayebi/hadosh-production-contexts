@@ -12,7 +12,7 @@ TOP = BASE + THICK
 ROW = THICK / 10.67   # the public-text strip: 75 m, one row of ten and two thirds
 FILM2024 = THICK / 330.0   # May 2024: 2.4 m
 FACE_X = 60.0         # the deck's east cliff face stands 20 m off the quay edge, over the water
-BREAK = (-1330.0, -250.0, 0.0)     # no break: the climb of line 23 rises past the cliff face instead (keyframes.md 1)
+BREAK = (-1330.0, -250.0, 0.0)     # v1 single break (unused); round 2 uses BREAKS below
 
 # ---- coast and bay
 QUAY_X = 40.0
@@ -36,12 +36,34 @@ def is_sea(x, y):
     return False
 
 
+def deck_west(y):
+    """the deck's land edge (x) at y: about 2.8 km inland, wavering (round 2, G13)"""
+    return -2800.0 + 280 * math.sin(y / 1700.0) + 160 * math.sin(y / 600.0 + 1.0)
+
+
+def deck_south(x):
+    return -2600.0 + 220 * math.sin(x / 900.0) + 90 * math.sin(x / 350.0 + 2.0)
+
+
+DECK_NORTH = 40000.0   # the face runs on north past the bay along the coast: no end from the sea (G13)
+
+# breaks in the deck (G15): centre x, y, radii (m); lobed walls come from the edge profile
+BREAKS = [(-1500.0, -420.0, 230.0, 170.0), (-820.0, 620.0, 190.0, 150.0), (-2150.0, 380.0, 260.0, 200.0)]
+
+
+def break_margin(x, y):
+    m = 1e9
+    for (bx, by, rx, ry) in BREAKS:
+        a = math.atan2((y - by) / ry, (x - bx) / rx)
+        wob = 1 + 0.10 * math.sin(3 * a + bx) + 0.06 * math.sin(5 * a + by)
+        r = math.hypot((x - bx) / rx, (y - by) / ry)
+        m = min(m, (r - wob) * min(rx, ry))
+    return m
+
+
 def deck_margin(x, y):
-    """metres inside the deck's footprint on its land and bay sides (negative outside); the east face is separate"""
-    west = -9000 + 2500 * math.sin(y / 3100.0) + 1400 * math.sin(y / 1300.0 + 1.0)
-    south = -15000 + 2200 * math.sin(x / 2100.0) + 900 * math.sin(x / 800.0 + 2.0)
-    north = shore_y(x) - 400 - 300 * (1 + math.sin(x / 1500.0))
-    return min(x - west, y - south, north - y)
+    """metres inside the deck's footprint on its land sides and round its breaks (negative outside); the east face is separate"""
+    return min(x - deck_west(y), y - deck_south(x), DECK_NORTH - y, break_margin(x, y))
 
 
 def deck_inside(x, y):
@@ -83,14 +105,14 @@ MID_CITY = (-1050.0, -650.0)
 OLD_TOWN = (-2400.0, -1050.0)
 
 # ---- hero places
-HER_X = -150.0                      # her window's centre
+HER_X = 0.0                         # her window's centre (round 2, G12: her block at the river mouth)
 HER_FACE_Y = bank_line(HER_X, 1)    # 55.0: her block's south face, over the river
 HER_FLOOR = 19.75                   # top floor level
 HER_SILL = HER_FLOOR + 0.85         # 20.6
 HER_HEAD = HER_FLOOR + 3.05         # 22.8
 HER_WIN_C = (HER_SILL + HER_HEAD) / 2
-ROOMS = {'R1': -150.0, 'R2': -154.5, 'R3': -159.0, 'R4': -163.5, 'R0': -145.5}   # window centres (x)
-BLOCK = (-176.0, -121.0, HER_FACE_Y, HER_FACE_Y + 18.0, 24.4)                # her block x0, x1, y0, y1, parapet
+ROOMS = {'R1': 0.0, 'R2': -4.5, 'R3': -9.0, 'R4': -13.5, 'R0': 4.5}   # window centres (x)
+BLOCK = (-26.0, 29.0, HER_FACE_Y, HER_FACE_Y + 18.0, 24.4)                # her block x0, x1, y0, y1, parapet
 
 OFFICE_X = -1350.0                  # the 2017 building's centre (x)
 OFFICE_FACE_Y = bank_line(OFFICE_X, 1) + 2.0   # its south face on the riverside lane (lane widened 2 m)
@@ -101,21 +123,29 @@ ROOM_O = (OFFICE_X - 8.0, OFFICE_FACE_Y, OFF_FLOOR)   # its south-west inner cor
 ROOM_W, ROOM_D, ROOM_H = 9.0, 6.4, 3.2
 OFF_WIN = [(2.3, 3.5), (5.9, 7.1)]   # the two south windows (ox ranges); sill 0.9, head 2.4
 
-PLANT = dict(x0=-420.0, x1=-290.0, y0=-835.0, y1=-777.0, h=34.0,
-             stacks=[(-445.0, -797.0), (-445.0, -817.0)], stack_h=140.0)
-SUBSTATION = (-265.0, -745.0)
-# the station stands on the coast south of the harbour (cooling water), under the deck's edge; its lines end at
-# substations on the city's south edge; inside the city the current runs underground and on the street lamps
+PLANT = dict(x0=-120.0, x1=10.0, y0=-835.0, y1=-777.0, h=34.0,
+             stacks=[(-145.0, -797.0), (-145.0, -817.0)], stack_h=140.0)
+SUBSTATION = (-45.0, -745.0)
+# round 2: the station stands on the coast itself, south of the harbour (cooling water straight from the sea), so the thesis
+# frame can hold it large beside the cloud's face; two lines run inland to substations on the city's south edge, and the
+# feeder (G16) runs up the coast road to the port office
 PYLONS = [
-    [(-270.0, -740.0), (-400.0, -560.0), (-500.0, -380.0), (-575.0, -165.0)],
-    [(-430.0, -770.0), (-720.0, -650.0), (-960.0, -420.0), (-1120.0, -130.0)],
-    [(-280.0, -760.0), (-240.0, -600.0), (-210.0, -440.0)],
+    [(-60.0, -760.0), (-300.0, -620.0), (-500.0, -380.0), (-575.0, -165.0)],
+    [(-160.0, -790.0), (-720.0, -650.0), (-960.0, -420.0), (-1120.0, -130.0)],
 ]
-SUBSTATIONS = [(-560.0, -150.0), (-1130.0, -115.0), (-205.0, -425.0)]
+SUBSTATIONS = [(-560.0, -150.0), (-1130.0, -115.0)]
 HEADLAND = (470.0, -1780.0, 280.0, 170.0, 30.0)   # a rocky point south of the harbour: centre, radii, height
 HEAD_LIGHT = (690.0, -1760.0)
 MEADOWS = (-1620.0, -1060.0)        # south bank park (x range), open ground under the break
 HARBOUR = (-330.0, 40.0, -470.0, -58.0)
 LIGHTHOUSE = (430.0, -300.0)
 BRIDGES = [-410.0, -840.0, -1720.0]
-LANDMARKS = [(-430.0, 280.0, 88.0), (-290.0, -260.0, 72.0), (-575.0, 175.0, 62.0), (-95.0, 330.0, 54.0)]
+LANDMARKS = [(-430.0, 280.0, 88.0), (-575.0, 175.0, 62.0), (-95.0, 330.0, 54.0)]
+# G18 skyline: the new town's towers (x, y, h, half-width), the harbour tower at the face's foot
+TOWERS = [(5.0, 360.0, 125.0, 15.0), (-250.0, 250.0, 104.0, 13.0), (-320.0, 190.0, 82.0, 15.0), (-190.0, 300.0, 72.0, 12.0),
+          (-380.0, -240.0, 92.0, 14.0), (-470.0, -300.0, 66.0, 12.0)]
+DOME = (-860.0, 200.0)              # mid-city market hall dome
+SPIRE = (-1640.0, 150.0)            # old-town church
+TOWN_HALL = (-1230.0, -125.0)       # old-town hall with its clock tower (south bank)
+PORT_OFFICE = (-40.0, -10.0, -470.0, -436.0, 20.0)   # x0, x1, y0, y1, h: fed by current and rain (lines 22, 36)
+FEEDER = [(-40.0, -748.0), (-32.0, -660.0), (-26.0, -572.0), (-24.0, -482.0)]   # G16: station -> port office, up the coast road

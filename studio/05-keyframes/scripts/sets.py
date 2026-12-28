@@ -12,6 +12,7 @@ from world import C
 
 ROOMS_Y0 = G.HER_FACE_Y + 0.3     # inner face of her block's south wall
 ROOM_D = 5.2
+PCARD = {}
 
 
 def room_box(g, x0, x1, y0, y1, z0, z1, wall, floor, ceil):
@@ -126,7 +127,8 @@ def build_rooms():
     chair(a, xc - 0.1, y0 + 1.45, z0, -math.pi / 2, lin('#5A4A40'))
     laptop(a, xc - 0.1, y0 + 0.5, z0 + 0.74, math.pi / 2)
     xc = G.ROOMS['R2']
-    Pp.figure(a, 'phone', (xc + 0.3, y0 + 1.0, z0), -1.15, 'standing', 'phone_ear_st', head_turn=0.25)
+    # round 2: she stands at the railing, turned to look out along the river (profile to the camera)
+    Pp.figure(a, 'phone', (xc - 0.1, y0 + 0.55, z0), -2.25, 'standing', 'phone_ear_st', head_turn=0.15)
     xc = G.ROOMS['R3']
     Pp.figure(a, 'lease', (xc - 0.1, y0 + 1.4, z0), -math.pi / 2, 'seated', 'laptop', head_tilt=-0.2)
     chair(a, xc - 0.1, y0 + 1.5, z0, -math.pi / 2, lin('#4A4A50'))
@@ -137,10 +139,13 @@ def build_rooms():
     yaw4 = -0.95
     g2.obox((xc - 0.2, y0 + 1.5, z0 + 0.22), (math.cos(yaw4), math.sin(yaw4), 0), (-math.sin(yaw4), math.cos(yaw4), 0), (0, 0, 1), 0.42, 0.45, 0.22, lin('#7A4A44'))
     g2.obox((xc - 0.2 - math.cos(yaw4) * 0.38, y0 + 1.5 - math.sin(yaw4) * 0.38, z0 + 0.6), (math.cos(yaw4), math.sin(yaw4), 0), (-math.sin(yaw4), math.cos(yaw4), 0), (0, 0, 1), 0.08, 0.45, 0.45, lin('#7A4A44'))
-    Pp.figure(a, 'older', (xc - 0.2, y0 + 1.5, z0 - 0.02), yaw4, 'seated', 'postcard', head_tilt=0.05, head_turn=0.1)
-    hp = Pp.hand_pos('older', (xc - 0.2, y0 + 1.5, z0 - 0.02), yaw4, 'r', 'seated', 'postcard')
-    a.obox((hp[0] + 0.03, hp[1] - 0.06, hp[2] + 0.07), (math.cos(yaw4 + 1.57), math.sin(yaw4 + 1.57), 0), (0, 0, 1),
-           (math.cos(yaw4), math.sin(yaw4), 0), 0.075, 0.052, 0.003, lin('#F0E6D0'), lit=False)
+    # round 2: he holds the postcard up into the window light to read it
+    Pp.figure(a, 'older', (xc - 0.2, y0 + 1.5, z0 - 0.02), yaw4, 'seated', 'card_up', head_tilt=0.12, head_turn=0.05)
+    hp = Pp.hand_pos('older', (xc - 0.2, y0 + 1.5, z0 - 0.02), yaw4, 'r', 'seated', 'card_up')
+    cc = (hp[0] + 0.05 * math.cos(yaw4), hp[1] + 0.05 * math.sin(yaw4), hp[2] + 0.06)
+    a.obox(cc, (math.cos(yaw4 + 1.57), math.sin(yaw4 + 1.57), 0), (0, 0, 1),
+           (math.cos(yaw4), math.sin(yaw4), 0), 0.10, 0.07, 0.003, lin('#F0E6D0'), lit=False)
+    PCARD['c'] = cc
     xc = G.ROOMS['R0']
     Pp.figure(a, 'son', (xc - 0.2, y0 + 3.6, z0 + 0.1), -math.pi / 2, 'seated', 'rest', scale=1.1)
     K.to_mesh('people_open', a, haze=False)
@@ -206,7 +211,7 @@ def build_office():
     # ghosting of old erased work (soft grey smears)
     for k in range(5):
         yy = by0 + 0.3 + 0.75 * k; zz = bz0 + 0.2 + 0.18 * (k % 3)
-        g.face([(bx + 0.027, yy, zz), (bx + 0.027, yy + 0.6, zz + 0.05), (bx + 0.027, yy + 0.6, zz + 0.09), (bx + 0.027, yy, zz + 0.04)], lin('#DCDAD2'), lit=False)
+        g.face([(bx + 0.027, yy, zz), (bx + 0.027, yy + 0.6, zz + 0.05), (bx + 0.027, yy + 0.6, zz + 0.09), (bx + 0.027, yy, zz + 0.04)], lin('#EFEDE7'), lit=False)   # ghosting at ~5 %
     # desk A by the east window, its lamp, a coffee mug with a ring, a pen; a printer on a cabinet
     desk(g, x0 + 4.7, x0 + 6.1, y0 + 0.75, y0 + 1.65, z0 + 0.75, lin('#7A5A44'))
     lamp(g, x0 + 4.85, y0 + 1.45, z0 + 0.75, 0.42)
@@ -225,13 +230,30 @@ def build_office():
         if k % 3 == 1:   # an open dictionary
             g.box(bx_ - 0.05, bx_ + 0.42, y0 + 4.58, y0 + 4.86, z0 + 0.75, z0 + 0.79, lin('#EAE2CE'), lit=False)
     shelf(g, x0 + 6.6, x0 + 8.9, y0 + D - 0.02, z0, z0 + 2.2, 23, facing=-1)
-    # a second, half-erased board on the north wall with crossed-out work
-    g.face([(x0 + 1.3, y0 + D - 0.02, z0 + 1.2), (x0 + 3.0, y0 + D - 0.02, z0 + 1.2), (x0 + 3.0, y0 + D - 0.02, z0 + 2.1), (x0 + 1.3, y0 + D - 0.02, z0 + 2.1)][::-1], lin('#E6E4DC'), lit=False)
+    for k in range(2):
+        bx_ = x0 + 3.95 + k * 0.62
+        g.box(bx_, bx_ + 0.5, y0 + 4.55, y0 + 4.9, z0 + 0.75, z0 + 0.78, lin('#EFE8D6'), lit=False)
+        g.box(bx_ + 0.245, bx_ + 0.255, y0 + 4.55, y0 + 4.9, z0 + 0.78, z0 + 0.785, lin('#8A7A6A'), lit=False)
+        for j in range(6):
+            for side in (0, 1):
+                g.box(bx_ + 0.03 + side * 0.25, bx_ + 0.2 + side * 0.25, y0 + 4.84 - j * 0.045, y0 + 4.85 - j * 0.045, z0 + 0.781, z0 + 0.782, lin('#7A6E64'), lit=False)
+    # round 2: the north wall's second board became a cork wall of the period's sticky notes and printouts
+    g.face([(x0 + 1.3, y0 + D - 0.02, z0 + 1.2), (x0 + 3.0, y0 + D - 0.02, z0 + 1.2), (x0 + 3.0, y0 + D - 0.02, z0 + 2.1), (x0 + 1.3, y0 + D - 0.02, z0 + 2.1)][::-1], lin('#9A7A58'), lit=False)
+    for k in range(16):
+        nx_ = x0 + 1.4 + (k % 6) * 0.26 + 0.05 * h01(k, 71); nz_ = z0 + 1.3 + (k // 6) * 0.27 + 0.04 * h01(k, 72)
+        col = [lin('#E8D870'), lin('#E8A0A8'), lin('#A8D8E0'), lin('#F0EEE6')][int(h01(k, 73) * 4)]
+        w_ = 0.075 if col != lin('#F0EEE6') else 0.1
+        g.face([(nx_, y0 + D - 0.03, nz_), (nx_ + w_, y0 + D - 0.03, nz_), (nx_ + w_, y0 + D - 0.03, nz_ + w_ * (1.0 if w_ < 0.09 else 1.4)), (nx_, y0 + D - 0.03, nz_ + w_ * (1.0 if w_ < 0.09 else 1.4))][::-1], col, lit=False)
     # jackets on chairs, chairs
     chair(g, x0 + 6.5, y0 + 1.2, z0, math.pi, lin('#3E3E46'))
     for k in range(3):
         chair(g, x0 + 2.0 + k * 1.6, y0 + 5.9, z0, -math.pi / 2, lin('#3E3E46'))
     K.to_mesh('office', g, haze=False)
+    gl = Geo()
+    for (a, b) in G.OFF_WIN:
+        gl.face([(x0 + a - 0.3, y0 + 0.4, z0 + 0.85), (x0 + b + 0.3, y0 + 0.4, z0 + 0.85), (x0 + b + 0.3, y0 + 0.4, z0 + 2.45), (x0 + a - 0.3, y0 + 0.4, z0 + 2.45)], lin('#FFE6B4'), lit=False)
+    K.to_mesh('office_glow', gl, haze=True)
+    bpy.data.objects['office_glow'].hide_render = True
 
     # the team, in three stagings
     r = Geo()   # reading (lines 27-29): A reads the paper at his desk; C reads a dictionary; B at the board
@@ -296,9 +318,10 @@ def build_strip():
         bb = [v[0] for v in ob.bound_box]
         base.append((ob.data, max(bb) - min(bb)))
         bpy.data.objects.remove(ob)
-    x = G.FACE_X + 28.0
+    x0s = G.FACE_X + 9.0       # the strip lies on the face's flat foot (round 2: no longer 20 m proud of it)
+    x1s = G.FACE_X + 17.0      # the column's rows lie flush on the flattened face behind them (G17)
 
-    def row(name, z, ya, yb, seed_off=0):
+    def row(name, z, ya, yb, seed_off=0, x=None):
         g = Geo()
         g.face([(x - 0.5, ya, z + 2.5), (x - 0.5, yb, z + 2.5), (x - 0.5, yb, z + G.ROW - 2.5), (x - 0.5, ya, z + G.ROW - 2.5)], C['strip'], lit=False)
         # a darker seam under each copy, so the rows read as stacked strips, not one slab
@@ -323,15 +346,22 @@ def build_strip():
             y += w + 0.9 * em
             k += 1
         return obs
-    STRIP['row0'] = row('strip', G.BASE + 2.0, -7000.0, 9000.0)
-    # the column: identical copies, so the same snippets stand one above another
-    for r in range(1, 11):
-        STRIP['row%d' % r] = row('rows%02d' % r, G.BASE + 2.0 + r * G.ROW, -380.0, 1600.0)
-    # the two-thirds row
+    STRIP['row0'] = row('strip', G.BASE + 2.0, -2450.0, 9000.0, x=x0s)
+    # the column (G17): the strip and nine identical copies, then a two-thirds copy: 10.67 rows = the wall's 800 m
+    ya, yb = -380.0, 1600.0
+    for r in range(1, 10):
+        STRIP['row%d' % r] = row('rows%02d' % r, G.BASE + 2.0 + r * G.ROW, ya, yb, x=x1s)
     g = Geo()
-    z = G.BASE + 2.0 + 11 * G.ROW
-    g.face([(x - 0.5, -380, z), (x - 0.5, 1600, z), (x - 0.5, 1600, z + G.ROW * 0.67), (x - 0.5, -380, z + G.ROW * 0.67)], mix(C['strip'], C['face_top'], 0.3), lit=False)
-    STRIP['row11'] = [K.to_mesh('rows11_band', g)]
+    z = G.BASE + 2.0 + 10 * G.ROW
+    x = x1s
+    g.face([(x - 0.5, ya, z + 2.5), (x - 0.5, yb, z + 2.5), (x - 0.5, yb, z + G.ROW * 0.667), (x - 0.5, ya, z + G.ROW * 0.667)], mix(C['strip'], C['face_top'], 0.45), lit=False)
+    g.face([(x - 0.4, ya, z), (x - 0.4, yb, z), (x - 0.4, yb, z + 2.5), (x - 0.4, ya, z + 2.5)], mix(C['strip'], C['face_foot'], 0.75), lit=False)
+    # its partial copy: the first snippets only, a third shorter (cut off at the wall's top line)
+    for k in range(int((yb - ya) / 26.0)):
+        yy = ya + 18 + k * 26.0
+        hh = G.ROW * (0.22 + 0.16 * h01(k, 31))
+        g.face([(x + 0.4, yy, z + 9), (x + 0.4, yy + 16 * (0.6 + 0.4 * h01(k, 32)), z + 9), (x + 0.4, yy + 16 * (0.6 + 0.4 * h01(k, 32)), z + 9 + hh), (x + 0.4, yy, z + 9 + hh)], mix(C['strip'], lin('#3A2E26'), 0.55), lit=False)
+    STRIP['row10'] = [K.to_mesh('rows10_band', g)]
 
 
 STRIP = {}
@@ -340,13 +370,13 @@ STRIP = {}
 def show_rows(n_full, strip_alpha=1.0):
     for k, obs in STRIP.items():
         r = int(k[3:])
-        vis = (r == 0) or (r <= n_full) or (r == 11 and n_full >= 10.5)
+        vis = (r == 0) or (r <= n_full)
         for ob in obs:
             ob.hide_render = not vis or (r == 0 and strip_alpha <= 0)
 
 
 # ------------------------------------------------------------------ rain (per frame)
-def rain(cam_pos, lens, roofs, k_beads=1, region=None, front=None, honey=1.0, skip_near_plant=150.0, wmin=1.1, reach=1000.0, bead_reach=380.0, keep=0.45):
+def rain(cam_pos, lens, roofs, k_beads=1, region=None, front=None, honey=1.0, skip_near_plant=150.0, wmin=1.1, reach=1000.0, bead_reach=380.0, keep=0.45, near_r=None, keep_far=0.05, far_px=1.3):
     """one faint honey thread from the deck's base to each roof, wide enough to show (>= wmin px), with beads"""
     clear('rain')
     g = Geo()
@@ -358,7 +388,9 @@ def rain(cam_pos, lens, roofs, k_beads=1, region=None, front=None, honey=1.0, sk
         if region and not region(x, y):
             continue
         # one shaft per large roof: the rain thins to a texture, it never curtains the frame
-        if area < 900 and h01(int(x), int(y), 77) > keep and not (abs(x - G.HER_X) < 30 and abs(y - 64) < 12):
+        far = near_r is not None and math.hypot(x - cp[0], y - cp[1]) > near_r
+        kp = keep_far if far else (keep if area < 900 else min(1.0, keep * 1.6))
+        if h01(int(x), int(y), 77) > kp and not (abs(x - G.HER_X) < 30 and abs(y - 64) < 12):
             continue
         if math.hypot(x - (G.PLANT['x0'] + G.PLANT['x1']) / 2, y - (G.PLANT['y0'] + G.PLANT['y1']) / 2) < skip_near_plant:
             continue
@@ -369,7 +401,7 @@ def rain(cam_pos, lens, roofs, k_beads=1, region=None, front=None, honey=1.0, sk
         d = np.linalg.norm(cp - np.array([x, y, zc]))
         if d > reach or d < 70:
             continue
-        w = max(0.25, wmin / px_per_m(d))
+        w = max(0.25, (far_px if far else wmin) / px_per_m(d))
         # billboard toward the camera
         dx, dy = cp[0] - x, cp[1] - y
         L = math.hypot(dx, dy) or 1

@@ -249,9 +249,9 @@ def person(key, pose='stand', expr='neutral', origin=(0, 0, 0), yaw_deg=0.0, mod
            coll=None, tag=None):
     """build one figure; returns the list of objects (all parented to one empty at the figure's feet)"""
     spec = CAST[key]
-    P = POSES[pose]
+    P = POSES[pose] if isinstance(pose, str) else pose
     E = EXPR[expr]
-    tag = tag or f'{key}_{pose}'
+    tag = tag or f'{key}_{pose if isinstance(pose, str) else "walk"}'
     coll = coll or bpy.context.scene.collection
     M = mats_for(key, spec, mode, look)
     hu = spec['H']/spec['heads']
@@ -263,7 +263,7 @@ def person(key, pose='stand', expr='neutral', origin=(0, 0, 0), yaw_deg=0.0, mod
 
     leg = 2.25*hu if not kid else 1.75*hu
     seat = P['seat']
-    hip_z = (seat*hu + 0.12*hu) if seat else leg
+    hip_z = (seat*hu + 0.12*hu) if seat else leg - P.get('hip_drop', 0.0)*hu
     lean = math.radians(P['lean'])
     pelvis = np.array([0.0, 0.0, hip_z])
     torso_len = 1.55*hu
@@ -477,3 +477,25 @@ def person(key, pose='stand', expr='neutral', origin=(0, 0, 0), yaw_deg=0.0, mod
     root.location = origin
     root.rotation_euler = (0, 0, math.radians(yaw_deg))
     return out
+
+
+def walk_pose(phase, stride=0.62, lift=0.22, swing=0.55, hold_phone=True):
+    """a walk-cycle pose at phase (radians, 2 pi = two steps), toward -y (the figure's forward). Feet on an
+    elliptical path (forward reach, lift only while swinging), the free arm swinging against the legs, the phone
+    hand held at the chest. A pose is still only targets (the IK solves the limbs), so every phase has the same
+    topology and the phases become shape keys."""
+    import math as _m
+    P = dict(POSES['lookup'])
+    feet = []
+    for s, ph in ((-1, phase), (1, phase+_m.pi)):
+        y = -stride*_m.cos(ph)
+        z = lift*max(0.0, -_m.sin(ph))          # the foot lifts only on its swing forward
+        feet.append((0.32*s, y, z))
+    P['feet'] = tuple(feet)
+    a = swing*_m.cos(phase+_m.pi)
+    P['hands'] = ((-0.80, -a*0.9, 2.05+0.12*abs(a)), (0.30, -0.95, 3.05) if hold_phone else (0.80, a*0.9, 2.05))
+    P['hpole'] = ((-1, 1, 0), (1.3, 0.6, -0.6))
+    P['hip_drop'] = 0.06
+    P['head'] = (0, -14, 0)
+    P['lean'] = 3.0
+    return P

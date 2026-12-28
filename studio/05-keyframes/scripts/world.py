@@ -159,6 +159,20 @@ def excluded(x0, x1, y0, y1):
     bx0, bx1, by0, by1, _ = G.BLOCK
     if bx0 - 6 < x1 and x0 < bx1 + 6 and by0 - 1 < y1 and y0 < by1 + 8:
         return True
+    for (tx, ty, th, tw) in G.TOWERS:
+        if tx - tw - 6 < x1 and x0 < tx + tw + 6 and ty - tw - 6 < y1 and y0 < ty + tw + 6:
+            return True
+    for (cx, cy, r) in ((G.DOME[0], G.DOME[1], 34.0), (G.SPIRE[0], G.SPIRE[1], 34.0), (G.TOWN_HALL[0], G.TOWN_HALL[1], 30.0)):
+        if cx - r < x1 and x0 < cx + r and cy - r < y1 and y0 < cy + r:
+            return True
+    px0, px1, py0, py1, _ = G.PORT_OFFICE
+    if px0 - 6 < x1 and x0 < px1 + 6 and py0 - 6 < y1 and y0 < py1 + 6:
+        return True
+    for (a, b), (c, d) in zip(G.FEEDER[:-1], G.FEEDER[1:]):
+        for t in (0.0, 0.25, 0.5, 0.75, 1.0):
+            px, py = a + (c - a) * t, b + (d - b) * t
+            if x0 - 16 < px < x1 + 16 and y0 - 16 < py < y1 + 16:
+                return True
     o = G.OFFICE
     if o['x0'] - 4 < x1 and x0 < o['x1'] + 4 and o['y0'] - 1 < y1 and y0 < o['y1'] + 6:
         return True
@@ -213,55 +227,109 @@ def building(g, gw, x0, x1, y0, y1, h, dist, seed, with_windows):
     ROOFS.append(((x0 + x1) / 2, (y0 + y1) / 2, h + (3.2 if dist == 'old' else 0.0), dist, (x1 - x0) * (y1 - y0)))
 
 
+def _trim(bx0, bx1, by0, by1):
+    for side in (-1, 1):
+        b = max(G.bank_line(x, side) for x in (bx0, (bx0 + bx1) / 2, bx1)) if side > 0 else \
+            min(G.bank_line(x, side) for x in (bx0, (bx0 + bx1) / 2, bx1))
+        r = G.river_y((bx0 + bx1) / 2)
+        if side > 0 and by0 < b and by1 > b and (by0 + by1) / 2 > r:
+            by0 = b
+        if side < 0 and by1 > b and by0 < b and (by0 + by1) / 2 < r:
+            by1 = b
+    return by0, by1
+
+
 def build_city():
+    """three districts with their own block grain (G18): old town small brick blocks with gables; mid city
+    courtyard blocks of even plaster; new town slabs and towers. Each reads as its own texture from above."""
     g = Geo(); gw = Geo(); gfar = Geo()
-    sx, sy, street = 72.0, 60.0, 13.0
     seed = 0
-    for i, X in enumerate(np.arange(-2600, 60, sx)):
-        for j, Y in enumerate(np.arange(-1500, 1500, sy)):
-            bx0, bx1 = X + street / 2, X + sx - street / 2
-            by0, by1 = Y + street / 2, Y + sy - street / 2
-            dist = district((bx0 + bx1) / 2)
-            # trim the block to the bank line where it meets the river
-            for side in (-1, 1):
-                b = max(G.bank_line(x, side) for x in (bx0, (bx0 + bx1) / 2, bx1)) if side > 0 else \
-                    min(G.bank_line(x, side) for x in (bx0, (bx0 + bx1) / 2, bx1))
-                r = G.river_y((bx0 + bx1) / 2)
-                if side > 0 and by0 < b and by1 > b and (by0 + by1) / 2 > r:
-                    by0 = b
-                if side < 0 and by1 > b and by0 < b and (by0 + by1) / 2 < r:
-                    by1 = b
-            if by1 - by0 < 10:
-                continue
-            # lots along x
-            nl = 2 + int(h01(i, j, 1) * 3) if dist != 'sub' else 1
-            edges = [bx0] + [bx0 + (bx1 - bx0) * (k + 0.15 * (h01(i, j, k, 2) - 0.5) + 0.0) / nl for k in range(1, nl)] + [bx1]
-            for k in range(nl):
-                lx0, lx1 = edges[k] + 0.0, edges[k + 1]
-                # deep blocks split into front and back
-                halves = [(by0, by1)] if by1 - by0 < 30 or dist == 'sub' else [(by0, (by0 + by1) / 2 - 2), ((by0 + by1) / 2 + 2, by1)]
-                for hh, (ly0, ly1) in enumerate(halves):
+    for (xa, xb, sx, sy, street, kind) in ((-2600.0, -1050.0, 46.0, 40.0, 9.0, 'old'), (-1050.0, -650.0, 100.0, 86.0, 15.0, 'mid'),
+                                            (-650.0, 60.0, 72.0, 60.0, 13.0, 'new')):
+        for i, X in enumerate(np.arange(xa, xb - 1, sx)):
+            for j, Y in enumerate(np.arange(-1500, 1500, sy)):
+                bx0, bx1 = X + street / 2, min(X + sx - street / 2, xb - street / 2)
+                if bx1 - bx0 < 12:
+                    continue
+                by0, by1 = _trim(bx0, bx1, Y + street / 2, Y + sy - street / 2)
+                if by1 - by0 < 10:
+                    continue
+                near_river = abs((by0 + by1) / 2 - G.river_y((bx0 + bx1) / 2)) < 420 and (bx0 + bx1) / 2 > -2300
+                if kind == 'mid':
+                    # a perimeter block round a courtyard: four wings 12 m deep, one height and cornice
                     seed += 1
-                    if excluded(lx0, lx1, ly0, ly1):
-                        continue
-                    r = h01(i, j, k, hh, 3)
-                    if dist == 'new':
-                        h = 19 + 11 * r
-                        if abs(ly0 - G.bank_line((lx0 + lx1) / 2, 1)) < 1 or abs(ly1 - G.bank_line((lx0 + lx1) / 2, -1)) < 1:
-                            h = 24 + 6 * r  # river fronts: a steady 7-9 storey line
-                    elif dist == 'mid':
-                        h = 13 + 8 * r
-                    elif dist == 'old':
-                        h = 10 + 6 * r
+                    if excluded(bx0, bx1, by0, by1):
+                        # fall back to lots where a landmark or the river takes part of the block
+                        pass
                     else:
-                        h = 7 + 5 * r
-                    near_river = abs((ly0 + ly1) / 2 - G.river_y((lx0 + lx1) / 2)) < 420 and (lx0 + lx1) / 2 > -2300
-                    building(gfar if dist == 'sub' else g, gw, lx0 + 0.5, lx1 - 0.5, ly0 + 0.5, ly1 - 0.5, h, dist, seed, near_river)
+                        h = 16 + 5 * h01(i, j, 31)
+                        dpt = 12.0
+                        wings = [(bx0, bx1, by0, by0 + dpt), (bx0, bx1, by1 - dpt, by1), (bx0, bx0 + dpt, by0 + dpt, by1 - dpt), (bx1 - dpt, bx1, by0 + dpt, by1 - dpt)]
+                        for k, (a0, a1, b0, b1) in enumerate(wings):
+                            building(g, gw, a0, a1, b0, b1, h + (1.5 if k == 0 else 0.0), 'mid', seed * 8 + k, near_river)
+                        # the courtyard: two trees
+                        for t in range(2):
+                            tx = bx0 + dpt + (bx1 - bx0 - 2 * dpt) * (0.3 + 0.4 * t); ty = (by0 + by1) / 2 + 4 * (t - 0.5)
+                            g.rod((tx, ty, 0), (tx, ty, 4), 0.25, 0.2, C['trunk'], n=5)
+                            g.sphere((tx, ty, 6.5), 4.0, C['tree2'], nu=8, nv=5)
+                        continue
+                nl = 2 + int(h01(i, j, 1) * 3) if kind != 'old' else 2 + int(h01(i, j, 1) * 2)
+                edges = [bx0] + [bx0 + (bx1 - bx0) * (k + 0.15 * (h01(i, j, k, 2) - 0.5)) / nl for k in range(1, nl)] + [bx1]
+                for k in range(nl):
+                    lx0, lx1 = edges[k], edges[k + 1]
+                    halves = [(by0, by1)] if by1 - by0 < 30 else [(by0, (by0 + by1) / 2 - 2), ((by0 + by1) / 2 + 2, by1)]
+                    for hh, (ly0, ly1) in enumerate(halves):
+                        seed += 1
+                        if excluded(lx0, lx1, ly0, ly1):
+                            continue
+                        r = h01(i, j, k, hh, 3)
+                        dist = district((lx0 + lx1) / 2)
+                        if dist == 'new':
+                            h = 19 + 11 * r
+                            if abs(ly0 - G.bank_line((lx0 + lx1) / 2, 1)) < 1 or abs(ly1 - G.bank_line((lx0 + lx1) / 2, -1)) < 1:
+                                h = 24 + 6 * r
+                        elif dist == 'mid':
+                            h = 13 + 8 * r
+                        else:
+                            h = 9 + 6 * r
+                        building(g, gw, lx0 + 0.5, lx1 - 0.5, ly0 + 0.5, ly1 - 0.5, h, dist, seed, near_river)
     # landmark towers (skyline variety; never brighter than a token)
     for n, (x, y, h) in enumerate(G.LANDMARKS):
         w = 16 + 6 * h01(n, 4)
         building(g, gw, x - w, x + w, y - w * 0.7, y + w * 0.7, h, 'new', 9000 + n, True)
         g.box(x - w * 0.6, x + w * 0.6, y - w * 0.45, y + w * 0.45, h, h + 9, mix(C['new2'], C['cream'], 0.1))
+    # G18: the new town's towers, with set-back crowns
+    for n, (x, y, h, w) in enumerate(G.TOWERS):
+        building(g, gw, x - w, x + w, y - w * 0.8, y + w * 0.8, h, 'new', 9100 + n, True)
+        g.box(x - w * 0.7, x + w * 0.7, y - w * 0.55, y + w * 0.55, h, h + 6, mix(C['new2'], C['cream'], 0.15))
+        g.box(x - w * 0.35, x + w * 0.35, y - w * 0.3, y + w * 0.3, h + 6, h + 13, mix(C['new2'], C['cream'], 0.25))
+    # the mid city's market hall: a square hall, a drum and a dome
+    dx_, dy_ = G.DOME
+    g.box(dx_ - 30, dx_ + 30, dy_ - 26, dy_ + 26, 0, 18, C['mid_cream'], cols={'t': C['roof']})
+    g.rod((dx_, dy_, 18), (dx_, dy_, 30), 19, 19, mix(C['mid_cream'], C['cream'], 0.2), n=20)
+    g.sphere((dx_, dy_, 30), 19, lin('#6E7A74'), nu=20, nv=10, flat_bottom=0.0)
+    g.rod((dx_, dy_, 48), (dx_, dy_, 55), 2.2, 1.0, mix(C['mid_cream'], C['cream'], 0.3), n=8)
+    # the old town's church: nave, tower and spire
+    sx_, sy_ = G.SPIRE
+    g.box(sx_ - 28, sx_ + 22, sy_ - 9, sy_ + 9, 0, 17, C['brick2'])
+    gable(g, sx_ - 28, sx_ + 22, sy_ - 9, sy_ + 9, 17, 8, C['slate'], along='x')
+    g.box(sx_ + 22, sx_ + 33, sy_ - 5.5, sy_ + 5.5, 0, 42, C['brick'])
+    g.rod((sx_ + 27.5, sy_, 42), (sx_ + 27.5, sy_, 74), 6.5, 0.4, C['slate'], n=8)
+    # the town hall on the south bank: a long front and a clock tower
+    tx_, ty_ = G.TOWN_HALL
+    g.box(tx_ - 26, tx_ + 26, ty_ - 10, ty_ + 10, 0, 16, C['mid_ochre'])
+    gable(g, tx_ - 26, tx_ + 26, ty_ - 10, ty_ + 10, 16, 6, C['slate'], along='x')
+    g.box(tx_ - 5, tx_ + 5, ty_ + 4, ty_ + 14, 0, 46, mix(C['mid_ochre'], C['brick'], 0.3))
+    g.box(tx_ - 5.6, tx_ + 5.6, ty_ + 3.4, ty_ + 14.6, 36, 39, lin('#E8DCC0'), lit=False)
+    g.rod((tx_, ty_ + 9, 46), (tx_, ty_ + 9, 56), 5.0, 0.5, C['slate'], n=4)
+    windows(gw, tx_ - 26, tx_ + 26, ty_ - 10, ty_ + 10, 3, 15, 4.0, 'n', 7001, lit_frac=0.5, pitch=4.0, ww=1.4, wh=2.4)
+    # the port office on the harbour quay (G16): fed by the feeder line and, later, by the rain
+    px0, px1, py0, py1, ph = G.PORT_OFFICE
+    g.box(px0, px1, py0, py1, 2.5, ph, lin('#8E8678'), cols={'t': C['roof']})
+    g.box(px0 - 0.4, px1 + 0.4, py0 - 0.4, py1 + 0.4, ph - 0.5, ph, mix(lin('#8E8678'), C['cream'], 0.2))
+    for f in 'nsew':
+        windows(gw, px0, px1, py0, py1, 2.5, ph - 0.5, 3.4, f, 7100 + 'nsew'.index(f), lit_frac=0.75, pitch=3.0, ww=2.0, wh=1.8)
+    ROOFS.append(((px0 + px1) / 2, (py0 + py1) / 2, ph, 'new', 2000.0))
     # suburbs beyond the city: lower, no windows, out to 6 km
     for i, X in enumerate(np.arange(-6000, -2600, 120)):
         for j, Y in enumerate(np.arange(-4000, 4000, 110)):
@@ -343,6 +411,19 @@ def build_harbour():
         x = -150 + (k % 8) * 16; y = -360 + (k // 8) * 30
         for s in range(1 + int(h01(k, 3) * 3)):
             g.box(x, x + 12, y, y + 2.6, 2.5 + s * 2.6, 5.1 + s * 2.6, C['container'][int(h01(k, s) * 4)])
+    # round 2: the yard is full: container rows with lanes, a rail siding along its south side, yard lamps
+    for i_, X in enumerate(np.arange(hx0 + 30, hx1 - 40, 26.0)):
+        for j_, Y in enumerate(np.arange(hy0 + 160, hy1 - 20, 14.0)):
+            if X > -40 and Y < -300:
+                continue
+            if h01(i_, j_, 81) < 0.25:
+                continue
+            for k_ in range(1 + int(h01(i_, j_, 82) * 3)):
+                g.box(X, X + 12.2, Y, Y + 2.5, 2.5 + k_ * 2.6, 5.1 + k_ * 2.6, C['container'][int(h01(i_, j_, k_, 83) * 4)])
+    g.box(hx0, hx1, -459.0, -449.0, 2.5, 2.7, lin('#3A3638'), sides='t')
+    for X in np.arange(hx0 + 10, hx1, 45.0):
+        g.rod((X, -445.0, 2.5), (X, -445.0, 16.0), 0.25, 0.2, C['car'], n=4)
+        g.box(X - 0.6, X + 0.6, -445.6, -444.4, 15.6, 16.4, C['lamp'], lit=False)
     # three cranes on the quay edge, booms out over the water
     for n, y in enumerate((-140.0, -230.0, -320.0)):
         x = 25.0
@@ -406,17 +487,16 @@ def build_harbour():
 
 # ------------------------------------------------------------------ the power station and its grid
 def build_plant():
+    """the coal-fired station on the coast south of the harbour (round 2: moved to the shore)"""
     g = Geo()
     P = G.PLANT
     brick = lin('#7A4A3E')
     g.box(P['x0'], P['x1'], P['y0'], P['y1'], 0, P['h'], brick, cols={'t': lin('#4A4046')})
-    # sawtooth roof lights
     for k in range(6):
         x = P['x0'] + 8 + k * 20
         g.face([(x, P['y0'] + 2, P['h']), (x + 12, P['y0'] + 2, P['h']), (x + 12, P['y1'] - 2, P['h']), (x, P['y1'] - 2, P['h'])], lin('#4A4046'))
         g.face([(x + 12, P['y0'] + 2, P['h']), (x + 12, P['y1'] - 2, P['h']), (x + 12, P['y1'] - 2, P['h'] + 6), (x + 12, P['y0'] + 2, P['h'] + 6)], C['win_lit'], lit=False)
         g.face([(x, P['y0'] + 2, P['h']), (x + 12, P['y0'] + 2, P['h'] + 6), (x + 12, P['y1'] - 2, P['h'] + 6), (x, P['y1'] - 2, P['h'])], lin('#544A50'))
-    # tall arched windows on the north and east faces (lit in line 22)
     gw = Geo()
     for k in range(11):
         x = P['x0'] + 8 + k * 11.5
@@ -425,32 +505,32 @@ def build_plant():
     for k in range(4):
         y = P['y0'] + 8 + k * 12
         gw.face([(P['x1'] + 0.1, y, 6), (P['x1'] + 0.1, y + 4, 6), (P['x1'] + 0.1, y + 4, 26), (P['x1'] + 0.1, y, 26)], C['win_lit'], lit=False)
-    # boiler house to the west, conveyor, coal yard
+    # boiler house to the west, conveyor, coal yard and heaps inland
     g.box(P['x0'] - 45, P['x0'], P['y0'] + 4, P['y1'] - 4, 0, 48, lin('#6E443A'), cols={'t': lin('#4A4046')})
-    g.box(P['x0'] - 140, P['x0'] - 70, P['y0'] - 40, P['y1'] + 10, 0, 6, lin('#2E2B2E'))
-    g.obox((P['x0'] - 60, P['y1'] - 10, 26), (0.85, 0, 0.52), (0, 1, 0), (-0.52, 0, 0.85), 36, 2, 2, lin('#5A5054'))
+    g.box(P['x0'] - 200, P['x0'] - 90, P['y0'] - 40, P['y1'] + 10, 0, 6, lin('#2E2B2E'))
+    g.obox((P['x0'] - 70, P['y1'] - 10, 26), (0.85, 0, 0.52), (0, 1, 0), (-0.52, 0, 0.85), 36, 2, 2, lin('#5A5054'))
     for sx, sy in P['stacks']:
         g.rod((sx, sy, 0), (sx, sy, P['stack_h']), 7.0, 4.2, lin('#8A7E7A'), n=14)
         for z in (P['stack_h'] - 12, P['stack_h'] - 4):
             g.rod((sx, sy, z), (sx, sy, z + 1.5), 4.6, 4.6, lin('#5C3A34'), n=14, caps=False)
-    # substation: gantries and transformers
     sx, sy = G.SUBSTATION
-    g.box(G.PLANT['x0'] - 20, G.PLANT['x1'] + 30, G.PLANT['y0'] - 40, G.PLANT['y1'] + 50, 0, 0.4, lin('#45403F'), sides='t')
+    g.box(P['x0'] - 20, P['x1'] + 25, P['y0'] - 40, P['y1'] + 50, 0, 0.4, lin('#45403F'), sides='t')
     for k in range(4):
         g.box(sx - 18 + k * 10, sx - 13 + k * 10, sy - 14, sy - 6, 0, 5, lin('#6A6A70'))
         g.rod((sx - 16 + k * 10, sy - 20, 0), (sx - 16 + k * 10, sy - 20, 16), 0.4, 0.4, lin('#8A8A92'), n=4)
     g.box(sx - 20, sx + 22, sy - 20.4, sy - 19.6, 15, 16, lin('#8A8A92'))
-    for k, (hx, hy, r) in enumerate(((-230.0, -900.0, 26.0), (-180.0, -950.0, 20.0), (-250.0, -980.0, 18.0))):
+    for (hx, hy, r) in ((-250.0, -900.0, 26.0), (-200.0, -950.0, 20.0), (-275.0, -985.0, 18.0)):
         g.sphere((hx, hy, 0), r, lin('#2C2A2E'), nu=12, nv=6, sz=0.38)
-    for (tx, ty) in ((-140.0, -830.0), (-110.0, -860.0)):
+    for (tx, ty) in ((-150.0, -880.0), (-115.0, -905.0)):
         g.rod((tx, ty, 0), (tx, ty, 14), 11, 11, lin('#8E8A88'), n=16)
-    g.box(-60.0, 130.0, -905.0, -893.0, 0, 6, lin('#5A5254'), sides='nsewt')
-    g.obox((-160.0, -899.0, 14.0), (1, 0, 0), (0, 1, 0), (0, 0, 1), 110, 1.8, 1.8, lin('#5A5054'))
+    # the coal jetty out to sea with a collier alongside, and the cooling-water outfall
+    g.box(10.0, 200.0, -905.0, -893.0, 0, 6, lin('#5A5254'), sides='nsewt')
+    g.obox((60.0, -899.0, 14.0), (1, 0, 0), (0, 1, 0), (0, 0, 1), 110, 1.8, 1.8, lin('#5A5054'))
     g.box(85.0, 205.0, -940.0, -912.0, -0.5, 8.0, lin('#3A3840'), sides='nsewt', cols={'t': lin('#4E4A50')})
     g.box(182.0, 200.0, -936.0, -916.0, 8.0, 18.0, lin('#C8C0B8'))
     for k in range(4):
         g.box(100 + k * 20, 112 + k * 20, -936, -916, 8.0, 9.5, lin('#2C2A2E'))
-    g.box(-20.0, 40.0, -800.0, -760.0, 0, 3.0, lin('#6A6262'))
+    g.box(10.0, 48.0, -800.0, -770.0, 0, 3.0, lin('#6A6262'))
     K.to_mesh('plant', g)
     K.to_mesh('plant_windows', gw)
 
@@ -471,6 +551,9 @@ def pylon(g, x, y, yaw, h=46.0, col=None):
         a = R(-4, dy); b = R(1.5, dy * 0.6)
         g.rod((a[0], a[1], 2), (b[0], b[1], h * 0.45), 0.18, 0.18, col, n=4)
     return [(R(0, sgn * w)[0], R(0, sgn * w)[1], z) for z, w in ((h * 0.62, 10.0), (h * 0.80, 8.0)) for sgn in (-1, 1)]
+
+
+FEED_WIRES = []   # the feeder's wire segments, for the current pulse drawn per frame
 
 
 def build_grid():
@@ -497,6 +580,26 @@ def build_grid():
         for k in range(3):
             g.box(sx - 12 + k * 9, sx - 6 + k * 9, sy - 6, sy + 2, 0, 5, lin('#6A6A70'))
         g.box(sx - 14, sx + 16, sy - 9, sy - 8.4, 0, 15, lin('#8A8A92'))
+    # G16: the feeder from the station's substation to the port office (pylons, three wires)
+    line = G.FEEDER
+    pts = [(x, y, math.atan2(line[min(k + 1, len(line) - 1)][1] - line[max(k - 1, 0)][1], line[min(k + 1, len(line) - 1)][0] - line[max(k - 1, 0)][0]))
+           for k, (x, y) in enumerate(line[:-1])]
+    arms = [pylon(g, x, y, yaw + math.pi / 2, h=38.0) for x, y, yaw in pts]
+    px0, px1, py0, py1, ph = G.PORT_OFFICE
+    ex, ey = line[-1]
+    g.box(ex - 5, ex + 5, ey - 4, ey + 4, 2.5, 6.5, lin('#6A6A70'))                # its transformer by the office
+    ends = [(ex - 3, ey, 6.4), (ex + 3, ey, 6.4), (ex, ey + 2, 6.4), (ex, ey - 2, 6.4)]
+    FEED_WIRES.clear()
+    for A, B in zip(arms[:-1], arms[1:] + [ends]):
+        for pa, pb in zip(A, B):
+            prev = pa
+            seg = []
+            for k in range(1, 7):
+                t = k / 6
+                p = (pa[0] + (pb[0] - pa[0]) * t, pa[1] + (pb[1] - pa[1]) * t, pa[2] + (pb[2] - pa[2]) * t - 5 * math.sin(math.pi * t))
+                gwire.rod(prev, p, 0.32, 0.32, C['electric'], n=4, caps=False, lit=False)
+                seg.append((prev, p)); prev = p
+            FEED_WIRES.append(seg)
     K.to_mesh('pylons', g)
     K.to_mesh('wires', gwire)
 
@@ -536,7 +639,7 @@ def build_hero_shells():
         g.box(x0, x1, y0 - 0.25, y0, sill - 0.12, sill, mix(stone, C['cream'], 0.25), sides='st')
         xs = [x0] + sorted(G.ROOMS.values()) + [x1]
         # windows on the 4.5 m pitch across the whole face
-        wcs = [c for c in np.arange(-172.5, -122.0, 4.5)]
+        wcs = [c for c in np.arange(x0 + 3.5, x1 - 3.0, 4.5)]
         prev = x0
         for wc in wcs:
             a, b = wc - 1.1, wc + 1.1
@@ -554,13 +657,17 @@ def build_hero_shells():
                     e = a if s < 0 else b
                     # leaves folded back flat against the inside wall either side of the opening
                     g.box(min(e, e + s * 1.05), max(e, e + s * 1.05), y0 + 0.31, y0 + 0.36, sill, head - 0.05, lin('#C8C2B8'), sides='n')
-                g.box(a, b, y0 - 0.04, y0 + 0.02, zf + 1.0, zf + 1.05, lin('#3A363A'), sides='nsewtb')
+                g.box(a, b, y0 - 0.04, y0 + 0.02, zf + 0.9, zf + 0.95, lin('#3A363A'), sides='nsewtb')
                 for k in range(1, 8):
                     xx = a + (b - a) * k / 8
-                    g.box(xx - 0.012, xx + 0.012, y0 - 0.03, y0 + 0.01, sill, zf + 1.0, lin('#3A363A'), sides='s')
+                    g.box(xx - 0.012, xx + 0.012, y0 - 0.03, y0 + 0.01, sill, zf + 0.9, lin('#3A363A'), sides='s')
             else:
                 r = h01(int(wc * 10), f, 31)
-                col = C['win_lit'] if r < 0.42 else (C['win_tv'] if r < 0.5 else C['win_dark'])
+                # round 2: the floors below hers are quieter so they never out-pull the subject (review KF01)
+                lf = 0.42 if f >= 5 else 0.22
+                col = C['win_lit'] if r < lf else (C['win_tv'] if r < lf + 0.08 else C['win_dark'])
+                if f < 5 and col == C['win_lit']:
+                    col = mix(C['win_lit'], C['win_dark'], 0.45)
                 gw.face([(a, y0 - 0.04, sill), (b, y0 - 0.04, sill), (b, y0 - 0.04, head), (a, y0 - 0.04, head)], col, lit=False)
                 g.face([(a, y0 - 0.02, sill), (b, y0 - 0.02, sill), (b, y0 - 0.02, sill + 0.08), (a, y0 - 0.02, sill + 0.08)], stone)
             prev = b
@@ -636,9 +743,10 @@ def _axis(lo, hi, dlo, dhi, step, grow=1.15, maxstep=350.0):
     return np.array(a)
 
 
-def _domes(X, Y, spacing, radius, height, seed, jitter=0.45, var=0.6, p=0.5):
-    """sum of soft domes on a jittered grid (cumulus heads / hanging pouches), vectorised"""
+def _domes(X, Y, spacing, radius, height, seed, jitter=0.45, var=0.6, p=0.5, soft=0.0):
+    """soft domes on a jittered grid (cumulus heads / hanging pouches), vectorised; soft > 0 blends neighbours smoothly"""
     out = np.zeros_like(X)
+    acc = np.zeros_like(X)
     gi = np.floor(X / spacing).astype(int); gj = np.floor(Y / spacing).astype(int)
     for di in (-2, -1, 0, 1, 2):
         for dj in (-2, -1, 0, 1, 2):
@@ -650,6 +758,10 @@ def _domes(X, Y, spacing, radius, height, seed, jitter=0.45, var=0.6, p=0.5):
             r2 = ((X - cx) ** 2 + (Y - cy) ** 2) / R ** 2
             v = np.clip(1 - r2, 0, 1) ** p * height * (1 - var + var * hh) * (R / radius)
             out = np.maximum(out, v)
+            if soft > 0:
+                acc = acc + np.exp(v / soft)
+    if soft > 0:
+        return np.maximum(out, soft * np.log(np.maximum(acc - 24.0, 1e-9)))
     return out
 
 
@@ -660,136 +772,144 @@ def _hash2(i, j, s):
     return (x & 0xFFFFFF) / float(0x1000000)
 
 
+def _grid_normals(P):
+    """vertex normals of a grid surface P (nx, ny, 3) from its two tangents"""
+    du = np.gradient(P, axis=0); dv = np.gradient(P, axis=1)
+    n = np.cross(du, dv)
+    return n / np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-9)
+
+
 def _grid_mesh(name, xs, ys, Z, colfn, keep, flip=False, origin_z=0.0):
-    """height-field grid -> mesh; colfn(cx, cy, cz, nrm) -> (M,4) colours; keep(cx, cy) -> bool mask"""
+    """height-field grid -> mesh with smooth (per-vertex) colours; colfn(x, y, z, nrm) -> (M,4); keep(cx, cy) -> mask"""
     X, Y = np.meshgrid(xs, ys, indexing='ij')
-    nx, ny = X.shape
-    P = np.stack([X, Y, Z - origin_z], -1)
-    a = P[:-1, :-1]; b = P[1:, :-1]; c = P[1:, 1:]; d = P[:-1, 1:]
-    quads = np.stack([a, b, c, d], 2).reshape(-1, 4, 3)
+    P = np.stack([X, Y, Z], -1)
+    nv = _grid_normals(P) * (-1 if flip else 1)
+    V = colfn(X.ravel(), Y.ravel(), Z.ravel(), nv.reshape(-1, 3)).reshape(X.shape + (4,))
+    P = P - np.array([0, 0, origin_z])
+    def quad(A):
+        q = np.stack([A[:-1, :-1], A[1:, :-1], A[1:, 1:], A[:-1, 1:]], 2)
+        return q.reshape((-1, 4) + A.shape[2:])
+    quads = quad(P); qc = quad(V)
     if flip:
-        quads = quads[:, ::-1]
+        quads = quads[:, ::-1]; qc = qc[:, ::-1]
     cen = quads.mean(1)
-    n = np.cross(quads[:, 1] - quads[:, 0], quads[:, 2] - quads[:, 0])
-    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
     m = keep(cen[:, 0], cen[:, 1])
-    quads = quads[m]; cen = cen[m]; n = n[m]
-    cols = colfn(cen[:, 0], cen[:, 1], cen[:, 2] + origin_z, n)
-    g = Geo()
-    g.P = [tuple(p) for p in quads.reshape(-1, 3)]
-    g.cnt = [4] * len(quads)
-    g.col = [tuple(c) for c in cols]
-    ob = K.to_mesh(name, g)
+    ob = K.to_mesh_loops(name, quads[m], qc[m])
     ob.location.z = origin_z
     return ob
 
 
-def _deck_keep(cx, cy):
-    inside = np.vectorize(G.deck_inside)(cx, cy)
-    bx, by, br = G.BREAK
-    return inside & (np.hypot(cx - bx, cy - by) > br)
+def deck_margin_np(X, Y):
+    """vectorised geo.deck_margin (land edges, the far north end, the breaks)"""
+    west = -2800.0 + 280 * np.sin(Y / 1700.0) + 160 * np.sin(Y / 600.0 + 1.0)
+    south = -2600.0 + 220 * np.sin(X / 900.0) + 90 * np.sin(X / 350.0 + 2.0)
+    m = np.minimum(np.minimum(X - west, Y - south), G.DECK_NORTH - Y)
+    for (bx, by, rx, ry) in G.BREAKS:
+        a = np.arctan2((Y - by) / ry, (X - bx) / rx)
+        wob = 1 + 0.10 * np.sin(3 * a + bx) + 0.06 * np.sin(5 * a + by)
+        r = np.hypot((X - bx) / rx, (Y - by) / ry)
+        m = np.minimum(m, (r - wob) * min(rx, ry))
+    return m
+
+
+# the deck's rounded edge (G13): top and underside meet in a nose at ZC; the underside curls up over RB, the top over RT
+ZC = G.BASE + 130.0
+RT, RB = 650.0, 320.0
+
+
+def _prof(m, R):
+    t = np.clip(np.maximum(m, 0.0) / R, 0, 1)
+    return np.sqrt(np.clip(1 - (1 - t) ** 2, 0, 1))
+
+
+COLUMN_Y = (-380.0, 1600.0)     # the column of copies on the face (G17)
 
 
 def build_deck():
-    xs = _axis(-13000, G.FACE_X, -2700, G.FACE_X, 18.0)
-    ys = _axis(-19000, 13000, -3200, 3400, 18.0)
+    xs = _axis(-13000, G.FACE_X, -3300, G.FACE_X, 18.0)
+    ys = _axis(-6000, 44000, -3300, 3400, 18.0)
     X, Y = np.meshgrid(xs, ys, indexing='ij')
-    # local cell size, to fade relief where cells are coarse
     dx = np.gradient(xs)[:, None] * np.ones_like(Y); dy = np.ones_like(X) * np.gradient(ys)[None, :]
     cell = np.maximum(dx, dy)
     fade = np.clip(40.0 / cell, 0, 1)
-    # underside: hanging pouches 60-90 m across, 10-26 m deep; the seams between them stay at the base
-    pouch = _domes(X, Y, 70.0, 46.0, 15.0, 11, p=1.0) * fade
-    Zu = G.BASE - pouch
+    M = deck_margin_np(X, Y)
+    keep = lambda cx, cy: (deck_margin_np(cx, cy) > -24.0) & (cx <= G.FACE_X + 1)
+    # underside (G14): cumulus cells 150-220 m across hanging 25-45 m, a finer ripple on them; the edge curls up
+    cells = _domes(X, Y, 190.0, 150.0, 55.0, 11, p=0.6) * np.clip(90.0 / cell, 0, 1)
+    ripple = _domes(X, Y, 64.0, 40.0, 7.0, 13, p=0.8) * fade
+    pouch = (cells + ripple) * np.clip((M - 120.0) / 650.0, 0, 1) ** 1.5   # smooth near the edges: the rim rises clean
+    Zu = ZC - (ZC - (G.BASE - pouch)) * _prof(M, RB)
+    WL = np.array([-0.93, 0.12, 0.34]); WL = WL / np.linalg.norm(WL)
     def under_col(cx, cy, cz, n):
-        t = np.clip((G.BASE - cz) / 15.0, 0, 1)
-        core = np.array(C['under_core']); seam = np.array(C['under_seam']); belly = np.array(C['under_belly'])
-        far = np.array(C['under_far'])
-        s = np.clip(1 - t / 0.25, 0, 1)[:, None]        # honey only in the thin seams
-        c = core[None] * (1 - s * 0.7) + seam[None] * s * 0.7
-        lw = np.clip(n @ K.SUN, 0, 1)[:, None]          # the bellies' west sides catch the afterglow
-        c = c * (1 - 0.3 * lw) + belly[None] * 0.3 * lw
-        dist = np.hypot(cx + 300, cy)[:, None]
-        f = np.clip((dist - 1500) / 6000, 0, 1)
-        c = c * (1 - f) + far[None] * f
+        core = np.array(lin('#54475A')); rim = np.array(lin('#B49482')); warm = np.array(lin('#7E5E4E'))
+        lw = np.clip(n @ WL, 0, 1)[:, None]                  # flanks turned to the afterglow
+        dn = np.clip(-n[:, 2], 0, 1)[:, None]                # faces turned down catch the city's glow
+        hi = np.clip((cz - G.BASE) / 160.0, 0, 1)[:, None] ** 0.7  # the curl at the edges rises into the lit rim
+        c = core[None] * (0.82 + 0.1 * dn) + warm[None] * 0.22 * dn
+        c = c * (1 - 0.75 * lw) + rim[None] * 0.75 * lw
+        c = c * (1 - 0.8 * hi) + rim[None] * 0.8 * hi
         c[:, 3] = 1
         return c
-    _grid_mesh('deck_under', xs, ys, Zu, under_col, _deck_keep, flip=True)
-    # top: cumulus heads (a few towers near the coast), lit caps toward the afterglow, shaded troughs
+    _grid_mesh('deck_under', xs, ys, Zu, under_col, keep, flip=True)
+    # top: cumulus heads, a few towers near the coast; flat-topped over the column so the copies meet the top line
     heads = _domes(X, Y, 170.0, 120.0, 80.0, 21) * np.clip(90.0 / cell, 0.35, 1)
     big = _domes(X, Y, 620.0, 330.0, 210.0, 31, var=0.9) * np.clip(160.0 / cell, 0.2, 1)
-    margin = np.vectorize(G.deck_margin)(X, Y)
-    taper = np.clip(margin / 1400.0, 0, 1)
-    taper = taper * taper * (3 - 2 * taper)          # the deck's land and bay edges round down to its base
-    Zt = G.BASE + (G.THICK + np.maximum(heads, big)) * taper
+    hd = np.maximum(heads, big)
+    near_face = np.clip((G.FACE_X - X) / 1800.0, 0, 1)
+    hd = hd * (0.35 + 0.65 * near_face)
+    colz = (Y > COLUMN_Y[0] - 250) & (Y < COLUMN_Y[1] + 250)
+    hd = np.where(colz, hd * np.clip((-600.0 - X) / 900.0, 0, 1), hd)
+    Zt = ZC + (G.BASE + G.THICK + hd - ZC) * _prof(M, RT)
     def top_col(cx, cy, cz, n):
         cap = np.array(C['top_cap']); tr = np.array(C['top_trough']); glow = np.array(C['top_glow'])
         l = np.clip(0.55 + 0.9 * (n @ K.SUN - 0.3), 0, 1)[:, None]
         h = np.clip((cz - G.TOP) / 120.0, 0, 1)[:, None]
         c = tr[None] * (1 - l) + cap[None] * l
         c = c * (0.85 + 0.15 * h)
-        c = c * 0.8 + glow[None] * 0.2 * (1 - h)   # the honey light glows through the thin troughs
+        c = c * 0.8 + glow[None] * 0.2 * (1 - h)
         c[:, 3] = 1
         return c
-    _grid_mesh('deck_top', xs, ys, Zt, top_col, _deck_keep, origin_z=G.BASE)
-    # the east cliff face over the sea: cumulus towers, its foot flatter where the strip runs
-    yf = _axis(-16500, 8000, -4000, 4000, 15.0)
-    zf = np.linspace(G.BASE, G.TOP, 54)
-    Yf, Zf = np.meshgrid(yf, zf, indexing='ij')
+    _grid_mesh('deck_top', xs, ys, Zt, top_col, keep, origin_z=G.BASE)
+    # the east cliff face over the sea: cumulus towers; its foot flatter where the strip runs; flat behind the column
+    yf = _axis(-3000, 42000, -4000, 4000, 15.0)
+    zf = np.linspace(0.0, 1.0, 90)
+    Yf, Zn = np.meshgrid(yf, zf, indexing='ij')
+    mf = deck_margin_np(np.full_like(yf, G.FACE_X - 1), yf)
+    keepf = mf > -24.0
+    hd_f = np.maximum(_domes(np.full_like(yf, G.FACE_X), yf, 170.0, 120.0, 80.0, 21),
+                      _domes(np.full_like(yf, G.FACE_X), yf, 620.0, 330.0, 210.0, 31, var=0.9))
+    colf = (yf > COLUMN_Y[0] - 40) & (yf < COLUMN_Y[1] + 40)
+    hd_f = hd_f * 0.35
+    hd_f = np.where(colf, 0.0, hd_f)
+    top_at = ZC + (G.BASE + G.THICK + hd_f - ZC) * _prof(mf, RT)
+    bot_at = ZC - (ZC - G.BASE) * _prof(mf, RB)
+    Zf = bot_at[:, None] + Zn * (top_at - bot_at)[:, None]
     cellf = np.gradient(yf)[:, None] * np.ones_like(Zf)
-    bul = _domes(Yf, Zf, 130.0, 95.0, 90.0, 41, p=0.75) * np.clip(40.0 / cellf, 0, 1)
+    bul = _domes(Yf, Zf, 130.0, 95.0, 90.0, 41, p=0.75, soft=14.0) * np.clip(40.0 / cellf, 0, 1)
     footflat = np.clip((Zf - (G.BASE + 1.2 * G.ROW)) / 120.0, 0.08, 1)
-    colflat = np.where((Yf > -420) & (Yf < 1620) & (Zf < G.TOP - 10), 0.18, 1.0)
+    colflat = np.where(colf[:, None] & (Zf < G.TOP + 5), 0.12, 1.0)
     Xf = G.FACE_X + bul * footflat * colflat
-    # the face's top row meets the deck top at the face line
-    top_at = G.TOP + np.maximum(_domes(np.full_like(yf, G.FACE_X), yf, 170.0, 120.0, 80.0, 21),
-                                _domes(np.full_like(yf, G.FACE_X), yf, 620.0, 330.0, 210.0, 31, var=0.9))
-    tap = np.clip(np.array([G.deck_margin(G.FACE_X - 1, y) for y in yf]) / 1400.0, 0, 1)
-    tap = tap * tap * (3 - 2 * tap)
-    top_at = G.BASE + (top_at - G.BASE) * tap
-    Zf2 = G.BASE + (Zf - G.BASE) / G.THICK * (top_at[:, None] - G.BASE)
-    P = np.stack([Xf, Yf, Zf2 - G.BASE], -1)
-    a = P[:-1, :-1]; b = P[1:, :-1]; c = P[1:, 1:]; d = P[:-1, 1:]
-    quads = np.stack([a, d, c, b], 2).reshape(-1, 4, 3)
-    n = np.cross(quads[:, 1] - quads[:, 0], quads[:, 2] - quads[:, 0])
-    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
-    cen = quads.mean(1)
-    hz = np.clip(cen[:, 2] / G.THICK, 0, 1)[:, None]
+    P = np.stack([Xf, Yf, Zf], -1)
+    nvx = _grid_normals(P) * -1
+    if nvx.reshape(-1, 3)[:, 0].mean() < 0:
+        nvx = -nvx                                  # the face's normals point out to sea (+x)
+    hz = np.clip((Zf - G.BASE) / G.THICK, 0, 1)[..., None]
     top = np.array(C['face_top']); foot = np.array(C['face_foot']); crease = np.array(C['face_crease'])
-    cols = foot[None] * (1 - hz ** 0.7) + top[None] * hz ** 0.7
-    side = np.clip(np.abs(n[:, 1]) * 1.2 + np.clip(-n[:, 2], 0, 1) * 1.5, 0, 1)[:, None]   # creases and undersides darker, cooler
-    cols = cols * (1 - 0.45 * side) + crease[None] * 0.45 * side * (0.45 + 0.4 * hz)
-    up = np.clip(n[:, 2], 0, 1)[:, None]          # head tops catch the sky
-    cols = cols * (1 - 0.3 * up) + top[None] * 0.3 * up
-    cols[:, 3] = 1
-    g = Geo(); g.P = [tuple(p) for p in quads.reshape(-1, 3)]; g.cnt = [4] * len(quads); g.col = [tuple(c) for c in cols]
-    ob = K.to_mesh('deck_face', g); ob.location.z = G.BASE
-    # the bay-side face (north edge of the deck), coarse
-    g = Geo()
-    xs2 = np.arange(-15000, G.FACE_X, 120.0)[:0]   # the bay side now rounds down (taper); no wall
-    g.face([(0, 0, -5000), (1, 0, -5000), (1, 1, -5000)], C['face_foot'])
-    for x0, x1 in zip(xs2[:-1], xs2[1:]):
-        ya, yb = G.shore_y(x0) - 400, G.shore_y(x1) - 400
-        g.face([(x1, yb, 0), (x0, ya, 0), (x0, ya, G.THICK), (x1, yb, G.THICK)], C['face_foot'])
-    ob = K.to_mesh('deck_bayface', g); ob.location.z = G.BASE
-    # the break's walls: soft lobed walls, warm at the foot from the city below, sky-lit near the top
-    bx, by, br = G.BREAK
-    g = Geo()
-    na, nz = (72, 16) if br > 0 else (0, 0)
-    for i in range(na):
-        for k in range(nz):
-            pts = []
-            for (ii, kk) in ((i, k), (i + 1, k), (i + 1, k + 1), (i, k + 1)):
-                th = 2 * math.pi * ii / na
-                z = G.THICK * kk / nz
-                rr = br + z * 0.28 + 26 * math.sin(3 * th + kk * 0.5) + 18 * math.sin(7 * th + 1.3 * kk) + 14 * math.sin(kk * 1.7 + th * 5)
-                pts.append((bx + rr * math.cos(th), by + rr * math.sin(th), z))
-            t = (k + 0.5) / nz
-            col = mix(C['under_belly'], C['top_cap'], t ** 0.9)
-            g.face(pts, col)
-    if not g.cnt:
-        g.face([(0, 0, -5000), (1, 0, -5000), (1, 1, -5000)], C['face_foot'])
-    ob = K.to_mesh('deck_break', g); ob.location.z = G.BASE
+    cols = foot * (1 - hz ** 0.7) + top * hz ** 0.7
+    side = np.clip(np.abs(nvx[..., 1:2]) * 1.2 + np.clip(-nvx[..., 2:3], 0, 1) * 1.5, 0, 1)
+    cols = cols * (1 - 0.45 * side) + crease * 0.45 * side * (0.45 + 0.4 * hz)
+    up = np.clip(nvx[..., 2:3], 0, 1)
+    cols = cols * (1 - 0.3 * up) + top * 0.3 * up
+    P = P - np.array([0, 0, G.BASE])
+    def quad(A):
+        q = np.stack([A[:-1, :-1], A[:-1, 1:], A[1:, 1:], A[1:, :-1]], 2)
+        return q.reshape((-1, 4) + A.shape[2:])
+    quads = quad(P); qc = quad(cols)
+    kq = np.repeat((keepf[:-1] & keepf[1:])[:, None], len(zf) - 1, axis=1).reshape(-1)
+    ob = K.to_mesh_loops('deck_face', quads[kq], qc[kq]); ob.location.z = G.BASE
+    for nm in ('deck_bayface', 'deck_break'):       # kept as empty placeholders (round 2: edges and breaks come from the profile)
+        g = Geo(); g.face([(0, 0, -5000), (1, 0, -5000), (1, 1, -5000)], C['face_foot'])
+        ob = K.to_mesh(nm, g); ob.location.z = G.BASE
 
 
 def deck_thickness(k):
@@ -848,7 +968,11 @@ def colour_sky(cam_pos, R, dip=0.0, cool=0.0, open_sky=1.0):
         col = band * (1 - tb) + S['space'][None] * tb
     if cool > 0:
         col = col * (1 - cool * 0.25) + np.array(lin('#8EA0C8'))[None] * cool * 0.25
-    col[el < -0.2] = np.array(lin('#3A3640'))
+    below = el < -0.2
+    if dip > 0.5:
+        col[below] = np.array(lin('#3A3640'))
+    else:
+        col[below, :3] = hor[below, :3]          # under the horizon the sky is horizon colour, so a seam in the far land never shows as a dark sliver
     col[:, 3] = 1
     me.color_attributes['Col'].data.foreach_set('color', col.astype(np.float32).ravel())
 
