@@ -160,7 +160,7 @@ def split_at(audio, lo, hi):
 
 def rest(k, text):
     if k == 0:
-        return samples(2.2)
+        return samples(3.7)
     if k in (1, 2):
         return samples(1.0)
     if k in HOLDS:
@@ -180,7 +180,7 @@ def place(lines, runs):
             gap = rest(n, lines[n-1]["line"] if n else "")
             delay = max(0, previous + gap - (onset + shift))
             if n == 1:
-                delay = max(delay, samples(9) - (release + shift))
+                delay = max(delay, samples(8.6) - (onset + shift), samples(9) - (release + shift))
             if delay:
                 if j:
                     cut = split_at(x, rows[j-1][-1][2], onset)
@@ -212,7 +212,7 @@ def place(lines, runs):
         cue["pauseBefore"] = (samples(cue["start"]) - before) / SR
         require(samples(cue["pauseBefore"]) >= rest(n, lines[n-1]["line"] if n else ""),
                 "Insufficient pause")
-    require(samples(cues[1]["end"]) >= samples(9), "Short opening")
+    require(samples(cues[1]["start"]) >= samples(8.6) and samples(cues[1]["end"]) >= samples(9), "Short opening")
     return audio, cues, clips
 
 
