@@ -692,7 +692,9 @@ def native_checks(shell,traveler,sh,hd,stations):
     # is still required: opacity, occlusion, haze, pacing, text and sound.
     from bpy_extras.object_utils import world_to_camera_view
     assert len([o for o in sc.objects if o.type=='CAMERA'])==1
-    grids=[o for o in sc.objects if o.get('grid_asset') and not o.get('english_return') and not o.get('subgrid')]
+    grids=[o for o in sc.objects if o.get('grid_asset') and o.name.startswith('Local map | ')]
+    rulers=[o for o in sc.objects if o.get('grid_asset') and 'Screen dash' in o.modifiers]
+    assert len(rulers)==2 and all(o.modifiers['Screen dash'].node_group.library for o in rulers)
     english_grid,=[o for o in sc.objects if o.get('english_return')]
     def pixel3(where):
         u=world_to_camera_view(sc,cam,where)
@@ -709,16 +711,22 @@ def native_checks(shell,traveler,sh,hd,stations):
             assert (pixel3(p0)-pixel3(O)).xy.length<.02
         if 9.15<=at<=10.4:
             assert not english_grid.hide_render and english_grid['grid_alpha']>.25
-            assert shell.hide_render
+            assert byname['English • fixed shell'].hide_render
             for word in E['active']:
                 base=byname['Concept | '+word+' · shaft']
                 assert not base.hide_render and (base.matrix_world.translation-(O+R0@prev.C)).length<.0002
         if 11.8<=at<=13.1:
-            assert not shell.hide_render and not english_grid.hide_render
+            assert not byname['English • fixed shell'].hide_render and not english_grid.hide_render
         if at<=16:
             pivot=byname['Tip | boat'].matrix_world.translation
             assert (pivot-(O+R0@home)).length<.0001
         assert (cam.matrix_world.translation-shell.matrix_world.translation).length>shell.scale.x
+    issues={}
+    def report(name,box):
+        if name not in issues:
+            print('Native label error',sc.frame_current,name,box,flush=True)
+            issues[name]=[sc.frame_current,sc.frame_current]
+        issues[name][1]=sc.frame_current
     def assert_labels():
         boxes=[]
         for o in labels:
@@ -726,9 +734,11 @@ def native_checks(shell,traveler,sh,hd,stations):
             b=[pixel3(o.matrix_world@V(v)) for v in o.bound_box]
             x1,x2=min(v.x for v in b),max(v.x for v in b)
             y1,y2=min(v.y for v in b),max(v.y for v in b)
-            assert min(v.z for v in b)>0 and min(x1,y1,1280-x2,720-y2)>10,(sc.frame_current,o.name,x1,x2,y1,y2)
+            if min(v.z for v in b)<=0 or min(x1,y1,1280-x2,720-y2)<=10:
+                report(o.name,(x1,x2,y1,y2))
             for name,l,r,u,d in boxes:
-                assert x2<=l or x1>=r or y2<=u or y1>=d,(sc.frame_current,name,o.name)
+                if not (x2<=l or x1>=r or y2<=u or y1>=d):
+                    report(name+' vs '+o.name,(l,r,u,d,x1,x2,y1,y2))
             boxes.append((o.name,x1,x2,y1,y2))
     labels=[o for o in sc.objects if o.type=='FONT' and o.name.startswith('Text | ')]
     assert len(grids)==len(stations)
@@ -780,6 +790,7 @@ def native_checks(shell,traveler,sh,hd,stations):
     for i in range(round(lead*30)):
         sc.frame_set(i+1)
         assert_labels()
+    assert not issues,issues
     print('R3 native camera crossings in unit seconds',[t+lead for t in events])
     sc.frame_set(1)
 
