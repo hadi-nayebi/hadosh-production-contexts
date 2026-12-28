@@ -228,6 +228,8 @@ def project(v):
 def letter_center(o):
  points=[project(o.matrix_world@V(p)) for p in o.bound_box]
  return sum(points,V((0,0)))/len(points)
+from purposecheck07 import inspect_purpose
+inspect_purpose(s)
 def display(k):return 'boats' if k=='boat' else k
 assert len({round(family_label(k).scale.x,3) for k in keys})==1
 assert len({family_label(k).data.font.name for k in keys})==1
