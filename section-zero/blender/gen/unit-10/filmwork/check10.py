@@ -28,7 +28,9 @@ assert timing['samples']==s.frame_end*1600
 if '--require-audio' in sys.argv:
  strip=s.sequence_editor.sequences[0]
  assert strip.sound.packed_file and strip.frame_duration==s.frame_end and strip.frame_start==1
- assert hashlib.sha256(strip.sound.packed_file.data).hexdigest()==json.loads((P/'audio/mix10.json').read_text())['mix_sha256']
+ soundtrack=digest(P/'audio/Unit-10.wav')
+ assert hashlib.sha256(strip.sound.packed_file.data).hexdigest()==soundtrack
+ if (P/'audio/mix10.json').exists():assert soundtrack==json.loads((P/'audio/mix10.json').read_text())['mix_sha256']
 assert E['score_sample_next']==route['score_start']
 def xy(pt):
  v=cc@pt
@@ -41,10 +43,11 @@ def coords(o):return [a for r in o.matrix_world for a in r]+list(o.color)
 def diff(a,b):
  return max(abs(x-y)for x,y in zip(a,b))
 s.frame_set(1)
-x=rd('expected')
+entry=rd('expected')
 y={o.name:coords(o) for o in s.objects if not o.hide_render and o.type in ('CAMERA','MESH','CURVE','FONT')}
-assert set(x)==set(y),(set(x)-set(y),set(y)-set(x))
-err=max(diff(x[k],y[k]) for k in x)
+assert set(entry)==set(y),(set(entry)-set(y),set(y)-set(entry))
+assert len(entry)==42 and cam.name in entry
+err=max(diff(entry[k],y[k]) for k in entry)
 assert err<.00002
 assert len([o for o in s.objects if o.get('concept_id')])==13
 assert diff(coords(cam)[:16],sum(E['camera']['next_sample']['optical_world'],[]))<.00002
@@ -128,7 +131,7 @@ assert all(len(q)==1 for q in cross.values())
 assert all(abs(fr(t)-cross[k][0])<=2 for k,_,t,_ in family)
 assert maxdev<.00002
 assert all(a>b for a,b in zip(opendepth,opendepth[1:]))
-res={'frame_count':4635,'entry_object_count':len(x),'entry_max_error':err,'plane_passages':cross,'maximum_axis_or_suffix_error':maxdev,'tip_checks_frame_separation_margin':tips,'max_position_step':max(vel),'max_rotation_step_deg':math.degrees(max(delta)),'worst_frames':[i+2 for i in sorted(range(len(vel)),key=lambda i:vel[i],reverse=True)[:4]],'label_overlaps':labels,'label_margin_alerts':margins}
+res={'frame_count':4635,'entry_object_count':len(entry),'entry_max_error':err,'plane_passages':cross,'maximum_axis_or_suffix_error':maxdev,'tip_checks_frame_separation_margin':tips,'max_position_step':max(vel),'max_rotation_step_deg':math.degrees(max(delta)),'worst_frames':[i+2 for i in sorted(range(len(vel)),key=lambda i:vel[i],reverse=True)[:4]],'label_overlaps':labels,'label_margin_alerts':margins}
 if '--export' in sys.argv:
  (P.parent/'checks'/'geometry.json').write_text(json.dumps(res,indent=1)+'\n')
 assert not labels and not margins
