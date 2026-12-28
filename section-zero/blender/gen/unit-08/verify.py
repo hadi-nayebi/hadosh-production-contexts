@@ -27,6 +27,8 @@ def verify():
  e=read('evidence/scene-check.json')
  late=read('evidence/reveal.json')
  require(late['ok'] and not late['issues'] and late['frames']==[2198,3294] and late['sha256']==e['scene_sha256'],'Late reveal verification')
+ marks=read('evidence/tips.json')
+ require(marks['ok'] and marks['scene_sha256']==e['scene_sha256'] and marks['registered']==11520 and marks['printed']==11505 and marks['peak_direction_error']<2e-6,'Check the continuity of the printed sphere')
  for name in ('interior','movement','cones'):
   result=read('evidence/'+name+'.json')
   require(result['ok'] and not result['issues'] and result.get('scene_sha256',result.get('sha256'))==e['scene_sha256'],'Check '+name)
@@ -56,7 +58,7 @@ def verify():
   require([(v['id'],v['text']) for v in x['cues']]==[(v['id'],v['text']) for v in a['cues']],'Cue or speech mismatch')
  txt=' '.join(c['text'] for c in t['cues'] if c['text'])
  require(len(txt.split())==257,'Word count')
- srt=(P/'guide/Direction-Unit-08-R6.srt').read_text()
+ srt=(P/'guide/Direction-Unit-08-R7.srt').read_text()
  require(' '.join(r for r in srt.splitlines() if r and not r.isdigit() and '-->' not in r)==txt,'SRT words')
  require(' '.join(row['word'] for row in csv.DictReader((P/'guide/Words.csv').open()))==txt,'Word clock')
  require([c['id'] for c in t['cues'] if c['text']==None]==['B082.4','B082.7'],'Silences')
@@ -85,7 +87,7 @@ def verify():
 def film(path,receipt):
  r=json.loads(receipt.read_text())
  require(read('exit.json')['scene_sha256'] in (r['scene_sha256'],r['viewer_scene_sha256']),'Receipt scene mismatch')
- require(sha(path)==r['film_sha256'],'Wrong film for Unit 8 R6')
+ require(sha(path)==r['film_sha256'],'Wrong film for Unit 8 R7')
  raw=subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(path)])
  tracks=json.loads(raw)['streams']
  v,a=tracks

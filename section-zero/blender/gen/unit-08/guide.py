@@ -16,7 +16,7 @@ def assemble():
  ("5–6", "One number, then two, then three","Reveal [6], [6, 2] and [6, 2, 4] in the original speedboat cards. Follow the moving sample to 12,288, then give three illustrated coordinates their own axes.","memories08.make, reveal08.number_lines"),
  ("7", "Cone heads to points","Back up to show the shell. Let the three axes withdraw completely before the arrowheads resolve into surface points.","sphere08.stars, reveal08.number_lines"),
  ("7–8", "A point and its path to the common origin","Trace the pale point backward through two small maps. Light the common origin before the curve reaches it, hold, then return to the surface.","interior08.make"),
- ("8–9", "Tilt toward the horizon","Descend into a grazing view. Surface ink replaces the point field.","view08.path, sphere08.surface"),
+ ("8–9", "Tilt toward the horizon","Descend into a grazing view. Keep the same arrow tips dimly visible as contour ink and type settle onto the sphere.","view08.path, sphere08.surface"),
  ("9", "Settlement and person neighborhoods","Read along the bending bands as they pass. Keep the surface smooth.","cartography08._labels"),
  ("10–11", "man → woman, brother → sister, king → queen","Lift from the printed word. Let eight bearings bend out from its own grid. Only the two named words receive labels.","lessons08.flower"),
  ("11–12", "Three pink steps, then gender","Rise and reframe all three. Let the names clear and give their shared direction room.","lessons08.comparisons"),
@@ -68,7 +68,7 @@ def assemble():
     body=line[:cut]+'\n'+line[cut+1:]
    subs.append(f'{len(subs)+1}\n{code(t0,",")} --> {code(t1,",")}\n{body}\n')
  (out/'Transcript.md').write_text('\n'.join(text)+'\n')
- (out/'Direction-Unit-08-R6.srt').write_text('\n'.join(subs)+'\n')
+ (out/'Direction-Unit-08-R7.srt').write_text('\n'.join(subs)+'\n')
  for f,fields,r in [('Cues','cue first_frame last_frame frames start_sec stop_sec board_page narration subject camera_and_action control',rows),('Words','cue word start_sec end_sec frame cue_offset',words)]:
   with (out/(f+'.csv')).open('w',newline='') as h:
    wr=csv.writer(h);wr.writerow(fields.split());wr.writerows(r)

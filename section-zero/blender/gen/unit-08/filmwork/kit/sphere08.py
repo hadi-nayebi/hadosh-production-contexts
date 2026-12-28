@@ -13,6 +13,7 @@ def surface():
  join_alpha(body,'Surface');vis(body,[(27.35,73)])
  chart=obj('ATLAS • Contour register',None,gg,patch)
  stats=cartography08.build(chart,spec['sites'],frame,font)
+ printed_tips(chart)
  for o in chart.children:
   vis(o,[(40.95,69.86)])
  print('CARTOGRAPHY',stats,flush=True)
@@ -48,14 +49,52 @@ def stars():
  mt=emission('Opal • Point clusters','#ffffff')
  tr=mt.node_tree;em=next(n for n in tr.nodes if n.type=='EMISSION')
  node=tr.nodes.new('ShaderNodeAttribute');node.attribute_name='Tint';tr.links.new(node.outputs[0],em.inputs[0])
- props(root,'Point field',[(24.65,0),(film(28.57),.29),(film(30.38),.74),(32,1),(34.62,.087),(37,.092),(40,.74),(41,.66),(44,.02),(68,.02),(69.51,.81),(70.36,.78),(70.94,.40),(72.45,0)])
+ props(root,'Point field',[(24.65,0),(film(28.57),.29),(film(30.38),.74),(32,1),(34.62,.087),(37,.092),(40,.74),(41,.66),(42.9,.185),(44.,spec["printed_tips"]["gain"]),(68.,spec["printed_tips"]["gain"]),(69.51,.81),(70.36,.78),(70.94,.40),(72.45,0)])
  drv(em.inputs[1],'default_value',root,'Point field')
  m.materials.append(mt);o=obj('ATLAS • Surface dots',m,'03 • Points',root)
- vis(o,[(24.70,44.1),(68.35,72.94)])
+ vis(o,[(24.70,72.94)])
  # Scale each octahedron down to its own original centre at the map transition.
  o.shape_key_add(name='Points');sk=o.shape_key_add(name='Only the map')
  sk.data.foreach_set('co',[v for d,c,q in tipdirs() for j in range(6) for v in d])
  keys(sk,'value',[(24.7,.99),(29.4,0.),(39,.05),(42.8,.86),(44.,1.),(68.,1.),(69.48,0.),(70.60,0.),(72.38,1.)])
+def printed_tips(chart):
+ # Keep the existing six vertices per tip, the original palette and the
+ # registered bearing. The map target adds offsets to the collapsed mesh.
+ o=bpy.data.objects['ATLAS • Surface dots']
+ cfg=spec['printed_tips']
+ closed=o.data.shape_keys.key_blocks['Only the map']
+ sheet=o.shape_key_add(name='Flight • printed tips',from_mix=False)
+ sheet.relative_key=closed
+ # Leave the curved type readable throughout each lift, including the
+ # moment its label changes from printed type to a floating word.
+ safe=[]
+ for label in chart.children:
+  if not label.name.startswith('Print | '):continue
+  x,y=label['u'],label['v']
+  ray=sphere(x,y)
+  east=V((cos(x),0.,-sin(x)))
+  north=ray.cross(east)
+  margin=cfg['label_margin']
+  vs=[pt.co-ray for pt in label.data.vertices]
+  safe.append((ray,east,north,max(abs(u.dot(east)) for u in vs)+margin,
+                max(abs(u.dot(north)) for u in vs)+margin))
+ points=[];protected=0
+ for d,c,q in tipdirs():
+  r=interp(cfg['radius_min'],cfg['radius_max'],q)
+  if any(d.dot(ray)>.995 and abs(d.dot(ex))<a and abs(d.dot(ey))<b
+         for ray,ex,ey,a,b in safe):
+   points.extend(tuple(d)*6);protected+=1;continue
+  # Keep color dots flush with the print. The normal component is
+  # compressed so that the grazing view never reads as terrain.
+  for axis in (X,Y,-X,-Y,Z,-Z):
+   v=d*cfg['ink_radius']+(axis-.28*d*axis.dot(d))*r
+   points.extend(v)
+ sheet.data.foreach_set('co',points)
+ props(root,'Printed tips',[(41.,0.),(42.80,.73),(44.,1.),(68.,1.),(69.39,0.)])
+ drv(sheet,'value',root,'Printed tips')
+ o['type_clearances']=protected
+ o['printed_bearings']=spec['points']-protected
+ print('PRINTED TIPS',spec['points']-protected,'CLEARANCES',protected,frame(41.),frame(69.39),flush=True)
 def shell():
  G='02 • Additional directions'
  # Separated groups keep the moving wave editable as a unit without

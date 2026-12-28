@@ -1,5 +1,5 @@
 {
- "revision": "08-R6",
+ "revision": "08-R7",
  "seed": 228031,
  "map_basis": [
   [
@@ -170,5 +170,12 @@
   ],
   "transfer_id": "boat",
   "carry": "The boat stays at its tip until the next unit."
+ },
+ "printed_tips": {
+  "radius_min": 0.00065,
+  "radius_max": 0.00109,
+  "ink_radius": 1.0005,
+  "gain": 0.16,
+  "label_margin": 0.005
  }
 }

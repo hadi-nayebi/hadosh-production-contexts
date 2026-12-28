@@ -1,6 +1,6 @@
 # Direction · Unit 8 · The concept sphere
 
-R6 is the standalone Unit 8 cut. The local clock runs 3,294 frames at 30 fps, or 109.80 seconds. Each 1280 × 720 frame spans 1,600 samples per channel in the 48 kHz stereo mix. Frame 1 starts at zero. The two score-only beats last 5.90 and 1.20 seconds.
+R7 is the standalone Unit 8 cut. It preserves the R6 speech, score, duration, camera and endpoint. The local clock runs 3,294 frames at 30 fps, or 109.80 seconds. Each 1280 × 720 frame spans 1,600 samples per channel in the 48 kHz stereo mix. Frame 1 starts at zero. The two score-only beats last 5.90 and 1.20 seconds.
 
 ## Follow the sphere
 
@@ -10,7 +10,7 @@ The memory follows one speedboat. A soft aperture shows the first coordinate [6]
 
 The shafts disappear before the surface point is selected. The eye follows a single curve backward through two local maps to the glowing common origin. The curve ends there. The picture is a projection. Screen distance can change with the view. Keep “Far across the sphere” in the narration. The earlier bends stand for a journey that later lessons can examine in more detail.
 
-The contour pattern changes the ink on a constant-radius surface. The lifted words and their surface print share angular positions. Lora, Fraunces and Oswald distinguish kinds of print. Five local grids rise with their hubs. Eight curved bearings open from each one. Only the spoken pairs have names. The straight segment shows the repeated step from the first word to the second. Arrows, directions and local maps illustrate an analogy. They are not a reconstruction of the learned geometry of GPT-3.
+The contour pattern changes the ink on a constant-radius surface. The same surface mesh carries the colored arrow tips through the flight. The **Printed tips** property on the concept sphere brings the dots down to the scale of the print during approach. The **Point field** property controls their light. Fifteen centers under lettering stay collapsed for clarity. All the original bearings and colors return when the view widens. Adjust the radius range, intensity and type clearance in `printed_tips` in the map specification. Never hide the point object at the contour transition. The lifted words and their surface print share angular positions. Lora, Fraunces and Oswald distinguish kinds of print. Five local grids rise with their hubs. Eight curved bearings open from each one. Only the spoken pairs have names. The straight segment shows the repeated step from the first word to the second. Arrows, directions and local maps illustrate an analogy. They are not a reconstruction of the learned geometry of GPT-3.
 
 The camera clears the horizon before the field recedes to thirteen points. Shafts trace inward from those tips. A level local grid appears, then the view swings around to the distant origin. The magnifier uses the current render. The boat, house and sport examples return as the question is spoken. The gold mean grows from the distant grid to the centroid of the thirteen tips. The camera holds its final placement for 170 frames.
 
@@ -65,7 +65,7 @@ blender -b --factory-startup --disable-autoexec -t 2 filmwork/unit8-final/Pictur
 python3 storycheck.py --camera new-camera.json
 blender -b --factory-startup --disable-autoexec -t 2 filmwork/unit8-final/Picture-08-GEN.blend --python-exit-code 1 -P revealcheck.py -- new-reveal.json
 blender -b --factory-startup --disable-autoexec -t 2 filmwork/unit8-final/Picture-08-GEN.blend --python-exit-code 1 -P seam.py -- filmwork/unit8-build/spec/B079.json
-for script in interiorcheck conecheck movement08
+for script in tipcheck interiorcheck conecheck movement08
 do
   blender -b --factory-startup --disable-autoexec -t 2 filmwork/unit8-final/Picture-08-GEN.blend --python-exit-code 1 -P "$script.py" -- "new-$script.json"
 done
