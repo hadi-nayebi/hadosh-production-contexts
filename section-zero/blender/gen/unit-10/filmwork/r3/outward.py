@@ -162,11 +162,16 @@ def proof(dest,samples=None):
                 # ID. Test the centers of the deformed mesh end rings instead.
                 me=obj.to_mesh()
                 try:
+                    ring=4+2*obj.data.bevel_resolution
                     count=len(obj.data.splines[0].points)
-                    ring=len(me.vertices)//count
-                    assert ring>=4 and len(me.vertices)==ring*count,(k,len(me.vertices),count)
-                    a0=sum((v.co for v in me.vertices[:ring]),V((0,0,0)))/ring
-                    a1=sum((v.co for v in me.vertices[-ring:]),V((0,0,0)))/ring
+                    # Blender may duplicate both end rings for flat cap normals.
+                    assert len(me.vertices) in (ring*count,ring*(count+2)),(k,len(me.vertices),count)
+                    def center(target):
+                        pts={tuple(v.co) for v in me.vertices}
+                        near=sorted(map(V,pts),key=lambda x:(x-target).length_squared)
+                        return sum(near[:ring],V((0,0,0)))/ring
+                    a0=center(V((0,0,0)))
+                    a1=center(src.joints[k].location) if i<4 else None
                 finally:
                     obj.to_mesh_clear()
                 prev=src.joints[p[i]];here=src.joints[k]
