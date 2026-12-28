@@ -1,61 +1,36 @@
 # Direction · Unit 9 · Language space
 
-R2 is a 90-second visual review. A single 35 mm perspective camera continues the last held picture in Unit 8 R7. Blender 4.3.2, Cycles CPU, 1280 × 720 at 30 frames per second. The stereo mix contains 1,600 sample frames per picture at 48 kHz. Dialogue uses the existing timing guide. The eleven spoken cues use the locked v3 script. B085.1 is silent under the uninterrupted workshop music.
+R3 is a Blender source candidate. The previous film and portable archive match [the R2 checkpoint](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/4f26979df857ea69b89b15162397ef8dbc6dc750/section-zero/blender/gen/unit-09). Retain both. The new picture, recorded sound, assembly and viewer package require verification before release.
 
-## Watch the idea
+## Follow the boat
 
-Start at the gold English tip. The short pale step to *boat* travels intact through the shared origin at frame 211. Its base reaches Spanish on frame 301. The comparison draws an enlarged copy of the same step between the two word tips. Both neighborhoods brighten together.
+Unit 8's final optical pose, common origin, grid, thirteen concept tips, mean, font, 35 mm lens and arrow profiles open this shot. The inherited English label now travels on its original anchor. The four curves from the linked Unit 5 yacht remain on one physical carrier across all scales. The small pale step keeps its world-space direction. Only its thickness and the visibility of the wire drawing change. The calculator removes English, pauses over the actual step and adds Spanish. The word resolves before its sentence.
 
-The camera swings around eight existing positions at different depths. Small instances of the preceding concept sphere identify the local word spaces. Spanish, French and Portuguese sit together, as do English, German and Dutch. The English and Spanish means provide the reference for each local displacement. The angles illustrate relationships chosen for the lesson. Distances in a trained model vary with the training data and representation.
+The source panel holds the English and Spanish lines in one place. Only the top edge changes with each source. Its colored underlines correspond to pins on the map. The first direction pair moves while its difference remains fixed. Faint samples reveal the range of possible positions. A new observation shares English with the first and introduces French. The next shares French and introduces German. Each additional observation contracts the range. The examples illustrate a simplified representation. Their angles are authored, not measured language distances. The original English line becomes the calculator input. Only previously established links return when the map opens again.
 
-During the silent five seconds, viewers can find the names before hearing the four new words. Follow the white idea at those tips. The label “Language space” remains on the coordinate grid throughout the naming cue.
+The outgoing picture is still approaching the English mean. Preserve the oblique shaft, boat, neighboring tips and following optical sample. Axis alignment, return to a local English grid and the sphere belong to the following unit.
 
-One pair remains readable while the original page, clause, website and subtitles pass around it. The link joining English and Spanish moves as a unit because the difference between its two endpoints is held fixed. Extra evidence narrows the allowed motion. When two additional links close, the effect of a new constraint becomes visible across the group. The hinge motion illustrates how relationships constrain the solution.
+## Working copy and clock
 
-The speech outline becomes a calculator. The gold return arrow starts at *boat*. Removing the English direction leaves the pale meaning step with its base at the origin. The calculator adds Spanish head to tail from this tip. The final word and sentence appear on arrival. The white resultant ends at the sum. While the paper occupies the side space, the same carrier transfers the idea into French. The boat example is an illustration for this film.
+Use Blender 4.3.2, Python 3.12, NumPy, FFmpeg and ffprobe. Start from a fresh duplicate of the verified R2 production package. Run its verification first. Overlay this folder on the duplicate, keeping all linked assets, local fonts, the common grid, original recordings and music intact. Work outside the protected package. Keep one separate directory for each build and its render cache.
 
-The camera returns to English. The last picture is in motion. The following sample, active tips, inherited physical positions and uninterrupted audio clock are exported in exit.json. Only the next unit owns the suffix.
+The editable staging rail remains in filmwork/unit9-build/spec/staging.json and camera.json. The output frame count follows timing.json. A timing guide can produce a working picture only. The release verifier refuses that guide.
 
-## Visual checks on every revision
-
-1. Play the muted picture at phone width. Check names at the tips, the “Language space” reveal and two readable clusters. Check depth by following the lower, farther tip across the camera move.
-2. Follow a single relation from the page to the changing map. Require the actual endpoints to move, settle and remain associated with their names.
-3. Pause at subtraction, at the isolated meaning, at addition and after arrival. Check that the answer appears only after the two direction operations. Reject an equation that changes text while the directions remain idle.
-4. Check the last visible frame and the next optical sample against the previous handoff. Inspect the decoded join to the preceding unit, then listen with the timing guide. The guide is provisional.
-
-## Edit the actual picture
-
-Open filmwork/unit9-final/Picture-09-GEN.blend with the sibling folders intact. Use the camera view and rendered shading. The review mix is packed on the audio strip. For sound during playback, enable the sound device in Blender. The stage uses emissive materials and object colors, so solid viewport shading hides the illustrated look. The source includes a packed copy and a matched WAV for rebuilding.
-
-Move to a B marker on the timeline. Each stage has its own named collection. Text remains live Blender type. Adjust a title, key or object locally and save a new version. To reproduce an edit from scratch, put the same change in the corresponding generator or JSON first. Rebuilding replaces the generated picture in that copy.
-
-- The camera rail in filmwork/unit9-build/spec/camera.json sets the landing marks. The final section resolves the last English tip position in kit/space09.py. The camera keeps the inherited lens and its actual optical pose.
-- kit/arrival09.py restores the evaluated R7 data from spec/entrance.json. All thirteen concept identifiers and the shared hub are retained. The old approval field belongs to the original export.
-- kit/passage09.py controls the trip, the landing and the families. The carrier is Transfer • base. Its child Transfer • tip has the original three-dimensional offset. Edit the group layout in spec/map.json. The atlas09.py module samples the Unit 8 sphere with the original seed. The wire yacht comes from the four curves in sources/Yacht05.blend.
-- kit/lectern09.py, kit/training09.py and kit/calculator09.py control the side material, flexible threads and calculator. The pairs array holds two language names, two illustrated readings, line widths and their physical hinge angles. The calculation record owns the arithmetic cue times. Edit the sentence examples in spec/examples.json. Each matching pair is independent of the voice text.
-- The shared module build_unit.L0_render and the linked Concepts, grid and yacht libraries remain local. The source code checkpoint contains the unit-specific modules. The portable archive includes all library bytes needed for an offline rebuild.
-
-## Reproduce and check
-
-Use Python 3.12, Blender 4.3.2, NumPy, FFmpeg and ffprobe. Run in the extracted folder. Set BLENDER if needed. The default render uses eight CPU threads. Set THREADS for a different machine. Start with verification before altering the copy.
-
-```sh
-python3 verify.py --film /path/to/Direction-Unit-09-R2.mp4
-python3 run.py audit
-python3 run.py handoff
-python3 run.py edit-test /path/to/new-test
-python3 run.py render /path/to/new-stills 1 211 301 451 675 863 921 1361 1659 1938 2010 2201 2420 2700
-```
-
-To rebuild in a working copy, use a new empty output directory for each revision. Rendering writes checked intervals to control peak storage. The intervals contain consecutive Cycles frames and concatenate without a visual transition. The first eight pictures use eight samples to ease away from the inherited still. The remainder use four samples for this review.
+1. Record one continuous narration. Preserve the raw master privately. If another pickup follows, split it from the end at a checked silent boundary before ingest. Keep a lossless copy of each part.
+2. Use filmwork/audio/ingest09.py with the approved cue file, a lossless Unit 9 performance and measured word intervals. Its header describes the inputs. Run filmwork/audio/test_ingest09.py first. Check all foreign terms by ear. Keep B085.1 silent.
+3. Overlay the staged filmwork on the working copy. Keep the stage's private folder outside the viewer tree. Run remix.py to check every sample. Rebuild the bed and mix with mix09.py using the original score at its existing offset. Verify the mix again. The recorded clock controls the timing of the source examples and arithmetic. Clock09 applies a monotone curve to the animation keys. Finish with the original approach speed.
+4. Run the scene checks below. Inspect at native size and phone width. Follow the yacht with sound off. Listen across both ends at normal speed. Check sources, name positions, reading time and motion through each handoff. Inspect the full sequence during the trial rotations and word operations.
+5. Rebuild the 360-frame bridge with bridge09.py from Unit 8 R7. Supply the independently verified prefix and bridge digests to cumulative_audio.py with --source-sha and --bridge-sha. Use the revised through-8 film with unchanged total frame count and the verified protected segments. Compare the decoded video, AAC prefix and mixed bridge. Reissue the receipts, hashes and archives from the actual outputs.
 
 ```sh
 python3 run.py build
+python3 run.py audit
 python3 run.py export
-python3 batch09.py /path/to/new-intervals 1 2700
+python3 run.py handoff
+python3 run.py edit-test /path/to/unused-edit-test
+python3 run.py render /path/to/new-stills 1 2 3
+python3 batch09.py /path/to/new-intervals 1 "$(python3 -c "import json; print(json.load(open('filmwork/unit9-build/spec/timing.json'))['frames'])")"
 python3 assemble09.py /path/to/new-intervals /path/to/new-output
 ```
 
-The two helpers run.py render and run.py encode also support a full PNG sequence when disk space permits. Its alternate encoder preset produces different file bytes. A newly generated blend can have different serialization. Compare its geometry and visible poses before replacing any approved material.
-
-The optional SRT is separate. The word guide is estimated. The receipt identifies the actual review cut. Rechecks belong to the exact movie and scene in this package.
+For both joins pass --previous, --joined-sound, --lead and --lead-sound to the assembly command. Use an empty output directory. Test the joined movies with test_join.py. Run the package verifier on a fresh extraction with the matching movie and require a different movie to fail. Keep all review and release receipts specific to that cut.

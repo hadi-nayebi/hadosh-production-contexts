@@ -6,10 +6,13 @@ from arrival09 import *
 inherited()
 for mod in ('passage09','training09','calculator09'):
  __import__(mod).create()
+import traveller09,clock09
+traveller09.bind()
+clock09.apply(bpy,sc)
 audio=P/'audio'/'Unit-09.wav'
 assert audio.is_file()
 if audio.exists():
- snd=sc.sequence_editor_create().sequences.new_sound('09 • Timing guide',str(audio),1,1)
+ snd=sc.sequence_editor_create().sequences.new_sound('09 • '+sc['read_type'],str(audio),1,1)
  snd.show_waveform=True;snd.sound.pack()
  sc.render.ffmpeg.audio_mixrate=48000;sc.render.ffmpeg.audio_channels='STEREO'
  assert abs(snd.frame_duration-sc.frame_end)<=1

@@ -9,7 +9,7 @@ from filmwork/audio/bridge09.py. No upstream source package is modified.
         -c copy -movie_timescale 48000 -avoid_negative_ts disabled -movflags +faststart complete.mp4
     python3 cumulative_audio.py prior.mp4 bridge.wav complete.mp4 --verify
 
-The video input to the mux must start at zero, 24,806 pictures at 30 fps.
+The video input to the mux must start at zero, the full joined frame count at 30 fps.
 Use no second audio delay, no seek, and no truncation at the last packet.
 """
 import os
@@ -22,7 +22,9 @@ SR=48000
 SPF=1600
 SRC=22106*SPF
 PRE=360*SPF
-TOTAL=SRC+2700*SPF
+CLOCK=json.loads((Path(__file__).resolve().parent/'filmwork/unit9-build/spec/timing.json').read_text())
+TOTAL=SRC+CLOCK['frames']*SPF
+assert TOTAL==SRC+CLOCK['samples'] and CLOCK['fps']==30
 PACK=1024
 FADE=32640
 # Retain the complete AAC access unit straddling the first fade sample.
@@ -30,8 +32,6 @@ FADE=32640
 CUT=((SRC-FADE+PACK-1)//PACK)*PACK
 BRIDGE_START=PRE-(SRC-CUT)
 PREROLL=4
-SOURCE_SHA='13bd54b275ef4a6bb2aba2013398ecbd585bc7e749948d7eac87f65f29fd3fad'
-BRIDGE_SHA='efd50326f6dd8012e491221fc37eebcd6cdeba1696f523a4130465c718e47305'
 FF=['ffmpeg','-nostdin','-v','error','-xerror','-n','-threads','1','-filter_threads','1']
 FP=['ffprobe','-v','error','-select_streams','a:0']
 
@@ -151,7 +151,11 @@ def main():
     p.add_argument('bridge',type=Path)
     p.add_argument('out',type=Path)
     p.add_argument('--verify',action='store_true',help='audit an existing M4A or muxed movie without writing')
+    p.add_argument('--source-sha',required=True,help='Recorded SHA256 of the verified through-8 cut')
+    p.add_argument('--bridge-sha',required=True,help='SHA256 from the verified R7 to R3 audio bridge report')
     a=p.parse_args()
+    SOURCE_SHA=a.source_sha
+    BRIDGE_SHA=a.bridge_sha
     need(digest(a.prior)==SOURCE_SHA and digest(a.bridge)==BRIDGE_SHA,'Use the matched R7 movie and 360-frame bridge')
     check_clock(a.prior,SRC)
     if not a.verify:build(a.prior,a.bridge,a.out)

@@ -4,21 +4,21 @@ os.environ['OPENBLAS_NUM_THREADS']='1'
 from pathlib import Path
 import sys,hashlib,subprocess as sp,json,argparse
 import numpy as np
-from assemble09 import movie
+from assemble09 import movie,count
 FF=['ffmpeg','-nostdin','-v','error','-xerror','-threads','3','-filter_threads','1']
 def md5s(file):
  raw=sp.check_output([*FF,'-i',str(file),'-an','-pix_fmt','yuv420p','-threads','2','-f','framemd5','-'])
  return [r.split(b',')[-1].strip().decode() for r in raw.splitlines() if not r.startswith(b'#')]
 def test(old,film,joined,bridge,stage):
  stage.mkdir(exist_ok=True,parents=True)
- for file,n in [(old,22106),(film,2700),(joined,24806),(bridge,3060)]:movie(file,n)
+ for file,n in [(old,22106),(film,count),(joined,22106+count),(bridge,360+count)]:movie(file,n)
  a=md5s(old);b=md5s(film);c=md5s(joined);d=md5s(bridge)
- assert len(a)==22106 and len(b)==2700 and a+b==c and d[360:]==b
+ assert len(a)==22106 and len(b)==count and a+b==c and d[360:]==b
  # Decode small luminance fields one at a time. No keyframe skipping.
  changes=[];distinct=0;bright=[];streak=0;longest=0
  proc=sp.Popen([*FF,'-i',str(film),'-map','0:v','-vf','scale=412:232:flags=area,format=gray','-f','rawvideo','-'],stdout=sp.PIPE)
  last=None;N=412*232
- for f in range(1,2701):
+ for f in range(1,count+1):
   frame=np.frombuffer(proc.stdout.read(N),dtype=np.uint8).astype('int16')
   assert len(frame)==N and frame.max()>100,(f,len(frame),frame.max())
   if last is not None:

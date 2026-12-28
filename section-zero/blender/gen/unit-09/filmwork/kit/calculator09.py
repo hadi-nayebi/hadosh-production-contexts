@@ -30,10 +30,10 @@ def calculator():
  plate('Calculator • display',CAL,h,(0,162,2),878,98,15,(.007,.065,.088,1),e)
  plate('Display lip',CAL,h,(0,162,4),878,98,15,(.14,.42,.46,1),e,1.64,(61.76,62.84))
  caption('Calculator • identity',CAL,h,'Text calculator',(0,249,5),46,pale,fade(62.38,63.02,67.29,67.96))
- for j,s in enumerate(params['pairs'][0]['lines']):
-  env=fade(59.48,60.31,d-.32,d+.01) if j==0 else fade(d,d+.35,67.29,68.07)
-  txt=caption('Display '+str(j),CAL,h,s,(0,163,10),63,[tint(gold,.67),tint(tones['Spanish'],.6)][j],env)
-  keys(txt,'location',[(59.98,V((0,179,10))),(61.36,V((0,179,10))),(62.79,V((0,163,10)))])
+ # The actual English phrase from the lectern becomes the input.
+ # Resolve the word before evaluating the contextual sentence.
+ caption('Display 1',CAL,h,params['pairs'][0]['lines'][1],(0,163,10),
+         63,tint(tones['Spanish'],.6),fade(d+.34,d+.62,67.44,68.07))
  # Every key names its operation. The output stays empty until the sum lands.
  for j,(k,x,w,start,finish) in enumerate([('boat',-394,150,62.45,a),('English',-168,242,a,b),('Spanish',99,243,c,d),('=',277,72,d,d+.46),('barco',411,163,d+.13,67.38)]):
   on=62.21+.063*j
@@ -63,8 +63,6 @@ def calculator():
  carrier=anchor('Calculate • base',en,CAL)
  tip=anchor('Calculate • result',offset,CAL,carrier)
  tip['role']='Word − source language + target language'
- vessel('Calculation',tip,119,48,fade(59.07,60.11,67.23,68.01),CAL)
- beam('Calculate • idea',CAL,carrier,zero,offset,pale,.102,58.81,59.61,fade(58.82,59.61,67.55,68.2),3.78)
  # Draw both true head-to-tail operations. One stays as a witness while
  # the next one grows. They meet at the tip of the borrowed boat direction.
  for i,(start,finish,source,target,tone) in enumerate([(a,b,en+offset,offset,gold),(c,d,offset,sp+offset,tones['Spanish'])]):
@@ -81,18 +79,13 @@ def calculator():
    v=max(.0001,min(1.,r*6))
    morph(ray,t,source,q if r>.00001 else source+(target-source)*.00001,.109*v,.79*v,.298*v)
   for o in ray:gain(o,[(start,1.58),(finish,1.76),(finish+.56,1.2)])
- # Keep the isolated meaning visible while both language terms are quiet.
- # This is a magnified specimen of the same step seen in the first comparison.
- mag=anchor('Extract • magnification',zero,CAL)
- bill(mag)
- e=fade(b-.34,b+.11,c+.07,c+.36)
- # Position an enlarged aligned specimen above the moving yacht.
- # The separate true vector is never scaled.
- sample0=anchor('Remainder • demonstration',V((.44,10.35,0)),CAL)
- exemplar=arrow('Isolated • idea',CAL,sample0,-offset*2.87,offset*2.87,pale,.188,1.45,.61)
- allparts(exemplar,e)
- size(sample0,[(b-.21,.2),(b+.16,1.),(c,1.),(c+.31,.2)])
- label('Remainder','meaning',mag,(131,145),46,e,pale,CAL)
+ # Identify the surviving step at its own physical position.
+ # This leader is topology-neutral. The one live arrow remains full size.
+ e=fade(b-.24,b+.09,c+.04,c+.31)
+ tag=anchor('Extract • pointer',offset*.51,CAL)
+ bill(tag)
+ label('Remainder','meaning',tag,(152,24),45,e,pale,CAL)
+ stroke('Meaning leader',CAL,tag,[(1.14,.09,0),(3.02,1.52,0),(4.48,1.52,0)],tint(pale),.054,e)
  for k in ('English','Spanish'):
   prefix=k+' • mean · '
   for side in ('shaft','head'):
@@ -136,15 +129,15 @@ def confirm():
  ob=bpy.data.objects['Mean | French']
  beam('Reapply • French',DOC,map0,zero,end,tones[k],.093,0,0,env,10.)
  label('Reapply | French','French',ob,(-4,58),43,env,tint(tones[k]))
- hull=anchor('Return to the model',en,DOC)
+ hull=anchor('Return to the model',sp,DOC)
+ # Use the calculation result itself to return to the familiar input.
+ keys(hull,'location',[(67.37,sp),(68.43,zero),(69.73,en),(70.12,en)])
  tip=anchor('Reapply • result',offset,DOC,hull)
- beam('Reapply • idea',DOC,hull,zero,offset,pale,.097,0,0,fade(68.44,69.39,74.2,75.04),4.15)
- word=label('Reapply | boat','boat',tip,(0,118),53,fade(68.59,69.26,70.20,70.64))
+ word=label('Reapply | boat','boat',tip,(0,118),53,fade(69.36,69.71,70.20,70.64))
  for f in range(frame(70.12),frame(72.8)+1):
   t=(f-1)/30
   start,finish,u=(en,zero,ramp(t,70.12,71.34)) if t<=71.34 else (zero,end,ramp(t,71.43,72.76))
   u=u*optics(t,start)/(optics(t,finish)*(1-u)+u*optics(t,start))
   kf(hull,'location',f,start.lerp(finish,u))
- vessel('Reapply',tip,101,48,fade(70.18,70.73,71.94,72.31),DOC)
  label('Reapply | bateau','bateau',tip,(9,118),54,fade(72.67,73.05,74.38,75.11))
 def create():calculator();citation();confirm()

@@ -11,7 +11,7 @@ s=bpy.context.scene
 cam=s.camera
 assert [o for o in s.objects if o.type=='CAMERA']==[cam]
 assert not any(m.camera for m in s.timeline_markers)
-assert len(bpy.data.scenes)==1 and s.frame_end==2700 and s.render.fps==30
+assert len(bpy.data.scenes)==1 and s.frame_end==json.loads((spec/'timing.json').read_text())['frames'] and s.render.fps==30
 def pos(n):return s.objects[n].matrix_world.translation
 def world(n):return s.objects[n].matrix_world.copy()
 def rows(m):return [list(r) for r in m]
@@ -35,14 +35,14 @@ assert max(errors.values())<.000045,errors
 assert {o.data.body for o in s.objects if o.type=='FONT' and not o.hide_render}=={'English','common origin'}
 assert len(bpy.data.libraries)==3 and not any(l.is_missing or not l.filepath.startswith('//') for l in bpy.data.libraries)
 assert s.sequence_editor.sequences[0].sound.packed_file
-assert s.sequence_editor.sequences[0].frame_duration==2700
+assert s.sequence_editor.sequences[0].frame_duration==s.frame_end
 assert len([o for o in s.objects if o.get('concept_id')])==13
 # Walk every live pose. This covers keyframes, interpolated frames, and
 # the score-only discovery. The render clock starts at frame one.
 samples=[];err=[];deltas=[];last=[];steps=[];boat=[];words=[];prefix=[]
 def pose(f):
  p=cam.matrix_world.copy()
- return {'frame':f,'optical_world':rows(p),'position':list(p.translation),'lens':cam.data.lens,'boat_pixel':list(project(E+offset))}
+ return {'frame':frame_number(f),'optical_world':rows(p),'position':list(p.translation),'lens':cam.data.lens,'boat_pixel':list(project(E+offset))}
 proof=json.loads((spec/'examples.json').read_text())
 def ftime(t):return 1+round(t*30)
 calc={k:ftime(v) for k,v in proof['calculation'].items()}
@@ -72,7 +72,7 @@ from itertools import combinations
 # A wire yacht and its own word share an anchor. Test projected ink against
 # lettering through both fades as well as during the stable holds.
 wire=[o for o in s.objects if o.type=='CURVE' and o.name.startswith('Yacht | ')]
-assert len(wire)==16,len(wire)
+assert len(wire)==4,len(wire)
 def lettering(f):
  boxes=[];overlap=[];clipped=[]
  vp=cam.matrix_world.inverted()
@@ -90,10 +90,42 @@ def lettering(f):
   if min(a[3],b[3])-max(a[1],b[1])>1 and min(a[4],b[4])-max(a[2],b[2])>1:
    overlap.append([a[0],b[0]])
  if overlap or clipped:checks.append({'frame':f,'overlap':overlap,'outside':clipped})
+sys.path.insert(0,str(P/'filmwork/kit'))
+from clock09 import curve,points
+knots=json.loads(s['staging_clock'])
+assert knots==[list(row) for row in points()]
+output=curve(knots)
+def seek(f):
+ t=output(f)
+ s.frame_set(math.floor(t),subframe=t-math.floor(t))
+def frame_number(f):return round(output(f))
+# Audit every delivered frame as well as exact animation landmarks.
+visible_separation=1e6
+prev=None
+screen_step=0
+story=['English','Spanish','French','German']
+for fi in range(1,s.frame_end+1):
+ s.frame_set(fi)
+ lettering(fi)
+ pose0=cam.matrix_world.copy()
+ if prev is not None:
+  distance=(pose0.translation-prev.translation).length
+  screen_step=max(screen_step,distance)
+  assert distance<1.5 and pose0.to_quaternion().rotation_difference(prev.to_quaternion()).angle<.02,(fi,distance)
+ prev=pose0
+ assert diffvec(pos('Boat • continuous tip')-pos('Boat • continuous base'),offset)<.00004
+ if fi<=output(490):
+  assert sum(o.type=='FONT' and o.data.body=='English' and not o.hide_render and o.color[3]>.05 for o in type_obs)<=1,fi
+ if output(1023)<=fi<=output(1712):
+  distance=min((project(point(a))-project(point(b))).length for a,b in combinations(story,2))
+  visible_separation=min(visible_separation,distance)
+  assert distance>54,(fi,distance)
+ if output(1797)<=fi<=output(2018):
+  assert diffvec(pos('Boat • continuous tip'),pos('Calculate • result'))<.00004
 for f in range(1,2702):
- s.frame_set(f)
+ seek(f)
  p=cam.matrix_world.copy();pixel=project(E+offset)
- if f<=2700:lettering(f)
+
  if samples:
   d=(p.translation-samples[-1].translation).length
   deltas.append(d)
@@ -112,11 +144,11 @@ for f in range(1,2702):
   assert names.issubset(shown()),(f,names-shown())
  if 896<=f<=951:assert 'Language space' in shown(),f
  if 1023<=f<=1717:
-  assert set(list(layout['language'])[:6])<=shown(),(f,shown())
+  assert set(story)<=shown(),(f,shown())
  if 1236<=f<=1705:
   for row in proof['pairs']:
    u,v=row['languages']
-   paired.append(diffvec(point(u)-point(v),base[u]-base[v]))
+   if f>=ftime(row['lock']):paired.append(diffvec(point(u)-point(v),base[u]-base[v]))
   shift.append((f,diffvec(point('English'),E)))
  if 1797<=f<=2020:
   a=pos('Calculate • base');b=pos('Calculate • result')
@@ -132,20 +164,20 @@ for f in range(1,2702):
    src=E+offset if term=='Remove English' else O+offset
    assert (pos(term+' · shaft')-src).length<.00003
    assert ((world(term+' · head')@V((0,0,1)))-b).length<.00004,f
-  if calc['resolve']+15<=f<=2015:
+  if calc['resolve']+20<=f<=2015:
    assert {'boat','English','Spanish','barco','El barco navega.','Text calculator'}<=shown(),(f,shown())
    assert ((world('Result • barco · head')@V((0,0,1)))-b).length<.00004,f
  if 2110<=f<=2220:
   paper.append(diffvec(pos('Reapply • result')-pos('Return to the model'),offset))
   if f>=2188:assert diffvec(pos('Reapply • result'),point('French')+offset)<.00003
  if f in (661,783,855,900,1091,1432,1630,1850,1928,2007,2208,2420):
-  measurements[f]=dict(labels=sorted(shown()),hub=list(project(O)),language_tips={k:list(project(point(k))) for k in sorted(names)})
+  measurements[frame_number(f)]=dict(labels=sorted(shown()),hub=list(project(O)),language_tips={k:list(project(point(k))) for k in sorted(names)})
  if f in [1,211,301,490,862,1218,1713,1958,2520,2650,2698,2699,2700,2701]:
-  words.append([f,sorted(set(o.data.body for o in s.objects if o.type=='FONT' and not o.hide_render and o.color[3]>.30))])
+  words.append([frame_number(f),sorted(set(o.data.body for o in s.objects if o.type=='FONT' and not o.hide_render and o.color[3]>.30))])
  if f>=2698:last.append(pose(f))
  if f in [1,2,3]:prefix.append(pose(f))
 print('LETTERING exceptions',len(checks),flush=True)
-if '--write' in sys.argv:(P/'checks'/'lettering.json').write_text(json.dumps({'tested':2700,'exceptions':checks},indent=2)+'\n')
+if '--write' in sys.argv:(P/'checks'/'lettering.json').write_text(json.dumps({'tested':s.frame_end,'exceptions':checks},indent=2)+'\n')
 assert not checks,checks[:5]
 assert max(err)<.00002
 assert min(deltas[-30:])>.00001 and len(last)==4
@@ -153,10 +185,10 @@ assert max(deviation+paired+paper)<.00005
 max_free=max(d for f,d in shift if 1300<=f<=1450)
 min_free=max(d for f,d in shift if 1681<=f<=1705)
 assert max_free>2.7 and min_free<.18,(max_free,min_free)
-check={'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':calc,'sampled_views':measurements}
+check={'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
 if '--write' in sys.argv:(P/'checks'/'visual-story.json').write_text(json.dumps(check,indent=2)+'\n')
 print('STORY',json.dumps({k:v for k,v in check.items() if k!='sampled_views'}),flush=True)
-s.frame_set(2700)
+s.frame_set(s.frame_end)
 assert len([o for o in s.objects if o.name.startswith('Concept | ') and not o.hide_render])==26
 def emit():
  rays={}
@@ -166,15 +198,15 @@ def emit():
    ob=s.objects['Concept | '+k+' · '+part]
    ray[part]={'world':rows(ob.matrix_world),'rgba':list(ob.color),'mesh':ob.data.name}
   rays[k]=ray
- return {'schema':'direction.language-exit.v1','state':'R2 review, provisional','from_beat':'B086.6','to_beat':'B087','frames':2700,'fps':30,
+ return {'schema':'direction.language-exit.v1','state':'R3 candidate • '+s['read_type'],'from_beat':'B086.6','to_beat':'B087','frames':s.frame_end,'fps':30,
  'camera':{'last_three':last[:3],'next_sample':last[-1],'sensor_width':36,'sensor_height':24,'sensor_fit':'HORIZONTAL','next_velocity':list(V(last[-1]['position'])-V(last[-2]['position']))},
  'world_origin':list(O),'english_mean':list(E),'boat_step_world':list(offset),'active':rays,
  'languages':{k:list(pos('Mean | '+k)) for k in layout['language']},
  'visible':[{'name':o.name,'world':rows(o.matrix_world),'rgba':list(o.color)} for o in s.objects if not o.hide_render and o.type in ['FONT','MESH','CURVE'] and o.color[3]>.001],
- 'labels':words[-2][1],'score_sample_next':26427462,'audio_rate':48000,
+ 'labels':words[-2][1],'score_sample_next':22107462+s.frame_end*1600,'audio_rate':48000,
  'boundary':'Continue the approach. The next unit owns the silent approach, boatness and the suffix lesson.'}
 data=emit()
-audit={'frames_tested':len(samples)-1,'entry_max_object_error':max(errors.values()),'entry_camera_error':errors['camera'],'entry_grid_error':errors['grid'],'entry_poses':prefix,'step_world_length':offset.length,'step_error_max':max(err),'smallest_projected_step_px':min(steps),'crossing_frame':211,'arrival_frame':301,'largest_transfer_shift_px':max((a-b).length for a,b in zip(boat,boat[1:])),'max_camera_step':max(deltas),'last_camera_step':deltas[-2],'next_camera_step':deltas[-1],'visible_words':words}
+audit={'frames_tested':s.frame_end,'entry_max_object_error':max(errors.values()),'entry_camera_error':errors['camera'],'entry_grid_error':errors['grid'],'entry_poses':prefix,'step_world_length':offset.length,'step_error_max':max(err),'smallest_projected_step_px':min(steps),'crossing_frame':frame_number(211),'arrival_frame':frame_number(301),'largest_transfer_shift_px':max((a-b).length for a,b in zip(boat,boat[1:])),'max_camera_step':max(deltas),'last_camera_step':deltas[-2],'next_camera_step':deltas[-1],'visible_words':words}
 print('AUDIT',json.dumps({k:v for k,v in audit.items() if isinstance(v,(int,float))}),flush=True)
 if '--write' in sys.argv:
  (P/'exit.json').write_text(json.dumps(data,indent=1,ensure_ascii=False)+'\n')

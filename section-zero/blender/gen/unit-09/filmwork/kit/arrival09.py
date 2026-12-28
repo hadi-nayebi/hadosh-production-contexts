@@ -8,7 +8,7 @@ def inherited():
  grid=hubgrid.occurrence(sc,ref,E['grid']['world_size'],dict(name='Language space',window=[-100,frame(86.7)],open=56,exit=43,level=.68,z_axis=True,reason='Continue R7 at the same true common origin'))
  fc=grid.animation_data.action.fcurves.find('["grid_alpha"]'); fc.keyframe_points.clear()
  ref.rotation_quaternion=Matrix(E['grid']['hub_world']).to_quaternion()
- for t,a in [(0,.68),(1.2,.68),(4.5,.39),(6.15,.36),(7.2,.27),(10.1,.32),(15.9,.31),(21.4,.23),(57,.23),(60,.14),(67,.14),(69,.25),(84,.25),(86.7,0)]:
+ for t,a in [(0,.68),(1.2,.68),(4.5,.39),(6.15,.36),(7.2,.27),(10.1,.32),(15.9,.31),(21.4,.23),(34.1,.33),(57,.33),(60,.22),(67,.22),(69,.25),(84,.25),(86.7,0)]:
   grid['grid_alpha']=float(a);grid.keyframe_insert(data_path='["grid_alpha"]',frame=frame(t))
  def recover(row,shape,par=hub):
   o=item(row['name'],shape,g,par,zero,row['rgba'])
@@ -34,7 +34,7 @@ def inherited():
    if t==0:orig=o.scale.copy();op=o.location.copy()
    o.scale=(orig.x*s,orig.y*s,orig.z*(s if role=='head' else 1));o.keyframe_insert(data_path='scale',frame=frame(t))
    if role=='head':key(o,'location',t,op*s)
- label('English','English',a,(143,6),43,fade(-2,-1,4.2,5.25),E['label']['Text']['rgba'],g)
+ label('English','English',a,(143,6),43,fade(-2,-1,16.59,17.57),E['label']['Text']['rgba'],g)
  r=E['labels']['common origin']
  label('common origin','common origin',hub,(191,-78),34,fade(-2,-1,1.95,3.26),r['Text']['rgba'],g)
  # R7 uses optical centering from the evaluated font bounding box. The
@@ -44,3 +44,8 @@ def inherited():
   for kind in ('Text','Shade'):
    w=Matrix(ref[kind]['world'])
    bpy.data.objects[kind+' | '+name].location=R0.transposed()@(w.translation-V(ref['anchor']))/w.to_scale().x
+   if name=='English':
+    tag=bpy.data.objects[kind+' | '+name]
+    start=tag.location.copy()
+    step=V(((37-143)/43,(-79-6)/43,0))
+    keys(tag,'location',[(3.92,start),(4.89,start+V((-.36,-1.58,0))),(5.92,start+step)])

@@ -20,7 +20,8 @@ def verify(film=None):
  r=json.loads((P/'filmwork/unit9-build/spec/render.json').read_text())
  assert [(c['id'],c.get('text') or '') for c in t['cues']]==[(c['id'],c.get('text') or '') for c in a['cues']]
  assert [[c['id'],round(c['start']*30)+1] for c in t['cues']]==r['markers']
- assert len(t['cues'])==12 and t['samples']==1600*2700
+ assert len(t['cues'])==12 and t['samples']==1600*r['frame_end']==1600*t['frames']
+ assert t.get('performance')=='measured', 'A working guide cannot pass final voice verification'
  assert min(b['start']-a['end'] for a,b in zip(t['cues'],t['cues'][1:]) if a['text'] and b['text'])>.599
  if film:
   h=digest(film);entry=next((r for r in receipt['films'] if r['sha256']==h),None)

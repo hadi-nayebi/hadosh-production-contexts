@@ -1,126 +1,126 @@
 {
- "note": "Illustrative 3D bearings, not measured distances. Related languages share neighborhoods. The direction of a particular idea is held fixed in this toy geometry.",
- "language": {
-  "English": [
-   null,
-   "boat",
-   "FFCD49",
-   24.0
-  ],
-  "Spanish": [
-   [
-    -14.65,
-    4.82,
-    26.55
-   ],
-   "barco",
-   "FF8541",
-   24.0
-  ],
-  "French": [
-   [
-    -12.35,
-    10.3,
-    28.2
-   ],
-   "bateau",
-   "FFB18B",
-   26.13
-  ],
-  "German": [
-   [
-    14.8,
-    10.2,
-    28.6
-   ],
-   "Boot",
-   "EACA80",
-   26.89
-  ],
-  "Japanese": [
-   [
-    -8.6,
-    -19.2,
-    -20.8
-   ],
-   "fune",
-   "65DBEC",
-   27.57
-  ],
-  "Persian": [
-   [
-    12.6,
-    -14.9,
-    11.2
-   ],
-   "ghayegh",
-   "D09CFF",
-   28.25
-  ],
-  "Portuguese": [
-   [
-    -16.1,
-    -1.05,
-    24.8
-   ],
-   "barco",
-   "FA6C46",
-   21
-  ],
-  "Dutch": [
-   [
-    21.6,
-    -1.6,
-    20.2
-   ],
-   "boot",
-   "FFE67C",
-   21
-  ]
- },
- "families": {
-  "Romance": [
-   "Spanish",
-   "French",
-   "Portuguese"
-  ],
-  "West Germanic": [
-   "English",
-   "German",
-   "Dutch"
-  ],
-  "Japonic": [
-   "Japanese"
-  ],
-  "Iranian": [
-   "Persian"
-  ]
- },
- "cue": {
-  "departure": 4.87,
-  "crossing": 7,
-  "arrival": 10,
-  "discovery": 16.5,
-  "sentence": 32.0,
-  "algebra": 41.16667,
-  "solution": 48.79,
-  "chat": 58.16667,
-  "compute": 62.89,
-  "paper": 67.5,
-  "return": 83.81
- },
- "atlas": {
-  "seed": 228031,
-  "points": 11520,
-  "palette": [
-   "#ffe6a0",
-   "#bde5ff",
-   "#62edda",
-   "#ef98ce",
-   "#f7ebcb",
-   "#bda9fa"
-  ],
-  "stride": 53,
-  "source": "08-R7 sphere08.tipdirs"
- }
+  "note": "Illustrative 3D bearings, not measured distances. Related languages share neighborhoods. The direction of a particular idea is held fixed in this toy geometry.",
+  "language": {
+    "English": [
+      null,
+      "boat",
+      "FFCD49",
+      24
+    ],
+    "Spanish": [
+      [
+        -14.65,
+        4.82,
+        26.55
+      ],
+      "barco",
+      "FF8541",
+      24
+    ],
+    "French": [
+      [
+        -10.9,
+        12.8,
+        30.9
+      ],
+      "bateau",
+      "FFB18B",
+      26.13
+    ],
+    "German": [
+      [
+        14.3,
+        11.8,
+        25.85
+      ],
+      "Boot",
+      "EACA80",
+      26.89
+    ],
+    "Japanese": [
+      [
+        -8.6,
+        -19.2,
+        -20.8
+      ],
+      "fune",
+      "65DBEC",
+      27.57
+    ],
+    "Persian": [
+      [
+        12.6,
+        -14.9,
+        11.2
+      ],
+      "ghayegh",
+      "D09CFF",
+      28.25
+    ],
+    "Portuguese": [
+      [
+        -16.1,
+        -1.05,
+        24.8
+      ],
+      "barco",
+      "FA6C46",
+      21
+    ],
+    "Dutch": [
+      [
+        21.6,
+        -1.6,
+        20.2
+      ],
+      "boot",
+      "FFE67C",
+      21
+    ]
+  },
+  "families": {
+    "Romance": [
+      "Spanish",
+      "French",
+      "Portuguese"
+    ],
+    "West Germanic": [
+      "English",
+      "German",
+      "Dutch"
+    ],
+    "Japonic": [
+      "Japanese"
+    ],
+    "Iranian": [
+      "Persian"
+    ]
+  },
+  "cue": {
+    "departure": 4.87,
+    "crossing": 7,
+    "arrival": 10,
+    "discovery": 16.5,
+    "sentence": 32,
+    "algebra": 41.16667,
+    "solution": 48.79,
+    "chat": 58.16667,
+    "compute": 62.89,
+    "paper": 67.5,
+    "return": 83.81
+  },
+  "atlas": {
+    "seed": 228031,
+    "points": 11520,
+    "palette": [
+      "#ffe6a0",
+      "#bde5ff",
+      "#62edda",
+      "#ef98ce",
+      "#f7ebcb",
+      "#bda9fa"
+    ],
+    "stride": 53,
+    "source": "08-R7 sphere08.tipdirs"
+  }
 }

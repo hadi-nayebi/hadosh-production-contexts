@@ -26,6 +26,7 @@ def mux(v,a,out,copy=False):
  encode('-i',v,'-i',a,'-map','0:v','-map','1:a','-c:v','copy',*ac,'-movie_timescale','48000','-avoid_negative_ts','disabled','-movflags','+faststart',out)
 def join(directory,stage,previous=None,joined_sound=None,lead=None,lead_sound=None):
  directory=directory.resolve();stage=stage.resolve();stage.mkdir(exist_ok=True,parents=True)
+ if any(stage.iterdir()):raise FileExistsError('Use an empty assembly folder')
  files=sorted(directory.glob('[0-9][0-9][0-9][0-9][0-9].mp4'))
  here=1
  for p in files:
@@ -35,7 +36,7 @@ def join(directory,stage,previous=None,joined_sound=None,lead=None,lead_sound=No
  v=stage/'Unit09.picture.mp4'
  if not v.exists():picture(files,stage/'intervals.txt',v)
  movie(v,count,False)
- review=stage/'Direction-Unit-09-R2.mp4'
+ review=stage/'Direction-Unit-09-R3.mp4'
  if not review.exists():mux(v,P/'filmwork/audio/Unit-09.wav',review)
  movie(review,count)
  for stem,before,size,sound,copy in [('Units-01-09',previous,22106,joined_sound,True),('08-into-09',lead,360,lead_sound,False)]:
@@ -50,7 +51,7 @@ def join(directory,stage,previous=None,joined_sound=None,lead=None,lead_sound=No
   temp=stage/(stem+'.picture.mp4')
   if not temp.exists():picture([prefix,v],stage/(stem+'.txt'),temp)
   movie(temp,size+count,False)
-  out=stage/('Direction-'+stem+'-R2.mp4')
+  out=stage/('Direction-'+stem+'-R3.mp4')
   if not out.exists():mux(temp,sound,out,copy)
   movie(out,size+count)
   print('Joined',out.name,flush=True)

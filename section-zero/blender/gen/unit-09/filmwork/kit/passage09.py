@@ -29,7 +29,9 @@ def create():
  point=anchor('Transfer • tip',offset,PICK,car)
  point['constant_offset_world']=E['transfer']['idea_offset_world']
  for f in range(frame(4.8),frame(10.13)+1):kf(car,'location',f,transfer((f-1)/30))
- travel=idea('Carry',car,fade(2.45,2.98,16.78,17.88),2.46,3.85,.065)
+ live=anchor('Boat • continuous base',zero,PICK)
+ live.constraints.new('COPY_LOCATION').target=car
+ travel=idea('Carry',live,fade(2.45,2.98,16.78,17.88),2.46,3.85,.065)
  for o in travel:
   gain(o,[(3.5,1),(6.9,1.95),(8.1,1),(10,1.65),(10.7,1),(11.87,1.58),(13,1)])
  # Keep the *world* step intact. Adjust only its line weight in projection.
@@ -37,11 +39,8 @@ def create():
   for o,j in zip(travel,[1,2.8]):
    for idx in [0,1]:
     o.scale[idx]=w*j;o.keyframe_insert(data_path='scale',index=idx,frame=frame(t) if t!=3 else frame(3.88))
- hull=vessel('traveller',point,117,46,fade(3.72,4.17,16.46,17.48),PICK)
- size(hull,[(3.6,72),(4.27,129),(5.2,124),(7.02,98),(9.7,117),(10.16,138),(10.79,118),(16.5,118)])
  label('Boat • pickup','boat',ends['English'],(-148,48),55,fade(3.59,4.03,4.84,5.19))
  # The labels stay attached to the two means, never to the moving hull.
- label('English • comparison','English',bases['English'],(37,-79),46,fade(5.03,5.76,16.59,17.57),tint(gold))
  label('Spanish','Spanish',bases['Spanish'],(-4,-85),46,fade(9.07,9.8,16.59,17.57),tint(tones['Spanish']))
  label('boat','boat',ends['English'],(62,62),55,fade(5.66,6.23,16.39,17.4))
  label('barco','barco',ends['Spanish'],(-16,113),55,fade(9.98,10.26,16.39,17.4))
@@ -86,7 +85,6 @@ def create():
    exposed(halo,fade(13.95,15.26,16.23,17.4,(.092,.044,.018)[j]))
  field(bases,ends)
  # Return through the same physical tip. Preserve the prior final camera velocity.
- vessel('English return',ends['English'],128,54,fade(86.45,87.97,93,94),PICK)
  label('Home','boat',ends['English'],(-144,52),56,fade(87.2,88.38,93,94))
 
 
@@ -102,7 +100,7 @@ def field(bases,ends):
   last=83.0 if k in ('Persian','Japanese') else 83.4
   if i>=2:
    opening=[(start,0),(start+1.31,1),(31.4,1)]
-   middle=[(34,.6),(40.45,.6),(42,.38),(48.4,.38),(51.65,.96),(56.9,.96),(58.7,0)] if strong else [(33.55,0)]
+   middle=[(34,.29),(47.91,.29),(48.95 if i==2 else 51.39,.32),(49.64 if i==2 else 52.12,.97),(56.9,.96),(58.38,0)] if i<4 else [(33.55,0)]
    out=[(74.45,0),(76.7,.95 if strong else .77),(last,.95 if strong else .77),(last+1.21,0)]
    # Reveal existing bearings at depth together. No rotating curtain of rays.
    arr=beam('Bearing | '+k,FIELD,map0,zero,p,c,.114 if i in (4,5) else .094,0,0,opening+middle+out,10.3)
