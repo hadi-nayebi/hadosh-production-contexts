@@ -203,7 +203,7 @@ for i,r in enumerate(rail):
   r[1]=640+((tx-640)*(z-w)-F*u)/z;r[2]=360+((ty-360)*(z-w)+F*v)/z
 def kf(o,k,f,v):
  setattr(o,k,v);o.keyframe_insert(data_path=k,frame=f)
-for f in range(1,sc.frame_end+4,2):
+for f in range(1,2704,2):
  p,q=pose((f-1)/30);kf(cam,'location',f,O+R0@p);kf(cam,'rotation_quaternion',f,(R0@q).to_quaternion())
 for curve in cam.animation_data.action.fcurves:
  for k in curve.keyframe_points:k.interpolation='LINEAR'

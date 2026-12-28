@@ -26,8 +26,8 @@ def points():
     rows={c['id']:c for c in clock['cues']}
     assert list(rows)==list(source)
     assert all(round(30*rows[k]['start'])+1==v for k,v in current.items())
-    assert [(i,c['text'] or '') for i,c in rows.items()]==[
-        (c['id'],c['text'] or '') for c in read('approved')['cues']]
+    assert [(i,c.get('text') or '') for i,c in rows.items()]==[
+        (c['id'],c.get('text') or '') for c in read('approved')['cues']]
     # A timing guide may still be used for a labelled working preview.
     # Final voice must enter through the phrase-preserving ingest path.
     native=clock.get('performance')=='measured'
@@ -97,6 +97,6 @@ def apply(bpy,scene):
                 pt.handle_right.x=at(r)
             fc.update()
     # Shared-library markers are already in output frames.
+    marks=dict(read('render')['markers'])
     for m in scene.timeline_markers:
-        if m.name in design_clock():
-            m.frame=dict(read('render')['markers'])[m.name]
+        if m.name in marks:m.frame=marks[m.name]

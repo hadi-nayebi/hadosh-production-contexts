@@ -1,5 +1,5 @@
 from pathlib import Path
-import bpy,runpy,hashlib,json
+import bpy,sys,json
 P=Path(__file__).resolve().parent
 sc=bpy.context.scene
 assert sc.render.engine=='CYCLES' and sc.render.resolution_x==1280 and sc.render.resolution_y==720

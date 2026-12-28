@@ -9,10 +9,19 @@ FF=['ffmpeg','-nostdin','-v','error','-xerror','-threads','3','-filter_threads',
 def md5s(file):
  raw=sp.check_output([*FF,'-i',str(file),'-an','-pix_fmt','yuv420p','-threads','2','-f','framemd5','-'])
  return [r.split(b',')[-1].strip().decode() for r in raw.splitlines() if not r.startswith(b'#')]
-def test(old,film,joined,bridge,stage):
+def test(old,film,joined,bridge,stage,reference):
  stage.mkdir(exist_ok=True,parents=True)
  for file,n in [(old,22106),(film,count),(joined,22106+count),(bridge,360+count)]:movie(file,n)
+ # Compare against the lossless picture lineage, never a smaller review transcode.
+ with reference.open('rb') as src:
+  assert hashlib.file_digest(src,'sha256').hexdigest()=='13bd54b275ef4a6bb2aba2013398ecbd585bc7e749948d7eac87f65f29fd3fad'
+ movie(reference,22106)
+ original=md5s(reference)
  a=md5s(old);b=md5s(film);c=md5s(joined);d=md5s(bridge)
+ u6=15652-2346
+ u8=22106-3294
+ assert original[:u6]==a[:u6] and original[u8:]==a[u8:], 'Protected picture changed'
+ assert original[u6:15652]!=a[u6:15652] and original[15652:u8]!=a[15652:u8], 'Stale Unit 6 or 7'
  assert len(a)==22106 and len(b)==count and a+b==c and d[360:]==b
  # Decode small luminance fields one at a time. No keyframe skipping.
  changes=[];distinct=0;bright=[];streak=0;longest=0
@@ -35,7 +44,7 @@ def test(old,film,joined,bridge,stage):
   assert mae<5,mae
   sp.run([*FF,'-y','-ss',str((start-3)/30),'-i',str(file),'-vf','scale=412:232:flags=lanczos,tile=5x1','-frames:v','1','-threads','1',str(stage/(file.stem+'-join.png'))],check=True)
   return mae
- result={'prior_frames_verified':len(a),'unit_frames_verified':len(b),'joined_frames_verified':len(c),'bridge_identical_suffix':d[360:]==b,
+ result={'locked_prefix_frames':u6,'locked_unit8_frames':len(a)-u8,'prior_frames_verified':len(a),'unit_frames_verified':len(b),'joined_frames_verified':len(c),'bridge_identical_suffix':d[360:]==b,
  'longest_static_frames_at_phone_size':longest,'mean_delta_8_to_9_rgb_255':joint(joined,len(a)),'bridge_delta_rgb_255':joint(bridge,360),
  'largest_luma_changes':[(int(i)+2,round(changes[i],4)) for i in np.argsort(changes)[-8:][::-1]],
  'unit_pixel_manifest':hashlib.sha256(''.join(b).encode()).hexdigest()}
@@ -44,4 +53,5 @@ def test(old,film,joined,bridge,stage):
 if __name__=='__main__':
  p=argparse.ArgumentParser()
  for k in ['previous','film','joined','bridge','evidence']:p.add_argument(k,type=Path)
+ p.add_argument('--reference',type=Path,required=True,help='Verified original through-8 picture before the two targeted repairs')
  test(*vars(p.parse_args()).values())

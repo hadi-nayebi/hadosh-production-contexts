@@ -45,7 +45,11 @@ def pivot():
  for name in ('Mean | English','Mean | Spanish','Arithmetic mean of 13',
               'Spanish • mean · shaft','Spanish • mean · head'):
   bpy.data.objects[name].parent=root
- quatkeys(root,[(t,Quaternion(axis,radians(deg))) for t,deg in details['trials']])
+ # Sample once in the design clock. Quaternion and follower keys must
+ # share sampling times even under nonuniform voice retiming.
+ trials=details['trials']
+ quatkeys(root,[(f/30,Quaternion(axis,radians(pchip(trials,f/30)[0])))
+                for f in range(30*40,30*83+1)])
  curves=root.animation_data.action.fcurves
  fs=[curves.find('rotation_quaternion',index=i) for i in range(4)]
  def movement(f):
@@ -53,7 +57,7 @@ def pivot():
   return q@en-en
  # Once the next example is observed, both ends share the same residual.
  # Unmentioned endpoints remain still. No angle is picked by a random seed.
- joins={row['languages'][1]:row['lock'] for row in details['pairs'][1:]}
+ joins={row['languages'][1]:(frame(row['lock'])-1)/30 for row in details['pairs'][1:]}
  def at(k,f):
   weight=ramp((f-1)/30,joins[k]-1.,joins[k]) if k in joins else 1.
   return tips[k]+movement(f)*weight
