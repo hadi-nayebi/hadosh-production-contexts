@@ -1,0 +1,44 @@
+{
+ "sf6_0025_latin": {
+  "frame": 7.11,
+  "encoded": 7.13,
+  "ring_p95": 0.5182,
+  "title_safe": true,
+  "near_over_far": 1.355
+ },
+ "sf6_0025_strip": {
+  "frame": 7.11,
+  "encoded": 7.18,
+  "ring_p95": 0.5182,
+  "title_safe": false,
+  "near_over_far": null
+ },
+ "sf7_0045_answer": {
+  "frame": 8.83,
+  "encoded": 8.59,
+  "ring_p95": 0.0578,
+  "title_safe": true,
+  "near_over_far": 0.868
+ },
+ "sf1_0003_hero": {
+  "frame": 5.93,
+  "encoded": 6.17,
+  "ring_p95": 0.1105,
+  "title_safe": true,
+  "near_over_far": 1.026
+ },
+ "sf5_0150_cup": {
+  "frame": 6.83,
+  "encoded": 6.84,
+  "ring_p95": 0.8228,
+  "title_safe": true,
+  "near_over_far": 1.427
+ },
+ "_em_px": {
+  "sf6_0025_latin FAIR OPENS": 72.0,
+  "sf7_0045_answer": 68.9,
+  "sf1_0003_hero": 86.7,
+  "sf5_0150": 74.5
+ },
+ "_method": "scripts/measure.py ring <frame> <mask> --encoded (ring 2-6 px, 95th/5th percentile; encoded = 720p H.264 CRF 23 round trip); em from measure.em_from_mask"
+}

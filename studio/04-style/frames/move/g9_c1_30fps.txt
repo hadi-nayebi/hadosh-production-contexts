@@ -1,0 +1,12 @@
+G9 local one-drawing jump test: /home/claude/q4/wt/studio/04-style/frames/move/move_c1_30fps.mp4
+60 drawings at 30.00 per second; cells 16 x 9 (60 x 60 px at 1080p); camera-aligned, local search +-24 px at 1080p
+rule: no cell group whose content appears or vanishes in one drawing (10 grey levels RMS or more, 3 x its own change over the 0.5 s either side, not travelling into its neighbours at the steps either side)
+
+LOCAL JUMPS (0; each to be looked at in the sheet; box in 1080p px from the top left):
+
+WHOLE-FRAME JUMPS (over 40 % of cells at one step) (0):
+
+(not counted: 0 travelling changes, a moving edge or object; 0 steps with spikes while the camera moved over 400 px/s, not testable this way: look at those passages by eye)
+fast passages (camera over 400 px/s): 
+
+G9 PASS

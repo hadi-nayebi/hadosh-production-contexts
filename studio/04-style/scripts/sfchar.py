@@ -230,3 +230,147 @@ def declutter(cam, items, margin=0.35, edge=6.0):
         if kind == 'word':
             seen.add(data[0])
     return [items[i] for i in sorted(keep)]
+
+
+# ------------------------------------------------------------------ v3: temporally coherent words (review-style-v2 section 5)
+_CAMS = {}
+
+
+def _cam_at(t):
+    import campath
+    k = round(t, 3)
+    if k not in _CAMS:
+        p, pitch, yaw, f = campath.cam_at(k)
+        _CAMS[k] = L.Cam(p, pitch, yaw, f)
+    return _CAMS[k]
+
+
+def _slot_states(S, t, maxpx, zmin, zmax, law, maxd, speed, real_glyphs=True):
+    """vectorised state of every word slot at film time t (the camera of that time): screen centre, em, alpha before any
+    declutter, word weight ww (1 = a readable word), and the box half sizes for a word and for its mote"""
+    cam = _cam_at(t)
+    x, y, h0 = S['x'], S['y'], S['h0']
+    U_IN, U_OUT = 0.12, 0.15
+    u = (h0+t*0.37*speed) % 1.0
+    cyc = np.floor(h0+t*0.37*speed)
+    z = zmin*np.exp(np.log(zmax/zmin)*u)
+    P = np.stack([x, y, z], 1)
+    d = np.linalg.norm(P-cam.pos[None, :], axis=1)
+    c = cam.to_cam(P)
+    zc = np.maximum(c[:, 2], 1e-3)
+    lh = z/law
+    px = lh*cam.fpx/zc
+    sx = c[:, 0]/zc*cam.fpx+960; sy = 540-c[:, 1]/zc*cam.fpx
+    ss = lambda v: (lambda w: w*w*(3-2*w))(np.clip(v, 0, 1))
+    a = ss(u/U_IN)*ss((1.0-u)/U_OUT)*ss((maxpx-px)/(0.3*maxpx))*ss((maxd-d)/(0.15*maxd))*ss((px-1.2)/1.6)   # v3: far motes fade in
+    ok = (c[:, 2] > 1) & (d <= maxd) & (px <= maxpx) & (px >= 1.2) & (sx > -100) & (sx < 2020) & (sy > -100) & (sy < 1180)
+    a = np.where(ok, a, 0.0)
+    em = px/1.28
+    ww = ss((em-6.5)/4.5) if real_glyphs else np.zeros_like(em)      # v3: mote to word over about 0.3 s
+    hw = 0.27*S['nchar']*em+0.35*em; hh = 0.55*em+0.35*em
+    mr = 1.3*np.maximum(1.6, em*0.55)
+    return dict(P=P, lh=lh, sx=sx, sy=sy, em=em, a=a, ww=ww, hw=hw, hh=hh, mr=mr, cyc=cyc, d=d)
+
+
+def word_slots(lanes, density):
+    """every slot (lane, k) that ever carries a word: its lane position, phase, text (fixed for the slot, so a word's
+    text never changes during its life) and a fixed priority (nearer lanes to the C1 camera's path first, then a hash)"""
+    xs, ys, h0, txt, nch, pri, key = [], [], [], [], [], [], []
+    import campath
+    cpos = np.mean([campath.cam_at(t)[0] for t in (1.7, 3.0, 4.5, 6.0, 9.5)], axis=0)
+    for (x, y, i, j) in lanes:
+        if hsh(i, j, 60) > density:
+            continue
+        for k in range(3):
+            seed = i*31+j*7+k
+            wd = WORDS8[int(hsh(seed, 9, 306)*len(WORDS8)) % len(WORDS8)]
+            xs.append(x); ys.append(y); h0.append(hsh(i, j, 61+k)); txt.append(wd); nch.append(len(wd))
+            pri.append(-math.hypot(x-cpos[0], y-cpos[1])+50.0*hsh(seed, 3, 311)); key.append((i, j, k))
+    return dict(x=np.array(xs, float), y=np.array(ys, float), h0=np.array(h0), txt=np.array(txt), nchar=np.array(nch, float),
+                pri=np.array(pri), key=key)
+
+
+_STC = {}
+
+
+def _state_cached(S, tau, *args):
+    k = (id(S), round(tau, 6))
+    if k not in _STC:
+        if len(_STC) > 400:
+            _STC.clear()
+        _STC[k] = _slot_states(S, tau, *args)
+    return _STC[k]
+
+
+def coherent_mult(S, t, fade=0.3, dt=0.05, maxpx=58.0, zmin=8.0, zmax=590.0, law=45.0, maxd=6000.0, speed=1.0):
+    """v3 declutter, decided over each word's whole life, never per frame: a slot that loses a conflict (its word box
+    overlaps a word of higher fixed priority, or it shows the same text as a higher-priority word in frame at the same
+    time, or its mote overlaps a word) fades out and back in over `fade` seconds or more round the times of the
+    conflict. The multiplier at time t is min over tau in [t - fade, t + fade] of (1 - conflict(tau) w(|tau - t|)), w
+    falling linearly from 1 to 0 over `fade`: a continuous function of time (no frame decides alone). Returns
+    (m_word, m_mote) per slot."""
+    n = len(S['x'])
+    mw = np.ones(n); mm = np.ones(n)
+    k0 = math.ceil((t-fade)/dt-1e-9); k1 = math.floor((t+fade)/dt+1e-9)
+    for kk in range(k0, k1+1):                     # a fixed absolute grid of times: a grid time enters the window
+        tau = round(kk*dt, 6)                      # at weight 0, so the multiplier is continuous in t
+        st = _state_cached(S, tau, maxpx, zmin, zmax, law, maxd, speed)
+        vis = np.where(st['a'] > 0.03)[0]
+        if len(vis) < 2:
+            continue
+        wv = vis[st['ww'][vis] > 0.05]
+        cw = np.zeros(n, bool); cm = np.zeros(n, bool)
+        if len(wv) > 1:
+            sx, sy, hw, hh, pr = st['sx'][wv], st['sy'][wv], st['hw'][wv], st['hh'][wv], S['pri'][wv]
+            ox = (np.abs(sx[:, None]-sx[None, :]) < (hw[:, None]+hw[None, :]))
+            oy = (np.abs(sy[:, None]-sy[None, :]) < (hh[:, None]+hh[None, :]))
+            same = S['txt'][wv][:, None] == S['txt'][wv][None, :]
+            beat = pr[None, :] > pr[:, None]                       # column beats row
+            conf = ((ox & oy) | same) & beat
+            np.fill_diagonal(conf, False)
+            cw[wv[conf.any(1)]] = True
+        mv = vis[st['ww'][vis] < 0.95]                              # motes (the slots not yet a full word)
+        if len(wv) and len(mv):
+            ox = np.abs(st['sx'][mv][:, None]-st['sx'][wv][None, :]) < (st['mr'][mv][:, None]+st['hw'][wv][None, :])
+            oy = np.abs(st['sy'][mv][:, None]-st['sy'][wv][None, :]) < (st['mr'][mv][:, None]+st['hh'][wv][None, :])
+            oo = ox & oy & (mv[:, None] != wv[None, :])
+            cm[mv[oo.any(1)]] = True
+        wgt = max(0.0, 1.0-abs(tau-t)/fade)
+        mw = np.minimum(mw, np.where(cw, 1.0-wgt, 1.0))
+        mm = np.minimum(mm, np.where(cm, 1.0-wgt, 1.0))
+    return mw, mm
+
+
+def rising_words_coherent(cam, t, S, clear_box=None, maxpx=58.0, edge=6.0, **kw):
+    """the rising words at film time t with the life-long declutter (coherent_mult); items as rising_words; a word near
+    the frame edge fades before the edge, never dropped in one frame.
+    v3b (the 30 fps moving test, G9): near words cross the screen at up to about 1,200 px/s, so a fade over one em
+    before the edge (or 40 px round the hero's clear zone) took under one frame: a pop. Every such fade now runs over
+    the distance the word covers in 0.3 s (its screen speed from t to t + 1/30 s), and never less than one em."""
+    st = _slot_states(S, t, maxpx, 8.0, 590.0, 45.0, 6000.0, 1.0)
+    st1 = _slot_states(S, t+1.0/30.0, maxpx, 8.0, 590.0, 45.0, 6000.0, 1.0)
+    vpx = np.hypot(st1['sx']-st['sx'], st1['sy']-st['sy'])*30.0          # screen speed, px/s
+    mw, mm = coherent_mult(S, t, maxpx=maxpx, **kw)
+    ss = lambda v: (lambda w: w*w*(3-2*w))(min(max(v, 0.0), 1.0))
+    out = []
+    for s in np.where(st['a'] > 0.01)[0]:
+        a = float(st['a'][s]); sx, sy, em = float(st['sx'][s]), float(st['sy'][s]), float(st['em'][s])
+        if clear_box is not None:
+            px = em*1.28; hw = float(st['lh'][s])*3.4*cam.fpx/max(cam.to_cam(st['P'][s])[2], 1e-3)
+            o = max(clear_box[0]-hw-sx, sx-clear_box[2]-hw, clear_box[1]-px-sy, sy-clear_box[3]-px)
+            if o <= 0:
+                continue
+            a *= ss(o/max(2.0*px, 40.0, 0.3*float(vpx[s])))
+        ww = float(st['ww'][s])
+        if ww > 0.005:
+            hw = float(st['hw'][s])
+            de = min(sx-hw-edge, L.W-edge-(sx+hw), sy-0.9*em-edge, L.H-edge-(sy+0.9*em))
+            aw = 0.95*a*ww*float(mw[s])*ss(de/max(em, 1.0, 0.3*float(vpx[s])))
+            if aw > 0.01:
+                out.append(('word', (str(S['txt'][s]), st['P'][s], float(st['lh'][s])), aw))
+        rest = 1.0-ww
+        if rest > 0.005:
+            am = 0.95*a*rest*float(mm[s])
+            if am > 0.01:
+                out.append(('mote', (st['P'][s], float(st['mr'][s])/1.3*max(cam.to_cam(st['P'][s])[2], 1e-3)/cam.fpx), am))
+    return out

@@ -22,7 +22,8 @@ KIND = dict(old=0, mid=1, new=2, town=1, bay=1, village=1)
 
 # ------------------------------------------------------------------ materials
 def mat_stage(name='stage_city', haze=PAL['haze'], haze_D=6000.0, haze_max=0.85, honey_from_above=0.22, sky=0.42, roof_sky=0.30,
-              lit_frac=0.45, win_fade=(1200.0, 2200.0), win_gain=1.0, night=0.0, dark_k=0.87):
+              lit_frac=0.45, win_fade=(1200.0, 2200.0), win_gain=1.0, night=0.0, dark_k=0.87, roof_var=0.62, roof_family=0.0,
+              wall_k=1.0):
     """the city's facades and roofs (face attributes: col, rcol, bid, kind, bh, fh, pw, ww, grp, shop).
 
     Revision v2 (review-style-v1 SF1 2): a quiet stage, never a sea of windows.
@@ -49,7 +50,9 @@ def mat_stage(name='stage_city', haze=PAL['haze'], haze_D=6000.0, haze_max=0.85,
     shop = b.attr('shop').outputs['Fac']
     zb = b.attr('zb').outputs['Fac']             # the piece's own base height (setbacks, attics: their windows start there)
     roof = b.smooth(0.6, 0.85, nz)
-    rv = b.add(0.62, b.mul(0.62, b.white(b.comb(bid, 5.0, 2.0))))          # roofs vary: slate, tar, tile, gravel
+    rv = b.add(1.0-roof_var*0.62, b.mul(roof_var, b.white(b.comb(bid, 5.0, 2.0))))          # roofs vary: slate, tar, tile, gravel
+    if roof_family:          # v3 (SF4): roofs in families by district (a slow field), never a checkerboard
+        rv = b.add(rv, b.mul(roof_family, b.sub(b.noise(b.comb(b.mul(px, 1.0), b.mul(py, 1.0), 0.0), 1.0/700.0, detail=1.0), 0.5)))
     alb = b.mix(roof, col, b.cscale(rcol, rv))
     alb = b.cscale(alb, b.add(0.90, b.mul(0.18, b.white(b.comb(bid, 3.0, 1.0)))))
     ax = b.math('GREATER_THAN', b.math('ABSOLUTE', nx), b.math('ABSOLUTE', ny))
@@ -100,6 +103,8 @@ def mat_stage(name='stage_city', haze=PAL['haze'], haze_D=6000.0, haze_max=0.85,
     rel = b.mul(rel, b.sub(1.0, b.mul(0.16, gnd)))
     light = b.mul(b.mul(sky_t, occl), rel)
     c = b.cscale(alb2, light)
+    if wall_k != 1.0:        # v3 (SF4): walls a step darker than roofs from the air, so facades read under the roofs
+        c = b.cscale(c, b.add(wall_k, b.mul(1.0-wall_k, roof)))
     c = b.cadd(c, b.cscale(b.cmul(alb, PAL['cloud_glow']), b.mul(honey_from_above, b.math('MAXIMUM', nz, 0.0))))
     c = b.cadd(c, b.cscale(b.cmul(alb, PAL['afterglow']), b.mul(0.22, b.math('MAXIMUM', b.mul(nx, -1.0), 0.0))))
     c = b.mix(b.mul(b.mul(wmask, lit), near), c, b.cscale(wcol, 0.62))

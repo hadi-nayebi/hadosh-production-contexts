@@ -743,7 +743,7 @@ def render_mask(path, objs):
     sc.world.color = (0, 0, 0)
     old = {}
     for o in sc.objects:
-        if o.type in ('MESH', 'FONT', 'CURVE'):
+        if o.type in ('MESH', 'FONT', 'CURVE', 'META'):
             old[o.name] = (tuple(o.color), o.hide_render)
             o.color = (1, 1, 1, 1) if o.name in names else (0, 0, 0, 1)
     sc.render.filepath = path

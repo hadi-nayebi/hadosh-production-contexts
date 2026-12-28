@@ -1,0 +1,38 @@
+{
+ "tag": "sf6_0025",
+ "t": 25.0,
+ "build_s": 7.6,
+ "render": {
+  "cold": 17.84,
+  "warm": 14.91
+ },
+ "blend_mb": 19.0,
+ "snippets": [
+  "The Nile flows north.",
+  "\u0646\u0648\u0631",
+  "Call me Ishmael.",
+  "\u65b0\u95fb",
+  "2 cups flour",
+  "\u043c\u0438\u0440",
+  "x = 42;",
+  "\u03bb\u03cc\u03b3\u03bf\u03c2",
+  "STORM HITS",
+  "+1 same bug",
+  "\u0938\u0924\u094d\u092f",
+  "The Nile flows north.",
+  "\u0646\u0648\u0631",
+  "Call me Ishmael."
+ ],
+ "latin_measured": "STORM HITS",
+ "latin_font": "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+ "camera": {
+  "pos": [
+   2976.656,
+   1035.8193333944744,
+   999.448452668531
+  ],
+  "pitch": 0.5139586162908348,
+  "yaw": 0.0,
+  "focal": 24.0
+ }
+}

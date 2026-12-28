@@ -1,24 +1,24 @@
 {
  "tag": "sf3_0120",
- "t": 80.9,
- "build_s": 10.7,
+ "t": 81.0,
+ "build_s": 8.2,
  "render": {
-  "cold": 23.84,
-  "warm": 17.76
+  "cold": 21.37,
+  "warm": 16.06
  },
- "blend_mb": 45.3,
- "electric": 6762,
- "honey": 1086,
- "honey_strength": 0.672,
- "settlements_in_view": 43,
+ "blend_mb": 46.1,
+ "electric": 12111,
+ "honey": 1174,
+ "honey_strength": 0.713,
+ "settlements_in_view": 28,
  "camera": {
   "pos": [
-   2529.150261947723,
+   2332.0530594799684,
    80.0,
-   3237.800261947723
+   3040.7030594799685
   ],
-  "pitch": -39.92950458400004,
+  "pitch": -40.20903219200002,
   "yaw": 0.0,
-  "focal": 22.563263848118826
+  "focal": 23.576346740474552
  }
 }

@@ -60,11 +60,22 @@ def _walk(x, y, heading, length, k):
     return np.array(pts)
 
 
+def river_y3(x):
+    """v3 (review-style-v2 SF3 2): the city's river as world.river_y through the city, then meandering west of it with an
+    amplitude growing from 0 at x -1.5 km to about 420 m by x -5 km (wavelengths 3.4 and 7.9 km), so from the air it
+    bends like a river, never a ruler-straight bar (shot plan Revision 8.3, R83-4)"""
+    x = np.asarray(x, float)
+    a = 420.0*np.clip((-1500.0-x)/3500.0, 0.0, 1.0)**1.5
+    m = a*(0.75*np.sin((x+1500.0)/540.0)+0.35*np.sin((x+1500.0)/1260.0+0.8))
+    out = -60.0+25.0*np.sin((x+1600.0)/700.0)+m
+    return float(out) if out.ndim == 0 else out
+
+
 def rivers():
     """continuous rivers, each from its source to its mouth on the coast (points ordered source -> mouth)"""
     out = []
     xs = np.arange(1850.0, -16000.0, -120.0)
-    p1 = np.array([(x, Wd.river_y(x)) for x in xs])                  # the city's river, mouth -> the hills
+    p1 = np.array([(x, river_y3(x)) for x in xs])                    # the city's river, mouth -> the hills (v3: bending west of the city)
     w1 = np.array([max(Wd.river_w(x), 40.0) for x in xs])
     up = _walk(p1[-1, 0], p1[-1, 1], 180.0, 70000.0, 0.7)[1:]       # on west from the hills to its source
     p = np.concatenate([up[::-1], p1[::-1]])
@@ -87,8 +98,9 @@ def rivers():
 RIVERS = rivers()
 
 
-def river_ribbons(name, cam, mat, minpx=2.2, z_fn=None):
-    """the rivers as ribbons at least minpx wide on screen (their real width near, widened with distance)"""
+def river_ribbons(name, cam, mat, minpx=2.2, z_fn=None, keep_fn=None):
+    """the rivers as ribbons at least minpx wide on screen (their real width near, widened with distance); keep_fn(x, y)
+    -> bool drops the stretches that thick cloud hides (v3)"""
     V, F = [], []
     for p, w in RIVERS:
         n = len(p)
@@ -105,7 +117,10 @@ def river_ribbons(name, cam, mat, minpx=2.2, z_fn=None):
         for i in range(n):
             V.append((p[i, 0]+nrm[i, 0]*ww[i]/2, p[i, 1]+nrm[i, 1]*ww[i]/2, z[i]+3.0))
             V.append((p[i, 0]-nrm[i, 0]*ww[i]/2, p[i, 1]-nrm[i, 1]*ww[i]/2, z[i]+3.0))
+        kp = keep_fn(p[:, 0], p[:, 1]) if keep_fn is not None else np.ones(n, bool)
         for i in range(n-1):
+            if not (kp[i] and kp[i+1]):
+                continue
             a = k0+2*i
             F.append((a, a+2, a+3, a+1))
     return L.mesh_obj(name, np.array(V), np.array(F, np.int32), mat=mat)
@@ -154,7 +169,8 @@ def relief(X, Y, cam=None, curvature=True):
 
 
 def mat_night_land(name='night_land', land='#37322E', land_hi='#4D4640', sea=PAL['night_sea'], haze='#2E3242',
-                   haze_D=60000.0, haze_max=0.9, far_haze=None, feather_px=2.5, fpx=1000.0, relief_k=0.55, honey=None):
+                   haze_D=60000.0, haze_max=0.9, far_haze=None, feather_px=2.5, fpx=1000.0, relief_k=0.55, honey=None,
+                   honey_col='#6A4A2A'):
     """the night land, pre-lit: a cool sky light from the west and above shades the relief (6-10 % luminance), the field
     tone varies slowly (attr 'tone'), the sea is darker and cooler, the coast feathered over feather_px on screen.
     honey: (strength) a faint honey wash pooling around the towns (attr 'hglow'), for SF2's glow-lit land."""
@@ -173,7 +189,7 @@ def mat_night_land(name='night_land', land='#37322E', land_hi='#4D4640', sea=PAL
     c = b.mix(landk, sea, c)
     if honey:
         hg = b.attr('hglow').outputs['Fac']
-        c = b.mix(b.mul(b.mul(hg, honey), landk), c, '#6A4A2A')
+        c = b.mix(b.mul(b.mul(hg, honey), landk), c, honey_col)
     c = L.hazed(b, c, haze=haze, D=haze_D, mx=haze_max)
     if far_haze:
         c = L.hazed(b, c, haze=far_haze[0], D=far_haze[2], mx=0.95, start=far_haze[1])
@@ -239,7 +255,7 @@ def settlements(r_max=120000.0):
     return out
 
 
-def town_points(x, y, rk, kind, ang, seed):
+def town_points(x, y, rk, kind, ang, seed, arms_out=False):
     """one settlement's lights: nodes of its own street grid (spacing 90-160 m, turned by ang) kept with a probability
     falling from its core (exp(-(r/0.42R)^1.6)), plus arms along 3-5 roads out of it; jittered a third of a block.
     Returns (P (n,2), w (n,)) where w is 1 at the core, about 0.55 at the edge"""
@@ -260,10 +276,14 @@ def town_points(x, y, rk, kind, ang, seed):
         along = U*ux+Vv*uy
         perp = np.abs(-U*uy+Vv*ux)
         keep |= (perp < 0.75*s) & (along > 0) & (L.hsh_np(U+seed*7.7, Vv+a, 526.0) < np.exp(-along/(1.3*R))*0.8)
+    core_keep = h1 < np.exp(-(r/(0.42*R))**1.6)*(0.85 if kind != 'village' else 0.95)
+    arm = (keep & ~core_keep)[keep]
     U, Vv, r = U[keep], Vv[keep], r[keep]
     jx = (L.hsh_np(U+seed, Vv, 527.0)-0.5)*0.66*s; jy = (L.hsh_np(U, Vv+seed, 528.0)-0.5)*0.66*s
     Px = x+(U+jx)*ca-(Vv+jy)*sa; Py = y+(U+jx)*sa+(Vv+jy)*ca
     w = 0.55+0.45*np.exp(-(r/(0.35*R))**2)
+    if arms_out:
+        return np.stack([Px, Py], 1), w, arm
     return np.stack([Px, Py], 1), w
 
 
@@ -437,3 +457,133 @@ def thin_by_pixels(cam, P3, w, min_px=2.5):
         taken[k] = True
         keep[i] = True
     return keep
+
+
+
+# ------------------------------------------------------------------ v3: the city at night as an organic city (SF3; review-style-v2 SF3 1-2)
+def city_density3(X, Y):
+    """v3: how lit the city is (0-1) with no rectangle in it: a core round the old town (stretched along the river), the
+    outer city at 40-60 % of the core's density, its edge an irregular, domain-warped outline that runs out along the
+    main roads into suburbs; the meadows' park dark; nothing east of the shore. Returns (D, core) where core (0-1) says
+    how much of the regular street grid shows (only in the old town's core)."""
+    X = np.asarray(X, float); Y = np.asarray(Y, float)
+    wx = 600.0*(L.fbm(X, Y, 1600.0, 2, 0.5, 31.0)-0.5); wy = 600.0*(L.fbm(X, Y, 1600.0, 2, 0.5, 32.0)-0.5)
+    r_old = np.hypot((X+wx-OLD_C[0])/1.25, Y+wy-OLD_C[1])
+    core = np.exp(-(r_old/700.0)**1.8)
+    body = 0.45+0.55*np.exp(-(r_old/1150.0)**1.6)
+    rr = np.hypot((X+wx-150.0)/1.15, (Y+wy)/1.0)
+    edge = np.clip((2350.0-rr)/700.0, 0.0, 1.0)
+    edge = edge*edge*(3-2*edge)
+    arms = np.zeros_like(X)
+    for k, ang in enumerate((0.35, 1.25, 1.95, 2.7, 3.45, 4.4, 5.2)):
+        ux, uy = math.cos(ang), math.sin(ang)
+        ax, ay = X-OLD_C[0], Y-OLD_C[1]
+        along = ax*ux+ay*uy; perp = np.abs(-ax*uy+ay*ux)
+        arms = np.maximum(arms, 0.55*np.exp(-(perp/(140.0+60.0*(k % 3)))**2)*np.exp(-np.maximum(along-1500.0, 0.0)/2600.0)*(along > 0))
+    D = np.maximum(body*edge*(0.75+0.25*L.fbm(X, Y, 500.0, 2, 0.5, 33.0)), arms*(1.0-edge)*0.9)
+    mx0, mx1 = Wd.BREAK_X; my0, my1 = Wd.BREAK_Y
+    dm = np.maximum(np.maximum(mx0-X, X-mx1), np.maximum(my0-Y, Y-my1))
+    park = np.clip((dm+820.0*(L.fbm(X, Y, 520.0, 3, 0.5, 23.0)-0.5)+60.0)/200.0, 0.0, 1.0)
+    sea = np.clip((shore_xv(Y)-25.0-X)/40.0, 0.0, 1.0)
+    return np.clip(D, 0, 1)*park*sea, core
+
+
+def city_lights3():
+    """v3: the city's lights. Street lamps on the street grid only where the old town's core shows it; elsewhere the lamp
+    lines are jittered and broken (blocks of light, never grid rows), thinned by city_density3; brighter lines along the
+    main roads (radial, out into the suburbs) and the quays on both banks; 5 bridges as short bright lines across the
+    river; the park's lit paths. Returns (P, w, kind) with kind 0 building, 1 lamp, 2 main road / quay, 3 bridge."""
+    import sfstage as S
+    P, Wt, K = [], [], []
+    rng_k = 0
+
+    def add(pts, w0, kind, thin=True):
+        pts = np.asarray(pts, float)
+        if len(pts) == 0:
+            return
+        D, core = city_density3(pts[:, 0], pts[:, 1])
+        j = (1.0-core)*26.0
+        jx = (L.hsh_np(pts[:, 0]*0.71, pts[:, 1]*0.37, 581.0)-0.5)*2*j
+        jy = (L.hsh_np(pts[:, 0]*0.29, pts[:, 1]*0.83, 582.0)-0.5)*2*j
+        brk = L.fbm(pts[:, 0], pts[:, 1], 140.0, 2, 0.5, 583.0)                    # lines broken into runs
+        h = L.hsh_np(pts[:, 0]*0.37, pts[:, 1]*0.53, 571.0)
+        keep = (h < np.clip(1.55*D, 0, 0.97)) if thin else (D > 0.05)
+        keep &= (brk > 0.22*(1.0-core)+0.12) | (not thin)
+        for (x, y), d_, c_, ok in zip(pts+np.stack([jx, jy], 1), D, core, keep):
+            if not ok:
+                continue
+            if abs(y-river_y3(x)) < Wd.river_w(x)/2+6 or x > Wd.shore_x(y)-15:
+                continue
+            P.append((x, y)); Wt.append(min(1.0, w0+0.45*d_)); K.append(kind)
+
+    x0, x1, y0, y1 = CITY_RECT
+    for k, x in enumerate(np.arange(-3400.0, x1+80.0, 80.0)):
+        ys = np.arange(-3600.0, 3600.0, 32.0)
+        add(np.column_stack([np.full(len(ys), x), ys]), 0.40, 1)
+    for k, y in enumerate(np.arange(-3600.0, 3600.0, 80.0)):
+        xs = np.arange(-3400.0, x1+200.0, 32.0)
+        add(np.column_stack([xs, np.full(len(xs), y)]), 0.40, 1)
+    for x in np.arange(x0+40.0, -300.0, 80.0):            # the old town's lanes between its 2 x 2 buildings
+        ys = np.arange(y0, y1, 26.0)
+        add(np.column_stack([np.full(len(ys), x), ys]), 0.38, 1)
+    # main roads: radial from the old town, curving a little, brighter and continuous into the suburbs
+    for k, ang in enumerate((0.35, 1.25, 1.95, 2.7, 3.45, 4.4, 5.2)):
+        pts = []
+        for s_ in np.arange(150.0, 3800.0, 34.0):
+            a2 = ang+0.10*math.sin(s_/900.0+k)
+            pts.append((OLD_C[0]+s_*math.cos(a2), OLD_C[1]+s_*math.sin(a2)))
+        pts = np.array(pts)
+        D, _ = city_density3(pts[:, 0], pts[:, 1])
+        brk = L.fbm(pts[:, 0], pts[:, 1], 260.0, 2, 0.5, 584.0)
+        for (x, y), d_, bk in zip(pts, D, brk):
+            if d_ > 0.12 and bk > 0.33 and abs(y-river_y3(x)) > Wd.river_w(x)/2+6 and x < Wd.shore_x(y)-15:
+                P.append((x, y)); Wt.append(min(1.0, 0.45+0.4*d_)); K.append(2)
+    # the quays: both banks, lit through the city and on into its suburbs
+    for xq in np.arange(-3600.0, 1840.0, 28.0):
+        yr, w = river_y3(xq), Wd.river_w(xq)
+        D, _ = city_density3(np.array([xq]), np.array([yr+w]))
+        if float(D[0]) < 0.10:
+            continue
+        for sg in (-1, 1):
+            P.append((xq, yr+sg*(w/2+9.0))); Wt.append(0.5+0.3*float(D[0])); K.append(2)
+    # bridges: short bright lines across the river
+    for xb in (-1050.0, -560.0, -150.0, 420.0, 1150.0):
+        yr, w = river_y3(xb), Wd.river_w(xb)
+        for yy in np.arange(yr-w/2-6.0, yr+w/2+6.1, 15.0):
+            P.append((xb, yy)); Wt.append(0.62); K.append(3)
+    # building lights by the density alone, on a jittered 36 m lattice (never by the blocks' footprint, whose rectangle
+    # showed as a straight edge across the lit city)
+    gx, gy = np.meshgrid(np.arange(-4200.0, 1850.0, 36.0), np.arange(-4200.0, 4200.0, 36.0))
+    gx = gx.ravel(); gy = gy.ravel()
+    gx = gx+(L.hsh_np(gx, gy, 591.0)-0.5)*30.0; gy = gy+(L.hsh_np(gy, gx, 592.0)-0.5)*30.0
+    D, core = city_density3(gx, gy)
+    keep = L.hsh_np(gx*0.13, gy*0.17, 593.0) < 0.85*D
+    for x, y, d_ in zip(gx[keep], gy[keep], D[keep]):
+        if abs(y-river_y3(x)) < Wd.river_w(x)/2+8 or x > Wd.shore_x(y)-15:
+            continue
+        P.append((x, y)); Wt.append(0.55+0.35*float(d_)); K.append(0)
+    mx0, mx1 = Wd.BREAK_X; my0, my1 = Wd.BREAK_Y
+    for k in range(4):                                    # four lit paths across the park (never a ring: a ring read as a track)
+        ya = my0+(my1-my0)*(0.12+0.25*k+0.08*hsh(k, 1, 545)); yb = my0+(my1-my0)*(0.85-0.22*k+0.08*hsh(k, 2, 546))
+        for u in np.linspace(0, 1, 30):
+            x = mx0-40+(mx1-mx0+80)*u
+            y = ya+(yb-ya)*u+25.0*math.sin(math.pi*u*3+2*k)
+            if abs(y-river_y3(x)) > Wd.river_w(x)/2+6 and hsh(k, int(u*100), 547) < 0.8:
+                P.append((x, y)); Wt.append(0.5); K.append(1)
+    return np.array(P), np.array(Wt), np.array(K)
+
+
+def city_honey3(frac=0.55):
+    """v3: honey in the city by city_density3 (densest in the old town's core), on its own jittered lattice (offset from
+    the building lights'), never the river, the park or the sea"""
+    P, Wt = [], []
+    gx, gy = np.meshgrid(np.arange(-4200.0, 1850.0, 52.0)+26.0, np.arange(-4200.0, 4200.0, 52.0)+26.0)
+    gx = gx.ravel(); gy = gy.ravel()
+    gx = gx+(L.hsh_np(gx, gy, 594.0)-0.5)*40.0; gy = gy+(L.hsh_np(gy, gx, 595.0)-0.5)*40.0
+    D, core = city_density3(gx, gy)
+    keep = L.hsh_np(gx*0.11, gy*0.19, 596.0) < frac*D*(0.55+0.6*core)
+    for x, y, d_ in zip(gx[keep], gy[keep], D[keep]):
+        if abs(y-river_y3(x)) < Wd.river_w(x)/2+8 or x > Wd.shore_x(y)-15:
+            continue
+        P.append((x, y)); Wt.append(0.6+0.4*float(d_))
+    return np.array(P), np.array(Wt)

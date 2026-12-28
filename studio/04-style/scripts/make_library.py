@@ -9,6 +9,13 @@ lit bellies; it reads the per-vertex attributes th and belly that sfstage.unders
 kept for reference only. New: the deck top near the camera and its glow shell (SF2), the wall's face (SF6), the night
 land (SF2, SF3), the region's rivers, the water with the slit's reflection, the quay line, the stone pre-lit surface of
 the window-level facade and its room walls (SF7), the rain shaft veil (SF4), the landing glow.
+
+v3 (after review-style-v2): the approved v3 looks are appended from the v3 frames' own .blend files (so their values are
+exactly those the frames were rendered with) and renamed LK_*_v3: the face lit as cloud (SF6, R83-2), the strip's band
+and ink (SF6), the region glow shell (SF2, R83-3), the night land and rivers (SF2, SF3), Act 4's clumps, woodlots and
+rain (SF4), the city with roof families (SF4), the window-level stone in courses, its reveal, sill and rooms, and the
+people's materials (SF7; the figures themselves are in figures/figure_sheet.blend). v2 looks they replace are kept for
+reference with their v2 names.
 """
 import sys
 import os
@@ -59,6 +66,20 @@ mats = [
 ]
 for m in mats:
     m.use_fake_user = True
+for g in bpy.data.node_groups:
+    g.use_fake_user = True
+V3 = {'sf6_0025': ['deck_face', 'strip_band', 'strip_ink'],
+      'sf2_0112': ['deck_glow', 'night_land', 'rivers', 'electric'],
+      'sf3_0120': ['honey', 'town_glow'],
+      'sf4_0205': ['film_clump', 'film_haze', 'woodlots', 'rain_shaft', 'rain_bead', 'landing_glow', 'stage_city', 'stage_ground', 'roads', 'town_lights'],
+      'sf7_0045': ['stone', 'reveal', 'sill', 'low_0', 'wall_0', 'floor_0', 'lamp_shade', 'ring', 'answer_text',
+                   'her_skin', 'her_hair', 'her_top', 'her_bottom', 'ph_skin', 'ph_hair', 'ph_top', 'ls_skin', 'ls_hair', 'ls_top']}
+for f, names in V3.items():
+    with bpy.data.libraries.load(f'{L.OUT}/{f}.blend', link=False) as (src, dst):
+        dst.materials = list(names)
+    for m in dst.materials:
+        m.name = 'LK_'+m.name.split('.')[0]+'_v3'
+        m.use_fake_user = True
 for g in bpy.data.node_groups:
     g.use_fake_user = True
 protos = K.puff_set('LK_puff', bpy.data.materials['LK_film_puff'], n=8)
