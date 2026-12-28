@@ -57,9 +57,9 @@ The study uses the same optical reference, 35 mm camera, linked geometry and let
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P filmwork/build_asset.py
 python3 run_study.py build
 python3 run_study.py audit
-python3 batch10.py new-frames 1 1050
-python3 batch10.py new-frames 1051 2910
-python3 batch10.py new-frames 2911 3450
+python3 batch_study.py new-frames 1 1050
+python3 batch_study.py new-frames 1051 2910
+python3 batch_study.py new-frames 2911 3450
 python3 assemble_study.py new-frames new-review
 ```
 

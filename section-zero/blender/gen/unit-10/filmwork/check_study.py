@@ -60,12 +60,8 @@ assert [n for n,zv,t,k in family]==['boat','invention','idea','noun']
 assert route['discovery']=='common origin'
 for n,zv,t,k in family:
  a=s.objects['Junction | '+n]
- b=s.objects['Occurrence | '+('boats' if n=='boat' else n)]
  assert abs((inv@a.matrix_world.translation).z-zv)<.00002
- assert abs((inv@b.matrix_world.translation).z-zv)<.00002
  assert len([o for o in s.objects if o.name.startswith(n+' | ') and o.name.endswith(' arm')])==k
-assert (pos('Occurrence | boat')-pos('Tip | boat')).length<.00002
-assert (pos('Occurrence | origin')-origin).length<.00002
 sys.path.insert(0,str(P/'kit'))
 import word_sphere as ws
 rig=ws.WordSphere.from_root(s.objects['Word Sphere | Common origin'])
@@ -74,7 +70,17 @@ assert g==rd('sphere')
 assert ws.solve(rd('words'),g['radius'])==g
 assert len(rig.groups)==9 and len(rig.heads)==500
 assert set(rig.route('boat'))==set(ws.route(g,'boat'))|{ws.BOAT_LOCAL}
+# Assess endpoints in a fully assembled view. Hidden meshes can have stale world matrices.
+s.frame_set(3408)
 assert (pos('Tip | boat')-rig.heads['boat'].matrix_world@z).length<.000025
+# The straight view preserves each stop's distance from the common center.
+# In the wide view measure radius, since the same stop is now off-axis.
+assert (rig.root.matrix_world.translation-origin).length<.00002
+stops=rig.route('boat')[1:-1][::-1]
+assert len(stops)==len(family)
+for (n,zv,t,k),key in zip(family,stops):
+ assert key.rsplit('/',1)[-1].split(':')[-1]==('nouns' if n=='noun' else n)
+ assert abs((rig.joints[key].matrix_world.translation-origin).length-zv)<.00002
 first=ws.validate(g)
 tags=[o for o in s.objects if (o.name.startswith('Text | ') and o.type=='FONT') or o.name.startswith('Token | ')]
 cross={k:[] for k,_,_,_ in family};labels={};margins={};maxdev=0.;last=None;lastz=None
