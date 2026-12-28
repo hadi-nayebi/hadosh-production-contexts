@@ -8,7 +8,9 @@ For an independently verified replacement Unit 9 with the same exit, pass both
 --prior-sha256 and --prior-camera (unit9-build/spec/camera.json). Re-register
 the shot before use if the rail or picture format has changed. If a new
 performance changes the duration, also supply --prior-timing with Unit 9's
-measured timing.json. The count must match the decoded movie.
+measured timing.json. The count must match the decoded movie. For every
+scored replacement include both --prior-timing and --prior-exit from the
+same Unit 9 build used to mix the soundtrack.
 The review lead-in contributes exactly 150 frames to the joined movie only.
 Keep the lossless join for checks. Inspect the MP4s at playback speed before
 sharing. A correct clock alone cannot establish an approved performance.
@@ -25,6 +27,7 @@ import wave
 
 import numpy as np
 from sound_r3 import BLOB, FPS, SPF, SR, digest, load, require, write
+from sound_r3 import prior_frames, score_clock
 
 
 PIN = "bc93c5d790836fa77c6ed25e17ff9a7b4d9f794950e7954d3071595e1858436c"
@@ -93,28 +96,42 @@ def correlation(x, y):
     return float(np.sum(x*y, dtype="float64") / (xx*yy)**.5)
 
 
+def verify_score(args, meta, sha, frames):
+    timing = getattr(args, "prior_timing", None)
+    exit_file = getattr(args, "prior_exit", None)
+    if meta["mode"] != "scored":
+        require("scoreClock" not in meta, "Unexpected score data on voice guide")
+        if exit_file is not None:
+            score_clock(timing, exit_file)
+        return
+    require(sha == PIN or (timing is not None and exit_file is not None),
+            "Scored replacement requires --prior-timing and --prior-exit")
+    expected = score_clock(timing, exit_file)
+    legacy = sha == PIN and timing is None and "scoreClock" not in meta
+    require(expected["priorFrames"] == frames and (legacy or meta.get("scoreClock") == expected),
+            "Score clock does not match preceding cut")
+    sources = load(args.sound / "sources.json")
+    keys = ("musicStart", "musicSHA256") if legacy else expected
+    require(all(k in sources and sources[k] == expected[k] for k in keys),
+            "Score sources do not match preceding cut")
+
+
 def inputs(args):
     sha = digest(args.prior)
-    prior=PRIOR
-    measured=getattr(args,'prior_timing',None)
+    measured = getattr(args, "prior_timing", None)
     if args.prior_sha256 or args.prior_camera or measured:
         require(args.prior_camera and args.prior_sha256 == sha, "Unverified preceding cut")
         require(load(args.prior_camera)["rail"][-4:] == EXIT, "Preceding shot changed")
     else:
         require(sha == PIN, "Expect the verified Unit 9 R2 or supply the replacement digest and rail")
-    if measured:
-        mark=load(measured)
-        prior=mark["frames"]
-        require(type(prior) is int and prior >= LEAD and
-                mark["performance"]=="measured" and mark["fps"]==FPS and
-                mark["sample_rate"]==SR and mark["samples"]==prior*SPF,
-                "Wrong preceding performance clock")
+    prior = prior_frames(measured)
     clock(args.prior, prior)
     meta = load(args.sound / "speech.json")
     mix = args.sound / "mix.wav"
     require(meta["rawLockBlob"] == BLOB and meta["fps"] == FPS and meta["sampleRate"] == SR
             and len(meta["paragraphs"]) == 83, "Expected R3 timing")
     require(digest(mix) == meta["mixSHA256"], "Mismatched soundtrack")
+    verify_score(args, meta, sha, prior)
     total = meta["totalFrames"]
     with wave.open(str(mix), "rb") as f:
         require(f.getparams()[:4] == (2, 3, SR, total*SPF), "PCM duration")
@@ -181,6 +198,7 @@ def make(args):
             quality[target.name] = dict(sha256=digest(target), correlation=corr)
         write(dst / "review.json", dict(priorSHA256=sha, pictureCount=n, fps=FPS,
                                          priorFrames=prior, prefixStartFrameZeroBased=prior-LEAD,
+                                         scoreClock=meta.get("scoreClock"),
                                          prefix=prefix, prefixFrames=LEAD, mode=meta["mode"],
                                          completeLength=n == meta["totalFrames"],
                                          orderedImageDigest=images, speechSHA256=digest(
@@ -197,6 +215,7 @@ def main():
     parser.add_argument("--prior-sha256")
     parser.add_argument("--prior-camera", type=Path)
     parser.add_argument("--prior-timing", type=Path)
+    parser.add_argument("--prior-exit", type=Path)
     parser.add_argument("--first-frames", type=int)
     make(parser.parse_args())
 

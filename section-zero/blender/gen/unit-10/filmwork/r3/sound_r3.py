@@ -19,7 +19,9 @@ fill a missing performance with expected words. Each NN.json has this shape:
 Times are take-relative seconds, one measured span per printed word. For a
 combined recognition like a number, mark the individual spoken words locally.
 Optional --score selects the original owned workshop recording. It must cover
-the full cut with one unbroken excerpt. With no score this builds a voice guide.
+the full cut with one unbroken excerpt. The default score origin uses Unit 9 R2.
+For a replacement cut, pass --prior-timing and --prior-exit with its measured
+timing.json and Blender exit.json. With no score this builds a voice guide.
 """
 import argparse
 import hashlib
@@ -39,8 +41,10 @@ FPS, SR, SPF = 30, 48000, 1600
 BLOB = "b90c27c0f6ad69bd83305180d5096703aaddfdc8"
 ENDS = (9, 20, 29, 38, 49, 59, 69, 76, 83)
 HOLDS = {9, 20, 26, 33, 48, 50, 57, 60}
-# Last sample (exclusive) of the 90 s Unit 9 excerpt.
-SCORE_START = 22107462 + 2700 * SPF
+# Positions in the original 48 kHz stereo source count sample frames.
+PRIOR_START = 22107462
+R2_FRAMES = 90 * FPS
+SCORE_START = PRIOR_START + R2_FRAMES * SPF
 SCORE_SHA = "bd790d65a86d6d8cbf12058e22f1b5c1d1b2e48433bbfeb807edea9d20235dc5"
 
 
@@ -62,6 +66,38 @@ def write(path, data):
     with path.open("x", encoding="utf-8") as dst:
         json.dump(data, dst, ensure_ascii=False, indent=2, allow_nan=False)
         dst.write("\n")
+
+
+def prior_frames(timing):
+    """Validate the measured clock delivered alongside a replacement Unit 9."""
+    if timing is None:
+        return R2_FRAMES
+    mark = load(timing)
+    frames = mark.get("frames")
+    require(type(frames) is int and frames >= 5 * FPS
+            and mark.get("performance") == "measured" and mark.get("fps") == FPS
+            and mark.get("sample_rate") == SR and type(mark.get("samples")) is int
+            and mark["samples"] == frames * SPF, "Wrong preceding performance clock")
+    return frames
+
+
+def score_clock(timing=None, exit_file=None):
+    """Match the picture export and measured audio before choosing the first sample."""
+    require((timing is None) == (exit_file is None),
+            "Supply both --prior-timing and --prior-exit for a scored replacement")
+    frames = prior_frames(timing)
+    start = PRIOR_START + frames * SPF
+    if exit_file is not None:
+        data = load(exit_file)
+        require(data.get("schema") == "direction.language-exit.v1"
+                and data.get("from_beat") == "B086.6" and data.get("to_beat") == "B087"
+                and type(data.get("frames")) is int and data["frames"] == frames
+                and data.get("fps") == FPS and data.get("audio_rate") == SR
+                and type(data.get("score_sample_next")) is int
+                and data["score_sample_next"] == start, "Wrong preceding score exit")
+    return dict(musicStart=start, musicSHA256=SCORE_SHA, priorFrames=frames,
+                priorTimingSHA256=digest(timing) if timing else None,
+                priorExitSHA256=digest(exit_file) if exit_file else None)
 
 
 def samples(v):
@@ -236,9 +272,9 @@ def meter(path):
                 peakDBTP=float(re.search(r"Peak:\s+(-?[.0-9]+) dBFS", summary)[1]))
 
 
-def score_excerpt(path, size):
+def score_excerpt(path, size, start=SCORE_START):
     require(digest(path) == SCORE_SHA, "Use the original local project score")
-    filt = f"atrim=start_sample={SCORE_START}:end_sample={SCORE_START+size}"
+    filt = f"atrim=start_sample={start}:end_sample={start+size}"
     bed = np.frombuffer(ff("-i", path.resolve(), "-map", "0:a:0", "-af", filt,
                            "-ar", SR, "-ac", 2, "-f", "f32le", "-"), "<f4").reshape(-1, 2)
     require(len(bed) == size, "The continuous excerpt ends early. Do not loop it.")
@@ -249,12 +285,12 @@ def rms(x):
     return math.sqrt(float(np.mean(np.square(x, dtype=np.float64))))
 
 
-def mix(directory, voice, cues, score=None):
+def mix(directory, voice, cues, score=None, score_start=SCORE_START):
     """Choose one common gain, keep the natural dynamics and continuous music."""
     dry = np.repeat(voice[:, None], 2, axis=1)
     bed, bed_gain = None, 0.
     if score:
-        bed = score_excerpt(score, len(voice))
+        bed = score_excerpt(score, len(voice), score_start)
         edge = samples(.40)
         fade = np.sin(np.linspace(0, math.pi / 2, edge)) ** 2
         bed[:edge] *= fade[:, None]
@@ -306,6 +342,8 @@ def subtitle(cues):
 
 def stage(args):
     lines = script(args.lock)
+    music = score_clock(getattr(args, "prior_timing", None),
+                        getattr(args, "prior_exit", None)) if args.score else None
     paths = [args.takes / f"{i:02}.wav" for i in range(1, len(ENDS)+1)]
     require(not args.output.exists(), "Use a fresh private output directory")
     marks = args.marks
@@ -328,16 +366,17 @@ def stage(args):
     with TemporaryDirectory(dir=args.output.parent) as tmp:
         out = Path(tmp) / "ready"
         out.mkdir()
-        levels = mix(out, voice, cues, args.score)
+        levels = mix(out, voice, cues, args.score, music["musicStart"] if music else None)
         (out / "captions.srt").write_text(subtitle(cues), encoding="utf-8")
         data = dict(fps=FPS, sampleRate=SR, totalFrames=len(voice)//SPF,
                     paragraphs=cues, rawLockBlob=BLOB, mixSHA256=digest(out / "mix.wav"),
                     mode="scored" if args.score else "voice guide", levels=levels,
                     tail=(len(voice)-samples(cues[-1]["end"]))/SR)
+        if music:
+            data["scoreClock"] = music
         write(out / "speech.json", data)
         write(out / "sources.json", dict(takes=sources, clips=clips, rate=1,
-                                         musicStart=SCORE_START if args.score else None,
-                                         musicSHA256=SCORE_SHA if args.score else None))
+                                         **(music or dict(musicStart=None, musicSHA256=None))))
         require(not args.output.exists(), "Output path was taken during assembly")
         out.rename(args.output)
     print(data["mode"], data["totalFrames"], "frames", levels)
@@ -352,6 +391,8 @@ def main():
     source.add_argument("--marks", type=Path)
     source.add_argument("--model", type=Path, nargs=2, metavar=("MODEL", "NEW_MARKS"))
     cmd.add_argument("--score", type=Path)
+    cmd.add_argument("--prior-timing", type=Path)
+    cmd.add_argument("--prior-exit", type=Path)
     stage(cmd.parse_args())
 
 
