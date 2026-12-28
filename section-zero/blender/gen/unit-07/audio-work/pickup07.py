@@ -91,6 +91,19 @@ def main():
     shutil.copyfile(args.wav,work/'read.wav')
     shutil.copyfile(args.timings,work/'alignment.json')
     (work/'original-speech.json').write_bytes((ROOT/'speech.json').read_bytes())
+    # Preserve the already approved signed stereo score, including its exact
+    # rounding. Re-evaluating a cosine envelope may differ at a half-LSB.
+    assert digest(ROOT/'Unit-07.wav') == 'e530997f73c19a2e9d98f25cf850f1855b8078eb7d014371d92d0f38e54ba32e'
+    assert digest(ROOT/'Unit-07-voice.wav') == '8a86f624a2bbded20474257742a89b3907aab04635a1fd7cee6af052ce0a26e8'
+    hz,mix = wavfile.read(ROOT/'Unit-07.wav')
+    rate,dry = wavfile.read(ROOT/'Unit-07-voice.wav')
+    assert hz == rate == HZ and mix.shape == dry.shape == (3160*1600,2)
+    assert mix.dtype == dry.dtype == np.int16
+    residual = mix.astype(np.int32) - dry
+    assert np.max(np.abs(residual)) < 32768
+    packed = residual.astype('<i2').tobytes()
+    assert hashlib.sha256(packed).hexdigest() == mix07.SCORE_PCM
+    (work/'score.s16le').write_bytes(packed)
     for beat,pcm in [(first,one),(second,two)]:
         assert np.max(np.abs(pcm)) < 1
         dst = work/(beat['id']+'.wav')

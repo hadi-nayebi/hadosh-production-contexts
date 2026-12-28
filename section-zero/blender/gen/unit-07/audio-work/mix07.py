@@ -6,6 +6,7 @@ from scipy.io import wavfile
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
 
 HOME = Path(__file__).resolve().parent
+SCORE_PCM = '8001e405b1fb4f2e3b8707609a314161bd9f3b475a8bf3daa5e05e3b8390a3eb'
 def fingerprint(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -128,6 +129,16 @@ def main():
     wavfile.write(HOME/'Unit-07-voice.wav',rate,np.column_stack((samples,samples)))
     bed=underscore(cfg['music'],len(samples),rate)
     mixed=np.rint(samples[:,None]+bed*32768)
+    if any(item['path'].startswith('pickup/') for item in cfg['beats']):
+        # Compare the recomputed music automation, then use the exact
+        # signed residual from the locked mix so all untouched PCM survives.
+        locked=HOME/'pickup/score.s16le'
+        assert fingerprint(locked)==SCORE_PCM
+        residual=np.fromfile(locked,dtype='<i2').reshape(-1,2)
+        assert residual.shape==mixed.shape
+        exact=samples[:,None].astype(np.int32)+residual
+        assert np.max(np.abs(exact-mixed))<=1, 'Music automation changed beyond rounding'
+        mixed=exact
     assert abs(mixed).max() < 32767, 'Reduce gain and recheck the peak'
     wavfile.write(out,rate,mixed.astype(np.int16))
     subprocess.run(['ffmpeg','-v','error','-y','-i',str(out),'-c:a','aac','-b:a','256k',
