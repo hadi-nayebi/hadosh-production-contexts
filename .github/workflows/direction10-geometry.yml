@@ -5,12 +5,13 @@ on:
     paths:
       - '.github/workflows/direction10-geometry.yml'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/outward.py'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/proof_movie.py'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/motion.cjs'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/build_r3.py'
 permissions:
   contents: read
 concurrency:
-  group: direction10-geometry
+  group: direction10-scene-checks
   cancel-in-progress: true
 jobs:
   template:
@@ -56,8 +57,21 @@ jobs:
           test -s "$RUNNER_TEMP/test.png"
           "$bin" -b "$RUNNER_TEMP/tree.blend" --python-exit-code 1 --python-expr 'import bpy; assert len(bpy.data.objects)>1000; assert not list(bpy.utils.blend_paths(absolute=True,packed=False)); print("native objects",len(bpy.data.objects))'
           "$bin" -b --factory-startup --python-exit-code 1 -P outward.py -- --save "$RUNNER_TEMP/view.blend" --samples "$RUNNER_TEMP/views"
+          if command -v ffmpeg >/dev/null; then
+            export FFMPEG="$(command -v ffmpeg)"
+          else
+            python3 -m pip install --only-binary=:all: --target "$RUNNER_TEMP/encoder" imageio-ffmpeg==0.6.0
+            export FFMPEG="$(PYTHONPATH="$RUNNER_TEMP/encoder" python3 -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')"
+          fi
+          DIRECTION_CAMERA_TEST=1 "$bin" -b "$RUNNER_TEMP/view.blend" --python-exit-code 1 -P proof_movie.py -- "$RUNNER_TEMP/PNG" "$RUNNER_TEMP/Unit-10-Inside-Out.mp4" > "$RUNNER_TEMP/measurements.log" 2>&1 || { tail -40 "$RUNNER_TEMP/measurements.log"; exit 1; }
+          grep -E 'Silent source check|lit fraction|Decoded' "$RUNNER_TEMP/measurements.log"
+          "$bin" -b "$RUNNER_TEMP/view.blend" --python-exit-code 1 --python-expr 'import bpy; bpy.context.scene.sequence_editor_create().sequences.new_effect("Test", "COLOR", 1, 1, frame_end=5)' -P proof_movie.py -- "$RUNNER_TEMP/blocked" "$RUNNER_TEMP/blocked.mp4" > "$RUNNER_TEMP/guard.log" 2>&1 && exit 1
+          grep 'RuntimeError: Isolated camera proof requires no strips and no sounds' "$RUNNER_TEMP/guard.log"
+          test ! -f "$RUNNER_TEMP/blocked.mp4"
           bin=$(realpath "$bin")
           python3 stage_check.py --dest "$RUNNER_TEMP/Direction10-ci" --blender "$bin"
           cd "$RUNNER_TEMP/Direction10-ci/filmwork/r3"
-          "$bin" -b --factory-startup --python-exit-code 1 -P build_r3.py -- --survey
-          "$bin" -b Direction-10-R3-Survey.blend --python-exit-code 1 -P ../render10.py -- "$RUNNER_TEMP/contacts" 1 160 501 852 1618 1951 2611 3301 3721 3991 4096 4141 4441 4831 5011 5161 5510 5699
+          "$bin" -b --factory-startup --python-exit-code 1 -P build_r3.py -- --survey > "$RUNNER_TEMP/survey.log" 2>&1 || { tail -30 "$RUNNER_TEMP/survey.log" | cut -c1-750; exit 1; }
+          grep -E 'R3 native camera|Reopened' "$RUNNER_TEMP/survey.log"
+          "$bin" -b Direction-10-R3-Survey.blend --python-exit-code 1 -P ../render10.py -- "$RUNNER_TEMP/contacts" 1 160 501 852 1618 1951 2611 3301 3721 3991 4096 4141 4441 4831 5011 5161 5510 5699 > "$RUNNER_TEMP/frames.log" 2>&1 || { tail -25 "$RUNNER_TEMP/frames.log"; exit 1; }
+          grep 'Saved: ' "$RUNNER_TEMP/frames.log"
