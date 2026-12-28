@@ -89,7 +89,16 @@ def observations(pairs):
  for i,k in enumerate(('English','Spanish','French','German')):
   p=bpy.data.objects['Mean | '+k]
   xy=[(9,-52),(-7,-52),(-33,54),(32,54)][i]
-  label('Study | '+k,k,p,xy,46,fade(33.08,33.95,57.09,58.02),tint(tones[k]),TRAIN)
+  # Park the first two names beneath the range while the pins move.
+  # The physical pins and the measured relation keep their original motion.
+  target=anchor('Reading position | '+k,tips[k],TRAIN,map0) if i<2 else p
+  label('Study | '+k,k,target,xy,46,fade(33.08,33.95,57.09,58.02),tint(tones[k]),TRAIN)
+  if i<2:
+   for layer in ('Text','Shade'):
+    word=bpy.data.objects[layer+' | Study | '+k]
+    rest=word.location.copy()
+    low=rest+V((0,-37/46,0))
+    keys(word,'location',[(39.86,rest),(41.50,low),(51.84,low),(53.79,rest)])
   if i>1:
    on=pairs[i-1]['start']
    for typ in ('Text','Shade'):

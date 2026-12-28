@@ -78,6 +78,9 @@ assert len(globes)==len(names)
 atlas_radius=max(v.co.length for v in globes[0].data.vertices)
 atlas_gaps=[]
 page_gaps=[]
+trials=[o for o in s.objects if o.name.startswith('Possible | ')]
+assert len(trials)==24
+trial_gaps=[]
 def lettering(f):
  boxes=[];overlap=[];clipped=[]
  vp=cam.matrix_world.inverted()
@@ -104,6 +107,17 @@ def lettering(f):
     gap=math.hypot(max(0.,box[1]-cx,cx-box[3]),max(0.,box[2]-cy,cy-box[4]))-radius
     atlas_gaps.append((gap,f,globe.name))
     assert gap>2.,('title near globe',atlas_gaps[-1])
+ # Check projected marker geometry even at low opacity. A pair of
+ # labels can be separated and still have dots running through the type.
+ for dot in trials:
+  if dot.hide_render or dot.color[3]<.04:continue
+  M=vp@dot.matrix_world
+  pts=[M@V(v) for v in dot.bound_box]
+  x=[640-extent*v.x/v.z for v in pts];y=[360+extent*v.y/v.z for v in pts]
+  for name,x0,y0,x1,y1 in boxes:
+   if name.startswith('Text | Study | '):
+    gap=math.hypot(max(0.,x0-max(x),min(x)-x1),max(0.,y0-max(y),min(y)-y1))
+    trial_gaps.append((gap,f,dot.name,name))
  # The source panel is opaque geometry, so comparing text with text
  # alone misses a word passing behind the page during its entrance.
  page=s.objects['Page • field']
@@ -248,6 +262,8 @@ print('RIDE09 reverse drift px',backtrack,'seat range',min(seat_depth),max(seat_
 assert len(first_ride)>30 and backtrack<1.,('yacht backtrack',backtrack)
 assert page_gaps and min(page_gaps)[0]>12., ('source page covers language', min(page_gaps,default=None))
 print('PAGE09 minimum label clearance',min(page_gaps),flush=True)
+print('TRIAL09 minimum dot clearance',min(trial_gaps,default=None),flush=True)
+assert trial_gaps and min(trial_gaps)[0]>12.,('trial dots touch type',min(trial_gaps,default=None))
 print('ATLAS09 nearest title clearance',min(atlas_gaps),flush=True)
 print('WORDS09 frames at full contrast',full_local,flush=True)
 if s['read_type']=='measured':
@@ -326,7 +342,7 @@ assert leader_gap<1e6
 with Path(bpy.data.filepath).open('rb') as blend:
  scene_sha=hashlib.file_digest(blend,'sha256').hexdigest()
 check={'scene_sha256':scene_sha,'minimum_yacht_or_pin_alpha':lowest_signal,'carrier_position_error':carrier_error,
- 'meaning_clearance_px':leader_gap,'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
+ 'meaning_clearance_px':leader_gap,'trial_clearance_px':min(trial_gaps)[0],'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
 if '--write' in sys.argv:(P/'checks'/'visual-story.json').write_text(json.dumps(check,indent=2)+'\n')
 print('STORY',json.dumps({k:v for k,v in check.items() if k!='sampled_views'}),flush=True)
 s.frame_set(s.frame_end)
