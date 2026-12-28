@@ -158,8 +158,17 @@ def proof(dest,samples=None):
             scene.frame_set(frame(t))
             for i,k in enumerate(p[1:]):
                 obj=src.edges[k].evaluated_get(bpy.context.evaluated_depsgraph_get())
-                a0=V(obj.data.splines[0].points[0].co[:3])
-                a1=V(obj.data.splines[0].points[-1].co[:3])
+                # Curve.splines retains basis coordinates even on an evaluated
+                # ID. Test the centers of the deformed mesh end rings instead.
+                me=obj.to_mesh()
+                try:
+                    count=len(obj.data.splines[0].points)
+                    ring=len(me.vertices)//count
+                    assert ring>=4 and len(me.vertices)==ring*count,(k,len(me.vertices),count)
+                    a0=sum((v.co for v in me.vertices[:ring]),V((0,0,0)))/ring
+                    a1=sum((v.co for v in me.vertices[-ring:]),V((0,0,0)))/ring
+                finally:
+                    obj.to_mesh_clear()
                 prev=src.joints[p[i]];here=src.joints[k]
                 worst=max(worst,(obj.matrix_world@a0-prev.matrix_world.translation).length)
                 if i<4:worst=max(worst,(obj.matrix_world@a1-here.matrix_world.translation).length)
