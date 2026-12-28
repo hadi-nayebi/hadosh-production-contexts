@@ -1,0 +1,46 @@
+from space09 import *
+import hubgrid
+def inherited():
+ g='02 • Inherited directions'
+ ref=anchor('Language space | common origin',zero,g,hub)
+ ref['stabilized_common_grid']=True
+ bpy.context.view_layer.update()
+ grid=hubgrid.occurrence(sc,ref,E['grid']['world_size'],dict(name='Language space',window=[-100,frame(86.7)],open=56,exit=43,level=.68,z_axis=True,reason='Continue R7 at the same true common origin'))
+ fc=grid.animation_data.action.fcurves.find('["grid_alpha"]'); fc.keyframe_points.clear()
+ ref.rotation_quaternion=Matrix(E['grid']['hub_world']).to_quaternion()
+ for t,a in [(0,.68),(1.2,.68),(4.5,.39),(6.15,.36),(7.2,.27),(10.1,.32),(15.9,.31),(21.4,.23),(57,.23),(60,.14),(67,.14),(69,.25),(84,.25),(86.7,0)]:
+  grid['grid_alpha']=float(a);grid.keyframe_insert(data_path='["grid_alpha"]',frame=frame(t))
+ def recover(row,shape,par=hub):
+  o=item(row['name'],shape,g,par,zero,row['rgba'])
+  m=Matrix(row['world']);m.translation-=O;o.matrix_basis=m;return o
+ for row in [E['distant_marker']]+E['glow']:recover(row,'Origin')
+ for k,row in E['active'].items():
+  p=loc(row['tip']);a=anchor('Tip | '+k,p,g)
+  a['concept_id']=k
+  # The tip owns the shape. Its tail remains pinned to the common origin.
+  for role in ('shaft','head'):
+   d=row['arrow'][role]
+   o=item('Concept | '+k+' · '+role,'Shared '+role,g,a,zero,d['rgba'])
+   m=Matrix(d['world']);m.translation-=V(row['tip']);o.matrix_basis=R0.transposed().to_4x4()@m
+   gain(o,[(0,1),(1.5,1),(3.7,.56 if k=='boat' else .70),(6.1,.38 if k=='boat' else .52),(10,.62 if k=='boat' else .71),(14.5,.75),(16.32,.75),(18.43,.12),(84,.12),(86.7,.70 if k=='boat' else 1.91),(89.97,1.14 if k=='boat' else 2.6)])
+   exposed(o,[(0,1),(16.43,1),(18.3,0),(84,0),(86.68,1),(91,1)])
+ a=anchor('Arithmetic mean of 13',en,g)
+ for role in ('shaft','head'):
+  d=E['languages']['English'][role]
+  o=item('English • mean · '+role,'Shared '+role,g,a,zero,d['rgba'])
+  m=Matrix(d['world']);m.translation-=V(E['english_mean']);o.matrix_basis=R0.transposed().to_4x4()@m
+  gain(o,[(0,1),(3.8,.91),(5.7,.96),(7.64,.53),(11.14,.86),(16.2,1),(21.2,1.17),(30,1.17),(36,1.42),(56.7,1.42),(61,1.13),(83.9,1.13),(86.8,.87),(90,.55)])
+  for t,s in [(0,1),(4,1),(10,1.55),(16,1.55),(22,2.0),(31,2.0),(36,2.36),(57.4,2.36),(61,1.85),(84.2,1.85),(87,1),(90,.56)]:
+   if t==0:orig=o.scale.copy();op=o.location.copy()
+   o.scale=(orig.x*s,orig.y*s,orig.z*(s if role=='head' else 1));o.keyframe_insert(data_path='scale',frame=frame(t))
+   if role=='head':key(o,'location',t,op*s)
+ label('English','English',a,(143,6),43,fade(-2,-1,4.2,5.25),E['label']['Text']['rgba'],g)
+ r=E['labels']['common origin']
+ label('common origin','common origin',hub,(191,-78),34,fade(-2,-1,1.95,3.26),r['Text']['rgba'],g)
+ # R7 uses optical centering from the evaluated font bounding box. The
+ # uncentered nominal offsets miss the inherited text by 3 to 4 pixels.
+ for name in ('English','common origin'):
+  ref=E['labels'][name]
+  for kind in ('Text','Shade'):
+   w=Matrix(ref[kind]['world'])
+   bpy.data.objects[kind+' | '+name].location=R0.transposed()@(w.translation-V(ref['anchor']))/w.to_scale().x

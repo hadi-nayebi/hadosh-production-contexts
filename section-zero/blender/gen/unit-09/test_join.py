@@ -1,0 +1,47 @@
+"""Check decoded pictures at 30 fps, including the actual join to Unit 8."""
+import os
+os.environ['OPENBLAS_NUM_THREADS']='1'
+from pathlib import Path
+import sys,hashlib,subprocess as sp,json,argparse
+import numpy as np
+from assemble09 import movie
+FF=['ffmpeg','-nostdin','-v','error','-xerror','-threads','3','-filter_threads','1']
+def md5s(file):
+ raw=sp.check_output([*FF,'-i',str(file),'-an','-pix_fmt','yuv420p','-threads','2','-f','framemd5','-'])
+ return [r.split(b',')[-1].strip().decode() for r in raw.splitlines() if not r.startswith(b'#')]
+def test(old,film,joined,bridge,stage):
+ stage.mkdir(exist_ok=True,parents=True)
+ for file,n in [(old,22106),(film,2700),(joined,24806),(bridge,3060)]:movie(file,n)
+ a=md5s(old);b=md5s(film);c=md5s(joined);d=md5s(bridge)
+ assert len(a)==22106 and len(b)==2700 and a+b==c and d[360:]==b
+ # Decode small luminance fields one at a time. No keyframe skipping.
+ changes=[];distinct=0;bright=[];streak=0;longest=0
+ proc=sp.Popen([*FF,'-i',str(film),'-map','0:v','-vf','scale=412:232:flags=area,format=gray','-f','rawvideo','-'],stdout=sp.PIPE)
+ last=None;N=412*232
+ for f in range(1,2701):
+  frame=np.frombuffer(proc.stdout.read(N),dtype=np.uint8).astype('int16')
+  assert len(frame)==N and frame.max()>100,(f,len(frame),frame.max())
+  if last is not None:
+   diff=np.abs(frame-last)
+   changes.append(float(diff.mean()))
+   streak=streak+1 if diff.max()<3 else 0;longest=max(streak,longest)
+  last=frame
+ assert not proc.stdout.read(1) and proc.wait()==0
+ def joint(file,start):
+  data=sp.check_output([*FF,'-ss',str((start-3)/30),'-i',str(file),'-frames:v','5','-pix_fmt','rgb24','-f','rawvideo','-'])
+  frames=np.frombuffer(data,np.uint8).reshape(5,720,1280,3)
+  u,v=frames[2],frames[3]
+  mae=float(np.abs(v.astype('int16')-u).mean())
+  assert mae<5,mae
+  sp.run([*FF,'-y','-ss',str((start-3)/30),'-i',str(file),'-vf','scale=412:232:flags=lanczos,tile=5x1','-frames:v','1','-threads','1',str(stage/(file.stem+'-join.png'))],check=True)
+  return mae
+ result={'prior_frames_verified':len(a),'unit_frames_verified':len(b),'joined_frames_verified':len(c),'bridge_identical_suffix':d[360:]==b,
+ 'longest_static_frames_at_phone_size':longest,'mean_delta_8_to_9_rgb_255':joint(joined,len(a)),'bridge_delta_rgb_255':joint(bridge,360),
+ 'largest_luma_changes':[(int(i)+2,round(changes[i],4)) for i in np.argsort(changes)[-8:][::-1]],
+ 'unit_pixel_manifest':hashlib.sha256(''.join(b).encode()).hexdigest()}
+ (stage/'pictures.json').write_text(json.dumps(result,indent=2)+'\n')
+ print(json.dumps(result))
+if __name__=='__main__':
+ p=argparse.ArgumentParser()
+ for k in ['previous','film','joined','bridge','evidence']:p.add_argument(k,type=Path)
+ test(*vars(p.parse_args()).values())

@@ -1,0 +1,9 @@
+{
+ "pairs":[
+ ["Book",33.62,36.04,"The boat sails.","El barco navega."],
+ ["Law",36.04,37.42,"Keep the channel clear.","Deje libre el canal."],
+ ["Browser",37.42,38.85,"Find a boat.","Busca un barco."],
+ ["Subtitles",38.85,40.70,"All aboard!","¡Todos a bordo!"]
+ ],
+ "connections":[[0,1],[1,2],[0,3],[2,5],[3,4],[3,5],[1,4],[0,5],[5,4],[0,2],[1,3],[2,4]]
+}
