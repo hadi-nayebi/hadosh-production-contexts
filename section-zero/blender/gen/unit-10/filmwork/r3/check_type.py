@@ -103,6 +103,8 @@ def main(folder):
             rows.append((f,o.name[7:],t-b-16,a,q,small))
     assert len(rows)>20
     print('Letter samples',len(rows),'on',len(set(r[0] for r in rows)),'frames.',flush=True)
+    assert len(rows)>120 and all(q>.82 and full>.12 and mobile>.045
+                                for _,_,_,full,q,mobile in rows),sorted(rows,key=lambda r:r[-1])[:4]
     for name in sorted(set(r[1] for r in rows)):
         group=[r for r in rows if r[1]==name]
         print('Letter minima',name,*(min(group,key=lambda x:x[i])[i] for i in range(2,6)),

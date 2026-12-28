@@ -8,6 +8,7 @@ import argparse,hashlib,json,math,os,shutil,subprocess,sys,time,wave
 from tempfile import TemporaryDirectory
 
 import bpy
+from contextlib import nullcontext
 import numpy as np
 
 def digest(p):
@@ -17,7 +18,11 @@ def digest(p):
 def run(*parts):
     return subprocess.check_output([str(x) for x in parts])
 
-def render(audio,dest,step,percent,samples,test):
+def render(audio,dest,step,percent,samples,test,cache=None,limit=0,device='CPU'):
+    if limit<0 or (limit and not cache):raise ValueError('A render limit requires a cache')
+    if cache is not None and (cache==dest or dest in cache.parents or cache in dest.parents):
+        raise ValueError('Use separate cache and output folders')
+    if device!='CPU' and cache is None:raise ValueError('Choose a cache for the GPU render')
     if dest.exists(): raise FileExistsError(dest)
     s=bpy.context.scene
     assert s.frame_start==1 and s.render.fps==30 and s.render.fps_base==1
@@ -64,7 +69,14 @@ def render(audio,dest,step,percent,samples,test):
     s.cycles.use_denoising=False
     t0=time.monotonic()
     dest.parent.mkdir(parents=True,exist_ok=True)
-    with TemporaryDirectory(dir=dest.parent) as temp:
+    if cache is not None:
+        sys.path.insert(0,str(Path(__file__).resolve().parent))
+        from render_local import FrameStore,recipe
+        info=recipe(bpy,audio,Path(__file__),(rx,ry),offset,count,step,samples,device)
+        context=FrameStore(cache,info)
+    else:
+        context=nullcontext(None)
+    with context as frames,TemporaryDirectory(dir=dest.parent) as temp:
         tmp=Path(temp)
         out=tmp/'out'
         out.mkdir()
@@ -73,10 +85,24 @@ def render(audio,dest,step,percent,samples,test):
         seen=set()
         for j in range(num):
             f=offset+j*step+1
-            s.frame_set(f)
+            def draw(path):
+                s.frame_set(f)
+                r.filepath=str(path)
+                bpy.ops.render.render(write_still=True)
             image=tmp/f'{j:06}.png'
-            r.filepath=str(image)
-            bpy.ops.render.render(write_still=True)
+            if frames is None:
+                draw(image)
+            else:
+                file=frames.frame(f,draw,limit)
+                if file is None:
+                    print('Checkpoint saved',frames.made,'new',frames.reused,
+                          'reused. Next source frame',f,'of',s.frame_end,flush=True)
+                    return
+                try:os.link(file,image)
+                except OSError as err:
+                    import errno
+                    if err.errno!=errno.EXDEV:raise
+                    shutil.copyfile(file,image)
             if image.stat().st_size<1000:raise ValueError('Small frame '+str(f))
             if j%60==0 or j==num-1:
                 with image.open('rb') as h:
@@ -86,6 +112,9 @@ def render(audio,dest,step,percent,samples,test):
                     assert h.read(4)==b'IEND'
                 seen.add(digest(image))
                 print('Review sample',j+1,'of',num,'elapsed',round(time.monotonic()-t0,2),flush=True)
+        if frames is not None:
+            assert frames.made+frames.reused==num
+            print('Frame cache verified',frames.reused,'reused',frames.made,'new',flush=True)
         assert len(seen)>=min(2,num)
         # Exact source clock even if the last picture only covers one tick.
         filt=f'fps=30,trim=end_frame={count},settb=1/30,setpts=N,format=yuv420p'
@@ -124,6 +153,8 @@ def render(audio,dest,step,percent,samples,test):
         assert corr>.99,corr
         receipt=dict(width=rx,height=ry,sourceFps=30,cameraFps=30//step,pictures=count,
             blenderRenders=num,seconds=count/30,correlation=corr,voiceMode=meta['mode'],
+            cacheReused=frames.reused if frames is not None else 0,
+            device=frames.recipe['device'] if frames is not None else 'scene setting',
             release=False,segment=test or 'whole',decodedSamples=len(grey),
             peakPixelChange=float(changes.max()),minimumHighlight=darkest,scene=digest(Path(bpy.data.filepath)),movie=digest(movie),bytes=movie.stat().st_size)
         (out/'verification.json').write_text(json.dumps(receipt,indent=2)+'\n')
@@ -137,8 +168,12 @@ if __name__=='__main__':
     p.add_argument('--step',type=int,choices=[1,2,3,5],default=2)
     p.add_argument('--size',type=int,choices=[50,60,75,100],default=60)
     p.add_argument('--samples',type=int,choices=range(1,17),default=2)
+    p.add_argument('--cache',type=Path,help='Keep checked PNGs across Linux sessions')
+    p.add_argument('--limit',type=int,default=0,help='Stop after this many new pictures. Zero runs to completion.')
+    p.add_argument('--device',choices=['CPU','OPTIX','CUDA'],default='CPU')
     group=p.add_mutually_exclusive_group()
     for key in ('turn','bend'):
         group.add_argument('--test-'+key,action='store_const',const=key,dest='test')
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:])
-    render(args.audio.resolve(),args.output.resolve(),args.step,args.size,args.samples,args.test)
+    render(args.audio.resolve(),args.output.resolve(),args.step,args.size,args.samples,args.test,
+           args.cache.absolute() if args.cache else None,args.limit,args.device)

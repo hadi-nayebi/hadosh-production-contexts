@@ -368,7 +368,9 @@ def hero(graph):
         off=text.location.copy()
         under=off+V((144,-104,0))/56
         above=under+V((view['boatWide'][0],view['boatWide'][1]+52,0))/56
-        keys(text,'location',[(-lead,off),(.55,off),(4.7,under),(145,under),(153,above)])
+        center=under-V((0,10,0))/56
+        keys(text,'location',[(-lead,off),(.55,off),(4.7,under),(125.7,under),
+                              (127.4,center),(133,center),(145,under),(153,above)])
         envelope(text,[(-lead,1),(1.54-lead,1),(2.83-lead,0),(-2.2,0),(-1,1),
                        (130,1),(133,0),(155.6,0),(156.5,1),(176,1)])
         show(text,-lead,176)
@@ -458,10 +460,10 @@ def suffix(traveler):
     end=anchor('Boatness endpoint',Q@gap,main,traveler)
     steel=boost('#ffdc83',1.52)
     # As in Unit 5 the shared direction extends through the raised origin.
-    # Only the short amber comparison segment originates at the local hub.
+    # Start at the raised lamp only once it has reached its surveyed position.
     base=Z*pins[0][1]
-    result=beam('The mean we named',main,road,base,Z*L+gap,steel,.008,10.15,14.,
-                fade(10.15,11.15,31.2,34),head=7)
+    result=beam('The mean we named',main,road,base,Z*L+gap,steel,.008,11.,14.,
+                fade(11.,11.7,31.2,34),head=7)
     ride_label('Boatness tip','boatness',end,(0,51),51,14,15,32,33.6,steel)
     go(end,12,Q@gap)
     go(end,22.5,Q@gap)
@@ -473,13 +475,25 @@ def suffix(traveler):
         # Local examples reinforce one displacement. Only the discovery
         # expands the scale, leaving the base anchored at the common center.
         length=plan['height'][source_frame(t)-1]*max(.001,ramp(t,21,22.5))
-        v=.0042*strength+.013*ramp(t,126,134)+.064*ramp(t,144,157)
+        # Compensate for the camera widening as grammar comes into view.
+        # Preserve the displacement. Only the optical radius changes.
+        optical=interp(1.,row[6]/1.35,ramp(t,108,110)*(1-ramp(t,126,131)))
+        v=.0042*strength*optical+.013*ramp(t,126,134)+.064*ramp(t,144,157)
         h=min(length*.3,.031+.095*ramp(t,126,134)+.14*ramp(t,144,157))
         morph(side,t,zero,Q@Y*length,v,h,v*2.55)
         if t>=22.5:go(end,t,Q@Y*length)
     ride_label('Suffix','ness',end,(86,-33),46,21.4,22.6,*view['stepExit'],mint)
     for j,(name,start) in enumerate(view['family']):
-        ride_label('Family '+name,name,traveler,(0,-view['familyY'][j]),41,start,start+1.2,*view['familyExit'])
+        # A name belongs to its approaching junction until the meeting.
+        # The same label then moves with boat for the rest of the ride.
+        word,z,meet=pins[j+1]
+        assert word==name
+        tag=anchor('Inheritance | '+name,Z*z,main,road)
+        for row in rows(start-1,126):
+            t=row[0]
+            go(tag,t,Z*(z if t<meet else row[1]))
+        ride_label('Family '+name,name,tag,(0,-view['familyY'][j]),41,
+                   start,start+(.42 if j==1 else .34),*view['familyExit'])
     return side
 
 # Previous boat-family spokes, in the same order and color relationships.
@@ -526,7 +540,8 @@ def arrival(name,hub,word,derived,where,t0,move,meet,stop,c):
     tip=anchor('Quality | '+word,gap,maps,foot)
     pair=arrow('Ending | '+word,maps,foot,zero,gap,mint,.004,.027,.012)
     read=next(row[3] for row in plan['readings'] if row[0]==word)
-    allparts(pair,fade(read-.34,read+.1,meet+.18,meet+.75))
+    lead_in=.10 if word=='new' else .34
+    allparts(pair,fade(read-lead_in,read+.1,meet+.18,meet+.75))
     route=plan['contacts'][word]
     # Three adjective steps return over their individual branch and then
     # the same common adjective stem. Keys include the last few coincident frames.
@@ -579,13 +594,14 @@ def local_maps(graph):
             assert (V(source)-V((x,y,z))).length<1e-5
             # The same endpoint, lettering and shadow are seen on both passes.
             first,last,dx,dy=view['recall'][word]
+            px=view['fleetSize']
             title('Fleet '+word,word,at,zero,first,first+.33,last-.43,last,
-                  (dx,dy),main,tint(c,.8),38,(start,start+.72,stop-.5,stop))
+                  (dx,dy),main,tint(c,.8),px,(start,start+.72,stop-.5,stop))
             for layer in ('Text','Shade'):
                 obj=byname[layer+' | Fleet '+word]
                 before=obj.location.copy()
                 go(obj,last,before)
-                go(obj,start,before+V(((left-dx)/38,(up-dy)/38,0)))
+                go(obj,start,before+V(((left-dx)/px,(up-dy)/px,0)))
     arrival('Invention',build,'house','houseness',V(plan['readings'][0][2]),59,66.5,73,view['formExit'][0],boost('#ffbd76',1.4))
     # Unnamed inventions share the light at the same meeting as house.
     examples=['bridge','wheel','tool','engine']
@@ -742,7 +758,10 @@ def widen(graph,stations):
                 for u in (.09,.44,.79):
                     o=stick('Axis %02d'%idx,maps,h,v*length*u*s,v*length*(u+.17)*s,c,.043)
                     o['chart_axis']=idx
-                    exposed(o,fade(a,a+.34,169.99,170.49,.67))
+                    # Light the corresponding triple with its number.
+                    hit=(5055+2*j)/30
+                    exposed(o,[(a,0),(a+.34,.22),(hit-2/30,.22),(hit,1.),
+                               (hit+3/30,.7),(169.99,.67),(170.49,0)])
     # Count distinct axes, not words or copies of the same axis. One
     # numeric counter in negative space, never a sentence on the image.
     choices=list(tr.maps(graph).values())
@@ -862,6 +881,9 @@ def native_checks(shell,traveler,sh,hd,stations,tree):
             assert gap<.001,(sc.frame_current,k,gap,tuple(pos),tuple(joint.matrix_world.translation))
             worst=max(worst,gap)
         return worst
+    inherits=[byname['Inheritance | '+name] for name,unused in view['family']]
+    carried=byname['The carried ending · shaft']
+    widths=[]
     prev_side=True
     bend_gaps=[]
     events=[]
@@ -871,6 +893,19 @@ def native_checks(shell,traveler,sh,hd,stations,tree):
         assert_labels()
         assert not sh.hide_render and not hd.hide_render
         if 150<=t<=155.7:bend_gaps.append(attached())
+        if 11<=t<=14:
+            mean=byname['The mean we named · shaft']
+            assert (mean.matrix_world.translation-stations[0].matrix_world.translation).length<.0003
+        for j,(_,start) in enumerate(view['family'],1):
+            if start<=t<=124:
+                target=stations[j] if t<pins[j][2] else traveler
+                assert (inherits[j-1].matrix_world.translation-target.matrix_world.translation).length<.0003
+        if 74<=t<=123:
+            depth=pixel3(carried.matrix_world.translation).z
+            widths.append(2*carried.scale.x*(1280*35/36)/depth)
+        if 122.6<=t<=123.4:
+            xs=[pixel3(byname['Source | '+w].matrix_world.translation).x for w in ('new','useful','clever')]
+            assert min(xs[1]-xs[0],xs[2]-xs[1])>28,(t,xs)
         outside=(cam.matrix_world.translation-shell.matrix_world.translation).length>shell.scale.x
         if outside!=prev_side:
             events.append(t)
@@ -890,6 +925,8 @@ def native_checks(shell,traveler,sh,hd,stations,tree):
             right=world_to_camera_view(sc,cam,hd.parent.matrix_world.translation)
             assert left.z>0 and left.x<0 and (right.z<0 or right.x>1),(t,left,right)
             assert not byname['Text | Home'].hide_render
+    assert min(widths)>10 and max(widths)<11,(min(widths),max(widths))
+    print('Verified family pickup, fleet launch and three separate steps. Carried width',min(widths),max(widths))
     assert len(bend_gaps)==172,len(bend_gaps)
     print('Verified shaft at four joints in',len(bend_gaps),'poses, maximum gap',max(bend_gaps),flush=True)
     assert len(events)==2 and abs(events[0]-56.6)<.08 and abs(events[1]-152.43)<.08,events
@@ -925,6 +962,15 @@ def native_checks(shell,traveler,sh,hd,stations,tree):
         stop=m[frame(170.31)-1]
         tally=[o for o in labels if o.name.startswith('Text | Axis tally ')]
         assert len(tally)==17
+        axes=[o for o in sc.objects if 'chart_axis' in o]
+        assert len(axes)==17*3*6
+        for j in range(17):
+            at=m[frame(168.5+2*j/30)-1]
+            sc.frame_set(math.floor(at),subframe=at-math.floor(at))
+            # Count only the three incoming axes, not every settled line.
+            lit={o['chart_axis'] for o in axes if o.color[3]>.97}
+            assert lit=={3*j+1,3*j+2,3*j+3},(j,lit)
+        print('Verified all 17 chart pulses against their 51 axes')
         samples.update(range(math.floor(start)-1,math.ceil(stop)+2))
         first,last=math.ceil(m[frame(150)-1]),math.floor(m[frame(155.7)-1])
         samples.update(range(first,last+1))
@@ -974,6 +1020,27 @@ def conform_actions(clock):
                 for i in range(0,len(xy),2):xy[i]=when(xy[i])
                 pts.foreach_set(keyname,xy)
             fcu.update()
+    # Long narration intervals must not turn name recognition into a
+    # multi-second dim fade. Leave the word onsets, holds and exits intact.
+    shortened=0
+    for obj in sc.objects:
+        if obj.type!='FONT' or not obj.name.startswith(('Text | Family ','Shade | Family ',
+            'Text | Name house','Shade | Name house','Text | Form house','Shade | Form house',
+            'Text | Meet ','Shade | Meet ')):continue
+        if not obj.animation_data or not obj.animation_data.action:continue
+        for curve in obj.animation_data.action.fcurves:
+            if curve.data_path!='color' or curve.array_index!=3:continue
+            keys=curve.keyframe_points
+            for a,b in zip(keys,keys[1:]):
+                if a.co.y>.001 or b.co.y<.8:continue
+                if b.co.x-a.co.x>11:
+                    b.co.x=a.co.x+11
+                    shortened+=1
+            curve.update()
+            for a,b in zip(keys,keys[1:]):
+                if a.co.y<=.001 and b.co.y>=.8:
+                    assert b.co.x-a.co.x<11.01
+    print('Limited slow label fades',shortened)
     for marker in sc.timeline_markers:marker.frame=round(when(marker.frame))
 
 

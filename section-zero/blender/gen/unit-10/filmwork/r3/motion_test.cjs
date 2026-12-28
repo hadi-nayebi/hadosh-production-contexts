@@ -28,6 +28,18 @@ for(const mutate of [p=>p.paragraphs.pop(),p=>{p.fps=25},p=>{p.paragraphs[33].id
   p=>{p.paragraphs[4].start=0},p=>{p.totalFrames-=300},p=>{p.paragraphs[2].start=7}]){
   const input=fixture();mutate(input);reject(()=>conform(input));
 }
+for(const pause of [0,.05,.1,.35,1.5]){
+  const run=fixture(),[a,b]=run.paragraphs;
+  a.end=b.start-pause;
+  a.start=a.end-2.12;
+  b.words=[{word:'kayak',start:b.start+.06},{word:'canoe',start:b.start+1.1},
+           {word:'houseboat',start:b.start+2.4}];
+  const raw=JSON.stringify(run),edit=conform(run);
+  const pose=t=>edit.knots.find(v=>v[0]===t)[1];
+  check(pose(7.8)-pose(-2.6)>=2.6-1e-6,'compressed shell approach');
+  check(pose(9.55)-pose(7.8)>=.32 && pose(9.55)===b.words[0].start,'fleet ran ahead');
+  check(raw===JSON.stringify(run),'altered the guide');
+}
 const opening=fixture(),part=opening.paragraphs[1],names=['kayak','canoe','houseboat'];
 part.words=names.map((word,i)=>({word,start:part.start+[.21,1.1,2.4][i]}));
 const preview=conform(opening);
@@ -62,6 +74,55 @@ check(positions.length===25,'named poses lost');
 vari.paragraphs[23].words.pop();
 vari.paragraphs[23].words.length=15;
 reject(()=>conform(vari));
+for(let j=0;j<3;j++){
+  const [word,start]=result.view.family[j];
+  const [,z,meet]=result.pins[j+1];
+  for(let i=Math.round(30*start);i<30*(meet+1);i++){
+    const a=state(i/30),tag=labels(i).find(q=>q.name===word);
+    const [x,y]=a.project([0,0,a.t<meet?z:a.s]);
+    check(close(tag.x,x)&&close(tag.y,y+result.view.familyY[j]),'detached '+word);
+  }
+}
+// Compare the projected label rectangle with the visible part of a
+// physical segment. Clip to the camera and the label's own depth before
+// perspective division. Only the near part can occlude the type.
+function overlaps(label,origin,end,pad){
+  let near=Math.max(.02,Math.min(origin[2],end[2]));
+  let far=Math.min(label.d+.01,Math.max(origin[2],end[2]));
+  if(far<=near)return false;
+  function at(z,j){
+    const u=(z-origin[2])/(end[2]-origin[2]);
+    return ((1-u)*origin[2]*origin[j]+u*end[2]*end[j])/z;
+  }
+  let first=0,last=1;
+  for(let j=0;j<2;j++){
+    const mid=j?label.y:label.x,r=(j?label.h:label.w)+pad;
+    const x=at(near,j),dx=at(far,j)-x;
+    if(Math.abs(dx)<1.e-6){if(Math.abs(x-mid)>r)return false;continue}
+    let u=(mid-r-x)/dx,v=(mid+r-x)/dx;
+    first=Math.max(first,Math.min(u,v));
+    last=Math.min(last,Math.max(u,v));
+  }
+  return last>=first;
+}
+let separated=0,clearLabels=0;
+for(let i=22*30;i<139*30;i++){
+  const a=state(i/30),z=a.s,project=a.project;
+  const foot=project([0,0,z]),head=project([0,result.height[i],z]);
+  const left=project([0,0,0]),right=project([0,0,result.frames[0][1]]);
+  for(const label of labels(i)){
+    check(!overlaps(label,foot,head,9),'ending covers '+label.name+' '+i);
+    check(!overlaps(label,left,right,12),'shaft covers '+label.name+' '+i);
+    clearLabels++;
+  }
+  if(a.t>=122.6&&a.t<=123.4){
+    const xs=['new','useful','clever'].map(w=>
+       project(result.contacts[w].find(v=>close(v[0],a.t)).slice(1))[0]);
+    check(xs[1]-xs[0]>28&&xs[2]-xs[1]>28,'adjective steps collapsed early');
+    separated++;
+  }
+}
+check(separated===25&&clearLabels>9000,'inadequate collision coverage');
 let witness=0;
 for(let i=0;i<5280;i++){
   const a=state(i/30),names=labels(i).map(b=>b.name);
@@ -80,4 +141,4 @@ for(let i=0;i<5280;i++){
   }
 }
 check(witness===100,'insufficient contact coverage');
-console.log({cases,rejected:7,wordPoses:positions.length,witness,inside:result.checks.insideSamples,axisIncidence:result.checks.incidence});
+console.log({cases,separated,clearLabels,rejected:7,wordPoses:positions.length,witness,inside:result.checks.insideSamples,axisIncidence:result.checks.incidence});

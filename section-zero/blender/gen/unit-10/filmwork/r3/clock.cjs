@@ -46,8 +46,13 @@ function conform(cue){
    ok(!i||a>=p[i-1].end-1e-6,'Overlapping paragraph '+id);
  });
  ok(p[0].start>=3.5 && p[1].start>=8.5 && p[2].start>=9.5,'Allow the language-space entrance to play first');
+ // A connected opening can contain no silence before the fleet.
+ // Make room by moving the camera's approach earlier. Do not edit speech.
+ const listStart=p[1].start-.32;
  const knots=[[-14,0],[-13.4,.6],...anchors.map(([t,i,u])=>{
     const a=p[i-1];
+    if(i===1)return [t,Math.min(a.start+(a.end-a.start)*u,listStart-2.6-(.96-u)*2.0)];
+    if(i===2&&u===0)return [t,listStart];
     const at=positions.get(t);
     if(at && a.words && cue.mode!=='synthetic'){
       const word=a.words[at.w-1];

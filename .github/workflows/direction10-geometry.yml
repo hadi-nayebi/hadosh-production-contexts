@@ -14,6 +14,7 @@ on:
       - 'section-zero/blender/gen/unit-10/filmwork/r3/motion.cjs'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/build_r3.py'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/preview_*.py'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/render_local.py'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/portable_scene.py'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/stage_check.py'
 permissions:
@@ -108,16 +109,20 @@ jobs:
           /usr/bin/python3 preview_sound.py "$DIRECTION_TEST_MIX" --fixture
           node clock.cjs "$DIRECTION_TEST_MIX/speech.json"
           "$bin" -b --factory-startup --python-exit-code 1 -P build_r3.py -- --survey > "$RUNNER_TEMP/survey.log" 2>&1 || { tail -30 "$RUNNER_TEMP/survey.log" | cut -c1-750; exit 1; }
-          grep -E 'R3 native camera|Reopened|Checked all five|copied origins|Verified synthetic audio|Verified shaft|Retimed shaft' "$RUNNER_TEMP/survey.log"
+          grep -E 'R3 native camera|Reopened|Checked all five|copied origins|Verified synthetic audio|Verified shaft|Retimed shaft|Limited slow label|Verified all 17|Verified family pickup' "$RUNNER_TEMP/survey.log"
           grep -q "Checked all five retimed contacts" "$RUNNER_TEMP/survey.log"
-          frames=(1 160 501 720 765 825 852 883 1216 1618 1748 1810 1818 1885 1926 1951 2305 2431 2611 2659 3088 3186 3301 3421 3628 3721 3751 3898 3939 3991 4027 4096 4111 4141 4261 4441 4537 4699 4777 4831 5011 5086 5161 5179 5253 5261 5267 5281 5401 5415 5505 5510 5699)
+          frames=(1 160 501 720 763 765 825 852 883 1216 1618 1748 1810 1818 1867 1885 1926 1951 2305 2431 2486 2579 2611 2659 3088 3186 3189 3237 3289 3301 3421 3628 3714 3721 3751 3898 3939 3991 4027 4096 4105 4111 4122 4141 4155 4261 4272 4441 4537 4699 4777 4831 5011 5086 5161 5179 5253 5261 5267 5281 5401 5415 5481 5505 5510 5699)
           "$bin" -b Direction-10-R3-Survey.blend --python-exit-code 1 -P ../render10.py -- "$RUNNER_TEMP/contacts" "${frames[@]}" > "$RUNNER_TEMP/frames.log" 2>&1 || { tail -25 "$RUNNER_TEMP/frames.log"; exit 1; }
           grep -c 'Saved: ' "$RUNNER_TEMP/frames.log"
           "$bin" -b --factory-startup --python-exit-code 1 -P check_contacts.py -- "$RUNNER_TEMP/contacts" "${frames[@]}"
+          "$bin" -b Synthetic-check.blend --python-exit-code 1 -P preview_movie.py -- "$DIRECTION_TEST_MIX" "$RUNNER_TEMP/turn" --test-turn --cache "$RUNNER_TEMP/turn-frames" --limit 7 > "$RUNNER_TEMP/begin.log" 2>&1 || { tail -25 "$RUNNER_TEMP/begin.log"; exit 1; }
+          grep 'Checkpoint saved 7 new 0 reused' "$RUNNER_TEMP/begin.log"
+          test ! -d "$RUNNER_TEMP/turn"
           for shot in turn bend; do
-            "$bin" -b Synthetic-check.blend --python-exit-code 1 -P preview_movie.py -- "$DIRECTION_TEST_MIX" "$RUNNER_TEMP/$shot" "--test-$shot" > "$RUNNER_TEMP/$shot.log" 2>&1 || { tail -24 "$RUNNER_TEMP/$shot.log"; exit 1; }
-            grep -E 'Review sample|Decoded complete review' "$RUNNER_TEMP/$shot.log"
+            "$bin" -b Synthetic-check.blend --python-exit-code 1 -P preview_movie.py -- "$DIRECTION_TEST_MIX" "$RUNNER_TEMP/$shot" "--test-$shot" --cache "$RUNNER_TEMP/$shot-frames" > "$RUNNER_TEMP/$shot.log" 2>&1 || { tail -24 "$RUNNER_TEMP/$shot.log"; exit 1; }
+            grep -E 'Review sample|Decoded complete review|Frame cache verified' "$RUNNER_TEMP/$shot.log"
           done
+          grep -q 'Frame cache verified 7 reused 24 new' "$RUNNER_TEMP/turn.log"
           "$bin" -b Synthetic-check.blend --python-exit-code 1 -P portable_scene.py -- "$RUNNER_TEMP/portable-test.zip" --fixture > "$RUNNER_TEMP/move.log" 2>&1 || { tail -24 "$RUNNER_TEMP/move.log"; exit 1; }
           grep 'Portable scene reopened' "$RUNNER_TEMP/move.log"
           "$bin" -b Direction-10-R3-Survey.blend --python-exit-code 1 -P check_type.py -- "$RUNNER_TEMP/contacts" > "$RUNNER_TEMP/glyph.log" 2>&1 || { tail -30 "$RUNNER_TEMP/glyph.log" | cut -c1-360; exit 1; }

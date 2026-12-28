@@ -149,17 +149,17 @@ result.readings=readings;
 // Perspective checks for the teaching labels at a 1280 x 720 review size.
 // These are padded planning boxes. The Blender pass measures the real glyphs.
 const view={
-  boatWide:[0,52], houseWide:[0,-36], fleet:[
+  fleetSize:44, boatWide:[0,52], houseWide:[0,-36], fleet:[
     ['canoe',[-.486,.136,.151],[26,-34],43,51.5],
     ['kayak',[-.417,.243,.052],[0,37],45,51.5],
-    ['houseboat',[.238,-.050,.139],[0,64],47.1,51.5]],
+    ['houseboat',[.238,-.050,.139],[0,-98],47.1,51.5]],
   recall:{kayak:[9.55,16.15,-56,42],canoe:[11.14,16.38,-53,-43],houseboat:[12.9,16.65,94,0]},
-  family:[['invention',71.55],['idea',95.1],['noun',109.38]],familyY:[105,151,197], familyExit:[124.25,125.65],
+  family:[['invention',71.55],['idea',95.1],['noun',109.38]],familyY:[108,157,206], familyExit:[124.25,125.65],
   kinds:[['word pieces',.22,127.7,-143],['endings',.46,129.5,-143],['noun-forming endings',.78,132.3,-209]],
   kindExit:[138.15,139.65],
   peers:[['-ity',[.47,.45,.55]],['-ment',[-.1,.05,1.30]]],
   peerExit:[139.35,140.54], stepExit:[138.5,139.9],
-  formExit:[69.65,121.18,121.18,121.18],
+  formExit:[69.0,121.18,121.18,121.18],
 };
 result.view=view;
 // Follow the same equal-area spiral and address constraint as word_sphere.py.
@@ -210,11 +210,11 @@ const tracks=readings.map((r,i)=>{
 });
 const details=[
  ['design',11.45,[-.36,.26,.31],86.4,92.8,35],
- ['plan',11.45,[-.01,.17,.26],87.3,93.9,35],
- ['story',11.45,[.49,.222,.084],88.3,94.7,35],
- ['sailor',4.68,[-.32,.198,.23],105.32,108.14,32],
- ['harbor',4.68,[.034,.238,.06],105.83,108.5,32],
- ['anchor',4.68,[.33,.254,.26],106.36,109.4,32],
+ ['plan',11.45,[-.01,.17,.26],87.3,93.9,35,0,52],
+ ['story',11.45,[.49,.222,.084],88.3,94.7,35,0,58],
+ ['sailor',4.68,[-.32,.198,.23],105.32,108.14,38],
+ ['harbor',4.68,[.034,.238,.06],105.83,108.5,38],
+ ['anchor',4.68,[.33,.254,.26],106.36,109.4,38],
  ['adjectives',0,adj,113.6,117.76,34,0,-88],
  ['verbs',0,[-.42,-.23,-.59],116.46,118,34,0,-47],
 ];result.details=details;
@@ -228,18 +228,22 @@ function labels(i) {
     const h=.45*size+2;
     boxes.push({name,x,y,d,w,h,edge:Math.min(x-w,1280-x-w,y-h,720-y-h)});
   };
-  put('boat',[0,0,s],[0,-52],56,6.8,133);
+  put('boat',[0,0,s],[0,-52-10*ramp(t,125.7,127.4)],56,6.8,133);
   put('boat',[0,0,L],view.boatWide,56,155.6,176);
   put('boat',[0,0,L],[0,45],38,145.2,149.8);
   put('house',house,view.houseWide,36,158,176);
   put('boatness',[0,.178,L],[0,51],51,14,33.6);
   put('ness',[0,result.height[i],s],[86,-33],46,21.4,view.stepExit[1]);
-  view.family.forEach(([w,start],j)=>put(w,[0,0,s],[0,-view.familyY[j]],41,start,view.familyExit[1]));
+  view.family.forEach(([w,start],j)=>{
+    const [name,z,meet]=pins[j+1];
+    requireTrue(w===name,'wrong family order');
+    put(w,[0,0,t<meet?z:s],[0,-view.familyY[j]],41,start,view.familyExit[1]);
+  });
   for(const [word,[x,y,z],off,begin,end] of view.fleet){
     const tip=[x*.95,y*.72,z*.95+result.frames[i][3]];
     const [first,last,dx,dy]=view.recall[word];
-    put(word,tip,[dx,dy],38,first,last);
-    put(word,tip,off,38,begin,end);
+    put(word,tip,[dx,dy],view.fleetSize,first,last);
+    put(word,tip,off,view.fleetSize,begin,end);
   }
   readings.forEach(([word,z,where,read,move],j)=>{
     const t0=j?113.45+j*.32:read-2.45,meet=j?124:73;
@@ -284,6 +288,9 @@ for(const [index,[word,z,where,read,move]] of readings.entries()){
   for(let i=Math.round(move*fps);i<=Math.round((end+.8)*fps);i++){
     const t=i/fps,s=result.frames[i][1];
     const pos=t>=end?[0,0,s-z]:tracks[index](ramp(t,move,end));
+    // The adjective steps ride alongside their common support. Keep three
+    // equal vectors distinguishable until their bases reach the shared hub.
+    if(index && t<end)pos[0]+=(index-2)*.058*ramp(t,122.17,122.64)*(1-ramp(t,123.38,124));
     if(t>=end)requireTrue(length(plus(pos,[0,0,z-s]))<1e-7,'Released '+word+' early');
     points.push([t,...pos]);
   }

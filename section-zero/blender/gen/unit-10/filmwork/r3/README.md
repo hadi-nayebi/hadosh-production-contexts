@@ -28,7 +28,19 @@ The last step needs FFmpeg. It checks the complete decoded duration. An empty se
 
 ## Complete scene
 
-Work on a fresh copy of the private Unit 10 package. Keep the linked assets in their original relative locations. Add this folder as `filmwork/r3` and retain the sibling `filmwork/r2`, particularly `english.cjs`. Use separate output directories for every cut.
+### Set up a local copy
+
+Use the original Word-Sphere Blender ZIP for the linked assets. It predates the revised opening. The checkout supplies both `filmwork/r2` and `filmwork/r3`. The second folder depends on the first for the English camera. The standalone tree ZIP and a portable scene ZIP cannot supply these inputs.
+
+From the checkout's `filmwork/r3` directory on Linux, set `ARCHIVE` to the original ZIP and `STAGE` to a fresh path outside the checkout. Use Python 3.11 or newer, Node 18+ and Blender 4.3.2. The build also needs NumPy, FFmpeg and ffprobe.
+
+```sh
+set -eu
+python3 stage_local.py "$ARCHIVE" "$STAGE"
+cd "$STAGE/filmwork/r3"
+```
+
+Check `Stage.json` in the staging directory for the original hash, 45 verified dependencies, the geometry result, available disk space and missing tools. If Node was unavailable, run the four Node commands below after installing it. The older top-level project scripts represent an earlier cut. Run the current tools from the staged `filmwork/r3` directory. Use a fresh stage for each revision.
 
 Run `node motion.cjs` and the tests first. For the silent layout, run `blender -b --factory-startup --python-exit-code 1 -P build_r3.py -- --survey`. This creates a 5,700-frame spatial survey at 30 fps. The release clock comes from the voice. Do not put a recording directly on the survey timeline.
 
@@ -49,25 +61,29 @@ python3 auto_marks.py align "$LOCK" "$TAKES" "$WORK/marks" --cache "$CACHE"
 python3 preview_sound.py "$WORK/audio" --lock "$LOCK" --takes "$TAKES" --marks "$WORK/marks"
 node clock.cjs "$WORK/audio/speech.json"
 blender -b --factory-startup --python-exit-code 1 -P build_r3.py -- "$WORK/audio"
-blender -b Direction-10-R3-Voice-Review.blend --python-exit-code 1 -P preview_movie.py -- "$WORK/audio" "$WORK/playback"
+blender -b Direction-10-R3-Voice-Review.blend --python-exit-code 1 -P preview_movie.py -- "$WORK/audio" "$WORK/playback" --cache "$WORK/review-cache"
 ```
 
 The output is `playback/Direction-10-R3-Review.mp4`. The default preview samples the camera 15 times per second at 768 × 432 and delivers 30 fps with the full 48 kHz voice. There is no extra lead-in from the previous unit. Assess the turn, widen and family contacts. Listen to the uncertain words and take edges in `marks/review.json`. Check `audio/sources.json` for continuous phrases kept together because there was no safe place to insert a hold. Automatic suggestions remain separate from verified mark files. Rebuild in a fresh copy once they have been checked.
+
+The cache binds its pictures to the Blender file, packed mix, libraries, fonts, clock, renderer and device. Add `--limit 30` to stop after 30 new pictures. Repeat the same command without the limit to continue. Use a fresh cache for a changed edit or device. The default is CPU. On a compatible NVIDIA system choose `--device OPTIX` or `--device CUDA` from the first launch. These settings apply to the current process only. Keep the cache and output on the same disk when possible.
 
 Tests with a synthetic signal use disposable, unretained scenes. The short turn and bend tests examine different sections of the same saved performance.
 
 ## Conform to the performance
 
-Keep all recording inputs and generated review files outside the checkout. Use the approved 83-paragraph lock, nine original WAV files numbered 01 through 09 and their verified word timings. The audio tools require Python 3.10+, NumPy, FFmpeg and ffprobe. Local transcription can produce draft marks with `--model MODEL_DIR NEW_MARKS_DIR` in place of `--marks MARKS_DIR`. Inspect the actual performance for the invented words before signing off.
+Keep all recording inputs and generated review files outside the checkout. Use the approved 83-paragraph lock, nine original WAV files numbered 01 through 09 and their verified word timings. The audio tools require Python 3.11+, NumPy, FFmpeg and ffprobe. Local transcription can produce draft marks with `--model MODEL_DIR NEW_MARKS_DIR` in place of `--marks MARKS_DIR`. Inspect the actual performance for the invented words before signing off.
 
 ```sh
 python3 -m unittest -v sound_r3_test test_scoreclock test_prior test_auto_marks
 python3 sound_r3.py "$LOCK" "$TAKES" "$AUDIO" --marks "$MARKS"
 node clock.cjs "$AUDIO/speech.json"
 blender -b --factory-startup --python-exit-code 1 -P build_r3.py -- "$AUDIO"
-blender -b Direction-10-R3.blend --python-exit-code 1 -P ../render10.py -- "$PICTURES" 1:
-python3 review_r3.py "$PRIOR" "$PICTURES" "$AUDIO" "$REVIEW"
+blender -b Direction-10-R3.blend --python-exit-code 1 -P preview_movie.py -- "$AUDIO" "$WORK/full-check" --cache "$WORK/master-cache" --step 1 --size 100 --samples 4
+python3 review_r3.py "$PRIOR" "$WORK/master-cache/pictures" "$AUDIO" "$REVIEW"
 ```
+
+Use the full-size PNGs for the verified standalone and joined assembly. The intermediate MP4 under `full-check` is a timing check. To sample individual frames separately, use `../render10.py` with a fresh folder and explicit frame numbers. Never place trial renders in an existing checked sequence.
 
 The unpacked mix and packed stereo strip use 48 kHz, with 1,600 sample frames per picture. For the scored review, use the authorized local score with the audio tool’s `--score` option. A short excerpt fails instead of looping. The joined review uses the actual five-second tail of the previous movie. A replacement previous cut requires its own trusted digest and matching entrance rail via `--prior-sha256` and `--prior-camera`. If that performance changes the duration, also pass `--prior-timing` with the matching measured `timing.json`. For every scored replacement give both `sound_r3.py` and `review_r3.py` the same `--prior-timing "$TIMING09" --prior-exit "$EXIT09"` files. A changed final rail requires re-registering the entrance before rendering. The assembly checks the decoded frame count and audio length, then takes the last 150 frames. Check the contact at the actual join before accepting the cut.
 
