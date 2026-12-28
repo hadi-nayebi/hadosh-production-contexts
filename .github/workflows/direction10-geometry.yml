@@ -12,6 +12,8 @@ on:
       - 'section-zero/blender/gen/unit-10/filmwork/r3/sound_r3*.py'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/motion.cjs'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/build_r3.py'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/preview_*.py'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/stage_check.py'
 permissions:
   contents: read
 concurrency:
@@ -52,6 +54,8 @@ jobs:
             /ravi-snapshot-2026-12-26/project/origin-grid/stability/dashes/gn_screen_dash.py
       - name: Check camera, tree and Python sources
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-numpy
           python3 -m compileall -q .
           node tree_r3.cjs --check
           node tree_tests.cjs
@@ -98,22 +102,15 @@ jobs:
           export D10_RULER="$GITHUB_WORKSPACE/archived-rulers/ravi-snapshot-2026-12-26/project/origin-grid/stability/dashes/gn_screen_dash.py"
           python3 stage_check.py --dest "$RUNNER_TEMP/Direction10-ci" --blender "$bin"
           cd "$RUNNER_TEMP/Direction10-ci/filmwork/r3"
-          export DIRECTION_TEST_CLOCK="$RUNNER_TEMP/clock-test.json"
-          node <<'JS'
-          const paragraphs=[];
-          let start=3.7;
-          for(let n=1;n<=83;n++){
-            const end=start+2.1+.65*Math.sin(n);
-            paragraphs.push({id:'D10.'+String(n).padStart(3,'0'),start,end});
-            start=n===1?8.65:end+.75;
-          }
-          const data=require('./clock.cjs').conform({fps:30,totalFrames:Math.ceil((start+1.6)*30),paragraphs});
-          require('node:fs').writeFileSync(process.env.DIRECTION_TEST_CLOCK,JSON.stringify(data));
-          JS
+          export DIRECTION_TEST_MIX="$RUNNER_TEMP/fixture"
+          /usr/bin/python3 preview_sound.py "$DIRECTION_TEST_MIX" --fixture
+          node clock.cjs "$DIRECTION_TEST_MIX/speech.json"
           "$bin" -b --factory-startup --python-exit-code 1 -P build_r3.py -- --survey > "$RUNNER_TEMP/survey.log" 2>&1 || { tail -30 "$RUNNER_TEMP/survey.log" | cut -c1-750; exit 1; }
-          grep -E 'R3 native camera|Reopened|Checked all five|copied origins' "$RUNNER_TEMP/survey.log"
+          grep -E 'R3 native camera|Reopened|Checked all five|copied origins|Verified synthetic audio' "$RUNNER_TEMP/survey.log"
           grep -q "Checked all five retimed contacts" "$RUNNER_TEMP/survey.log"
           frames=(1 160 501 720 765 825 852 1618 1748 1818 1885 1951 2611 3301 3721 3991 4096 4141 4441 4699 4777 4831 5011 5161 5401 5415 5510 5699)
           "$bin" -b Direction-10-R3-Survey.blend --python-exit-code 1 -P ../render10.py -- "$RUNNER_TEMP/contacts" "${frames[@]}" > "$RUNNER_TEMP/frames.log" 2>&1 || { tail -25 "$RUNNER_TEMP/frames.log"; exit 1; }
           grep 'Saved: ' "$RUNNER_TEMP/frames.log"
           "$bin" -b --factory-startup --python-exit-code 1 -P check_contacts.py -- "$RUNNER_TEMP/contacts" "${frames[@]}"
+          "$bin" -b Synthetic-check.blend --python-exit-code 1 -P preview_movie.py -- "$DIRECTION_TEST_MIX" "$RUNNER_TEMP/playback" --test-turn > "$RUNNER_TEMP/turn.log" 2>&1 || { tail -24 "$RUNNER_TEMP/turn.log"; exit 1; }
+          grep -E 'Review sample|Decoded complete review' "$RUNNER_TEMP/turn.log"

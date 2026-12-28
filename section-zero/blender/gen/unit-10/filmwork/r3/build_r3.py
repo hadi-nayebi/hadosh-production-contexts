@@ -888,12 +888,17 @@ def conform_actions(clock):
     for marker in sc.timeline_markers:marker.frame=round(when(marker.frame))
 
 
-def bind_audio(folder):
+def bind_audio(folder,fixture=False):
     clock=json.loads((folder/'clock.json').read_text())
     speech=json.loads((folder/'speech.json').read_text())
     assert clock['fps']==speech['fps']==30
     assert clock['totalFrames']==speech['totalFrames']
-    assert speech['rawLockBlob']=='b90c27c0f6ad69bd83305180d5096703aaddfdc8'
+    if fixture:
+        assert (D.parent.parent/'public-survey.json').is_file()
+        assert speech['mode']=='synthetic' and speech['rawLockBlob'] is None
+        assert all(len(p['words'])==1 and p['words'][0]['word']=='Pulse' for p in speech['paragraphs'])
+    else:
+        assert speech['rawLockBlob']=='b90c27c0f6ad69bd83305180d5096703aaddfdc8'
     assert len(clock['paragraphs'])==len(speech['paragraphs'])==83
     for c,p in zip(clock['paragraphs'],speech['paragraphs']):
         assert all(c[k]==p[k] for k in ('id','start','end'))
@@ -902,7 +907,8 @@ def bind_audio(folder):
     for p in clock['paragraphs']:
         sc.timeline_markers.new(p['id'],frame=1+round(p['start']*30))
     sc.frame_end=clock['totalFrames']
-    sc['alignment']='Private recording • 83 paragraphs'
+    sc['alignment']=speech['mode']+' • 83 paragraphs'
+    sc['review_only']=bool(fixture or speech['mode']=='automatic timing review')
     sc['mix_sha256']=speech['mixSHA256']
     sc['source_clock']=json.dumps(clock['knots'])
     edit=sc.sequence_editor_create()
@@ -932,7 +938,13 @@ def build():
     tree=widen(graph,stations)
     verify_retime=native_checks(surface,traveler,sh,hd,stations)
     sc['clock']='Unvoiced geometry survey' if survey else 'R3 conformed'
-    if not survey:verify_retime(bind_audio(Path(args[0]).resolve()))
+    if not survey:
+        audio_dir=Path(args[0]).resolve()
+        if json.loads((audio_dir/'speech.json').read_text()).get('mode')=='automatic timing review':
+            dest=D/'Direction-10-R3-Voice-Review.blend'
+            if dest.exists(): raise FileExistsError(dest)
+            sc['clock']='R3 automatic timing review'
+        verify_retime(bind_audio(audio_dir))
     bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True,relative_remap=True)
     bpy.ops.file.make_paths_relative()
     bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
@@ -943,6 +955,18 @@ def build():
         trial=json.loads(Path(os.environ['DIRECTION_TEST_CLOCK']).read_text())
         conform_actions(trial)
         verify_retime(trial)
+    if survey and os.environ.get('DIRECTION_TEST_MIX'):
+        assert not os.environ.get('DIRECTION_TEST_CLOCK')
+        verify_retime(bind_audio(Path(os.environ['DIRECTION_TEST_MIX']).resolve(),fixture=True))
+        sc['clock']='Synthetic join verification only'
+        trial=D/'Synthetic-check.blend'
+        if trial.exists():raise FileExistsError(trial)
+        bpy.ops.wm.save_as_mainfile(filepath=str(trial),compress=True)
+        bpy.ops.wm.open_mainfile(filepath=str(trial),load_ui=False)
+        test=bpy.context.scene
+        assert test['review_only'] and test.sequence_editor.sequences[0].sound.packed_file
+        assert not any(lib.is_missing for lib in bpy.data.libraries)
+        print('Verified synthetic audio after reopen',test.frame_end)
     bpy.ops.wm.open_mainfile(filepath=str(dest),load_ui=False)
     scene=bpy.context.scene
     assert not any(lib.is_missing for lib in bpy.data.libraries)
