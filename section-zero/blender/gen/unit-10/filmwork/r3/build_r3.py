@@ -677,7 +677,12 @@ def widen(graph,stations):
         else:
             envelope(o,[(begin,0),(begin+1,1),(176,1)])
             vis(o,[(begin,176)])
-        size(o,[(0,.015),(138,.015),(148,.025 if j==4 else .056),(155.7,.34),(164,.38)])
+        # While the dashed reference recedes, lead the eye from the common
+        # center back through the same four junctions. These are the actual
+        # amber markers from the ride, with no second road or extra labels.
+        peak=161.03+(4-j)*.125
+        size(o,[(0,.015),(138,.015),(148,.025 if j==4 else .056),(155.7,.34),
+                (peak-.105,.34),(peak,.515),(peak+.135,.38),(164,.38)])
     # A thin radial chord and small moving copies of the root explain
     # what is being projected. They never supply another word direction.
     c=boost('#b9cfdc',1.45)
@@ -688,9 +693,33 @@ def widen(graph,stations):
     def copy_lamp(keys0,first,last,n):
         lamp=dot('Phantom | '+n,maps,road,zero,boost('#ffcd77',2.6),.42)
         points=[zero.copy()]
-        for k in keys0[1:]:
-            points.extend(BASIS@V(p) for p in tr.edge_points(graph,k)[1:])
-        for i,p in enumerate(points):go(lamp,first+(last-first)*i/(len(points)-1),p)
+        if keys0==primary:
+            # Trace the actual edited shaft, including its shorter neck.
+            shaft=byname['Concept | boat · shaft']
+            shapes=shaft.data.shape_keys.key_blocks
+            stem=shapes['Straight view'].data
+            final=shapes['Reveal the local origins'].data
+            sections={}
+            for i,v in enumerate(stem):
+                sections.setdefault(round(v.co.z,5),[]).append(final[i].co)
+            for z,ring in sorted(sections.items()):
+                if not z:continue
+                p=sum(ring,V((0,0,0)))/len(ring)
+                points.append(V((p.x*.010,p.y*.010,p.z*(L-.052*.89))))
+            assert (points[-1]-Z*(L-.76*.89)).length<.001
+            points.append(Z*L)
+        else:
+            for k in keys0[1:]:
+                points.extend(BASIS@V(p) for p in tr.edge_points(graph,k)[1:])
+        # Subframe path keys prevent consecutive points collapsing onto a
+        # single integer edit tick before the narration stretches the move.
+        for i,p in enumerate(points):
+            pos=interp(frame(first),frame(last),i/(len(points)-1))
+            lamp.location=p
+            lamp.keyframe_insert(data_path='location',frame=pos)
+        for curve in lamp.animation_data.action.fcurves:
+            if curve.data_path=='location':
+                for pt in curve.keyframe_points:pt.interpolation='LINEAR'
         exposed(lamp,fade(first,first+.11,last+.09,last+.38))
     copy_lamp(primary[:-1],164.53,165.37,'boat')
     # The second origin belongs to the local map, not the individual word.

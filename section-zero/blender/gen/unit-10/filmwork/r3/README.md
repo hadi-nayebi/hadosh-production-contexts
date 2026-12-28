@@ -71,6 +71,8 @@ python3 review_r3.py "$PRIOR" "$PICTURES" "$AUDIO" "$REVIEW"
 
 The unpacked mix and packed stereo strip use 48 kHz, with 1,600 sample frames per picture. For the scored review, use the authorized local score with the audio tool’s `--score` option. A short excerpt fails instead of looping. The joined review uses the actual five-second tail of the previous movie. A replacement previous cut requires its own trusted digest and matching entrance rail via `--prior-sha256` and `--prior-camera`. If that performance changes the duration, also pass `--prior-timing` with the matching measured `timing.json`. For every scored replacement give both `sound_r3.py` and `review_r3.py` the same `--prior-timing "$TIMING09" --prior-exit "$EXIT09"` files. A changed final rail requires re-registering the entrance before rendering. The assembly checks the decoded frame count and audio length, then takes the last 150 frames. Check the contact at the actual join before accepting the cut.
 
+The five contact poses, the design, plan and story group, the three noun examples, the three adjectives and their new endings use the printed word positions in the approved text. This keeps their reveals tied to pronunciation when the reading speeds up. During the comparison with the straight chord, the original amber markers indicate the bends in order from the center out.
+
 The silent survey checks the native lettering and frame boundaries. The recorded version additionally evaluates the five family contacts at their retimed subframes and checks the surrounding displayed pictures. The 17 numerical labels switch on exclusive frame boundaries so that stretching the last lines never stacks two counts.
 
 ## Portable edit

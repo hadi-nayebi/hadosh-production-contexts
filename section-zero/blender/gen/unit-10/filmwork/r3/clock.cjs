@@ -24,6 +24,19 @@ const anchors=[
  [164.56,72,.1],[165.35,73,.17],[166.08,74,.06],[166.98,75,.21],[167.7,76,.02],
  [169,77,.08],[170.3,78,.07],[171.35,79,.14],[172.52,80,.12],[173.18,81,.21],
  [174.37,82,.11],[175.24,83,.05]];
+// One-based word positions in the approved cue sheet. Use the marked
+// word onset for a junction or a name, even if the sentence is read unevenly.
+// Unvoiced staging and calibration signals use the fractions above.
+const wordPoses=[
+  [51,12,5],[60,13,4],[61.5,15,5],[71.55,19,3],
+  [73,20,5],[86.4,24,7],[87.3,24,12],[88.3,24,18],
+  [96,26,6],[105.32,30,1],[105.83,30,5],[106.36,30,9],
+  [109.38,32,3],[110,33,7],[114.78,37,1],[115.1,37,2],
+  [115.42,37,3],[118,42,3],[118.72,43,3],[119.44,44,3],
+  [124,49,6],[156.6,61,6],[157.2,61,8],[157.87,61,10],
+  [161.45,67,2],
+];
+const positions=new Map(wordPoses.map(([t,i,w])=>[t,{i,w}]));
 const ok=(b,s)=>{if(!b)throw Error(s)};
 function conform(cue){
  const {paragraphs:p,fps,totalFrames:n}=cue;
@@ -35,6 +48,12 @@ function conform(cue){
  ok(p[0].start>=3.5 && p[1].start>=8.5 && p[2].start>=9.5,'Allow the language-space entrance to play first');
  const knots=[[-14,0],[-13.4,.6],...anchors.map(([t,i,u])=>{
     const a=p[i-1];
+    const at=positions.get(t);
+    if(at && a.words && cue.mode!=='synthetic'){
+      const word=a.words[at.w-1];
+      ok(at.i===i && word && word.start>=a.start && word.start<a.end,'Missing word mark at '+a.id);
+      return [t,word.start];
+    }
     if((i===2 || i===11 || i===58) && u>0 && a.words){
       const key=i===58?'boat':i===11?(t<45?'canoe':t<47?'kayak':'houseboat'):
                 u===.13?'kayak':u===.47?'canoe':'houseboat';
@@ -60,7 +79,7 @@ function conform(cue){
  const frames=Object.fromEntries([51,73,96,110,124,145.2,150,155.7,161.45,169,170.3,171.35].map(t=>[t,1+Math.round(actual(t)*fps)]));
  return {fps,totalFrames:n,knots,map,minStep,frames,paragraphs:p.map(({id,start,end})=>({id,start,end}))};
 }
-module.exports={conform,anchors};
+module.exports={conform,anchors,wordPoses};
 if(typeof require!=='undefined'&&require.main===module){
  const fs=require('node:fs'),path=require('node:path');
  const src=process.argv[2]; if(!src)throw Error('Provide speech.json');

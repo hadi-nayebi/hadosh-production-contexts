@@ -48,6 +48,20 @@ for (const [time,index] of [[44.25,0],[46.55,1],[48.8,2]]){
 }
 check(names.every(w=>labels(1464).some(q=>q.name===w)),'last word missing from reunion');
 check(close(stamped.knots.find(([t])=>t===145.2)[1],gaze.words[0].start),'look outward on the word');
+const positions=require('./clock.cjs').wordPoses;
+const vari=fixture(4);
+for(const p of vari.paragraphs){
+  p.words=Array.from({length:24},(_,k)=>({word:'tick',start:p.start+(p.end-p.start)*(k/24)**.85}));
+}
+const paced=conform(vari);
+for(const [t,i,w] of positions){
+  const line=vari.paragraphs[i-1];
+  check(close(paced.knots.find(k=>k[0]===t)[1],line.words[w-1].start),'missed named pose '+t);
+}
+check(positions.length===25,'named poses lost');
+vari.paragraphs[23].words.pop();
+vari.paragraphs[23].words.length=15;
+reject(()=>conform(vari));
 let witness=0;
 for(let i=0;i<5280;i++){
   const a=state(i/30),names=labels(i).map(b=>b.name);
@@ -66,4 +80,4 @@ for(let i=0;i<5280;i++){
   }
 }
 check(witness===100,'insufficient contact coverage');
-console.log({cases,rejected:6,witness,inside:result.checks.insideSamples,axisIncidence:result.checks.incidence});
+console.log({cases,rejected:7,wordPoses:positions.length,witness,inside:result.checks.insideSamples,axisIncidence:result.checks.incidence});

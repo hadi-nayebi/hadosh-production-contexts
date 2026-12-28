@@ -30,10 +30,23 @@ def verify(scene,work):
         if f.packed_file or f.filepath=='<builtin>' or not f.filepath:continue
         assert f.filepath.startswith('//'),f.name
         files.add(Path(bpy.path.abspath(f.filepath,library=f.library)).resolve(strict=True))
+    # The strip can still report the source directory or WAV path when
+    # its sound datablock is packed. The byte comparison above is required.
+    packed=Path(bpy.path.abspath(sound.filepath)).resolve()
+    assert s.sequence_editor.sequences[0].type=='SOUND'
+    assert all(not len(getattr(bpy.data,k,())) for k in ('movieclips','volumes','cache_files'))
+    for image in bpy.data.images:
+        if image.source in {'GENERATED','VIEWER'} or image.packed_file:continue
+        assert image.source=='FILE' and image.filepath.startswith('//'),image.name
+        files.add(Path(bpy.path.abspath(image.filepath,library=image.library)).resolve(strict=True))
     for path in bpy.utils.blend_paths(absolute=True,packed=False):
         if not path or path=='<builtin>':continue
-        files.add(Path(path).resolve(strict=True))
-    assert files and all(p.is_relative_to(work) and p.is_file() for p in files)
+        target=Path(path).resolve()
+        if target in {packed,packed.parent}:continue
+        if target.is_dir() and target not in files:continue
+        assert target.is_relative_to(work) and target.is_file(),('External asset',target.name)
+        files.add(target)
+    assert files and all(p.is_relative_to(work) and p.is_file() for p in files),[p.name for p in files]
     return {p.relative_to(work).as_posix():digest(p) for p in files}
 
 def package(dest,test):
