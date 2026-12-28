@@ -134,11 +134,13 @@ def arrival(f):
  roll=t
  first,last,lag=C['settle_turn']
  if first<f<last:
-  # Redistribute angular travel before the house drawings enter. The bump
-  # and its derivative vanish at both ends. Re-solve magnification to keep
-  # the same projected tip path and monotone convergence of both origins.
+  # Redistribute aim while roll stays on the original clock. The cubic
+  # envelope leaves position, velocity and acceleration unchanged at both
+  # ends. Its shoulders spread the rotation across the approach. Solve the
+  # scale again so the house follows exactly the same path on screen.
   p=(f-first)/(last-first)
-  t-=lag*16*(p*(1-p))**2*(1+.9*(.5-p))
+  shoulder=1-2*p
+  t-=lag*(4*p*(1-p))**3*(1+.35*shoulder+1.125*shoulder**2)
   g=(1-u)/(1-t)
  return t,g,roll
 def camera_pose(f):

@@ -4,7 +4,7 @@ The earlier [paired Unit 6 R8 and Unit 7 R7 source](https://github.com/hadi-naye
 
 ## Changes in the candidates
 
-* In `assembly/lead-in/filmwork`, the camera redistributes the turn between frames 2,085 and 2,150, before the drawings appear. Its projection keeps the same gold house target. The common grid fades first. Only then does the era and size grid open at the actual house tip. The paired handoff remains frame 2,346.
+* In `assembly/lead-in/filmwork`, the camera redistributes the turn between frames 2,085 and 2,150, before the drawings appear. The camera turns more gradually through the original roll. The incoming check measures its full rotation in Blender, projects the gold house tip onto the image for all 282 approach frames and compares the final camera and grid with the next unit’s recorded entrance. The common grid fades first. Only then does the era and size grid open at the actual house tip. The paired handoff remains frame 2,346.
 * In `filmwork`, the four wood rays lead into their mean. Keep the other eight dim while the individual marks recede. Stone and brick receive separate marks on their enlarged local steps. The guide at the common hub uses the same linked asset, origin and scale as the earlier comparison. Follow patrol, sport and transport into size, age and speed before returning to the original four families.
 * The old 24 beats remain usable for guide work. A new pickup is required before portable delivery. Keep the original scores and linked libraries in place. The two candidate scenes retain the 30 fps clock and 1,600 stereo samples per frame.
 

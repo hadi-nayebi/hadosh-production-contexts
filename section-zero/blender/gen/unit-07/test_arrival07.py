@@ -85,6 +85,13 @@ old={f:view.camera_pose(f) for f in frames}
 view.C['settle_turn'][2]=lag
 view.shot.cache_clear()
 new={f:view.camera_pose(f) for f in frames}
+for f in range(first,stop):
+    t,g,roll=view.arrival(f)
+    t1,g1,roll1=view.arrival(f+1)
+    assert t1>t and g1>g and roll1>roll,(f,t,t1,g,g1)
+old_travel=max((old[f][0]-old[f-1][0]).length for f in frames if f>2065)
+new_travel=max((new[f][0]-new[f-1][0]).length for f in frames if f>2065)
+assert new_travel<old_travel
 for f in frames:
     if f<=first or f>=stop:
         a,b=old[f],new[f]
@@ -167,9 +174,10 @@ with tempfile.TemporaryDirectory() as root:
     old_peak=max(math.degrees(old[f-1][1].rotation_difference(old[f][1]).angle) for f in frames if f>2065)
     print('LAND07 turn before and after',old_peak,max(steps),'house path error px',max(errors),
           'camera difference',residual,'grid handoff',visible[0][-1],visible[1][0],'overlap',len(overlap),flush=True)
+    print('LAND07 peak movement before and after',old_travel,new_travel,flush=True)
     assert max(steps)[0]<1.28 and max(steps)[0]<old_peak
     assert not overlap and visible[0][-1]<visible[1][0] and 2205 in visible[1]
-    assert max(errors)<.04
+    assert max(errors)<.03
     assert residual<.00004 and abs(cam.data.lens-entry['camera']['lens'])<.0001
     assert abs(cam.data.shift_x)+abs(cam.data.shift_y)<.000001
     assert abs(local.matrix_world.to_quaternion().dot(Matrix(entry['grid']['world']).to_quaternion()))>.999999
