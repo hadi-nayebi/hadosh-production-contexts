@@ -5,9 +5,9 @@
  "assets": {},
  "why": "The Section Zero launcher reads a scene from this fixed folder. For this branch the scene only points at the film's own video JSON and engine, so there is one source of truth: video.json, units/, cues.json and assets/ at the branch root.",
  "watch": {
-  "src": "../../../../watch/quadrillion-r19-720p.mp4",
-  "poster": "../../../../watch/quadrillion-r19-poster.jpg",
-  "label": "Round 19 (Dec 22), rendered by this branch's compiler from its JSON at commit 0104c0e43 (script v7, cloned voice take v7)",
-  "why": "Dec 18: on Hadi's phone the live compiler froze while preparing the film (it simulates about 26,000 motes and mixes the sound in the browser; 20 to 50 ms of script per frame measured on a desktop CPU). The link now plays the compiler's own render at 1280x720 (H.264, 22 MB, fast start), and ?live=1 opens the live compiler. Each new round replaces this render. Dec 21: Hadi could not seek on his Android phone; the page now has its own touch controls (seek bar, 10 s back and forward, time, full screen) and the web copy has a key frame every second, so a seek starts from the right frame at once."
+  "src": "../../../../watch/quadrillion-animatic-v7-720p.mp4",
+  "poster": "../../../../watch/quadrillion-animatic-v7-poster.jpg",
+  "label": "Animatic v7 (Dec 28): rough moving storyboards drawn in Blender, timed to the final voice. Not the finished film; style frames, layout, assets and the Cycles render come next.",
+  "why": "Dec 26: the film is rebuilt the studio way in Blender only (studio/PLAN.md). The animatic is the locked story and camera plan: two fresh reviewers locked v7 (story 90/100; no rule faults at rank 3 or higher). The link now plays the animatic at 1280x720 (H.264, key frame every second, fast start); each later stage replaces it, ending with the Blender render. The old round 19 render stays in watch/ on the branch history. ?live=1 still opens the retired HTML compiler."
  }
 }
