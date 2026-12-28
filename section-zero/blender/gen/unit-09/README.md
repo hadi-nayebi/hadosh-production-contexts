@@ -26,6 +26,24 @@ Set BLENDER to the Blender executable. Run `python3 preflight09.py --destination
 
 After the split, ingest, overlay and mix, run `python3 preflight09.py --destination "$INTERVALS" --inputs "$APPROVED" "$SESSION" "$STAGE09/private"`. SESSION is the split output, and STAGE09 is the separate ingest output. This checks the master, word alignments, pickup, dialogue, linked files, mix and measured frame count. Listen to the recording and both splice points. Retain all private evidence outside the viewer package.
 
+## Optional local listening aid
+
+Use the reviewed versions of auto_marks.py and sound_r3.py from section-zero/blender/gen/unit-10/filmwork/r3 at e7e3fdf654fefb9f93d307f4070f198d3bbe7408. Copy only these two files into a clean helper directory. Their Git blob IDs are checked by listen09.py. Include them with the private tools for a reproducible rebuild. They are never used by Blender or the released film.
+
+Before staging private material, use the isolated CPU environment from the listening job (Python 3.12, NumPy, torch and torchaudio 2.7.1 CPU, FFmpeg). From filmwork/audio, prepare the verified checkpoint once.
+
+```sh
+python3 -c 'from listen09 import helpers, Path, sys; helpers(Path(sys.argv[1])).fetch(Path(sys.argv[2]))' "$HELPERS" "$CACHE"
+```
+
+On the private host, listen for the year in the combined take. Set HEARD_YEAR to the words actually spoken. Keep the script unchanged. With the network off, run the following.
+
+```sh
+python3 listen09.py "$HELPERS" "$APPROVED" "$COMBINED" "$PRIVATE/listening.json" "$CACHE" --year "$HEARD_YEAR"
+```
+
+Compare the independent decoding to the recording and listen through the final word of the second section. A forced alignment can assign times to absent words. A tail mismatch can also be a recognition error. Inspect the beginning, both sections, every flagged position, foreign words and the two pickup boundaries. Use the measured template for the edit. The listening file is deliberately incompatible with the edit and cannot approve it. If the year is missing or differently pronounced, skip this aid and use the measured template directly. Do not synthesize a new take based on flags alone.
+
 ## Working copy and clock
 
 Use Blender 4.3.2, Python 3.12, NumPy, SciPy for the Unit 7 pickup, Pillow, FFmpeg and ffprobe. Start from a fresh duplicate of the verified R2 production package. Run its verification first. Overlay this folder on the duplicate, keeping all linked assets, local fonts, the common grid, original recordings and music intact. Work outside the protected package. Keep one separate directory for each build and its render cache.

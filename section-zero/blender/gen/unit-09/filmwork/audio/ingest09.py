@@ -92,6 +92,8 @@ def token(s):
 
 def align(lines, marks, length):
     """Reject stale script, extra speech, missing word spans and overlapping words."""
+    require(not str(marks.get("mode","")).startswith("unverified") and "candidate_spans" not in marks,
+            "Timing suggestions require listening and separate measured marks")
     require(("words" in marks) != ("cues" in marks), "Choose grouped or flat alignment")
     if "cues" in marks:
         rows = marks["cues"]
@@ -107,6 +109,8 @@ def align(lines, marks, length):
     for row in rows:
         key, words = row["id"], []
         for printed, mark in zip(lines[key].split(), row["words"], strict=True):
+            require(not {"flags","confidence"}.issubset(mark),
+                    "Use the measured template, not raw acoustic predictions")
             require(token(printed) and token(printed) == token(mark["word"]),
                     f"{key} expected {printed}, heard {mark['word']}")
             a, b = sample(mark["start"]), sample(mark["end"])

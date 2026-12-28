@@ -34,16 +34,8 @@ def boundary(x, lo, hi, step):
             return pos
     raise ValueError("No safe cut in the marked gap. Inspect the source waveform.")
 
-def split(lock, master, marks, out, retain_ticks, insert_tick):
-    require(not out.exists() and not out.is_symlink(), "Use a new stage")
-    require(0 < retain_ticks <= insert_tick, "Inspect the retained Unit 7 prefix")
-    lines = script(read(lock))
-    count = sum(len(s.split()) for s in lines.values())
-    lines["pickup07"] = PICKUP
-    m = read(marks)
-    require("words" in m and digest(master)==m["master_sha256"], "Wrong recording")
-    x = decode(master, 0)
-    spans = list(align(lines, m, len(x)))
+def edit_points(x, spans):
+    """Use the production silence and tick checks for a read-only rehearsal too."""
     a, b = spans[-2][1][-1][2], spans[-1][1][0][1]
     cut = boundary(x, a, b, max(1, SR//1000))
     pickup = spans[-1][1]
@@ -58,6 +50,20 @@ def split(lock, master, marks, out, retain_ticks, insert_tick):
     ticks = [[round((i-left)/TICK),round((j-left)/TICK)] for w,i,j in pickup]
     require(all(0 <= i < j <= len(y)//TICK for i,j in ticks), "Invalid pickup ticks")
     require(ticks[7][1] < split_tick < ticks[8][0], "Check the transport to size pause")
+    return cut, left, right, ticks, split_tick
+
+def split(lock, master, marks, out, retain_ticks, insert_tick):
+    require(not out.exists() and not out.is_symlink(), "Use a new stage")
+    require(0 < retain_ticks <= insert_tick, "Inspect the retained Unit 7 prefix")
+    lines = script(read(lock))
+    count = sum(len(s.split()) for s in lines.values())
+    lines["pickup07"] = PICKUP
+    m = read(marks)
+    require("words" in m and digest(master)==m["master_sha256"], "Wrong recording")
+    x = decode(master, 0)
+    spans = list(align(lines, m, len(x)))
+    cut, left, right, ticks, split_tick = edit_points(x, spans)
+    y = x[left:right]
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         root = Path(tmp)/"session"
         root.mkdir()
