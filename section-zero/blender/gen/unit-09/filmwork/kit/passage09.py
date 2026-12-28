@@ -125,8 +125,8 @@ def field(bases,ends):
     keys(o,'location',[(82.44,a),(85.25,a+V((.04,-.58,0)))])
   if not strong:continue
   t=spec['language'][k][3]
-  env=fade(t-.33,t+.11,25.64 if i<2 else 29.4,26.12 if i<2 else 30.04)
-  if i==2 or i==3:env=fade(t-.34,t+.12,28.26,29.08)
+  lead,settle,release,gone=spec['local_words'][k]
+  env=fade(t-lead,t+settle,release,gone)
   idea('Step | '+k,center,env,t-.29,t+.13,.088)
   word=spec['language'][k][1]
   xy=[(120,27),(-102,28),(-92,53),(119,56),(-115,-92),(132,-75)][i]

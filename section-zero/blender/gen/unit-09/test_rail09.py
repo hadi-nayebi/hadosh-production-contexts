@@ -48,11 +48,14 @@ def run(path, pattern):
     # A smooth lens path can still lurch on screen after speech retiming.
     # Project the same fixed English mean, independent of the moving artwork.
     mean=Vector(entry['english_mean'])
-    def pixel(mat):
-        x,y,z=mat.inverted()@mean
+    hub=Vector(entry['distant_origin'])
+    def pixel(mat,point=mean):
+        x,y,z=mat.inverted()@point
         assert z<0
         return Vector((-x/z,-y/z))*(1280*35/36.)
     projected=[pixel(start)]
+    hub_path=[pixel(start,hub)]
+    hub_peak=(0.,0)
     peak=(0.,0)
     last=[]
     prev=start.copy()
@@ -68,11 +71,17 @@ def run(path, pattern):
             assert step>.00001
             last.append(current)
         projected.append(pixel(current))
+        hub_path.append(pixel(current,hub))
+        if len(hub_path)>2:
+            a=(hub_path[-1]-2*hub_path[-2]+hub_path[-3]).length
+            hub_peak=max(hub_peak,(a,f-1))
         if len(projected)>2:
             accel=(projected[-1]-2*projected[-2]+projected[-3]).length
             peak=max(peak,(accel,f-1))
         prev=current
     print('OPTICAL09',pattern,'max change in screen velocity',peak,flush=True)
+    print('HUB09',pattern,'max change in screen velocity',hub_peak,flush=True)
+    assert hub_peak[0]<1.,(pattern,hub_peak)
     assert peak[0]<1.1,(pattern,peak)
     print('CAMERA',pattern,'frames',s.frame_end,'max step',largest,'max turn',angle,flush=True)
     return last

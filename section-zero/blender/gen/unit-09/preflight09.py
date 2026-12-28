@@ -1,5 +1,6 @@
 """Check the intended render host. Add --inputs after staging the recording and mix."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -77,10 +78,30 @@ def check_take(work,approved,session,private):
     check(t.get('performance')=='measured' and not t.get('study_only'),'Replace the guide before production')
     return t
 
+def pinned_inputs(work):
+    # This is the Git identity of the approved manifest. A study can substitute
+    # test resources, so testing files against a mutable list alone is insufficient.
+    source=work/'unit9-build/dependencies.json'
+    check(source.resolve()==source.absolute(),'Use a local, unlinked manifest')
+    raw=source.read_bytes()
+    blob=hashlib.sha1(b'blob %d\0' % len(raw)+raw,usedforsecurity=False).hexdigest()
+    check(blob=='9e85eab4478bd0e71fb6aaed1a12b519829ea712','Restore the approved Unit 9 asset manifest')
+    pins=json.loads(raw)
+    check(len(pins)==41,'Missing approved dependencies')
+    return pins
+
+def assets(work):
+    pins=pinned_inputs(work)
+    bad=[]
+    for name,h in pins.items():
+        p=work/name
+        if p.resolve()!=p.absolute() or not p.is_file() or digest(p)!=h:
+            bad.append(name)
+    check(not bad,'Restore missing, linked or changed shared files: '+', '.join(bad))
+    return pins
+
 def production(approved,session,private):
-    pins=read(WORK/'unit9-build/dependencies.json')
-    bad=[name for name,h in pins.items() if not (WORK/name).is_file() or digest(WORK/name)!=h]
-    check(not bad,'Restore missing or changed shared files: '+', '.join(bad))
+    pins=assets(WORK)
     t=check_take(WORK,approved,session,private)
     sys.path.insert(0,str(WORK/'kit'))
     import clock09
@@ -95,10 +116,13 @@ def production(approved,session,private):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--destination',type=Path,default=ROOT)
+    parser.add_argument('--assets',action='store_true',help='Check the original libraries before the voice is staged')
     parser.add_argument('--inputs',nargs=3,type=Path,metavar=('APPROVED','SESSION','PRIVATE'))
     args=parser.parse_args()
     resources(args.destination)
     if args.inputs:
         production(*args.inputs)
+    elif args.assets:
+        print('Verified production files',len(assets(WORK)),'Voice and pictures still require inspection.')
     else:
         print('Host checks only. Production inputs have not been checked.')

@@ -93,6 +93,11 @@ def trial(lock,rate,pause,variation):
     examples=clock09.read('examples')
     flights=[at(frame(row['start']+.92))-at(frame(row['start'])) for row in examples['pairs']]
     require(min(flights)>=13.,'Pair moves too quickly '+str(flights))
+    layout=clock09.read('map')
+    for name,(_,settle,release,_) in layout['local_words'].items():
+        on=layout['language'][name][3]+settle
+        count=round(at(frame(release)))-round(at(frame(on)))+1
+        require(count>=24,'Local translation too brief '+name+' '+str(count))
     source_starts=[at(frame(on)) for name,on in examples['sources']]
     require(at(frame(39.43))-max(source_starts)>=24,'Too little time to read all four sources')
     last=0

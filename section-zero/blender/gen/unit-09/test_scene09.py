@@ -107,13 +107,20 @@ def setup(dest,shared,bin):
         track.writeframes(bytes(6*data['timing']['samples']))
     subprocess.run([bin,'-b','--factory-startup','--disable-autoexec','--python-exit-code','1',
                     '-P',str(Path(__file__).resolve()),'--',str(dest)],cwd=dest,check=True)
-    original=json.loads((HERE/'filmwork/unit9-build/dependencies.json').read_text())
+    from preflight09 import pinned_inputs
+    original=pinned_inputs(HERE/'filmwork')
     available={k:digest(work/k) for k in original if (work/k).is_file()}
     assert all(available[k]==original[k] for k in ('kit/fonts/Lora_700Bold.ttf','hubgrid.py'))
     print('Study only. Changed library inputs:',[k for k,h in available.items() if h!=original[k]],
           'Unused:',sorted(set(original)-set(available)),flush=True)
     # Bind the disposable render cache to the actual test inputs.
     (work/'unit9-build/dependencies.json').write_text(json.dumps(available))
+    try:
+        pinned_inputs(work)
+    except ValueError as error:
+        assert 'approved Unit 9 asset manifest' in str(error)
+    else:
+        raise AssertionError('Study libraries accepted as production assets')
     return data
 
 def relocate_study(dest,origin):

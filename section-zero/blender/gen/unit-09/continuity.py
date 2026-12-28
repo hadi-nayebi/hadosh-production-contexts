@@ -137,6 +137,7 @@ screen_step=0
 story=['English','Spanish','French','German']
 source_ranges={key:(frame_number(ftime(t)),frame_number(ftime(39.43))) for key,t in proof['sources']}
 source_counts=dict.fromkeys(source_ranges,0)
+full_local=dict.fromkeys(layout['local_words'],0)
 source_words=set(source_counts)
 source_full=0
 first_ride=[]
@@ -161,6 +162,11 @@ for fi in range(1,s.frame_end+1):
   assert distance<1.5 and pose0.to_quaternion().rotation_difference(prev.to_quaternion()).angle<.02,(fi,distance)
  prev=pose0
  assert diffvec(pos('Boat • continuous tip')-pos('Boat • continuous base'),offset)<.00004
+ if output(695)<=fi<=output(936):
+  for lang in full_local:
+   word=s.objects['Text | Local | '+lang]
+   assert word.data.body==layout['language'][lang][1]
+   full_local[lang]+=int(alpha(word)>.95)
  if fi<=output(490):
   assert sum(o.type=='FONT' and o.data.body=='English' and not o.hide_render and o.color[3]>.05 for o in type_obs)<=1,fi
  if min(v[0] for v in source_ranges.values())<=fi<=frame_number(ftime(39.43)):
@@ -231,6 +237,9 @@ backtrack=sum(max(0.,b.x-a.x) for a,b in zip(first_ride,first_ride[1:]))
 print('RIDE09 reverse drift px',backtrack,'seat range',min(seat_depth),max(seat_depth),flush=True)
 assert len(first_ride)>30 and backtrack<1.,('yacht backtrack',backtrack)
 print('ATLAS09 nearest title clearance',min(atlas_gaps),flush=True)
+print('WORDS09 frames at full contrast',full_local,flush=True)
+if s['read_type']=='measured':
+ assert min(full_local.values())>=24,full_local
 print('SOURCE09',source_counts,'frames together',source_full,'pair travel',travel_times,flush=True)
 for f in range(1,2702):
  seek(f)
