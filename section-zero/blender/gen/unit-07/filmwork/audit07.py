@@ -50,7 +50,7 @@ radius = shared['radius']
 boats = {k:V(v) for k,v in shared['boat_examples'].items()}
 homes, means, xyz, inv = measured_table()
 heads = [Ray(f'House {i:02}') for i in range(12)]
-assert s.get('unit_revision') == 'R7' and s.render.fps == 30 and s.render.fps_base == 1
+assert s.get('unit_revision') == 'R8-candidate' and s.render.fps == 30 and s.render.fps_base == 1
 assert s.frame_end == cfg['frames'] == read('revision')['frames']==3160 and s.frame_start == 1
 assert (s.render.resolution_x,s.render.resolution_y,s.render.resolution_percentage) == (1280,720,100)
 assert not [o.name for o in ob if o.is_missing or 'Leader |' in o.name or

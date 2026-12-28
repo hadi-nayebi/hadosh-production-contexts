@@ -138,7 +138,21 @@ class Audit:
         if 2065<=f<=2252:
             a=0 if guide.hide_render else guide['grid_alpha']
             b=0 if self.house_grid.hide_render else self.house_grid['grid_alpha']
-            self.check('grid gap',int(a+b<.025),f,0)
+            # Two different origins must never project competing axis sets.
+            first=self.s['house_grid']['window'][0]
+            self.check('overlapping grid exposures',int(not guide.hide_render and not self.house_grid.hide_render),f,0)
+            if not first-10<=f<=first+16:
+                self.check('grid gap outside handoff',int(a+b<.025),f,0)
+            else:
+                lead=self.o['House mean • head']
+                self.check('unbroken gold lead',int(lead.hide_render or lead.color[3]<.72),f,0)
+            if not self.house_grid.hide_render:
+                axis=self.projected(self.house_grid.matrix_world.translation)
+                self.check('house axis registration px',(axis-self.projected(self.point('Tip | copy'))).length,f,.05)
+            view=self.sc.camera.matrix_world.col[2].xyz.normalized()
+            if f>2065:
+                self.check('house turn degrees per frame',math.degrees(view.angle(self.previous_aim)),f,1.30)
+            self.previous_aim=view
             if f in (2065,2071,2141,2196,2216,2236,2252):
                 self.data.setdefault('grid_alpha',{})[f]=[a,b]
             sep=(self.projected(self.point('Tip | copy'))-self.projected(self.F)).length

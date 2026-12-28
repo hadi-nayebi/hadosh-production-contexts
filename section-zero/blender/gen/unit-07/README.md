@@ -1,4 +1,30 @@
-# Direction · Unit 7 R7 · Which words live in this neighborhood?
+# Direction · Unit 6 R9 and Unit 7 R8 candidates
+
+The earlier [paired Unit 6 R8 and Unit 7 R7 source](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/babe42a21570ed86e40995def6a35e697f2922df/section-zero/blender/gen/unit-07) remains the reference for the private packages. All verified render counts below refer to that version. These candidates require a separate working copy, Blender checks, reviewed audio, new render hashes and a fresh assembly. Never reuse a previous picture or label the old sound as a new performance.
+
+## Changes in the candidates
+
+* In `assembly/lead-in/filmwork`, the camera redistributes the turn between frames 2,085 and 2,150, before the drawings appear. Its projection keeps the same gold house target. The common grid fades first. Only then does the era and size grid open at the actual house tip. The paired handoff remains frame 2,346.
+* In `filmwork`, the four wood rays lead into their mean. Keep the other eight dim while the individual marks recede. Stone and brick receive separate marks on their enlarged local steps. The guide at the common hub uses the same linked asset, origin and scale as the earlier comparison. Follow patrol, sport and transport into size, age and speed before returning to the original four families.
+* The old 24 beats remain usable for guide work. A new pickup is required before portable delivery. Keep the original scores and linked libraries in place. The two candidate scenes retain the 30 fps clock and 1,600 stereo samples per frame.
+
+## Integrating the recorded pickup
+
+Apply the edited Unit 6 scripts and camera specification to a fresh copy of `six/filmwork`. Apply the Unit 7 changes to a fresh copy of `seven/filmwork`. Preserve the old audio folder separately. Use the original `audio-work` folder with the new `pickup07.py` beside `mix07.py` as the input. The destination below must be new.
+
+```sh
+python3 original/seven/audio-work/pickup07.py pickup.wav timing.json work/seven/audio-work
+cd work/seven/filmwork
+python3 prep.py
+```
+
+Use the locally separated, aligned mono 48 kHz integer PCM take starting at “Patrol.” and ending at “its own.” The alignment JSON needs the exact WAV `sha256`, `text`, measured `words_10ms` pairs and `split_tick` in silence before “Size”. In the source beat B074, measure `retain_ticks` through the quiet interval following “origin.” and `insert_tick` at the placement of the new recording. All ticks are 10 ms. The optional `trim_db` applies only to the pickup. Check the splice and level against both neighbors. A recording that cannot fit naturally needs a separate timing edit. Keep the master intact.
+
+Run both builds, then the retained pose checks, `audit.py`, `audit07.py`, `lesson07.py`, `storycheck07.py`, `typeaudit.py` and the continuity exports. Confirm that the first 2,085 inherited frames, both boundary poses and all twelve house tips match. Inspect the moving guide, material handoff and labels at phone size and listen through both joins. Replace the release pins only with hashes of the inspected candidate files. The old audio checks and assembly pins still identify the earlier release and must reject a substituted source.
+
+## Earlier paired release
+
+### Direction · Unit 7 R7 · Which words live in this neighborhood?
 
 Open the editable scenes in Blender 4.3.2. Keep the three folders in the private package together. The branch carries scripts, technical scene records and checks. The performances, native scenes, fonts, music and video streams travel in the private package.
 

@@ -262,7 +262,7 @@ def return_curves(rays,hold):
 
 
 def verify():
-    assert scene.get('unit_revision')=='R7' and scene.frame_start==1 and scene.frame_end==3160
+    assert scene.get('unit_revision')=='R8-candidate' and scene.frame_start==1 and scene.frame_end==3160
     assert (scene.render.resolution_x,scene.render.resolution_y,scene.render.resolution_percentage)==(1280,720,100)
     rays,art=identified()
     numeric=material_data()
@@ -331,12 +331,21 @@ def verify():
         layer.exclude=active
     # Blender does not evaluate hidden children. Check each actual ring
     # once its own visibility interval has begun, against the same center.
-    ring_frames={'wood':1620,'stone':1638,'brick':1638}
+    ring_frames={'wood':1620,'stone':1808,'brick':1837}
     for k,f in ring_frames.items():
         scene.frame_set(f)
         marker=visible('Mean mark | '+k,.2)
         center=loc('Hub | house map')+numeric['centers'][k]
-        assert (loc(marker.name)-center).length<2e-6, (k,f,'ring misses arithmetic center',loc(marker.name),center)
+        assert (loc(marker.parent.name)-center).length<2e-6
+        anchor=loc('Hub | house map')
+        actual=loc(marker.name)
+        expected=center if k=='wood' else loc('Tip | small '+k)
+        assert (actual-expected).length<2e-6, (k,f,'mark misses displayed point')
+        assert (actual-anchor).normalized().dot((center-anchor).normalized())>.999999
+    for f in range(1620,1745):
+        scene.frame_set(f)
+        for k in ('stone','brick'):
+            assert objects['Mean mark | '+k].hide_render,(f,k,'early answer')
     print('LOCAL CLOSEST APPROACHES',stats,flush=True)
     assert max(peak_target,peak_wood,peak_center,peak_path)<3e-6,(peak_target,peak_wood,peak_center,peak_path)
     steps=[b-a for a,b in zip(transition,transition[1:])]

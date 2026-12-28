@@ -30,7 +30,12 @@ assert {b['id']:b['start_frame'] for b in audio['beats']}=={b.name:b.frame for b
 assert list(cfg['cues'])==[b['id']for b in speech['beats']]
 assert [b['text'] for b in speech['beats']]==(P.parent/'audio-work/Unit-07.txt').read_text().strip().split('\n\n')
 
-assert s.get('unit_revision')=='R7' and audio['frames']==s.frame_end==cfg['frames']
+assert s.get('unit_revision')=='R8-candidate' and audio['frames']==s.frame_end==cfg['frames']
+if s['purpose_pickup']:
+ assert speech['beats'][15]['text'].endswith('Patrol. Other boats point toward sport and transport.')
+ assert speech['beats'][16]['text'].lower().startswith('size, age')
+else:
+ assert audio['sha256']=='e530997f73c19a2e9d98f25cf850f1855b8078eb7d014371d92d0f38e54ba32e'
 assert audio['samples_per_channel']==5056000 and audio['fps']==s.render.fps==30
 assert len(audio['beats'])==len(s.timeline_markers)==24
 strip,=s.sequence_editor.sequences
@@ -68,11 +73,29 @@ targets={
  1660:['houseness'],1702:['houseness'],1720:['houseness'],
  1803:['wood'],1822:['wood','stone'],1845:['wood','stone','brick'],
  1985:['boatness','cutter'],2090:['patrol'],2130:['patrol','sport','transport'],
- 2241:['size','age','speed'],2389:['water','glass'],2426:[],
+ 2241:['patrol','sport','transport','size','age','speed'],2389:['water','glass'],2426:[],
  2588:['FROM NATURE','stone','wood','water'],
  2700:['THINGS WE MAKE','boats','house','brick','glass'],
  2850:['HOW WE DESCRIBE','size','age','speed'],
  2929:['THINGS WE DO','transport','sport','patrol']}
+# Check all frames through the material transfer and cutter recall. Avoid
+# mistaking an excluded layer or a compositor cutoff for a visible grid.
+guide=obs[s['common_guide']]
+layer=s.view_layers[0].layer_collection.children['Origin grid']
+assert s.use_nodes and s.view_layers[1].use and s['grid_done']>=2264
+excluded=layer.exclude
+try:
+ layer.exclude=False
+ for f in range(1810,2265):
+  s.frame_set(f)
+  assert guide.parent==obs['Hub | common'] and not guide.hide_render
+  assert guide['grid_reveal']>.99 and guide['grid_alpha']>.50,(f,'missing reference')
+  assert (xy(guide.name)-xy('Hub | common')).length<.05
+  if 2130<=f<=2241:
+   for name in ('patrol','sport','transport'):
+    assert lit(obs['Type | intro '+name]),(f,name,'lost purpose')
+finally:
+ layer.exclude=excluded
 captured={}
 for f,need in targets.items():
  s.frame_set(f);seen=words();captured[f]=seen

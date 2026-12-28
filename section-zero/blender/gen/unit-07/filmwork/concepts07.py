@@ -32,7 +32,7 @@ def blend(v,w,g):
 # Speak and finish one family at a time. The second angle of the comparison
 # follows the shortest visible route without swinging behind the viewer.
 cuts={k:(ts(g['start']+j*.10),ts(g['settle']-.088*(len(g['rays'])-1-j))) for g in order.values() for j,k in enumerate(g['rays'])}
-grow={k:ts(a) for k,a in [('size',71.54),('age',72.13),('speed',72.81),('water',76.42),('glass',78.26)]}
+grow={k:ts(recall[k]-.10 if k in recall else a) for k,a in [('size',71.54),('age',72.13),('speed',72.81),('water',76.42),('glass',78.26)]}
 def swing(v,w,u):
  if u<=0:return v
  if u>=1:return w
@@ -129,8 +129,6 @@ def projection(k,a,b):
  focuslight(main[k],k,b)
  if k=='patrol':
   aura('Find the step',step,palette[k],.054,49.38,50.24,.91)
- if k in ideas:
-  if k!='wood':flash('Step '+k,step,col,.019,t0+.23,.62)
 for k,(a,b)in K['copy_times'].items():
  if k!='house':projection(k,a,b)
 # Names are offset from the measured vector tips. No connector graphics.
@@ -156,9 +154,20 @@ for n,v in boats.items():
  arrow('Fleet • '+n,bo,p,cc,[(45.05,.0011,.003,.006),(46.64,.0033,.011,.029),(54.26,.0033,.011,.029),(54.85,.001,.003,.005)],[(45.05,0),(46.44,.72),(53.67,.66),(54.82,0)])
 tag('boat',-170,-14,46.42,49.4,'boatness')
 
-tag('patrol',-18,44,51.62,55.50)
-tag('sport',74,0,53.12,55.50)
-tag('transport',-121,-9,53.86,55.50)
+# Keep the original three names attached while the narrator says "join
+# them". Give transport the space above wood where the rays foreshorten.
+for name,dx,dy,a in [('patrol',-18,44,51.62),('sport',74,0,53.12),('transport',-121,-26,53.86)]:
+ tag(name,dx,dy,a,ts(75.94),title='intro '+name)
+ word=ob('Type | intro '+name)
+ shift=recall.get('size',71.64)-71.64
+ fade(word,[(a-.30,0),(a-.03,1),(ts(71.56+shift),1),(ts(72.28+shift),.68),
+            (ts(75.43),.68),(ts(75.94),0)])
+ if name in recall:
+  # Emphasize the existing lettering on the measured word, even when
+  # the sentence arrives after the arrow settles.
+  t=recall[name]
+  col=mix(palette[name],ink,.28)
+  tint(word,Q6([(t-.18,col),(t+.08,ink),(t+.48,col)]))
 # Bring forward the original wire drawings on their respective cue.
 def cameo(n,center,a,b,width,col):
  parts=[ob(n+' | '+p)for p in ('rim','line','gold','detail')]
@@ -183,6 +192,9 @@ cameo('cutter',(1036,171),48.50,51.92,276,(.5,.81,1))
 for k in ('boat','house','wood','brick','stone','patrol','sport','transport'):
  levels=[(44.3,1),(45.72,.32),(53.92,.32),(54.72,.60)] if k in ideas else [(54,1)]
  levels.extend([(55.37,.89),(55.71,.62),(64.5,.52)])
+ # The shorter pink transport bearing projects across the wood shaft here.
+ if k=='wood':
+  levels=[(44.3,1),(45.72,.32),(51.30,.32),(52.20,.14),(ts(75.94),.14),(64.5,.52)]
  for z in arrows[k]:z['attention']=json.dumps(levels)
 # Start the original boat and house tips on the same orbit as the other eleven.
 # The flat grid and the initial drawings have already cleared.

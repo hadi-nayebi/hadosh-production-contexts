@@ -128,7 +128,16 @@ def arrival(f):
  _,d0,k0,p0,_=shot(2065)
  initial=k0/(d0-Z*A.dot(H))*sinc(A.angle(H))
  g=1+(K/C['landing_distance']/initial-1)*w
- return 1-(1-u)/g,g
+ t=1-(1-u)/g
+ first,last,lag=C['settle_turn']
+ if first<f<last:
+  # Redistribute angular travel before the house drawings enter. The bump
+  # and its derivative vanish at both ends. Re-solve magnification to keep
+  # the same projected tip path and monotone convergence of both origins.
+  p=(f-first)/(last-first)
+  t-=lag*16*(p*(1-p))**2*(1+.9*(.5-p))
+  g=(1-u)/(1-t)
+ return t,g
 def camera_pose(f):
  n,r,k,p,t=shot(f)
  return t+n*r,(qcam(n) if f<=2065 else closing(arrival(f)[0]))

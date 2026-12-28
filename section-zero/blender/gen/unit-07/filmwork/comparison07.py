@@ -48,7 +48,7 @@ for i,r in enumerate(rows):
  tip['material_example']=key
  tip['score_order']=', '.join(model['axes']);tip['association_scores']=item['scores']
  pair=i in (7,3)
- emphasis=[(1319,.84),(1445,.91),(1454,.91),(1479,1 if pair else .45),(1562,1 if pair else .45),(1601,1 if key=='wood' else .79),(1628,.90),(1662,.81),(1710,.54),(1755,.32),(1795,0)]
+ emphasis=[(1319,.84),(1445,.91),(1454,.91),(1479,1 if pair else .45),(1562,1 if pair else .45),(1601,1 if key=='wood' else .34),(1628,.89 if key=='wood' else .25),(1662,.48 if key=='wood' else .19),(1710,.21),(1755,.13),(1795,0)]
  for part in ('head','shaft','approach'):
   o=ob(n+' | approach')if part=='approach' else ob(f'House {i:02d} • '+part)
   if part=='approach':
@@ -61,7 +61,7 @@ for i,r in enumerate(rows):
  span=[max(v[j]for v in pts)-min(v[j]for v in pts)for j in range(2)]
  for o in parts:
   if not o.name.endswith('gold'):tint(o,[(44.54,homecolors[o.name]),(48.09,mix(c,ink,.16))])
-  lift(o,[(1053,.96),(1185,.98 if i in (7,11) else .75),(1282,1 if i in (7,11) else .69),(1334,.91),(1454,.93),(1478,1 if pair else .57),(1560,1 if pair else .57),(1605,.88),(1625,.88),(1676,0)])
+  lift(o,[(1053,.96),(1185,.98 if i in (7,11) else .75),(1282,1 if i in (7,11) else .69),(1334,.91),(1454,.93),(1478,1 if pair else .57),(1560,1 if pair else .57),(1605,.92 if key=='wood' else .42),(1620,.85 if key=='wood' else .33),(1651,0)])
   reveal(o,974,1676)
  mount=mounts[i];mat=Matrix(start['homes'][i]['drawing']);h=mat.to_scale()[0];x,y=slots[i]
  tx=[];qt=[];sz=[];home=mat.translation
@@ -89,7 +89,7 @@ for i,r in enumerate(rows):
  vectors(root,'location',[(1050,((px-640)*pp,(360-py)*pp,-1280*35/36*pp))])
  vectors(root,'scale',[(1050,(pp*(.94 if i!=5 else 1.074),)*3)])
  reveal(text,1050,1662)
- lift(text,[(1119,0),(1146,.94),(1326,.97),(1451,.97),(1478,.99 if pair else .70),(1558,.99 if pair else .70),(1605,.96),(1624,.96),(1662,0)])
+ lift(text,[(1119,0),(1146,.94),(1326,.97),(1451,.97),(1478,.99 if pair else .70),(1558,.99 if pair else .70),(1605,.96 if key=='wood' else .64),(1620,.91 if key=='wood' else .60),(1645,0)])
  tint(text,[(44.44,inks[i]),(48.15,mix(c,ink,.35))])
  at=40.83 if i==7 else 42.52 if i==11 else 40.91
  lx=x-85 if x>640 else x+85
@@ -108,10 +108,22 @@ for i,at in [(7,48.72),(3,49.23)]:
  ring.rotation_quaternion=initial(29.25)[1]
 for key,xy,a in [('wood',(467,63),46.96),('stone',(837,581),46.36),('brick',(932,221),47.33)]:
  c=palette[key]
- label('local '+key,key,xy,28,mix(c,ink,.24),a,54.78,'Lora',.48,.58)
+ label('local '+key,key,xy,28,mix(c,ink,.24),a,54.40 if key=='wood' else 53.66,'Lora',.48,.44)
  center=point('Mean of words | '+key,house+ideas[key])
- on=53.59 if key=='wood' else 54.26
- ring=outline('Mean mark | '+key,center,mix(c,ink,.42),.0036,on,56.59,.52)
- ring.rotation_quaternion=initial(29.25)[1]
- flash('Mean light | '+key,center,c,.00155,on+.51,1.59)
+ # Only the four wood examples feed the first answer. At the later
+ # distance the other local steps are enlarged along the *same* bearings.
+ # Keep their rings on the actual magnified tips, without a second flash.
+ if key=='wood':
+  ring=outline('Mean mark | '+key,center,mix(c,ink,.42),.0036,53.71,55.38,.48)
+  ring.rotation_quaternion=initial(29.25)[1]
+  flash('Mean light | '+key,center,c,.00115,54.18,.86)
+ else:
+  on=59.94 if key=='stone' else 60.88
+  step_tip=ob('Tip | small '+key)
+  ring=outline('Mean mark | '+key,center,mix(c,ink,.40),.031,on,on+.95,.35)
+  # The center control remains at the actual arithmetic mean. Only the
+  # displayed ring follows its magnification at the new scale.
+  pts=range(F(on),F(on+.95)+1)
+  vec(ring,'location',[(f,animated_xyz(step_tip,'location',f)-center.location) for f in pts],'LINEAR')
+  vec(ring,'rotation_quaternion',[(f,pose_live(f)[1]) for f in pts],'LINEAR')
 samples=prior;end=priorend

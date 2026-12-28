@@ -37,9 +37,32 @@ sc.frame_set(1)
 sc.view_layers[0].update()
 shared=G.occurrence(sc,guide,stage.record['grid_scale']*dist,spec['common_grid'])
 
+# The common guide belongs to the far origin. End its exposure before the
+# local grid opens at a different point. Preserve every previous sample,
+# including the R8 comparison and its outgoing easing through frame 2085.
+hold=view.C['settle_turn'][0]
+handoff=spec['house_grid']['window'][0]
+assert hold<handoff and shared['full_window'][1]<=hold
+channel='["grid_alpha"]'
+exposure=curve(shared,channel)
+assert exposure, 'The linked grid needs its original opacity track'
+first=shared['window'][0]
+# The original hold is flat. Resample only the two easing intervals.
+levels=[(f,exposure.evaluate(f)) for f in range(first,hold+1)
+        if f<=shared['full_window'][0] or f>=shared['full_window'][1]]
+v=levels[-1][1]
+levels.extend((f,v*(1-smooth((f-hold)/(handoff-hold)))) for f in range(hold+1,handoff+1))
+keys(shared,channel,0,levels,'LINEAR')
+last=max(f for f,a in levels if a>=spec['common_grid']['min_visible_alpha'])
+shared['window']=[first,last]
+sc['unit_revision']='R9-candidate'
+
 # Dim the dashed ruler as we leave the comparison, before sighting along house.
 rulers=[o for o in sc.objects if o.name.startswith(shared.name+' | ') and 'z_weight' in o]
 assert len(rulers)==2
+for part in [shared,*rulers]:
+ for prop in ("hide_render","hide_viewport"):
+  keys(part,prop,0,[(first,1),(first+1,0),(last+1,1)],"CONSTANT")
 for ruler in rulers:
  ruler.keyframe_insert(data_path='["z_weight"]',frame=2065)
  ruler['z_weight']=0.

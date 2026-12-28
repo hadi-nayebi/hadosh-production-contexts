@@ -31,6 +31,12 @@ cam.data.sensor_width=36;cam.data.lens=35;cam.data.shift_x=0;cam.data.shift_y=0;
 sc.frame_set(1);sc.view_layers[0].update()
 # The plane is perpendicular to house. Keep the linked R8 grid fixed on that basis.
 grid=G.occurrence(sc,plane,start['grid']['size'],dict(name="Era and size",window=[-152,952],open=59,exit=55,level=.91,z_axis=False,reason="Carry the full R8 exit into the word association example."))
+# Reuse the grid asset, true common hub and scale from the paired
+# comparison. The new axis set opens only after the local plane is clear.
+# These times are on the design clock and will move with the same retime().
+ground=G.occurrence(sc,far,stage.record['grid_scale']*R,
+ dict(name="common part",window=[1069,1903],open=54,exit=37,level=.56,
+      z_axis=False,reason="Locate the returning copies and cutter at the common origin."))
 plane.rotation_quaternion=Q
 F=lambda t:max(1,round(t*30)+1)
 def time(f):return (f-1)/30
@@ -141,6 +147,16 @@ for n in ['houseboat','cutter','kayak','carrack']:
   o=ob(n+' | '+p);o.animation_data_clear();o.hide_render=o.hide_viewport=True
 exec((P/'light07.py').read_text())
 exec((P/'houses07.py').read_text())
+# A guide render can precede the pickup. Portable delivery requires the
+# revised purpose line and the same cue times as the packed soundtrack.
+cue_sheet=json.loads((P.parent/'audio-work/cues07.json').read_text())
+readback=cue_sheet['beats']
+assert [b['id'] for b in readback]==list(spec['cues'])
+assert all(b['start']==spec['cues'][b['id']] for b in readback)
+sc['mix_sha256']=cue_sheet['sha256']
+purpose_words=[w['word'] for w in readback[15]['words']]
+sc['purpose_pickup']=purpose_words[-8:]==('Patrol. Other boats point toward sport and transport.').split()
+recall={w['word'].strip('.,').lower():w['start'] for b in readback[15:17] for w in b['words']} if sc['purpose_pickup'] else {}
 exec((P/'concepts07.py').read_text())
 ga,gd=G._kit();ga.setup_layers(sc)
 retime(bpy.data.actions)
@@ -149,7 +165,7 @@ for task in turns:solve_turn(*task)
 sc.timeline_markers.clear()
 for cue,sec in spec['cues'].items():sc.timeline_markers.new(cue,frame=round(sec*48000)//1600+1)
 end=sc.frame_end
-sc["unit_revision"]="R7"
+sc["unit_revision"]="R8-candidate"
 sc["cue_clock"]=json.dumps(revision["design_seconds"])
 track=sc.sequence_editor_create().sequences.new_sound("07 • Stereo",str(P.parent/"audio-work"/"Unit-07.wav"),1,1)
 assert track.frame_final_duration==end
@@ -160,7 +176,8 @@ for k,ar in arrows.items():
  for z in ar:z["concept_id"]=k
 for a in bpy.data.sounds:
  if not a.packed_file:a.pack()
-sc["grid_done"]=round(shot_frame(1189))
+sc["grid_done"]=math.ceil(shot_frame(ground["window"][1]+1))
+sc["common_guide"]=ground.name
 sc['active_scene']='house words · era · size · wood · concept space'
 (D/'type.json').write_text(json.dumps(tags,indent=1))
 save()

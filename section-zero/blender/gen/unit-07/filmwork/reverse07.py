@@ -18,7 +18,7 @@ scene = bpy.context.scene
 objects = scene.objects
 cam = scene.camera
 assert [o for o in objects if o.type=='CAMERA'] == [cam]
-assert scene.get("unit_revision")=="R7"
+assert scene.get("unit_revision")=='R8-candidate'
 assert scene.frame_start == 1 and scene.frame_end==3160 and scene.render.fps==30
 assert not scene.render.use_sequencer
 # Reject even dormant copies of the former opener. The inherited fleet assets

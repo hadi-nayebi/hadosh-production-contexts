@@ -150,7 +150,7 @@ def check_tilt():
 
 
 def main():
-    assert scene.get('unit_revision') == 'R7'
+    assert scene.get('unit_revision') == 'R8-candidate'
     assert scene.frame_end == read('revision')['frames'] == read('map')['frames']
     wood_end = round(read('map')['cues']['B070']*30)
     table, means, ideal, inv = measured_table()

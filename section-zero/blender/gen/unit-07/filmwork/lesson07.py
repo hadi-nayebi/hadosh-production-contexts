@@ -23,7 +23,7 @@ source = spec/'homes.json'
 source_data = source.read_bytes()
 audio = P.parent/'audio-work'
 cues = json.loads((audio/'cues07.json').read_text())
-assert scene.get('unit_revision') == 'R7' and scene.render.fps == cues['fps'] == 30
+assert scene.get('unit_revision') == 'R8-candidate' and scene.render.fps == cues['fps'] == 30
 assert scene.frame_end == cues['frames'] == read('revision')['frames']
 strip, = scene.sequence_editor.sequences
 assert hashlib.sha256(strip.sound.packed_file.data).hexdigest() == cues['sha256']

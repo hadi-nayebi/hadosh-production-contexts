@@ -16,8 +16,9 @@ assert strip.sound.packed_file and strip.frame_final_duration==s.frame_end
 r['sound']['sha256']=digest(strip.sound.packed_file.data)
 assert s.frame_end==3160 and s.render.fps==30
 assert len(s.timeline_markers)==24
-assert s.get("unit_revision")=="R7"
-assert r['sound']['sha256']=="e530997f73c19a2e9d98f25cf850f1855b8078eb7d014371d92d0f38e54ba32e"
+assert s.get("unit_revision")=='R8-candidate'
+assert r['sound']['sha256']==s['mix_sha256']
+assert s['purpose_pickup'], 'The portable cut still contains the short Patrol reading'
 r["cue_frames"]={m.name:m.frame for m in s.timeline_markers}
 s.frame_set(1);assert s.camera and not s.render.use_sequencer
 s.frame_set(3160);assert len([o for o in s.objects if o.type=='FONT' and not o.hide_render and o.color[3]>.5])==11

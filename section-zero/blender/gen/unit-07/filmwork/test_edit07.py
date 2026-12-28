@@ -14,7 +14,7 @@ obj = scene.objects['Type | word cabin']
 label = obj.data
 assert label.users == 1
 original = label.body
-assert original == 'cabin' and scene.get('unit_revision') == 'R7'
+assert original == 'cabin' and scene.get('unit_revision') == 'R8-candidate'
 cue = json.loads((folder.parent/'audio-work/cues07.json').read_text())
 assert scene.frame_end == cue['frames']
 opening = cue['beats'][0]

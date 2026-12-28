@@ -2,6 +2,7 @@
 exec((P/'accents07.py').read_text())
 def movie_name(k):return 'boats' if k=='boat' else k
 def delivery(k,dx,dy,on,off):
+ if k in recall:on=recall[k]+.51
  tag(k,dx,dy,ts(on),ts(off),movie_name(k),title='intro '+k)
  focuslight(main[k],k,ts(on+.035),ts(on+1.04)-ts(on))
 for args in [('size',60,0,72.20,76.28),('age',62,11,72.76,76.26),('speed',2,40,73.35,76.31),
