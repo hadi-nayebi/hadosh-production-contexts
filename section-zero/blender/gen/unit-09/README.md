@@ -20,6 +20,8 @@ The optional `test_scene09.py` integration test runs entirely in a temporary dir
 
 For continuous motion checks set `RUN_MOTION_09=1` when running the disposable scene test. It times the calculator and the final approach separately at 1280 × 720, 30 fps, glow enabled and four Cycles samples. Each window crosses an interval boundary. The test checks decoded pictures before and after concatenation, restart behavior, two-pass phone encoding, AAC packet identity and extraction of the last 150 pictures. It reports numeric measurements only. The temporary signals, historical library versions and simulated reading cannot establish final playback quality or the cost of the complete film.
 
+The integration test also compresses a temporary scene, extracts it elsewhere and makes the original folder unavailable. It reopens the scene, verifies the outgoing motion, tests a reversible title edit and renders the first frame. A one-byte change to the external mix must fail even when the WAV duration and file size stay correct. Timing files from this study cannot pass the production checks.
+
 ## Host and media verification
 
 Set BLENDER to the Blender executable. Run `python3 preflight09.py --destination "$INTERVALS"` on the intended host. Read the free space and memory figures before allocating render batches. These readings describe the machine running the command. Host checks alone do not validate any production files.

@@ -74,7 +74,7 @@ def check_take(work,approved,session,private):
     check(native['dialogue_sha256']==digest(audio/'Dialogue.wav'),'Different dialogue edit')
     check(digest(spec/'timing.json')==digest(audio/'timing.json'),'Different sound and picture clocks')
     t=read(spec/'timing.json')
-    check(t.get('performance')=='measured','Replace the guide before production')
+    check(t.get('performance')=='measured' and not t.get('study_only'),'Replace the guide before production')
     return t
 
 def production(approved,session,private):
