@@ -2,8 +2,9 @@
 // The picture uses R2 survey coordinates. No speech text or recording URLs here.
 // Map survey time (English join = -14) to a strictly increasing guide clock.
 const anchors=[
- [-12,1,0],[-8.75,1,.86],[-3.5,2,.13],[2.7,2,.88],
- [6,3,.04],[12,3,.55],[15,3,.89],[20,4,.22],[22,4,.66],
+ [-8.1,1,0],[-4.1,1,.75],[-2.6,1,.96],[7.8,2,0],
+ [9.55,2,.13],[11.14,2,.47],[12.9,2,.81],
+ [14.3,3,.04],[15.6,3,.55],[17.4,3,.89],[20,4,.22],[22,4,.66],
  [24.5,5,.18],[26,6,.18],[27.5,7,.04],[31,7,.99],[33,8,.36],[34,9,.03],
  [40,9,.85],[42,10,.17],[45,11,.1],[48.8,11,.95],[51,12,.26],
  [56.6,12,.8],[60,13,0],[61.5,15,.25],[63.8,16,.23],[66.5,17,.72],
@@ -31,9 +32,15 @@ function conform(cue){
    ok(id==='D10.'+String(i+1).padStart(3,'0')&&a>=0&&a<b&&b<=n/30,'Bad paragraph '+id);
    ok(!i||a>=p[i-1].end-1e-6,'Overlapping paragraph '+id);
  });
- ok(p[0].start>=.9 && p[2].start>=8.9,'Allow the language-space entrance to play first');
+ ok(p[0].start>=3.5 && p[1].start>=8.5 && p[2].start>=9.5,'Allow the language-space entrance to play first');
  const knots=[[-14,0],[-13.4,.6],...anchors.map(([t,i,u])=>{
-    const a=p[i-1]; return [t,a.start+(a.end-a.start)*u];
+    const a=p[i-1];
+    if(i===2 && u>0 && a.words){
+      const key=u===.13?'kayak':u===.47?'canoe':'houseboat';
+      const word=a.words.find(w=>w.word.toLowerCase().replace(/[^a-z]/g,'')===key);
+      if(word && word.start>a.start && word.start<a.end)return [t,word.start];
+    }
+    return [t,a.start+(a.end-a.start)*u];
  }),[176,n/30]];
  for(let i=1;i<knots.length;i++)ok(knots[i][1]>knots[i-1][1],'Nonmonotone clock near '+knots[i][0]);
  // Shape-preserving Hermite interpolation with exact inherited lead velocity.
