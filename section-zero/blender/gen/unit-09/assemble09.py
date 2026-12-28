@@ -64,7 +64,7 @@ def join(directory,stage,previous=None,joined_sound=None,lead=None,lead_sound=No
  def audio_sources():
   return {key:render_stamp09.digest(path) for key,path in
           [('previous_sha256',previous),('lead_sound_sha256',lead_sound)] if path}
- sound=audio_sources()
+ sound_hashes=audio_sources()
  written=[]
  files=sorted(directory.glob('[0-9][0-9][0-9][0-9][0-9].mp4'))
  here=1
@@ -93,10 +93,10 @@ def join(directory,stage,previous=None,joined_sound=None,lead=None,lead_sound=No
   print('Joined',out.name,flush=True)
   temp.unlink()
   written.append(out)
- if inputs!=render_stamp09.sources() or sound!=audio_sources():
+ if inputs!=render_stamp09.sources() or sound_hashes!=audio_sources():
   raise ValueError('Scene or mix changed during assembly')
  manifest=dict(inputs=inputs,settings=settings,frames=count,
-               films={p.name:render_stamp09.digest(p) for p in written},**sound)
+               films={p.name:render_stamp09.digest(p) for p in written},**sound_hashes)
  with (stage/'assembly.json').open('x') as receipt:
   json.dump(manifest,receipt,sort_keys=True,indent=2)
 if __name__=='__main__':

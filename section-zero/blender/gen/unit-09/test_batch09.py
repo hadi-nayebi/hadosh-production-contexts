@@ -95,7 +95,12 @@ def exercise(root):
     assert 'Cycles' not in run(*command)
     stamp.interval(orphan,1,3)
     run('assemble09.py',directory,root/'out')
-    movie(root/'out/Direction-Unit-09-R3.mp4',3)
+    film=root/'out/Direction-Unit-09-R3.mp4'
+    movie(film,3)
+    record=json.loads((root/'out/assembly.json').read_text())
+    assert record['frames']==3 and record['films']=={film.name:stamp.digest(film)}
+    assert record['inputs']==stamp.sources(root)
+    assert 'previous_sha256' not in record and 'lead_sound_sha256' not in record
     timing.write_text(timing.read_text()+'\n')
     run(*command,reject='Different scene')
     print('Cycles and AAC verified. Repaired frame 2 only. Rejected extra frames and changed inputs.')
