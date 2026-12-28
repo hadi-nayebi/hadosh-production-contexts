@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/direction10-geometry.yml'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/outward.py'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/check_contacts.py'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/proof_movie.py'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/clock.cjs'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/motion_test.cjs'
