@@ -43,7 +43,7 @@ const shots=[
  [13,810,270,7.65,63,2,27],[16,865,282,6.32,59,2,18],
  [20,905,357,3.45,38,2,6],[24,883,407,1.76,31,2.4,0],
  [30,814,419,1.45,30,2.7,0],[35,769,383,1.38,31,3,0],
- [40,752,357,1.35,32,3,0],[85,752,357,1.35,32,3,0],[108,752,357,1.35,42,3,0],[115,752,357,1.35,42,3,0],
+ [40,752,357,1.35,32,3,0],[58,752,357,1.35,32,3,0],[66,911,350,1.35,35,3,0],[74,911,350,1.35,35,3,0],[82,974,350,1.35,35,3,0],[96,974,350,1.35,35,3,0],[108,752,357,1.35,42,3,0],[115,752,357,1.35,42,3,0],
  [121,720,383,1.39,35,3,0],[124,678,461,1.44,39,3,0],
  [129,651,523,2.1,48,3,0],[134,572,519,3.78,61,3,0],
  [139,479,495,6.62,72,3.5,0],[142,438,436,11.5,79,4.5,0],
@@ -61,7 +61,7 @@ function camera(yaw,pitch,bank){
   }
   return [axis(1,0,0),axis(0,1,0),axis(0,0,1)];
 }
-const n=unit([-.30,.90,.31]);
+const n=unit([-.307,.90,.316]);
 function state(t) {
   const [x,y,d,side,down,bank]=spline(shots,t);
   const [s]=spline(journey,t);
@@ -134,6 +134,22 @@ result.checks.numberOfFrames=result.frames.length;
 result.checks.carrierDepthAt40=state(40).project([0,0,state(40).s])[2];
 result.checks.diameterRatioAt40=(1280-640+F*Math.tan(32*deg)/Math.cos(3*deg))/
  (F*Math.tan(32*deg)/Math.cos(3*deg)-640);
+// Coarse projected bounds for the sibling traces at naming time. Blender
+// will additionally check the real font, z-order and perceived contrast.
+const readings=[['house',20.93,[-.023,-.465,.32],61.45,66.5],
+  ['new',11.45,[-.08,-.631,.26],83.15,87.5],
+  ['useful',11.45,[.53,-.667,.35],84.15,87.5],
+  ['clever',11.45,[1.36,-.749,.36],85.15,87.5]];
+result.readings=readings;
+for(const [name,z,[x,y,d],a,b] of readings){
+  for(let i=Math.ceil(a*fps);i<=b*fps;i++){
+    const eye=state(i/fps);
+    const [u,v]=eye.project([x,y,z+d]);
+    const [p,q]=eye.project([x,y+.178,z+d]);
+    requireTrue(u>88&&u<1170&&p>88&&p<1170&&q-28>365&&v+36<658,
+                'Clipped or crowded '+name+' at '+i);
+  }
+}
 if(typeof module!=='undefined'&&require.main===module){
   const fs=require('node:fs'),path=require('node:path');
   fs.writeFileSync(path.join(__dirname,'blocking.json'),JSON.stringify(result));

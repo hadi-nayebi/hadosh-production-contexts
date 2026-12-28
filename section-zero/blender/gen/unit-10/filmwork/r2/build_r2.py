@@ -50,7 +50,7 @@ def envelope(o,seq):
         for f in list(act.fcurves):
             if f.data_path in ('hide_render','hide_viewport') or (f.data_path=='color' and f.array_index==3):
                 act.fcurves.remove(f)
-    exposed(o,seq)
+    exposed(o,seq if seq[-1][1]==0 else [*seq,(duration+1,0)])
 def qblend(a,b,f):
     return a.to_quaternion().slerp(b.to_quaternion(),f).to_matrix()
 def go(o, t, p):
@@ -82,6 +82,11 @@ def camera_and_shell():
             for t,a in [(1,0),(2.9,1),(9,1),(17,.64),(27,.44),(49,.6),(52,.47),(55.9,0)]:
                 strength.default_value=a*level
                 strength.keyframe_insert(data_path='default_value',frame=frame(t))
+            if o.animation_data and o.animation_data.action:
+                action=o.animation_data.action
+                for fc in list(action.fcurves):
+                    if fc.data_path in ('hide_render','hide_viewport'):
+                        action.fcurves.remove(fc)
             vis(o,[(1,56)])
         if o.name.startswith('Surface tips | '):
             envelope(o,[(.82,0),(2.28,.83),(3.4,.44),(5.6,0)])
@@ -119,6 +124,47 @@ def camera_and_shell():
         for k in fc.keyframe_points:
             k.interpolation='LINEAR'
     return root
+
+def horizon():
+    # Continue the shell's cool grazing light into the original dark world.
+    # Low-frequency variation stays behind the typography and the near shaft.
+    nt=sc.world.node_tree
+    add,ln=nt.nodes.new,nt.links.new
+    bg=next(n for n in nt.nodes if n.type=='BACKGROUND')
+    src=bg.inputs[0].links[0].from_socket
+    coord=add('ShaderNodeTexCoord')
+    radius=add('ShaderNodeVectorMath')
+    radius.operation='DISTANCE'
+    ln(coord.outputs['Window'],radius.inputs[0])
+    radius.inputs[1].default_value=(.025,.59,0)
+    mask=add('ShaderNodeMapRange')
+    ln(radius.outputs['Value'],mask.inputs[0])
+    for i,v in enumerate((0.,.63,1.,0.),1):
+        mask.inputs[i].default_value=v
+    noise=add('ShaderNodeTexNoise')
+    noise.noise_dimensions='4D'
+    ln(coord.outputs['Window'],noise.inputs['Vector'])
+    noise.inputs['Scale'].default_value=3.8
+    noise.inputs['Detail'].default_value=3.
+    peak=add('ShaderNodeValue').outputs[0]
+    for t,v in [(0,0),(14,0),(31,.22),(50,.29),(56.6,.85),(64,.54),(113,.55),(124,.22),(139,0)]:
+        peak.default_value=v
+        peak.keyframe_insert(data_path='default_value',frame=frame(t))
+    w=noise.inputs['W']
+    for a in rows(31,124)[::3]:
+        w.default_value=.038*(L-a[1])
+        w.keyframe_insert(data_path='default_value',frame=frame(a[0]))
+    def times(x,y):
+        p=add('ShaderNodeMath')
+        p.operation='MULTIPLY'
+        ln(x,p.inputs[0])
+        ln(y,p.inputs[1])
+        return p.outputs[0]
+    blend=add('ShaderNodeMixRGB')
+    ln(times(peak,times(mask.outputs[0],noise.outputs['Fac'])),blend.inputs[0])
+    ln(src,blend.inputs[1])
+    blend.inputs[2].default_value=(.044,.20,.229,1)
+    ln(blend.outputs[0],bg.inputs[0])
 
 def depth_on(o):
     # Give the original cylindrical shaft a pearl core, darker shoulders and
@@ -194,11 +240,11 @@ def hero(graph):
     last=None
     for row in frames:
         t,s,r,hubz,x,y,d,side,down,bank,ex,ey,ez,p,q=row
-        u=ramp(t,1.8,6)
+        u=ramp(t,.56,6)
         qsh=qblend(q0,Q,u)
         # During the chart rotation transport the bearing in the camera
         # frame so its tip stays the same visible point on the globe.
-        if 1.8<t<6:
+        if .56<t<6:
             oq=pose09(90+t)[1]
             qlocal=rot('Y',-radians(side))@rot('X',-radians(down))@rot('Z',-radians(bank))
             qsh=q@qblend(oq.transposed()@q0,qlocal.transposed(),u)
@@ -224,6 +270,11 @@ def hero(graph):
         pts=[BASIS@V(p) for p in ws.edge_points(graph,k,steps=96,physical=True)]
         path.extend(pts[1:] if path else pts)
     assert (path[-1]-Z*L).length<.0001 and path[0].length<.0001
+    # End on the straight neck inside the original cone. A cut at the
+    # same radius along the curved route would miss the cone sideways.
+    neck=Z*(L-.76*.89)
+    path=[p for p in path if p.length<neck.z-.65]+[neck-.2*Z,neck]
+    assert abs(path[-1].z-(L-.76*.89))<1e-5
     sh.shape_key_add(name='Straight view')
     bend=sh.shape_key_add(name='Reveal the local origins')
     from bisect import bisect_left
@@ -257,6 +308,8 @@ def suffix(traveler):
     result=beam('The mean we named',main,road,base,Z*L+gap,steel,.008,12,17,
                 fade(12,13,31.2,34),head=7)
     ride_label('Boatness tip','boatness',end,(0,51),51,14,15,32,33.6,steel)
+    go(end,12,Q@gap)
+    go(end,22.5,Q@gap)
     side=arrow('The carried ending',main,traveler,zero,Q@gap,mint,.0042,.032,.011)
     allparts(side,fade(21,22,171,174))
     for row in rows(21,176):
@@ -268,9 +321,9 @@ def suffix(traveler):
         v=.0042*strength+.013*ramp(t,126,134)+.064*ramp(t,144,157)
         h=min(length*.3,.031+.095*ramp(t,126,134)+.14*ramp(t,144,157))
         morph(side,t,zero,Q@Y*length,v,h,v*2.55)
-        go(end,t,Q@Y*length)
+        if t>=22.5:go(end,t,Q@Y*length)
     ride_label('Suffix','ness',end,(86,-33),46,21.4,22.6,139,142,mint)
-    for j,(name,start) in enumerate((('invention',68),('idea',89.9),('noun',104)),2):
+    for j,(name,start) in enumerate((('invention',68),('idea',94.8),('noun',104)),2):
         ride_label('Family '+name,name,traveler,(0,-47*j),41,start,start+1.2,128,130)
     return side
 
@@ -356,11 +409,10 @@ def local_maps(graph):
             left,up,start,stop={'canoe':(7,-34,43,51.5),'kayak':(0,37,45,51.5),
                                 'houseboat':(-10,-49,39.7,46.7)}[word]
             ride_label('Fleet '+word,word,at,(left,up),38,start,start+.72,stop-.5,stop,tint(c,.8))
-    arrival('Invention',build,'house','houseness',V((-.023,-.43,.32)),59,66.5,73,70,boost('#ffbd76',1.4))
-    for i,(word,derived,point) in enumerate([
-        ('new','newness',(-.08,-.33,.26)),('useful','usefulness',(.53,-.36,.35)),
-        ('clever','cleverness',(1.36,-.39,.36))]):
-        arrival('Describing an idea',idea,word,derived,V(point),80.7+i*1.25,87.5,96,90.7,boost('#89dcbb',1.4))
+    arrival('Invention',build,'house','houseness',V(plan['readings'][0][2]),59,66.5,73,69.65,boost('#ffbd76',1.4))
+    for i,(word,_,point,read,move) in enumerate(plan['readings'][1:]):
+        arrival('Describing an idea',idea,word,word+'ness',V(point),read-2.45,move,96,
+                (90.6,90.1,89.1)[i],boost('#89dcbb',1.4))
     # Familiar examples spread from the subsequent horizons. Keep grammar
     # roles at the center distinct from the noun examples at the noun hub.
     for h,t0,t1,words in [(build,57,73,['bridge','wheel','tool','ship']),
@@ -487,6 +539,13 @@ def native_checks(shell,traveler,sh,hd,stations):
         if outside!=prev_side:
             events.append(t)
         prev_side=outside
+        if 157<=t<=175:
+            assert not byname['Text | Home'].hide_render and not byname['English • fixed shell'].hide_render
+            for name,_,_ in pins:
+                assert not byname[name+' | origin 0'].hide_render
+        if 7<=t<=52:
+            for layer in ('lines','wash'):
+                assert not byname['Map of English | '+layer].hide_render
         if 6<=t<=51:
             u=world_to_camera_view(sc,cam,stations[0].matrix_world.translation)
             assert u.z>0 and .06<u.x<.94 and .06<u.y<.94,(t,u)
@@ -503,6 +562,7 @@ def build():
     graph=ws.solve(S/'words.json',L)
     ws.validate(graph)
     surface=camera_and_shell()
+    horizon()
     traveler,sh,hd=hero(graph)
     suffix(traveler)
     stations=local_maps(graph)
