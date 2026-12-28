@@ -4,7 +4,8 @@ on:
     branches: [codex/direction-unit10]
     paths:
       - '.github/workflows/direction10-geometry.yml'
-      - 'section-zero/blender/gen/unit-10/filmwork/r3/tree*'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/outward.py'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/motion.cjs'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/build_r3.py'
 permissions:
   contents: read
@@ -27,7 +28,9 @@ jobs:
           python3 -m compileall -q .
           node tree_r3.cjs --write
           node tree_r3.cjs --check
+          node tree_tests.cjs
           node motion.cjs
+          if [ -f sound_r3_test.py ] && command -v ffmpeg; then python3 -m unittest -v sound_r3_test; fi
       - name: Open the generated asset in a clean Blender process
         if: ${{ hashFiles('section-zero/blender/gen/unit-10/filmwork/r3/tree_r3.py') != '' }}
         run: |
@@ -41,3 +44,4 @@ jobs:
           "$bin" -b --factory-startup --python-exit-code 1 -P tree_r3.py -- --save "$RUNNER_TEMP/tree.blend" --still "$RUNNER_TEMP/test.png"
           test -s "$RUNNER_TEMP/test.png"
           "$bin" -b "$RUNNER_TEMP/tree.blend" --python-exit-code 1 --python-expr 'import bpy; assert len(bpy.data.objects)>1000; assert not list(bpy.utils.blend_paths(absolute=True,packed=False)); print("native objects",len(bpy.data.objects))'
+          "$bin" -b --factory-startup --python-exit-code 1 -P outward.py -- --save "$RUNNER_TEMP/view.blend" --samples "$RUNNER_TEMP/views"
