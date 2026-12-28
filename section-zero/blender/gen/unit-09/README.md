@@ -92,6 +92,8 @@ python3 prepare_through08.py "$REFERENCE" "$SIX" "$SEVEN" "$ORIGINAL" "$REVISED"
 
 The script verifies the original WAVs, cue sheet and score. It checks the retained words, changed lines, unchanged stereo PCM outside those lines and the music underneath. It replaces just the AAC packets covering the changed samples and short guard intervals. It verifies all other packets and the decoded audio on both sides. Listen across each edge of the edit. Check the sequence from patrol to sport and transport, then size, age and speed, before the water example.
 
+The measured Unit 7 R8 pickup uses two AAC encodes of the same guarded PCM, joined at the quiet 72.400-second boundary between the two lines. With a single 320 kb/s patch the original AAC packets survived, but their decoded samples diverged about 0.83 seconds after the edit. The matched rates are specific to this mix and FFmpeg 7.1.6. Both protected samples and packet data must still match exactly. If an encoder change breaks that check, keep the original tracks and reproduce this version before adjusting the encode.
+
 The working file Through08.mp4 and through08.json are created together. Verify the recorded output hash independently, then pass it to cumulative_audio.py. Build and check the new Unit 8 to 9 bridge as above. For the combined picture, use a fresh assembly folder. Pass the unchanged Unit 8 R7 standalone as the lead and the 360-frame bridge WAV including Unit 9 as the lead sound. Use the verified cumulative M4A as the joined sound.
 
 ```sh

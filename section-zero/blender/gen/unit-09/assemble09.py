@@ -42,7 +42,7 @@ def exact_picture(parts,dst):
   labels.append(f'[v{i}]')
  filters.append(''.join(labels)+f'concat=n={len(parts)}:v=1:a=0,settb=1/30,setpts=N[picture]')
  encode(*args,'-filter_complex_threads','2','-filter_complex',';'.join(filters),'-map','[picture]',
-        '-fps_mode','passthrough','-an','-c:v','libx264','-threads','4','-preset','veryfast','-qp','0',
+        '-fps_mode','cfr','-r:v','30','-an','-c:v','libx264','-threads','4','-preset','veryfast','-qp','0',
         '-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709',
         '-video_track_timescale','90000',dst)
  movie(dst,sum(end-start for _,start,end in parts),False)

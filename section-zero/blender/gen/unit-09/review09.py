@@ -40,7 +40,7 @@ def compare(master,copy,frames):
 
 def encode_phone(master,out,root,rate):
     """Keep the two-pass encoding settings identical in the motion test and film."""
-    base = ['-i',master,'-map','0:v:0','-c:v','libx264','-threads','4','-preset','slow',
+    base = ['-i',master,'-map','0:v:0','-fps_mode','cfr','-r:v','30','-c:v','libx264','-threads','4','-preset','slow',
             '-b:v',str(rate),'-profile:v','high','-level:v','3.1','-pix_fmt','yuv420p',
             '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709',
             '-passlogfile',root/'x264']

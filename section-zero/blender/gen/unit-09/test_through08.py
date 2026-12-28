@@ -53,6 +53,21 @@ class Preparation(unittest.TestCase):
             with self.assertRaises(ValueError):
                 edit.splice(src,patchfile,dst,6*PACK+1,11*PACK)
 
+    def test_matched_passes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            a,b,dst = [Path(folder)/n for n in ('first','second','patch')]
+            p = [packet(b'a'+bytes([i])*i) for i in range(12)]
+            q = [packet(b'b'+bytes([i])*(i+1)) for i in range(12)]
+            a.write_bytes(b''.join(p))
+            b.write_bytes(b''.join(q))
+            edit.combine_passes(a,b,dst,7)
+            self.assertEqual(dst.read_bytes(),b''.join(p[:7]+q[7:]))
+            self.assertEqual(edit.R8_SPLIT%PACK,0)
+            with self.assertRaises(ValueError):
+                edit.combine_passes(a,b,dst.with_suffix('.zero'),0)
+            with self.assertRaises(ValueError):
+                edit.combine_passes(a,b,dst.with_suffix('.short'),12)
+
     def test_primer(self):
         lines = [b'packet|pts=-1024|side_data|skip_samples=1024\n',
                  b'|data_hash=SHA256:00\n',b'packet|pts=0|data_hash=SHA256:01\n']
@@ -122,6 +137,14 @@ class Preparation(unittest.TestCase):
             f = edit.frames(video)
             self.assertEqual(edit.frames(out), f[:5]+f[9:15]+f[6:9]+f[17:])
             self.assertAlmostEqual(review09.compare(out,out,21)['mean_luma_ssim'],1.)
+            # Through-8 and through-9 both end on a fractional millisecond.
+            # A concat can keep all frames but drop the last frame's duration.
+            partial = root/'fractional-end.mp4'
+            exact_picture([(video,0,6),(video,7,24)],partial)
+            self.assertEqual(edit.frames(partial),f[:6]+f[7:])
+            v = review09.probe(partial,'v:0')
+            self.assertEqual((v['avg_frame_rate'],v['time_base'],int(v['duration_ts'])),
+                             ('30/1','1/90000',23*3000))
             n = PACK*80+128
             pcm = np.random.default_rng(42).integers(-1200,1200,(n,2),dtype=np.int16)
             def encode(name,data):

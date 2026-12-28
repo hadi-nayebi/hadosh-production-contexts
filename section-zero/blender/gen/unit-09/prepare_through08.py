@@ -4,6 +4,7 @@ All picture frame and stereo sample ranges in this module
 are zero based, half open. The reference, sources and old release pins are read only.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -117,13 +118,38 @@ def splice(raw, patch, output, lo, hi):
             skip_packet(a)
         shutil.copyfileobj(a,dst)
 
+# AAC noise substitution can change the decoded tail even when every
+# protected access unit matches. This rate pair was tested for this PCM
+# only, with FFmpeg 7.1.6. The split is at B078's quiet boundary.
+R8_PCM = '5c68d3b9719fc10d27ea160ed5e09ce7e2c01c6a4c8db3fbeca78840e432f4f0'
+R8_SPLIT = OFFSET + 3475200  # Unit 7 at 72.400 s
+
+def combine_passes(first, second, patch, count):
+    need(count>0,'Use a positive number of leading AAC packets')
+    with first.open('rb') as a, second.open('rb') as b, patch.open('xb') as dst:
+        copy_packets(a,dst,count)
+        for _ in range(count):
+            skip_packet(b)
+        # Require the start of the second section to be intact.
+        copy_packets(b,dst,1)
+        shutil.copyfileobj(b,dst)
+
 def encode_patch(reference, y, lo, hi, work):
     raw, patch, joined, out = [work/p for p in ('old.aac','patch.aac','joined.aac','sound.m4a')]
     sp.run([*FF,'-i',reference,'-map','0:a:0','-c:a','copy','-f','adts',raw],check=True)
     margin = PREROLL*PACK
     audio = y[lo-OFFSET-margin:hi-OFFSET+margin]
-    sp.run([*FF,'-f','s16le','-ar',str(SR),'-ac','2','-i','pipe:0','-c:a','aac',
-            '-threads','1','-b:a','320k','-f','adts',patch],input=audio.tobytes(),check=True)
+    def encode(rate,path):
+        sp.run([*FF,'-f','s16le','-ar',str(SR),'-ac','2','-i','pipe:0','-c:a','aac',
+                '-threads','1','-b:a',str(rate),'-f','adts',path],input=audio.tobytes(),check=True)
+    if hashlib.sha256(y).hexdigest()==R8_PCM:
+        need(lo < R8_SPLIT < hi and (R8_SPLIT-lo)%PACK==0,'Check the pickup pause')
+        first, second = work/'first.aac', work/'second.aac'
+        encode(327750,first)
+        encode(295900,second)
+        combine_passes(first,second,patch,1+PREROLL+(R8_SPLIT-lo)//PACK)
+    else:
+        encode(320000,patch)
     splice(raw,patch,joined,lo,hi)
     wrap_adts(joined,out,SRC)
     check_clock(out,SRC)
@@ -161,6 +187,10 @@ def verify_sound(reference,output,x,y,lo,hi):
         coeff = np.sum(actual*expected)/np.sqrt(np.sum(actual**2)*np.sum(expected**2))
         need(coeff>.995 and np.max(np.abs(actual)) < 1, 'Shift, clipping or mismatched dialogue')
         residual = actual-expected
+        if source is y and hashlib.sha256(source).hexdigest()==R8_PCM:
+            cut = R8_SPLIT-lo
+            pause = residual[cut-PACK:cut+2*PACK]
+            need(len(pause)==3*PACK and np.mean(pause**2)<1e-6, 'Check pickup pause residual')
         edges = [float(10*np.log10(max(1e-16,np.mean(z**2))))
                  for z in (residual[:PACK],residual[-2*PACK:])]
         need(max(edges)<-48, 'Inspect the AAC edit boundaries')
