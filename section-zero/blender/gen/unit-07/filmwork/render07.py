@@ -7,8 +7,12 @@ if stamp:
  root=pathlib.Path(__file__).resolve().parent
  sys.path.insert(0,str(root))
  import framecheck07 as check
- if bpy.app.version!=(4,3,2) or json.loads(s.get('edit_identity','{}'))!=check.edit(root):
-  raise RuntimeError('Use Blender 4.3.2 and rebuild the edited Unit 7 scene')
+ if bpy.app.version!=(4,3,2):
+  raise RuntimeError('Use Blender 4.3.2')
+ saved=json.loads(s.get('edit_identity','{}'))
+ actual=check.edit(root)
+ if saved!=actual:
+  raise RuntimeError('Rebuild the edited Unit 7 scene. Changed files '+str([k for k,v in actual.items() if saved.get(k)!=v]))
 args=sys.argv[sys.argv.index('--')+1:];out=pathlib.Path(args[0]).resolve();out.mkdir(exist_ok=True,parents=True)
 r.image_settings.file_format='PNG';r.image_settings.color_mode='RGB';r.image_settings.color_depth='8';r.image_settings.compression=15
 r.resolution_percentage=int(os.getenv('SIZE','100'));s.cycles.samples=int(os.getenv('SAMPLES','3'))

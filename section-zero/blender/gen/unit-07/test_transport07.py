@@ -147,9 +147,9 @@ with tempfile.TemporaryDirectory() as temp:
         env=dict(os.environ,BLENDER=bpy.app.binary_path,THREADS='2',SIZE='100',SAMPLES='1')
         result=subprocess.run(cmd,cwd=holder,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         if reason:
-            assert result.returncode and reason in result.stdout,result.stdout[-850:]
+            assert result.returncode and reason in result.stdout,result.stdout[-5200:]
         else:
-            assert not result.returncode,result.stdout[-850:]
+            assert not result.returncode,result.stdout[-5200:]
     attempt()
     one,two=frames/'02158.png',frames/'02159.png'
     stamp=checks.sha(frames/'render-inputs.json')
