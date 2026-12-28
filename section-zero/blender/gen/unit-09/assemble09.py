@@ -57,11 +57,15 @@ def join(directory,stage,previous=None,joined_sound=None,lead=None,lead_sound=No
  if lead:verify_lead(lead)
  directory=directory.resolve();stage=stage.resolve();stage.mkdir(exist_ok=True,parents=True)
  if any(stage.iterdir()):raise FileExistsError('Use an empty assembly folder')
+ import render_stamp09
+ render_stamp09.verify(directory)
  files=sorted(directory.glob('[0-9][0-9][0-9][0-9][0-9].mp4'))
  here=1
  for p in files:
   assert int(p.stem)==here,(p,here)
-  n=int(probe(p,'v:0')['nb_frames']);movie(p,n,False);here+=n
+  n=int(probe(p,'v:0')['nb_frames']);movie(p,n,False)
+  render_stamp09.interval(p,here,here+n-1)
+  here+=n
  assert here==count+1
  v=stage/'Unit09.picture.mp4'
  if not v.exists():picture(files,stage/'intervals.txt',v)

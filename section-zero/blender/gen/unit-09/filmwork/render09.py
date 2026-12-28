@@ -1,8 +1,17 @@
 """Render individual, range, or cue frames from the saved editable scene."""
-import bpy,os,sys,time,pathlib
+import bpy,os,sys,time,pathlib,hashlib,json
 argv=sys.argv[sys.argv.index('--')+1:]
 dst=pathlib.Path(argv[0]);dst.mkdir(parents=True,exist_ok=True)
 s=bpy.context.scene;r=s.render;c=s.cycles
+# A new cache must also reject an old scene left beside updated sources.
+work=pathlib.Path(__file__).resolve().parent
+saved=json.loads(s['build'])
+for key,expected in saved.items():
+ if key.endswith(('.py','.blend','.ttf')) or key.startswith('unit9-build/spec/') or key=='audio/Unit-09.wav':
+  src=work/key
+  with src.open('rb') as fh:
+   if hashlib.file_digest(fh,'sha256').hexdigest()!=expected:
+    raise RuntimeError('Rebuild the scene after changing '+key)
 # Release the embedded monitor mix only in this picture-only process.
 # The saved scene and the PCM file used for delivery remain intact.
 if s.sequence_editor:s.sequence_editor_clear()

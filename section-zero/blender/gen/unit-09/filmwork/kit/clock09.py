@@ -36,23 +36,50 @@ def points():
         return [[1,1],[2700,2700]]
     p={1:1,2670:end-30,2700:end}
     p.update({source[k]:current[k] for k in current})
-    def word(cue,key,time,last=False):
+    def word(cue,key,time,edge='start'):
         spans=[w for w in rows[cue]['words'] if w['word'].casefold().strip(".,:?!;")==key]
         if not spans:
             raise ValueError('Check recorded wording at '+cue+' / '+key)
-        p[round(30*time)+1]=round(30*spans[-1 if last else 0]['start'])+1
-    for key,time in [('bateau',26.13),('boot',26.89),('fune',27.57),('ghayegh',28.25)]:
-        word('B086',key,time)
-    for key,time in read('examples')['sources']:
+        if edge=='end':
+            if spans[-1]!=rows[cue]['words'][-1]:
+                raise ValueError('Expected a terminal word at '+cue+' / '+key)
+            spans=spans[-1:]
+        if len(spans)!=1:
+            raise ValueError('Ambiguous word at '+cue+' / '+key)
+        f=round(30*time)+1
+        if f in p:raise ValueError('Duplicate design marker at '+str(f))
+        p[f]=round(30*spans[0][edge])+1
+        return p[f]
+    word('B083','boat',4.03)
+    languages=read('map')['language']
+    for language in ('French','German','Japanese','Persian'):
+        _,key,_,time=languages[language]
+        word('B086',key.lower(),time)
+    examples=read('examples')
+    for key,time in examples['sources']:
         word('B086.2',key.lower(),time)
     for key,time in [('one',44.65),('millions',48.79),('training',51.43)]:
         word('B086.3',key,time)
-    for key,time in [('chatbots',60.61),('calculators',62.33),('numbers',62.61),
-                     ('keep',64.04),('change',65.04)]:
+    for key,time in [('chatbots',60.61),('calculators',62.33),('numbers',62.61)]:
         word('B086.4',key,time)
+    calc=examples['calculation']
+    word('B086.4','calculate',calc['subtract'])
+    word('B086.4','keep',calc['isolate'])
+    word('B086.4','change',calc['add'])
+    resolved=word('B086.4','language',calc['resolve'],'end')
+    # Reserve time for the word to resolve, then for the complete sentence.
+    # Only the gap before the paper is extended. The reading is never stretched.
+    answer=resolved+16
+    hold=current['B086.5']-7
+    if hold-answer<42:
+        raise ValueError('Leave at least 42 full frames to read the Spanish sentence')
+    p[round(30*calc['sentence'])+1]=answer
+    p[round(30*calc['hold_until'])+1]=hold
+    word('B086.5','2017',68.71)
+    word('B086.5','google',69.12)
+    word('B086.5','translation',72.76)
+    word('B086.6','relationship',78.9)
     word('B086.6','back',83.81)
-    # The calculator can wait while the extra explanation is read.
-    # Avoid fitting the operation or the camera to an arbitrary total.
     rows=sorted(p.items())
     for (x,y),(u,v) in zip(rows,rows[1:]):
         if not (x<u and y<v and isfinite(v)):

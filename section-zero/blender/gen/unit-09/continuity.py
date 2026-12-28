@@ -101,6 +101,7 @@ def seek(f):
 def frame_number(f):return round(output(f))
 # Audit every delivered frame as well as exact animation landmarks.
 visible_separation=1e6
+leader_gap=1e6
 prev=None
 screen_step=0
 story=['English','Spanish','French','German']
@@ -122,6 +123,27 @@ for fi in range(1,s.frame_end+1):
   assert distance>54,(fi,distance)
  if output(1797)<=fi<=output(2018):
   assert diffvec(pos('Boat • continuous tip'),pos('Calculate • result'))<.00004
+ if output(calc['isolate']-8)<=fi<=output(calc['add']+10):
+  leader=s.objects['Meaning leader']
+  text=s.objects['Text | Remainder']
+  if not leader.hide_render and leader.color[3]>.10:
+   # Both the English mean and retained subtraction leg pass above the
+   # leader and the text. Check the projected strokes and live font box.
+   pts=[project(leader.matrix_world@v.co.to_3d()) for v in leader.data.splines[0].points]
+   pts.extend(project(text.matrix_world@V(v)) for v in text.bound_box)
+   for a,b in [(O,E),(O+offset,E+offset)]:
+    u=project(a);d=project(b)-u
+    margin=min((d.x*(v.y-u.y)-d.y*(v.x-u.x))/d.length for v in pts)
+    leader_gap=min(leader_gap,margin)
+    assert margin>3.,(fi,'meaning pointer touches English',margin)
+ if output(calc['add'])<=fi<=output(calc['resolve']):
+  # The completed subtraction stays on screen until addition lands.
+  leg=s.objects['Remove English · shaft']
+  assert not leg.hide_render and leg.color[3]>.20,(fi,'missing subtraction')
+  assert diffvec(world('Remove English · head')@V((0,0,1)),O+offset)<.00004
+ if output(calc['sentence'])<=fi<=output(calc['hold_until']):
+  assert {'Text calculator','barco','El barco navega.'}<=shown(),(fi,'answer obscured')
+  assert s.objects['Display 1'].color[3]>.95,(fi,'faint translation')
 for f in range(1,2702):
  seek(f)
  p=cam.matrix_world.copy();pixel=project(E+offset)
@@ -176,6 +198,8 @@ for f in range(1,2702):
   words.append([frame_number(f),sorted(set(o.data.body for o in s.objects if o.type=='FONT' and not o.hide_render and o.color[3]>.30))])
  if f>=2698:last.append(pose(f))
  if f in [1,2,3]:prefix.append(pose(f))
+if s['read_type']=='measured':
+ assert frame_number(calc['hold_until'])-frame_number(calc['sentence'])>=42
 print('LETTERING exceptions',len(checks),flush=True)
 if '--write' in sys.argv:(P/'checks'/'lettering.json').write_text(json.dumps({'tested':s.frame_end,'exceptions':checks},indent=2)+'\n')
 assert not checks,checks[:5]
@@ -185,7 +209,8 @@ assert max(deviation+paired+paper)<.00005
 max_free=max(d for f,d in shift if 1300<=f<=1450)
 min_free=max(d for f,d in shift if 1681<=f<=1705)
 assert max_free>2.7 and min_free<.18,(max_free,min_free)
-check={'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
+assert leader_gap<1e6
+check={'meaning_clearance_px':leader_gap,'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
 if '--write' in sys.argv:(P/'checks'/'visual-story.json').write_text(json.dumps(check,indent=2)+'\n')
 print('STORY',json.dumps({k:v for k,v in check.items() if k!='sampled_views'}),flush=True)
 s.frame_set(s.frame_end)

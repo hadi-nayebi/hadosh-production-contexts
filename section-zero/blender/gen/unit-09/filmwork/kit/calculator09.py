@@ -25,7 +25,8 @@ def calculator():
  # The tip of that vector is the tail for adding Spanish.
  params=B.spec(str(S),'examples')
  timing=params['calculation']
- a,b,c,d=((frame(timing[k])-1)/30 for k in ('subtract','isolate','add','resolve'))
+ a,b,c,d,answer,hold=((frame(timing[k])-1)/30 for k in
+                     ('subtract','isolate','add','resolve','sentence','hold_until'))
  e=fade(61.76,62.88,67.19,68.02)
  plate('Calculator • display',CAL,h,(0,162,2),878,98,15,(.007,.065,.088,1),e)
  plate('Display lip',CAL,h,(0,162,4),878,98,15,(.14,.42,.46,1),e,1.64,(61.76,62.84))
@@ -33,11 +34,11 @@ def calculator():
  # The actual English phrase from the lectern becomes the input.
  # Resolve the word before evaluating the contextual sentence.
  caption('Display 1',CAL,h,params['pairs'][0]['lines'][1],(0,163,10),
-         63,tint(tones['Spanish'],.6),fade(d+.34,d+.62,67.44,68.07))
+         63,tint(tones['Spanish'],.6),fade(d+.34,answer,hold+.16,68.07))
  # Every key names its operation. The output stays empty until the sum lands.
  for j,(k,x,w,start,finish) in enumerate([('boat',-394,150,62.45,a),('English',-168,242,a,b),('Spanish',99,243,c,d),('=',277,72,d,d+.46),('barco',411,163,d+.13,67.38)]):
   on=62.21+.063*j
-  env=fade(on,on+.46,67.31,68.07)
+  env=fade(on,on+.46,hold+.03,68.07)
   tone=[pale,tint(gold,.44),tint(tones['Spanish'],.37),pale,tint(tones['Spanish'],.71)][j]
   base=anchor('Key | '+k,V((x,-211,0)),CAL,h)
   plate('Key wall | '+k,CAL,base,(0,-4,0),w,75,12,(.042,.158,.175,1),env)
@@ -53,7 +54,7 @@ def calculator():
   if j==3:
    for y in (-6,6):stroke('Equals',CAL,base,[(-13,y,6),(13,y,6)],tone,2.5,env)
   else:
-   caption('Entry | '+k,CAL,base,k,(17 if j in (1,2) else 0,1,7),49 if j in (0,4) else 46,tone,env if j!=4 else fade(d,d+.28,67.31,68.07))
+   caption('Entry | '+k,CAL,base,k,(17 if j in (1,2) else 0,1,7),49 if j in (0,4) else 46,tone,env if j!=4 else fade(d,d+.28,hold+.03,68.07))
  for j,k in enumerate(['English','Spanish']):
   p=bpy.data.objects['Mean | '+k]
   t=58.36+.64*j
@@ -67,7 +68,9 @@ def calculator():
  # the next one grows. They meet at the tip of the borrowed boat direction.
  for i,(start,finish,source,target,tone) in enumerate([(a,b,en+offset,offset,gold),(c,d,offset,sp+offset,tones['Spanish'])]):
   name=['Remove English','Add Spanish'][i]
-  env=fade(start,start+.19,finish-.14 if not i else 67.39,finish+.14 if not i else 68.03)
+  # Leave the first, quieter leg connected while the second grows.
+  env=([(start,0),(start+.19,1),(b-.13,1),(b+.17,.34),(d,.34),(d+.32,0)]
+       if i==0 else fade(start,start+.19,hold+.11,68.03))
   ray=beam(name,CAL,map0,source,target,tone,.102,0,0,env,7.83)
   for f in range(frame(start),frame(finish)+1):
    t=(f-1)/30
@@ -84,8 +87,8 @@ def calculator():
  e=fade(b-.24,b+.09,c+.04,c+.31)
  tag=anchor('Extract • pointer',offset*.51,CAL)
  bill(tag)
- label('Remainder','meaning',tag,(152,24),45,e,pale,CAL)
- stroke('Meaning leader',CAL,tag,[(1.14,.09,0),(3.02,1.52,0),(4.48,1.52,0)],tint(pale),.054,e)
+ label('Remainder','meaning',tag,(152,-28),45,e,pale,CAL)
+ stroke('Meaning leader',CAL,tag,[(.18,-1.04,0),(2.6,-1.86,0),(4.48,-1.86,0)],tint(pale),.054,e)
  for k in ('English','Spanish'):
   prefix=k+' • mean · '
   for side in ('shaft','head'):

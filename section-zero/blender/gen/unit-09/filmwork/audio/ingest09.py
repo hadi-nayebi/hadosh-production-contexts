@@ -210,11 +210,11 @@ def layout(render, lines, aligned, cuts, x, audio, frames):
             cues.append(dict(id=REST, text=None, words=[], start=rest_at/SR, end=cursor/SR))
         earliest = targets[key] if target is None else target
         if key == "B086.5":
-            # After “change”, let the Spanish operation finish before the paper.
+            # The last syllable of "language" lands the result. Give the
+            # word, sentence and transition 16 + 42 + 7 picture frames.
             last_words = cues[-1]["words"]
-            marks = [w for w in last_words if w["word"].strip(".,").casefold() == "change"]
-            if marks:
-                earliest = max(earliest, sample(marks[-1]["start"] + 2.75))
+            if last_words[-1]["word"].strip(".,?!").casefold() == "language":
+                earliest = max(earliest, previous + 66*SPF)
         at = max(earliest, cursor + onset - left, previous + sample(.6) if i else 0)
         shift = at - onset
         start = left + shift

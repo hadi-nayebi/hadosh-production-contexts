@@ -12,6 +12,7 @@ from assemble09 import exact_picture
 from cumulative_audio import FF, PACK, PREROLL, check_clock, packet_rows, skip_packet, wrap_adts
 import prepare_through08 as edit
 import review09
+import render_stamp09 as stamp
 
 def packet(payload):
     size = (len(payload)+7)<<5
@@ -78,6 +79,37 @@ class Preparation(unittest.TestCase):
         candidate[edit.SEVEN:edit.EIGHT]=files['seven']
         with self.assertRaises(ValueError):
             check()
+
+    @patch.dict('os.environ',{'SAMPLES':'4'})
+    def test_frame_cache(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)
+            with patch.object(stamp,'sources',return_value={'read':'A'}):
+                stamp.verify(path,create=True)
+                stamp.verify(path)
+                with patch.dict('os.environ',{'SAMPLES':'37'}):
+                    with self.assertRaises(ValueError):
+                        stamp.verify(path,create=True)
+                    with self.assertRaises(ValueError):
+                        stamp.verify(path)
+            with patch.object(stamp,'sources',return_value={'read':'B'}):
+                with self.assertRaises(ValueError):
+                    stamp.verify(path)
+            segment=path/'00001.mp4'
+            segment.write_bytes(b'picture')
+            stamp.interval(segment,1,135,record=True)
+            stamp.interval(segment,1,135)
+            with self.assertRaises(ValueError):
+                stamp.interval(segment,1,120)
+            inputs=path/'render-inputs.json'
+            original=inputs.read_bytes()
+            inputs.write_bytes(b'{}')
+            with self.assertRaises(ValueError):
+                stamp.interval(segment,1,135)
+            inputs.write_bytes(original)
+            segment.write_bytes(b'replaced')
+            with self.assertRaises(ValueError):
+                stamp.interval(segment,1,135)
 
     def test_real_codecs(self):
         with tempfile.TemporaryDirectory() as folder:

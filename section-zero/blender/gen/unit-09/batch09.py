@@ -1,9 +1,11 @@
 """Restartable 30 fps Cycles render, retaining complete frame intervals on interruption."""
-import subprocess,sys,os,pathlib,time,hashlib,json
+import subprocess,sys,os,pathlib,time,json
+import render_stamp09
 base=pathlib.Path(__file__).resolve().parent
 os.chdir(base)
 folder=pathlib.Path(sys.argv[1]).resolve()
 folder.mkdir(parents=True,exist_ok=True)
+render_stamp09.verify(folder,create=True)
 cache=folder/'poses';cache.mkdir(exist_ok=True)
 os.environ.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MALLOC_ARENA_MAX='2')
 os.environ.setdefault('THREADS','8')
@@ -17,7 +19,10 @@ def good(f):
   handle.seek(-8,2);return handle.read(4)==b'IEND'
 def log(*x):print(time.strftime('%H:%M:%S'),*x,flush=True)
 def run(a,b):
- if (folder/('%05d.mp4'%a)).exists():return
+ dest=folder/('%05d.mp4'%a)
+ if dest.exists():
+  render_stamp09.interval(dest,a,b)
+  return
  tries=0
  while True:
   missing=[f for f in range(a,b+1) if not good(f)]
@@ -39,7 +44,8 @@ def run(a,b):
  subprocess.run(['ffmpeg','-y','-v','error','-xerror','-nostdin','-threads','2','-framerate','30','-start_number',str(a),'-i',str(cache/'%05d.png'),'-frames:v',str(b-a+1),'-an','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-threads','5','-crf','14','-preset','fast','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-video_track_timescale','90000',str(tmp)],check=True)
  n=subprocess.check_output(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=nb_frames','-of','csv=p=0',str(tmp)])
  assert int(n)==b-a+1
- tmp.rename(folder/('%05d.mp4'%a))
+ tmp.rename(dest)
+ render_stamp09.interval(dest,a,b,record=True)
  for f in range(a,b+1):
   if not (f%90==1 or f in [210,211,212,301,863,1361,1659,1938,2010,2201,2420,2699,2700]):png(f).unlink()
 if __name__=='__main__':
