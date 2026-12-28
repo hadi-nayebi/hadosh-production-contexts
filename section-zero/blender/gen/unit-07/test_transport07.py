@@ -111,6 +111,59 @@ with tempfile.TemporaryDirectory() as temp:
     bpy.ops.wm.open_mainfile(filepath=path,use_scripts=False)
     scene=bpy.context.scene
     inspect_purpose(scene)
+    # Run the same film entry point on two disposable projection frames. No
+    # upstream scene, sound or production pin is ever read or written here.
+    import os
+    import shutil
+    import subprocess
+    import framecheck07 as checks
+    sandbox=Path(temp)/'two frames'
+    holder=sandbox/'filmwork'
+    takes=sandbox/'audio-work'
+    testspec=holder/'unit7-build/spec'
+    theater=holder/'unit7-build/Picture-07-GEN.blend'
+    for d in (testspec,takes,holder/'sources'):
+        d.mkdir(parents=True)
+    for name in ('review07','render07','framecheck07','proof07','cadence07','clock07',
+                 'orbit07','build07','concepts07'):
+        shutil.copyfile(P/(name+'.py'),holder/(name+'.py'))
+    for name in ('orbit.json','revision.json'):
+        shutil.copyfile(S/name,testspec/name)
+    # Placeholders test only the cache's input dependencies.
+    for name in ('cues07.json','Unit-07.wav'):
+        (takes/name).write_bytes(b'fixture')
+    dummy=holder/'sources/fleet06.blend'
+    dummy.write_bytes(b'fixture')
+    (testspec/'pins.json').write_text(json.dumps(
+        dict(filmwork={},rig={'sources/fleet06.blend':checks.sha(dummy)})))
+    scene['grid_done']=3160
+    scene.render.engine='CYCLES'
+    scene['edit_identity']=json.dumps(checks.edit(holder),sort_keys=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(theater),copy=True)
+    frames=sandbox/'frames'
+    def attempt(task='render',reason=None):
+        cmd=['python3','review07.py',task,'--frames',str(frames),'--start','2158','--end','2159',
+             '--out',str(sandbox/'not-a-movie.mp4')]
+        env=dict(os.environ,BLENDER=bpy.app.binary_path,THREADS='2',SIZE='100',SAMPLES='1')
+        result=subprocess.run(cmd,cwd=holder,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        if reason:
+            assert result.returncode and reason in result.stdout,result.stdout[-850:]
+        else:
+            assert not result.returncode,result.stdout[-850:]
+    attempt()
+    one,two=frames/'02158.png',frames/'02159.png'
+    stamp=checks.sha(frames/'render-inputs.json')
+    assert checks.intact(one,2158,stamp) and checks.intact(two,2159,stamp)
+    before=one.stat().st_mtime_ns
+    attempt()
+    assert before==one.stat().st_mtime_ns
+    two.write_bytes(one.read_bytes()+b'wrong frame')
+    attempt('encode','unverified renders')
+    attempt()
+    assert before==one.stat().st_mtime_ns and checks.intact(two,2159,stamp)
+    (testspec/'orbit.json').write_text('{}')
+    attempt(reason='Different source scene')
+    print('CACHE07 reopened two frames, repaired one and rejected a mismatched orbit',flush=True)
     # The old placement must actually fail this same gate.
     _,dx,dy,_=next(r for r in K['purpose_labels'] if r[0]=='transport')
     root=scene.objects['Text position | intro transport']

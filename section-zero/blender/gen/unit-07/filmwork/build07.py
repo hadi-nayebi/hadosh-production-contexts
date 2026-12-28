@@ -165,6 +165,8 @@ for task in turns:solve_turn(*task)
 sc.timeline_markers.clear()
 for cue,sec in spec['cues'].items():sc.timeline_markers.new(cue,frame=round(sec*48000)//1600+1)
 end=sc.frame_end
+from framecheck07 import edit
+sc['edit_identity']=json.dumps(edit(P),sort_keys=True)
 sc["unit_revision"]="R8-candidate"
 sc["cue_clock"]=json.dumps(revision["design_seconds"])
 track=sc.sequence_editor_create().sequences.new_sound("07 • Stereo",str(P.parent/"audio-work"/"Unit-07.wav"),1,1)
