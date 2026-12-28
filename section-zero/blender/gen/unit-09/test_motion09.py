@@ -102,6 +102,8 @@ def window(dest,label,first,last,full_count):
           aac_samples=n*1600,scene_frames=full_count)),flush=True)
 
 def exercise(dest,at,full_count):
+    first=round(at(135))
+    window(dest,'first-transfer',first,max(first+147,round(at(311))),full_count)
     # Cover the four named sources, changing evidence and the approach to the chat frame.
     first=round(at(1023))
     window(dest,'sources',first,max(first+147,round(at(1198))),full_count)

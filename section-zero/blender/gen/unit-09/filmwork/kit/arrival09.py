@@ -32,7 +32,10 @@ def inherited():
   gain(o,[(0,1),(3.8,.91),(5.7,.96),(7.64,.53),(11.14,.86),(16.2,1),(21.2,1.17),(30,1.17),(36,1.42),(56.7,1.42),(61,1.13),(83.9,1.13),(86.8,.87),(90,.55)])
   for t,s in [(0,1),(4,1),(10,1.55),(16,1.55),(22,2.0),(31,2.0),(36,2.36),(57.4,2.36),(61,1.85),(84.2,1.85),(87,1),(90,.56)]:
    if t==0:orig=o.scale.copy();op=o.location.copy()
-   o.scale=(orig.x*s,orig.y*s,orig.z*(s if role=='head' else 1));o.keyframe_insert(data_path='scale',frame=frame(t))
+   # Keep the inherited head seated as it changes size. The origin and
+   # the tip stay fixed and the original overlap scales with the head.
+   length=orig.z*s if role=='head' else orig.z+(en.length-orig.z)*(1-s)
+   o.scale=(orig.x*s,orig.y*s,length);o.keyframe_insert(data_path='scale',frame=frame(t))
    if role=='head':key(o,'location',t,op*s)
  label('English','English',a,(143,6),43,fade(-2,-1,16.59,17.57),E['label']['Text']['rgba'],g)
  r=E['labels']['common origin']

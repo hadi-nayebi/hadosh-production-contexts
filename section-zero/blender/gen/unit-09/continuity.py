@@ -139,9 +139,21 @@ source_ranges={key:(frame_number(ftime(t)),frame_number(ftime(39.43))) for key,t
 source_counts=dict.fromkeys(source_ranges,0)
 source_words=set(source_counts)
 source_full=0
+first_ride=[]
+seat_depth=[]
 for fi in range(1,s.frame_end+1):
  s.frame_set(fi)
  lettering(fi)
+ if frame_number(146)<=fi<=frame_number(217):
+  first_ride.append(project(pos('Boat • continuous tip')))
+ shaft=world('English • mean · shaft')
+ head=world('English • mean · head')
+ axis=head.to_3x3()@V((0,0,1))
+ joint=shaft@V((0,0,1))-head.translation
+ overlap=joint.dot(axis)/axis.length_squared
+ seat_depth.append(overlap)
+ assert .065<overlap<.095 and joint.cross(axis.normalized()).length<.00008,(fi,'English arrow joint',overlap)
+ assert (head.translation+axis-pos('Arithmetic mean of 13')).length<.00008,(fi,'English tip drift')
  pose0=cam.matrix_world.copy()
  if prev is not None:
   distance=(pose0.translation-prev.translation).length
@@ -215,6 +227,9 @@ for fi in range(1,s.frame_end+1):
 assert source_full>=24,(source_counts,source_full)
 travel_times=[frame_number(ftime(r['start']+.92))-frame_number(ftime(r['start'])) for r in proof['pairs']]
 assert min(travel_times)>=13,('unreadable pair motion',travel_times)
+backtrack=sum(max(0.,b.x-a.x) for a,b in zip(first_ride,first_ride[1:]))
+print('RIDE09 reverse drift px',backtrack,'seat range',min(seat_depth),max(seat_depth),flush=True)
+assert len(first_ride)>30 and backtrack<1.,('yacht backtrack',backtrack)
 print('ATLAS09 nearest title clearance',min(atlas_gaps),flush=True)
 print('SOURCE09',source_counts,'frames together',source_full,'pair travel',travel_times,flush=True)
 for f in range(1,2702):
