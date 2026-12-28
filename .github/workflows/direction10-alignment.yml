@@ -1,0 +1,32 @@
+name: Direction 10 voice timing test
+on:
+  push:
+    branches: [codex/direction-unit10]
+    paths:
+      - '.github/workflows/direction10-alignment.yml'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/auto_marks.py'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/test_auto_marks.py'
+permissions:
+  contents: read
+jobs:
+  local-timing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: section-zero/blender/gen/unit-10/filmwork/r3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test CTC alignment against synthetic speech only
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-venv ffmpeg espeak-ng
+          python3 -m venv "$RUNNER_TEMP/ctcenv"
+          source "$RUNNER_TEMP/ctcenv/bin/activate"
+          python3 -m pip install -q numpy
+          python3 -m pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.7.1+cpu torchaudio==2.7.1+cpu
+          python3 auto_marks.py fetch "$RUNNER_TEMP/ctc"
+          D10_CTC_CACHE="$RUNNER_TEMP/ctc" python3 -m unittest -v test_auto_marks
