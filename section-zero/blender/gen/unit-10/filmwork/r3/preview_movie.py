@@ -1,7 +1,7 @@
 """Render and verify a reduced-size playback copy inside Blender 4.3.2.
 
 Open the saved scene and supply a matching audio directory and a fresh output
-directory. --test-turn is exclusively for synthetic pipeline verification.
+directory. The short tests are exclusively for synthetic pipeline verification.
 """
 from pathlib import Path
 import argparse,hashlib,json,math,os,shutil,subprocess,sys,time,wave
@@ -23,7 +23,12 @@ def render(audio,dest,step,percent,samples,test):
     assert s.frame_start==1 and s.render.fps==30 and s.render.fps_base==1
     assert not any(x.is_missing for x in bpy.data.libraries)
     meta=json.loads((audio/'speech.json').read_text())
-    assert (meta['mode']=='synthetic')==test
+    assert (meta['mode']=='synthetic')==bool(test)
+    clock=json.loads((audio/'clock.json').read_text())
+    assert json.loads(s['source_clock'])==clock['knots']
+    assert clock['totalFrames']==s.frame_end and clock['fps']==30
+    assert all(all(c[k]==p[k] for k in ('id','start','end'))
+               for c,p in zip(clock['paragraphs'],meta['paragraphs'],strict=True))
     assert s.frame_end==meta['totalFrames'] and len(meta['paragraphs'])==83
     wav=audio/'mix.wav'
     assert digest(wav)==s['mix_sha256']==meta['mixSHA256']
@@ -33,6 +38,10 @@ def render(audio,dest,step,percent,samples,test):
     assert s.render.engine=='CYCLES' and s.camera is not None
     # Use each selected camera sample directly. Never stretch the voice.
     offset=round(30*meta['paragraphs'][57]['start']) if test else 0
+    if test=='bend':
+        first,last=[clock['frames'][k] for k in ('150','155.7')]
+        offset=(first+last)//2-31
+        assert offset+1<=first<last<=offset+61
     count=61 if test else s.frame_end
     assert offset+count<=s.frame_end and count>0
     rx,ry=1280*percent//100,720*percent//100
@@ -59,7 +68,7 @@ def render(audio,dest,step,percent,samples,test):
         tmp=Path(temp)
         out=tmp/'out'
         out.mkdir()
-        movie=out/('Synthetic-turn.mp4' if test else 'Direction-10-R3-Review.mp4')
+        movie=out/(f'Synthetic-{test}.mp4' if test else 'Direction-10-R3-Review.mp4')
         num=math.ceil(count/step)
         seen=set()
         for j in range(num):
@@ -94,6 +103,16 @@ def render(audio,dest,step,percent,samples,test):
         assert (stream['width'],stream['height'],stream['r_frame_rate'])==(rx,ry,'30/1')
         assert (int(track['sample_rate']),track['channels'],track['time_base'])==(48000,2,'1/48000')
         assert abs(int(track['duration_ts'])-count*1600)<=48
+        # A PNG's metadata can change while its pixels stay identical.
+        # Check the decoded video itself at 5 fps, including the last shot.
+        raw=run(*common,'-i',movie,'-an','-vf','fps=5,scale=160:90:flags=area,format=gray',
+                '-f','rawvideo','-')
+        grey=np.frombuffer(raw,'uint8').reshape((-1,160*90))
+        assert len(grey)>=count//6 and len(grey)>=2
+        changes=np.mean(abs(np.diff(grey.astype('int16'),axis=0)),axis=1)
+        assert np.max(changes)>.05,'Unchanging video'
+        darkest=int(grey.max(axis=1).min())
+        assert darkest>30,('Check dark frame',int(grey.max(axis=1).argmin())/5)
         def decode(path,start):
             raw=run(*common,'-i',path,'-map','0:a:0','-vn','-af',
                 f'atrim=start_sample={start*1600}:end_sample={(start+count)*1600}',
@@ -105,7 +124,8 @@ def render(audio,dest,step,percent,samples,test):
         assert corr>.99,corr
         receipt=dict(width=rx,height=ry,sourceFps=30,cameraFps=30//step,pictures=count,
             blenderRenders=num,seconds=count/30,correlation=corr,voiceMode=meta['mode'],
-            release=False,scene=digest(Path(bpy.data.filepath)),movie=digest(movie),bytes=movie.stat().st_size)
+            release=False,segment=test or 'whole',decodedSamples=len(grey),
+            peakPixelChange=float(changes.max()),minimumHighlight=darkest,scene=digest(Path(bpy.data.filepath)),movie=digest(movie),bytes=movie.stat().st_size)
         (out/'verification.json').write_text(json.dumps(receipt,indent=2)+'\n')
         print('Decoded complete review',json.dumps(receipt),flush=True)
         out.rename(dest)
@@ -117,6 +137,8 @@ if __name__=='__main__':
     p.add_argument('--step',type=int,choices=[1,2,3,5],default=2)
     p.add_argument('--size',type=int,choices=[50,60,75,100],default=60)
     p.add_argument('--samples',type=int,choices=range(1,17),default=2)
-    p.add_argument('--test-turn',action='store_true')
+    group=p.add_mutually_exclusive_group()
+    for key in ('turn','bend'):
+        group.add_argument('--test-'+key,action='store_const',const=key,dest='test')
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:])
-    render(args.audio.resolve(),args.output.resolve(),args.step,args.size,args.samples,args.test_turn)
+    render(args.audio.resolve(),args.output.resolve(),args.step,args.size,args.samples,args.test)

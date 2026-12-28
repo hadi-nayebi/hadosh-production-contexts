@@ -328,6 +328,13 @@ def depth_on(o):
         mix.inputs[0].default_value=v
         mix.inputs[0].keyframe_insert(data_path='default_value',frame=frame(t))
 
+# All reveal controls use the same interpolation samples. They can be
+# conformed to speech without changing their order or their relative phase.
+def projection_keys():
+    for j in range(172):
+        t=150+j/30
+        yield t,ramp(t,150,155.7)
+
 def hero(graph):
     # Use the actual incoming shaft, its actual head and attached name. Make
     # only the mesh local for the bend. No edits to shared library datablocks.
@@ -379,12 +386,15 @@ def hero(graph):
         wide=ramp(t,150,155.7)
         h=interp(interp(interp(h0,.177,a),.052,b),.76,wide)
         w=interp(interp(interp(w0,.059,a),.016,b),.244,wide)
-        gauge=interp(interp(interp(r0,.027,a),.010,b),.164,wide)
+        # A second scale curve on the object would also scale every
+        # transverse displacement of the shape key, detaching the hubs.
+        gauge=interp(interp(r0,.027,a),.010,b)
+        shaft_h=interp(interp(h0,.177,a),.052,b)
         go(sh,t,-axis*L)
         go(hd,t,-axis*h)
         last=turn(sh,t,qsh,last)
         key(hd,'rotation_quaternion',t,last)
-        key(sh,'scale',t,(gauge,gauge,interp(l0,L-h*.89,a)))
+        key(sh,'scale',t,(gauge,gauge,interp(l0,L-shaft_h*.89,a)))
         key(hd,'scale',t,(w,w,h))
     # Sample the original physical route. The suffix and the common origin
     # stay fixed while the SAME white shaft opens into its bent projection.
@@ -399,23 +409,44 @@ def hero(graph):
     neck=Z*(L-.76*.89)
     path=[p for p in path if p.length<neck.z-.65]+[neck-.2*Z,neck]
     assert abs(path[-1].z-(L-.76*.89))<1e-5
+    # Reserve one whole cross section at each real joint. The straight
+    # mesh stays cylindrical, including during the opening and the ride.
+    straight=L-.052*.89
+    rings={}
+    for v in sh.data.vertices:
+        rings.setdefault(round(v.co.z,5),[]).append(v.index)
+    assert len(rings)>=193 and min(rings)==0 and max(rings)==1
+    transition=V(graph['nodes'][route[-2]]['xyz']).length
+    pivots={}
+    for k in route[1:-1]:
+        point=BASIS@V(graph['nodes'][k]['xyz'])
+        z=point.length/straight
+        ring=rings[min(rings,key=lambda x:abs(x-z))]
+        assert len(ring)>=6
+        for i in ring:
+            sh.data.vertices[i].co.z=z
+            pivots[i]=point
+        sh['ring:'+k]=ring
+    sh.data.update()
     sh.shape_key_add(name='Straight view')
     bend=sh.shape_key_add(name='Reveal the local origins')
     from bisect import bisect_left
     radii=[v.length for v in path]
     assert all(a<b for a,b in zip(radii,radii[1:]))
-    for v in bend.data:
+    for i,v in enumerate(bend.data):
         # Use the full circumference of each ring. Transport its cross
         # section with the tangent rather than flattening the elbow.
         x,y,z=v.co
-        z0=z*(L-.76*.89)
+        z0=min(z*straight,neck.z)
+        if z*straight>transition:
+            z0=interp(transition,neck.z,(z*straight-transition)/(straight-transition))
         j=min(len(path)-1,max(1,bisect_left(radii,z0)))
         h=(z0-radii[j-1])/(radii[j]-radii[j-1])
-        pos=path[j-1].lerp(path[j],h)
+        pos=pivots[i].copy() if i in pivots else path[j-1].lerp(path[j],h)
         tangent=norm(path[j]-path[j-1])
         pos+=Z.rotation_difference(tangent)@V((x*.164,y*.164,0))
-        v.co=(pos.x/.164,pos.y/.164,pos.z/(L-.76*.89))
-    for t,value in ((0,0),(150,0),(155.7,1)):
+        v.co=(pos.x/.010,pos.y/.010,pos.z/straight)
+    for t,value in [(0,0),*projection_keys()]:
         bend.value=value
         bend.keyframe_insert(data_path='value',frame=frame(t))
     return traveler,sh,hd
@@ -530,8 +561,8 @@ def local_maps(graph):
         if j==0:
             for a in rows(6,11):
                 go(h,a[0],Z*a[3])
-        go(h,150,Z*z)
-        go(h,155.7,BASIS@V(graph['nodes'][k]['xyz']))
+        for at,u in projection_keys():
+            go(h,at,(Z*z).lerp(BASIS@V(graph['nodes'][k]['xyz']),u))
         stations.append(h)
         landmark(name,h,[6.4,56.4,77,98,112][j],t+(.55 if j<4 else 11))
     boat,build,idea,noun,center=stations
@@ -626,6 +657,11 @@ def widen(graph,stations):
     tree=tr.build(graph,parent=world,name='Word Sphere')
     tr.verify_native(tree)
     primary=outward.animate(tree,frame,external=True)
+    for parent,k in zip(primary,primary[1:]):
+        a,b=V(tree.nodes[parent]),V(tree.nodes[k])
+        delta=V((b.length-a.length,0,0))
+        for at,u in projection_keys():
+            go(tree.joints[k],at,delta.lerp(b-a,u))
     house=ws.physical_route(graph,'house')
     assert len(tree.heads)==500 and len(tree.spurs)==len(graph['pruned'])
     # The continuous white arrow has its own near and far tip controls.
@@ -709,7 +745,7 @@ def widen(graph,stations):
     print('Two copied origins arrived at the linked grid hubs')
     return tree
 
-def native_checks(shell,traveler,sh,hd,stations):
+def native_checks(shell,traveler,sh,hd,stations,tree):
     # Check native relationships before saving the silent proof. Render review
     # is still required: opacity, occlusion, haze, pacing, text and sound.
     from bpy_extras.object_utils import world_to_camera_view
@@ -782,13 +818,30 @@ def native_checks(shell,traveler,sh,hd,stations):
                 for word in (['house'] if name=='invention' else ['new','useful','clever']):
                     foot=byname['Source | '+word]
                     assert (foot.matrix_world.translation-traveler.matrix_world.translation).length<.0002
+    # Check the actual deformed white cylinder against the true branch
+    # pivots and the bright local markers, including between speech cues.
+    joints=[(k,tree.joints[k],list(sh['ring:'+k]),hub)
+            for hub in stations[:-1] for k in [hub['sphere_id']]]
+    def attached():
+        shaft=sh.evaluated_get(bpy.context.evaluated_depsgraph_get())
+        vertices=shaft.data.vertices
+        worst=0.
+        for k,joint,indices,hub in joints:
+            v=sum((vertices[i].co for i in indices),V((0,0,0)))/len(indices)
+            pos=shaft.matrix_world@v
+            gap=max((pos-p.matrix_world.translation).length for p in (joint,hub))
+            assert gap<.001,(sc.frame_current,k,gap,tuple(pos),tuple(joint.matrix_world.translation))
+            worst=max(worst,gap)
+        return worst
     prev_side=True
+    bend_gaps=[]
     events=[]
     for i,entry in enumerate(frames):
         t=entry[0]
         sc.frame_set(frame(t))
         assert_labels()
         assert not sh.hide_render and not hd.hide_render
+        if 150<=t<=155.7:bend_gaps.append(attached())
         outside=(cam.matrix_world.translation-shell.matrix_world.translation).length>shell.scale.x
         if outside!=prev_side:
             events.append(t)
@@ -808,6 +861,8 @@ def native_checks(shell,traveler,sh,hd,stations):
             right=world_to_camera_view(sc,cam,hd.parent.matrix_world.translation)
             assert left.z>0 and left.x<0 and (right.z<0 or right.x>1),(t,left,right)
             assert not byname['Text | Home'].hide_render
+    assert len(bend_gaps)==172,len(bend_gaps)
+    print('Verified shaft at four joints in',len(bend_gaps),'poses, maximum gap',max(bend_gaps),flush=True)
     assert len(events)==2 and abs(events[0]-56.6)<.08 and abs(events[1]-152.43)<.08,events
     for i in range(round(lead*30)):
         sc.frame_set(i+1)
@@ -842,13 +897,18 @@ def native_checks(shell,traveler,sh,hd,stations):
         tally=[o for o in labels if o.name.startswith('Text | Axis tally ')]
         assert len(tally)==17
         samples.update(range(math.floor(start)-1,math.ceil(stop)+2))
+        first,last=math.ceil(m[frame(150)-1]),math.floor(m[frame(155.7)-1])
+        samples.update(range(first,last+1))
+        maximum=0.
         for f in sorted(samples):
             sc.frame_set(f)
             assert_labels()
+            if first<=f<=last:maximum=max(maximum,attached())
             if start+.01<f<stop-.01:
                 active=[o.name for o in tally if not o.hide_render and o.color[3]>.16]
                 assert len(active)==1,(f,active)
         assert not issues,issues
+        print('Retimed shaft',last-first+1,'poses, maximum gap',maximum,flush=True)
         print('Checked all five retimed contacts and',len(samples),'display frames')
         sc.frame_set(1)
     return verify_retime
@@ -936,7 +996,7 @@ def build():
     stations=local_maps(graph)
     endings(stations[-1])
     tree=widen(graph,stations)
-    verify_retime=native_checks(surface,traveler,sh,hd,stations)
+    verify_retime=native_checks(surface,traveler,sh,hd,stations,tree)
     sc['clock']='Unvoiced geometry survey' if survey else 'R3 conformed'
     if not survey:
         audio_dir=Path(args[0]).resolve()

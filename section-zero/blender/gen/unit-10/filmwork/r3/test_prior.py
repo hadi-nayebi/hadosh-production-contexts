@@ -41,6 +41,11 @@ class PriorCut(unittest.TestCase):
                                      (dict(prior_sha256='stale'),'Unverified')):
                 with self.assertRaisesRegex(ValueError,expected):
                     review.inputs(SimpleNamespace(**{**vars(opts),**changed}))
+            guide=r.load(out/'speech.json')
+            r.write(out/'speech.json',dict(guide,mode="automatic timing review"))
+            with self.assertRaisesRegex(ValueError,'Inspect and verify'):
+                review.inputs(opts)
+            r.write(out/'speech.json',guide)
             opts.prior_timing=out/'stale-timing.json'
             r.write(opts.prior_timing,dict(mark,samples=230400))
             with self.assertRaisesRegex(ValueError,'preceding performance clock'):

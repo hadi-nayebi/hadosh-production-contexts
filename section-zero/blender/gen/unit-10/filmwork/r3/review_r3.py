@@ -127,6 +127,7 @@ def inputs(args):
     prior = prior_frames(measured)
     clock(args.prior, prior)
     meta = load(args.sound / "speech.json")
+    require(meta.get("mode") != "automatic timing review", "Inspect and verify the timing before joined assembly")
     mix = args.sound / "mix.wav"
     require(meta["rawLockBlob"] == BLOB and meta["fps"] == FPS and meta["sampleRate"] == SR
             and len(meta["paragraphs"]) == 83, "Expected R3 timing")
