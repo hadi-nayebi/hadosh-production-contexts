@@ -1,11 +1,19 @@
 """Assemble the consecutive picture intervals and mux matching sound without retiming."""
-import subprocess as sp,sys,os,hashlib,json,argparse
+import subprocess as sp,hashlib,json,argparse
 from pathlib import Path
+if not __debug__:raise RuntimeError('Run with assertions enabled')
 P=Path(__file__).resolve().parent
 spec=P/'filmwork/unit9-build/spec'
-plan=json.loads((spec/'timing.json').read_text())
-count=plan['frames'];fps=plan['fps']
-assert count*1600==plan['samples'] and fps==30
+fps=30
+LEAD_SHA='d0cf8b651874d3eb2c5936668abf59e0054f4c4d0962b728cd3e360f0b242adb'
+def verify_lead(file):
+ with file.open('rb') as src:
+  if hashlib.file_digest(src,'sha256').hexdigest()!=LEAD_SHA:
+   raise ValueError('Use the verified standalone Unit 8 R7 movie')
+def frames09():
+ plan=json.loads((spec/'timing.json').read_text())
+ assert plan['frames']*1600==plan['samples'] and plan['fps']==fps
+ return plan['frames']
 def probe(file,stream):
  return json.loads(sp.check_output(['ffprobe','-v','error','-select_streams',stream,'-show_streams','-of','json',str(file)]))['streams'][0]
 def encode(*args):
@@ -21,10 +29,32 @@ def picture(files,listing,dst):
  def name(p):return str(p.resolve()).replace("'","'\\''")
  listing.write_text(''.join("file '"+name(p)+"'\n" for p in files))
  encode('-f','concat','-safe','0','-i',listing,'-map','0:v:0','-an','-c:v','copy','-video_track_timescale','90000',dst)
+def exact_picture(parts,dst):
+ """Decode independent ranges onto one clock and one H.264 parameter set."""
+ args=[];filters=[];labels=[]
+ for i,(file,first,stop) in enumerate(parts):
+  if not 0<=first<stop:raise ValueError('Empty picture range')
+  stream=probe(file,'v:0')
+  if stream['pix_fmt']!='yuv420p' or stream.get('color_space','bt709') not in ('bt709','unknown'):
+   raise ValueError(f'Check source format or color matrix in {file}')
+  args.extend(['-threads','2','-i',file])
+  filters.append(f'[{i}:v:0]trim=start_frame={first}:end_frame={stop},settb=1/30,setpts=N[v{i}]')
+  labels.append(f'[v{i}]')
+ filters.append(''.join(labels)+f'concat=n={len(parts)}:v=1:a=0,settb=1/30,setpts=N[picture]')
+ encode(*args,'-filter_complex_threads','2','-filter_complex',';'.join(filters),'-map','[picture]',
+        '-fps_mode','passthrough','-an','-c:v','libx264','-threads','4','-preset','veryfast','-qp','0',
+        '-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709',
+        '-video_track_timescale','90000',dst)
+ movie(dst,sum(end-start for _,start,end in parts),False)
+
 def mux(v,a,out,copy=False):
  ac=['-c:a','copy'] if copy else ['-c:a','aac','-ar','48000','-ac','2','-b:a','320k']
  encode('-i',v,'-i',a,'-map','0:v','-map','1:a','-c:v','copy',*ac,'-movie_timescale','48000','-avoid_negative_ts','disabled','-movflags','+faststart',out)
 def join(directory,stage,previous=None,joined_sound=None,lead=None,lead_sound=None):
+ count=frames09()
+ if bool(previous)!=bool(joined_sound) or bool(lead)!=bool(lead_sound):
+  raise ValueError('Each picture input needs its matched sound')
+ if lead:verify_lead(lead)
  directory=directory.resolve();stage=stage.resolve();stage.mkdir(exist_ok=True,parents=True)
  if any(stage.iterdir()):raise FileExistsError('Use an empty assembly folder')
  files=sorted(directory.glob('[0-9][0-9][0-9][0-9][0-9].mp4'))
@@ -41,21 +71,15 @@ def join(directory,stage,previous=None,joined_sound=None,lead=None,lead_sound=No
  movie(review,count)
  for stem,before,size,sound,copy in [('Units-01-09',previous,22106,joined_sound,True),('08-into-09',lead,360,lead_sound,False)]:
   if not before:continue
-  prefix=stage/(stem+'.prefix.mp4')
-  if not prefix.exists():
-   if copy:
-    movie(before,size);encode('-i',before,'-map','0:v','-c:v','copy','-video_track_timescale','90000',prefix)
-   else:
-    encode('-ss','97.8','-i',before,'-map','0:v','-frames:v','360','-an','-c:v','libx264','-threads','4','-preset','fast','-crf','14','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-video_track_timescale','90000',prefix)
-  movie(prefix,size,False)
+  first=0 if copy else 3294-size
+  movie(before,first+size)
   temp=stage/(stem+'.picture.mp4')
-  if not temp.exists():picture([prefix,v],stage/(stem+'.txt'),temp)
-  movie(temp,size+count,False)
+  exact_picture([(before,first,first+size),(v,0,count)],temp)
   out=stage/('Direction-'+stem+'-R3.mp4')
   if not out.exists():mux(temp,sound,out,copy)
   movie(out,size+count)
   print('Joined',out.name,flush=True)
-  temp.unlink();prefix.unlink()
+  temp.unlink()
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__)
  for k in ['directory','stage','--previous','--joined-sound','--lead','--lead-sound']:p.add_argument(k,type=Path)

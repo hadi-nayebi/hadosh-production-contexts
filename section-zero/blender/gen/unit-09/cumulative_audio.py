@@ -22,9 +22,10 @@ SR=48000
 SPF=1600
 SRC=22106*SPF
 PRE=360*SPF
-CLOCK=json.loads((Path(__file__).resolve().parent/'filmwork/unit9-build/spec/timing.json').read_text())
-TOTAL=SRC+CLOCK['frames']*SPF
-assert TOTAL==SRC+CLOCK['samples'] and CLOCK['fps']==30
+def total_samples():
+    from assemble09 import frames09
+    return SRC+frames09()*SPF
+
 PACK=1024
 FADE=32640
 # Retain the complete AAC access unit straddling the first fade sample.
@@ -70,25 +71,40 @@ def build(prior,bridge,out):
         with raw.open('ab') as dst,tail.open('rb') as src:
             for _ in range(PREROLL+1):skip_packet(src)
             shutil.copyfileobj(src,dst)
-        # ADTS ticks can have a different time base from the MOV sample clock.
-        # Use DURATION so the demuxer's native tick scale cancels exactly.
-        last=(TOTAL+PACK-1)//PACK
-        remainder=TOTAL-(last-1)*PACK
-        bsf=(r'aac_adtstoasc,setts=ts=(N-1)*DURATION:'
-             +fr'duration=if(eq(N\,{last})\,DURATION*{remainder}/{PACK}\,DURATION)')
-        sp.run([*FF,'-f','aac','-i',raw,'-map','0:a:0','-c:a','copy','-bsf:a',bsf,
-                '-movie_timescale','48000','-avoid_negative_ts','disabled',out],check=True)
+        wrap_adts(raw,out,total_samples())
 
-def packets(path,length):
+def wrap_adts(raw,out,length):
+    # ADTS ticks can have a different time base from the MOV sample clock.
+    # Use DURATION so the demuxer's native tick scale cancels exactly.
+    last=(length+PACK-1)//PACK
+    remainder=length-(last-1)*PACK
+    bsf=(r'aac_adtstoasc,setts=ts=(N-1)*DURATION:'
+         +fr'duration=if(eq(N\,{last})\,DURATION*{remainder}/{PACK}\,DURATION)')
+    sp.run([*FF,'-f','aac','-i',raw,'-map','0:a:0','-c:a','copy','-bsf:a',bsf,
+            '-movie_timescale','48000','-avoid_negative_ts','disabled',out],check=True)
+
+def packet_rows(lines):
+    # Some ffprobe releases put the primer hash on a separate line after
+    # Skip Samples side data. Join only fields for the same packet.
+    row = b''
+    for line in lines:
+        if line.startswith(b'packet|'):
+            if row:yield row
+            row=line.strip()
+        elif row and b'data_hash=' in line:
+            row+=b'|'+line.strip().lstrip(b'|')
+    if row:yield row
+
+def packets(path,length,exclude=None):
     # Stream the packet digest list to keep memory bounded on long movies.
     cmd=[*FP,'-show_entries','packet=pts,dts,duration,size,data_hash','-show_data_hash',
          'sha256','-of','compact',path]
+    outside=hashlib.sha256()
     part=hashlib.sha256()
     full=hashlib.sha256()
     used=blocks=0
     with sp.Popen(cmd,stdout=sp.PIPE) as pipe:
-        for line in pipe.stdout:
-            if not line.startswith(b'packet|'):continue
+        for line in packet_rows(pipe.stdout):
             values=dict(piece.split(b'=',1) for piece in line.strip().split(b'|') if b'=' in piece)
             at=(blocks-1)*PACK
             n=min(PACK,length-at)
@@ -97,12 +113,15 @@ def packets(path,length):
             checksum=values[b'data_hash'].decode().split(':')[1]
             row=f"{at},{n},{int(values[b'size'])},{checksum}\n".encode()
             full.update(row)
+            if exclude and not exclude[0]<=at<exclude[1]:outside.update(row)
             if at<CUT:
                 part.update(row)
                 used+=1
             blocks+=1
         need(pipe.wait()==0,'ffprobe packet scan')
     need(used==1+CUT//PACK and blocks==1+(length+PACK-1)//PACK,'AAC packet count mismatch')
+    if exclude:
+        return outside.hexdigest()
     return dict(prefix_packets=used,prefix_packet_manifest_sha256=part.hexdigest(),
                 audio_packets=blocks,audio_packet_manifest_sha256=full.hexdigest())
 
@@ -154,6 +173,7 @@ def main():
     p.add_argument('--source-sha',required=True,help='Recorded SHA256 of the verified through-8 cut')
     p.add_argument('--bridge-sha',required=True,help='SHA256 from the verified R7 to R3 audio bridge report')
     a=p.parse_args()
+    TOTAL=total_samples()
     SOURCE_SHA=a.source_sha
     BRIDGE_SHA=a.bridge_sha
     need(digest(a.prior)==SOURCE_SHA and digest(a.bridge)==BRIDGE_SHA,'Use the matched R7 movie and 360-frame bridge')

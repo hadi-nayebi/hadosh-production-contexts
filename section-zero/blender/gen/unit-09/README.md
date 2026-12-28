@@ -16,11 +16,11 @@ Use Blender 4.3.2, Python 3.12, NumPy, FFmpeg and ffprobe. Start from a fresh du
 
 The editable staging rail remains in filmwork/unit9-build/spec/staging.json and camera.json. The output frame count follows timing.json. A timing guide can produce a working picture only. The release verifier refuses that guide.
 
-1. Record one continuous narration. Preserve the raw master privately. For a combined recording, use filmwork/audio/split_session09.py with the measured words and a checked Unit 7 splice. This preserves the original, isolates the Unit 7 pickup at the end and verifies the decoded samples. Keep the original and both lossless parts private.
+1. Reuse the existing continuous performance. Preserve the raw master privately. For a combined recording, use filmwork/audio/split_session09.py with the measured words and a checked Unit 7 splice. This preserves the original, isolates the Unit 7 pickup at the end and verifies the decoded samples. Keep the original and both lossless parts private.
 2. Use filmwork/audio/ingest09.py with the approved cue file, a lossless Unit 9 performance and measured word intervals. Its header describes the inputs. Run filmwork/audio/test_ingest09.py and filmwork/audio/test_session09.py first. Check all foreign terms by ear. Keep B085.1 silent.
 3. Overlay the staged filmwork on the working copy. Keep the stage's private folder outside the viewer tree. Run remix.py to check every sample. Rebuild the bed and mix with mix09.py using the original score at its existing offset. Verify the mix again. The recorded clock controls the timing of the source examples and arithmetic. The clock09 module applies a monotone curve to the animation keys. Finish with the original approach speed.
 4. Run the scene checks below. Inspect at native size and phone width. Follow the yacht with sound off. Listen across both ends at normal speed. Check sources, name positions, reading time and motion through each handoff. Inspect the full sequence during the trial rotations and word operations.
-5. Rebuild the 360-frame bridge with bridge09.py from Unit 8 R7. Supply the independently verified prefix and bridge digests to cumulative_audio.py with --source-sha and --bridge-sha. Use the revised through-8 film with unchanged total frame count and the verified protected segments. Compare the decoded video, AAC prefix and mixed bridge. Reissue the receipts, hashes and archives from the actual outputs.
+5. Prepare the revised through-8 master as described below. Rebuild the 360-frame bridge with bridge09.py from Unit 8 R7. Supply the independently verified prefix and bridge digests to cumulative_audio.py with --source-sha and --bridge-sha. Use the revised through-8 film with unchanged total frame count and the verified protected segments. Compare the decoded video, AAC prefix and mixed bridge. Reissue the receipts, hashes and archives from the actual outputs.
 
 ```sh
 python3 run.py build
@@ -33,4 +33,39 @@ python3 batch09.py /path/to/new-intervals 1 "$(python3 -c "import json; print(js
 python3 assemble09.py /path/to/new-intervals /path/to/new-output
 ```
 
-For both joins pass --previous, --joined-sound, --lead and --lead-sound to the assembly command. Use an empty output directory. Test the joined movies with test_join.py, passing --reference with the original verified full-quality through-8 film. The test compares all decoded pictures of Units 1–5 and Unit 8 against their originals and checks that both revised units actually changed. Run the package verifier on a fresh extraction with the matching movie and require a different movie to fail. Keep all review and release receipts specific to that cut.
+## Revised through-8 master
+
+Use the original 22,106-frame R7 review as the reference. It is a compact encode. Its decoded pictures are the reference for Units 1–5 and Unit 8. Keep the earlier Unit 6 and 7 assembly validators with their original pins. They intentionally reject a new performance. Inspect the new Blender scenes and their boundary poses first. Use the two audited standalone renders as the replacements. Each must start at zero and retain its exact 30 fps clock.
+
+Run the following from this directory. The two audio directories are the original R7 and revised R8 Unit 7 audio-work folders. Keep the new stage outside both. The first command uses only synthetic fixtures.
+
+```sh
+python3 test_through08.py
+python3 prepare_through08.py "$REFERENCE" "$SIX" "$SEVEN" "$ORIGINAL" "$REVISED" "$STAGE"
+```
+
+The script verifies the original WAVs, cue sheet and score. It checks the retained words, changed lines, unchanged stereo PCM outside those lines and the music underneath. It replaces just the AAC packets covering the changed samples and short guard intervals. It verifies all other packets and the decoded audio on both sides. Listen across each edge of the edit. Check the sequence from patrol to sport and transport, then size, age and speed, before the water example.
+
+The working file Through08.mp4 and through08.json are created together. Verify the recorded output hash independently, then pass it to cumulative_audio.py. Build and check the new Unit 8 to 9 bridge as above. For the combined picture, use a fresh assembly folder. Pass the unchanged Unit 8 R7 standalone as the lead and the 360-frame bridge WAV including Unit 9 as the lead sound. Use the verified cumulative M4A as the joined sound.
+
+```sh
+python3 assemble09.py "$INTERVALS" "$OUT" --previous "$STAGE/Through08.mp4" \
+  --joined-sound "$JOINED_SOUND" --lead "$EIGHT" --lead-sound "$BRIDGE"
+python3 test_join.py "$STAGE/Through08.mp4" "$OUT/Direction-Unit-09-R3.mp4" \
+  "$OUT/Direction-Units-01-09-R3.mp4" "$OUT/Direction-08-into-09-R3.mp4" "$EVIDENCE" \
+  --reference "$REFERENCE" --six "$SIX" --seven "$SEVEN" \
+  --original "$ORIGINAL" --revised "$REVISED" --lead "$EIGHT"
+```
+
+The joined lossless working pictures use one H.264 configuration and retain the decoded 4:2:0 samples. The original standalone Unit 8 hash is checked separately. Review each five-frame strip and the continuous moves at full speed. Compare the inspected renders with the original at the reported defects. A different compression alone will also change pixel hashes.
+
+Use the through-8 and 360-frame bridge hashes from the verified inputs. Run the cumulative audio audit again on the actual full master. A distribution encode requires both audit reports for that same master.
+
+```sh
+MASTER="$OUT/Direction-Units-01-09-R3.mp4"
+python3 cumulative_audio.py "$STAGE/Through08.mp4" "$BRIDGE" "$MASTER" --verify \
+  --source-sha "$THROUGH_SHA" --bridge-sha "$BRIDGE_SHA" > "$EVIDENCE/audio.json"
+python3 review09.py "$MASTER" "$EVIDENCE/pictures.json" "$EVIDENCE/audio.json" "$PHONE"
+```
+
+The phone copy uses two passes and retains the master AAC. The receipt identifies the twelve lowest luma similarity measurements for visual inspection. Check those frames in motion as well as all marked passages on the final phone copy. Listen through the full movie. Keep master and distribution hashes distinct. Reopen a fresh archive and run the package verifier with its matching film. Require a different film to fail.
