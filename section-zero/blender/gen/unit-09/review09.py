@@ -38,6 +38,16 @@ def compare(master,copy,frames):
     return dict(mean_luma_ssim=sum(scores)/frames,
                 inspect_frames_1_based=[(i+1,scores[i]) for i in worst])
 
+def encode_phone(master,out,root,rate):
+    """Keep the two-pass encoding settings identical in the motion test and film."""
+    base = ['-i',master,'-map','0:v:0','-c:v','libx264','-threads','4','-preset','slow',
+            '-b:v',str(rate),'-profile:v','high','-level:v','3.1','-pix_fmt','yuv420p',
+            '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709',
+            '-passlogfile',root/'x264']
+    encode(*base,'-pass','1','-an','-f','null','-')
+    encode(*base,'-pass','2','-map','0:a:0','-c:a','copy','-movie_timescale','48000',
+           '-video_track_timescale','90000','-avoid_negative_ts','disabled','-movflags','+faststart',out)
+
 def build(master,pictures,sound,stage):
     picture = json.loads(pictures.read_text())
     audio = json.loads(sound.read_text())
@@ -57,13 +67,7 @@ def build(master,pictures,sound,stage):
         adts = root/'size.aac'
         encode('-i',master,'-map','0:a:0','-c:a','copy','-f','adts',adts)
         rate = bitrate(frames,adts.stat().st_size)
-        base = ['-i',master,'-map','0:v:0','-c:v','libx264','-threads','4','-preset','slow',
-                '-b:v',str(rate),'-profile:v','high','-level:v','3.1','-pix_fmt','yuv420p',
-                '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709',
-                '-passlogfile',root/'x264']
-        encode(*base,'-pass','1','-an','-f','null','-')
-        encode(*base,'-pass','2','-map','0:a:0','-c:a','copy','-movie_timescale','48000',
-               '-video_track_timescale','90000','-avoid_negative_ts','disabled','-movflags','+faststart',out)
+        encode_phone(master,out,root,rate)
         movie(out,frames)
         check_clock(out,total)
         v = probe(out,'v:0')

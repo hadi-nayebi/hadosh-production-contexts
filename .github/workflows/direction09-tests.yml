@@ -74,4 +74,5 @@ jobs:
       - name: Exercise the Unit 9 builder with public source geometry and a synthetic clock
         run: |
           export BLENDER="$RUNNER_TEMP/blender-4.3.2-linux-x64/blender"
+          export RUN_MOTION_09=1
           /usr/bin/python3 test_scene09.py "$GITHUB_WORKSPACE/grid-survey/section-zero/blender/gen/unit-10/filmwork"

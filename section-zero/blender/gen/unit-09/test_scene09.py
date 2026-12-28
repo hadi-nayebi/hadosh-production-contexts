@@ -154,6 +154,9 @@ def survey(dest,shared):
                 a=np.asarray(view.convert('L'))
                 assert a.std()>1.5 and a.max()>75,(f,view.size,'blank or dark')
     print('Study frames checked at 1280 and 412 pixels wide',len(frames),flush=True)
+    if os.environ.get('RUN_MOTION_09')=='1':
+        from test_motion09 import exercise
+        exercise(dest,at,data['timing']['frames'])
 
 if __name__=='__main__':
     if '--' in sys.argv:

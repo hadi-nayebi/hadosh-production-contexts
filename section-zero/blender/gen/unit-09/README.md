@@ -18,6 +18,8 @@ From filmwork/audio, `python3 split_session09.py "$APPROVED" "$COMBINED" "$MARKS
 
 The optional `test_scene09.py` integration test runs entirely in a temporary directory. Its argument is the shared grid fixture folder selected in the workflow. It uses the historical Unit 5 profile meshes and yacht, the GEN grid with test depth rulers, synthetic word timings and silence. It checks the saved scene and rendered pixel ranges. Keep all production dependencies pinned and verify the final scene separately with its actual assets and performance.
 
+For continuous motion checks set `RUN_MOTION_09=1` when running the disposable scene test. It times the calculator and the final approach separately at 1280 × 720, 30 fps, glow enabled and four Cycles samples. Each window crosses an interval boundary. The test checks decoded pictures before and after concatenation, restart behavior, two-pass phone encoding, AAC packet identity and extraction of the last 150 pictures. It reports numeric measurements only. The temporary signals, historical library versions and simulated reading cannot establish final playback quality or the cost of the complete film.
+
 ## Host and media verification
 
 Set BLENDER to the Blender executable. Run `python3 preflight09.py --destination "$INTERVALS"` on the intended host. Read the free space and memory figures before allocating render batches. These readings describe the machine running the command. Host checks alone do not validate any production files.
