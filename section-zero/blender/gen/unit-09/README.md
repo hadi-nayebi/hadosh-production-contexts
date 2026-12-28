@@ -43,7 +43,9 @@ python3 assemble09.py /path/to/new-intervals /path/to/new-output
 
 Run `python3 test_clock09.py "$APPROVED"` with the approved cue file. It simulates uneven speech and long pauses without generating audio. Inspect the actual take separately. Subtraction begins on “calculate”. The boat direction remains visible on “keep”, and “change” begins the Spanish leg. The last syllable of “language” completes the sum. Let the Spanish sentence remain fully visible for at least 42 frames before the paper appears. Inspect the 2017 date, Google credit and second transfer at their measured words. Follow the same physical idea through both operations at phone width.
 
-A fresh batch records its scene, source, linked assets, mix, timing and render settings. Resume only with the same inputs. Keep render-inputs.json and the interval receipts with their numbered movie segments. The assembler checks the source and each interval again. Use the same GLOW, SIZE and SAMPLES values for rendering and assembly. For a changed scene or performance, rebuild in a separate directory and keep the earlier cache intact.
+A fresh batch records its scene, source, linked assets, mix, timing and render settings. Resume only with the same inputs. Keep render-inputs.json and the interval receipts with their numbered movie segments. The assembler checks the source and each interval again. Use the same GLOW, SIZE and SAMPLES values for rendering and assembly. Each completed still has a matching pose receipt. A restart redraws only missing or mismatched poses and sets aside any interrupted, unpaired interval. A complete pair with a wrong digest stops the job. For a changed scene or performance, rebuild in a separate directory and keep the earlier cache intact.
+
+Set BLENDER to the absolute Blender 4.3.2 executable and run `python3 test_batch09.py` to check recovery and muxing with three temporary frames. Run `python3 run.py encode` only on a full set of individually verified, full-resolution frames from the same build.
 
 ## Revised through-8 master
 

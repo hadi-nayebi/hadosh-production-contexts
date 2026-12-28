@@ -16,17 +16,21 @@ def info():return json.loads((wd/'unit9-build/spec/timing.json').read_text())
 def mux(frames,out):
  t=info();count=t['frames'];fps=t['fps']
  assert t['samples']==count*1600 and fps==30
- # Fail early on empty, corrupt or incomplete frame sets.
+ import render_stamp09 as stamp
+ from assemble09 import movie
+ if stamp.verify(frames)['SIZE']!=100:raise ValueError('Use full-size stills')
+ inputs=stamp.digest(frames/'render-inputs.json')
+ numbers={p.name for p in frames.glob('*.png') if p.stem.isdigit()}
+ if numbers!={f'{i:05d}.png' for i in range(1,count+1)}:
+  raise ValueError('Missing or extra stills for the current timeline')
  for i in range(1,count+1):
   p=frames/f'{i:05d}.png'
-  with p.open('rb') as h:
-   raw=h.read(24)
-   assert raw[:8]==b'\x89PNG\r\n\x1a\n' and tuple(int.from_bytes(raw[k:k+4],'big') for k in [16,20])==(1280,720),p
-   h.seek(-8,2);assert h.read(4)==b'IEND',p
+  if not stamp.intact(p,i,inputs):raise ValueError('Unverified still '+p.name)
  if out.exists():raise FileExistsError(out)
  out.parent.mkdir(parents=True,exist_ok=True)
- cmd=['ffmpeg','-v','error','-xerror','-nostdin','-n','-framerate',str(fps),'-start_number','1','-i',str(frames/'%05d.png'),'-i',str(audio),'-map','0:v:0','-map','1:a:0','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-threads','6','-crf','15','-preset','medium','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-ar','48000','-ac','2','-b:a','320k','-movie_timescale','48000','-movflags','+faststart','-metadata','title=Direction · Unit 9 · Language space',str(out)]
+ cmd=['ffmpeg','-v','error','-xerror','-nostdin','-n','-framerate',str(fps),'-start_number','1','-t',str(count/fps),'-i',str(frames/'%05d.png'),'-i',str(audio),'-map','0:v:0','-map','1:a:0','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-threads','6','-crf','15','-preset','medium','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-ar','48000','-ac','2','-b:a','320k','-movie_timescale','48000','-movflags','+faststart','-metadata','title=Direction · Unit 9 · Language space',str(out)]
  subprocess.run(cmd,check=True)
+ movie(out,count)
  print('Review',out,sha(out))
 def main():
  parser=argparse.ArgumentParser(description=__doc__)

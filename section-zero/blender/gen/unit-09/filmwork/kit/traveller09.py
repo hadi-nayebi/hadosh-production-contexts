@@ -38,7 +38,9 @@ def bind():
     size(hull,[(3.6,72),(4.27,129),(5.2,124),(7.02,98),(9.7,117),
                (10.16,138),(10.79,118),(16.5,118),(59,119),(68,119),
                (70,101),(73,101),(86,128)])
-    keys(hull,'location',[(16.5,(0,46,3)),(59,(0,48,3)),(73,(0,48,3)),(86,(0,54,3))])
+    keys(hull,'location',[(16.5,(0,46,3)),(59,(0,48,3)),
+                           (67.18,(0,48,3)),(67.94,(0,56,3)),(68.72,(0,48,3)),
+                           (73,(0,48,3)),(86,(0,54,3))])
     # Use one mesh pair. Alter line weight during subtraction without
     # moving either end of the vector. Never paint a second result above it.
     for part,mult in [('shaft',1.),('head',2.8)]:

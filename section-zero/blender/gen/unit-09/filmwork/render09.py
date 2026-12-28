@@ -3,6 +3,10 @@ import bpy,os,sys,time,pathlib,hashlib,json
 argv=sys.argv[sys.argv.index('--')+1:]
 dst=pathlib.Path(argv[0]);dst.mkdir(parents=True,exist_ok=True)
 s=bpy.context.scene;r=s.render;c=s.cycles
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
+import render_stamp09 as stamp
+stamp.verify(dst,create=True)
+inputs=stamp.digest(dst/'render-inputs.json')
 # A new cache must also reject an old scene left beside updated sources.
 work=pathlib.Path(__file__).resolve().parent
 saved=json.loads(s['build'])
@@ -31,10 +35,14 @@ for item in argv[1:]:
  else:fns.append(int(item))
 cl=time.time()
 c0=c.samples
+if not fns or min(fns)<s.frame_start or max(fns)>s.frame_end:
+ raise ValueError('Render within the current film only')
 for f in fns:
  s.frame_set(f)
  c.samples=8 if f<=8 else c0
  r.filepath=str(dst/('%05d.png'%f))
- bpy.ops.render.render(write_still=True)
+ if 'FINISHED' not in bpy.ops.render.render(write_still=True):
+  raise RuntimeError('Render interrupted')
+ stamp.record_frame(pathlib.Path(r.filepath),f,inputs)
  print('POSE',f,round(time.time()-cl,3),flush=True)
 
