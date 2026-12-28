@@ -27,7 +27,7 @@ def render(folder, start, end, dense):
     targets = [f for f in required if start <= f <= end and not check.intact(picture(folder,f),f,stamp)]
     cmd = [os.environ.get('BLENDER','blender'), '-b', '--factory-startup', '--disable-autoexec',
            '--python-exit-code', '1', '-t', os.getenv('THREADS', '8'),
-           str(SCENE), '-P', 'render07.py', '--', str(folder)]
+           str(SCENE), '-P', str(ROOT/'render07.py'), '--', str(folder)]
     for i in range(0, len(targets), 120):
         group=targets[i:i+120]
         subprocess.run(cmd + list(map(str,group)),cwd=ROOT,check=True,
