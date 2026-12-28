@@ -30,10 +30,10 @@ landing=B0.rotation_difference(H)@qcam(B0)
 arrive=A.rotation_difference(H)@qcam(A)
 turn=arrive.inverted()@landing
 if turn.w<0:turn.negate()
-def closing(t):
+def closing(t,roll=None):
  # Parallel transport, eased to the locked map basis as the grids trade places.
  if t>=1:return landing.copy()
- return Quaternion().slerp(A.rotation_difference(H),t)@qcam(A)@Quaternion().slerp(turn,smooth(t))
+ return Quaternion().slerp(A.rotation_difference(H),t)@qcam(A)@Quaternion().slerp(turn,smooth(t if roll is None else roll))
 def framing(n,d,w):
  return w*(d-Z*n.dot(D))/(Z*uv(n,D).length)
 # Carry the projection of boatness along one screen direction. Solve the
@@ -98,8 +98,8 @@ def shot(f):
   return A,d,framing(A,d,C['comparison_width']),common,FAR
  _,d0,k0,p0,_=shot(2065)
  u=smooth((f-2065)/187)
- t,g=arrival(f)
- q=closing(t)
+ t,g,roll=arrival(f)
+ q=closing(t,roll)
  n=q@V((0,0,1))
  theta=A.angle(H)
  scale0=k0/(d0-Z*A.dot(H))
@@ -129,6 +129,9 @@ def arrival(f):
  initial=k0/(d0-Z*A.dot(H))*sinc(A.angle(H))
  g=1+(K/C['landing_distance']/initial-1)*w
  t=1-(1-u)/g
+ # Roll sets the screen bearing of the common hub and the sparse title
+ # keys. Keep it on its original clock so earlier title handles cannot drift.
+ roll=t
  first,last,lag=C['settle_turn']
  if first<f<last:
   # Redistribute angular travel before the house drawings enter. The bump
@@ -137,10 +140,12 @@ def arrival(f):
   p=(f-first)/(last-first)
   t-=lag*16*(p*(1-p))**2*(1+.9*(.5-p))
   g=(1-u)/(1-t)
- return t,g
+ return t,g,roll
 def camera_pose(f):
  n,r,k,p,t=shot(f)
- return t+n*r,(qcam(n) if f<=2065 else closing(arrival(f)[0]))
+ if f<=2065:return t+n*r,qcam(n)
+ aim,_,roll=arrival(f)
+ return t+n*r,closing(aim,roll)
 def install(cam):
  frames=sorted(set([1,74,1338,1470,1630,1892,2065,2252,2346]+list(range(1,75,3))+list(range(group['enter'],group['reset']+1))+list(range(1338,land+1))+list(range(2065,2347))))
  solid(cam,(1,1,1,1));sc.camera=cam;cam.data.clip_start=.0001;cam.data.clip_end=65;cam.data.dof.use_dof=False
