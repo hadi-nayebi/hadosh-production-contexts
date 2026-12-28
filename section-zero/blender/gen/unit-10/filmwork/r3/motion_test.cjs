@@ -6,11 +6,11 @@ const check=(a,msg)=>{if(!a)throw Error(msg)};
 const close=(a,b,eps=1e-6)=>Math.abs(a-b)<eps;
 const reject=f=>{let failed=false;try{f()}catch(e){failed=true}check(failed,'bad clock accepted')};
 function fixture(i=1) {
-  let t=2.2,pars=[];
+  let t=3.7,pars=[];
   for(let n=1;n<=83;n++){
     let h=n<=2?3.5:1+(1+Math.sin(i*3.31*n))*(1+(i%6));
     pars.push({id:'D10.'+String(n).padStart(3,'0'),start:t,end:t+h});
-    t+=h+.6;
+    t+=h+(n===1?1.7:.6);
   }
   return {fps:30,paragraphs:pars,totalFrames:Math.ceil((t+1.6)*30)};
 }
@@ -27,6 +27,16 @@ for(let i=0;i<64;i++){
 for(const mutate of [p=>p.paragraphs.pop(),p=>{p.fps=25},p=>{p.paragraphs[33].id='D10.042'},
   p=>{p.paragraphs[4].start=0},p=>{p.totalFrames-=300},p=>{p.paragraphs[2].start=7}]){
   const input=fixture();mutate(input);reject(()=>conform(input));
+}
+const opening=fixture(),part=opening.paragraphs[1],names=['kayak','canoe','houseboat'];
+part.words=names.map((word,i)=>({word,start:part.start+[.21,1.1,2.4][i]}));
+const preview=conform(opening);
+for(let j=0;j<names.length;j++){
+  const [first]=result.view.recall[names[j]];
+  const cue=preview.knots.find(([t])=>t===first);
+  check(close(cue[1],part.words[j].start),'wrong opening word mark');
+  const firstNames=labels(Math.round(first*30)).map(a=>a.name);
+  check(names.every((w,k)=>firstNames.includes(w)===(k<=j)),'opening names out of order');
 }
 let witness=0;
 for(let i=0;i<5280;i++){
