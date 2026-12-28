@@ -69,11 +69,15 @@ def diffvec(a,b):
  return (a-b).length
 checks=[]
 from itertools import combinations
+# A wire yacht and its own word share an anchor. Test projected ink against
+# lettering through both fades as well as during the stable holds.
+wire=[o for o in s.objects if o.type=='CURVE' and o.name.startswith('Yacht | ')]
+assert len(wire)==16,len(wire)
 def lettering(f):
  boxes=[];overlap=[];clipped=[]
  vp=cam.matrix_world.inverted()
- for o in type_obs:
-  if o.hide_render or o.color[3]<.38:continue
+ for o in type_obs+wire:
+  if o.hide_render or o.color[3]<(.10 if o.type=='CURVE' else .25):continue
   M=vp@o.matrix_world
   pts=[M@V(v) for v in o.bound_box]
   extent=1280*35/36
@@ -82,6 +86,7 @@ def lettering(f):
   if box[1]<6 or box[2]<5 or box[3]>1274 or box[4]>715:clipped.append(box)
   boxes.append(box)
  for a,b in combinations(boxes,2):
+  if a[0].startswith('Yacht | ') and b[0].startswith('Yacht | '):continue
   if min(a[3],b[3])-max(a[1],b[1])>1 and min(a[4],b[4])-max(a[2],b[2])>1:
    overlap.append([a[0],b[0]])
  if overlap or clipped:checks.append({'frame':f,'overlap':overlap,'outside':clipped})
@@ -141,6 +146,7 @@ for f in range(1,2702):
  if f in [1,2,3]:prefix.append(pose(f))
 print('LETTERING exceptions',len(checks),flush=True)
 if '--write' in sys.argv:(P/'checks'/'lettering.json').write_text(json.dumps({'tested':2700,'exceptions':checks},indent=2)+'\n')
+assert not checks,checks[:5]
 assert max(err)<.00002
 assert min(deltas[-30:])>.00001 and len(last)==4
 assert max(deviation+paired+paper)<.00005

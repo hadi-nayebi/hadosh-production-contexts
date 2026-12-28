@@ -139,12 +139,12 @@ def confirm():
  hull=anchor('Return to the model',en,DOC)
  tip=anchor('Reapply • result',offset,DOC,hull)
  beam('Reapply • idea',DOC,hull,zero,offset,pale,.097,0,0,fade(68.44,69.39,74.2,75.04),4.15)
- word=label('Reapply | boat','boat',tip,(0,59),53,fade(68.59,69.26,70.20,70.64))
+ word=label('Reapply | boat','boat',tip,(0,118),53,fade(68.59,69.26,70.20,70.64))
  for f in range(frame(70.12),frame(72.8)+1):
   t=(f-1)/30
   start,finish,u=(en,zero,ramp(t,70.12,71.34)) if t<=71.34 else (zero,end,ramp(t,71.43,72.76))
   u=u*optics(t,start)/(optics(t,finish)*(1-u)+u*optics(t,start))
   kf(hull,'location',f,start.lerp(finish,u))
- vessel('Reapply',tip,101,48,fade(70.18,70.73,72.17,72.71),DOC)
+ vessel('Reapply',tip,101,48,fade(70.18,70.73,71.94,72.31),DOC)
  label('Reapply | bateau','bateau',tip,(9,118),54,fade(72.67,73.05,74.38,75.11))
 def create():calculator();citation();confirm()
