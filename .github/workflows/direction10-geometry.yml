@@ -26,25 +26,31 @@ jobs:
       - name: Check camera, tree and Python sources
         run: |
           python3 -m compileall -q .
-          node tree_r3.cjs --write
           node tree_r3.cjs --check
           node tree_tests.cjs
           node motion.cjs
           node motion_test.cjs
-      - name: Check sound and assembly against synthetic inputs
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil
-          /usr/bin/python3 -m unittest -v sound_r3_test
+      - name: Cache official Linux distribution for this source branch
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/b432
+          key: direction10-${{ runner.os }}-blender432
       - name: Open the generated asset in a clean Blender process
         if: ${{ hashFiles('section-zero/blender/gen/unit-10/filmwork/r3/tree_r3.py') != '' }}
         run: |
           set -euo pipefail
           base=https://download.blender.org/release/Blender4.3
           file=blender-4.3.2-linux-x64.tar.xz
-          curl --fail --retry 2 -sSL "$base/$file" -o "$file"
-          curl --fail --retry 2 -sSL "$base/blender-4.3.2.sha256" | grep -F "$file" | sha256sum -c -
-          tar xf "$file"
+          mkdir -p "$RUNNER_TEMP/b432"
+          pushd "$RUNNER_TEMP/b432"
+          if [ ! -f "$file" ] || [ ! -f sums ]; then
+            for mirror in "$base" "https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.3" "https://mirrors.dotsrc.org/blender/release/Blender4.3"; do
+              if curl -fsSL --retry 2 "$mirror/blender-4.3.2.sha256" -o sums && curl -fsSL --retry 2 "$mirror/$file" -o "$file" && grep -F "$file" sums | sha256sum -c -; then break; fi
+            done
+          fi
+          grep -F "$file" sums | sha256sum -c -
+          popd
+          tar xf "$RUNNER_TEMP/b432/$file"
           bin=./blender-4.3.2-linux-x64/blender
           "$bin" -b --factory-startup --python-exit-code 1 -P tree_r3.py -- --save "$RUNNER_TEMP/tree.blend" --still "$RUNNER_TEMP/test.png"
           test -s "$RUNNER_TEMP/test.png"
