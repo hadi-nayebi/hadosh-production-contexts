@@ -39,7 +39,7 @@ def checked_paths(u6,u7,output,building):
     # R8 uses the twelve new word drawings. The two new scenes, the
     # entrance data and both audio sources have their own immutable pins.
     pins=json.loads(PINS.read_text())
-    assert (pins['unit6_revision'],pins['unit7_revision'])==('R8','R6')
+    assert (pins['unit6_revision'],pins['unit7_revision'])==('R8','R7')
     for label,root in [('six',u6),('seven',u7)]:
         for path,digest in pins[label].items():
             assert sha(root/path)==digest, f'Unexpected {label} source {path}'
@@ -67,6 +67,24 @@ def checked_paths(u6,u7,output,building):
     assert all(all(a[k]==b[k] for k in ('word','era','size'))
                for a,b in zip(source['rows'],words['rows']))
     assert all(0 <= row['wood'] <= 10 for row in words['rows'])
+    # Replacing the two comparisons must retain all twelve IDs and wood scores.
+    material=json.loads((spec/'material-examples.json').read_text())
+    assert material['axes']==['brick','stone','wood']
+    axes=material['axes']
+    house_scores=material['words']
+    assert set(house_scores)=={r['word'] for r in words['rows']}
+    assert [sum(r['example']==k for r in house_scores.values()) for k in axes]==[4,4,4]
+    for source_row in words['rows']:
+        row=house_scores[source_row['word']]
+        scores=row['scores']
+        assert len(scores)==3 and all(0<=v<=10 for v in scores)
+        assert source_row['wood']==scores[2]
+        assert row['example']==axes[scores.index(max(scores))] and scores.count(max(scores))==1
+    for j in range(3):
+        mean=sum(row['scores'][j] for row in house_scores.values())/12
+        assert abs(mean-material['mean'][j])<1e-8
+    assert [house_scores[w]['scores'][2] for w in ['cabin','high-rise']]==[9,1]
+    assert [house_scores[w]['example'] for w in ['cabin','hut']]==['wood','wood']
     assert len({h['word'] for h in homes})==len(homes)
     for i,(drawing,row) in enumerate(zip(homes,words['rows'])):
         assert drawing['word']==row['word'] and drawing['id']=='Home %02d'%i
@@ -79,6 +97,13 @@ def checked_paths(u6,u7,output,building):
     assert sha(f6/'sources/dwellings05.blend')==sha(f7/'sources/dwellings05.blend')
     assert sha(f6/'dwellings05.py')==sha(f7/'dwellings05.py')
     scene=json.loads((spec/'map.json').read_text())
+    for material_name in axes:
+        offsets=[q['delta'] for q in house_scores.values() if q['example']==material_name]
+        assert len(offsets)==4
+        mean=[sum(a[j] for a in offsets)/4 for j in range(3)]
+        shown=scene['illustration'][material_name]
+        assert len(shown)==3 and max(abs(a-b) for a,b in zip(shown,mean))<1e-8
+        assert house_scores[scene['word_links'][material_name]]['example']==material_name
     cue_data=json.loads((u7/'audio-work/cues07.json').read_text())
     n7=int(scene['frames'])
     assert n7==cue_data['frames']==N7, f'Check the {N7}-frame Unit 7 picture and cue clock'
@@ -102,7 +127,7 @@ def rel(a,b):
     return '//'+Path(os.path.relpath(a,b)).as_posix()
 def unit7_track(scene,root):
     """A pickup can change the recording without moving a single cue."""
-    assert scene['unit_revision']=='R6'
+    assert scene['unit_revision']=='R7'
     track=json.loads((root/'audio-work/cues07.json').read_text())
     snd,=[s for s in scene.sequence_editor.sequences if s.type=='SOUND']
     assert (snd.frame_final_start,snd.frame_final_duration,snd.mute,snd.volume)==(1,track['frames'],False,1.)

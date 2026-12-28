@@ -36,10 +36,13 @@ tag6('cue smaller','small',(632,663),mint,15.85,18.6)
 tag6('cue earlier','long ago',(152,512),ice,22.91,25.57)
 tag6('cue later','today',(1110,512),ice,24.39,25.57)
 # Axis labels travel with the plane and stay visible through the new reading.
-for suffix,caption,fixed,goal,c,at in [('Era','ERA',(1193,338),(1125,139),ice,19.41),('Size','SIZE',(640,51),(180,52),mint,15.30)]:
+for suffix,caption,fixed,goal,c,at in [('Era','ERA',(1193,338),(984,50),ice,19.41),('Size','SIZE',(640,51),(296,50),mint,15.30)]:
  def xylabel(t):
+  if suffix=='Era':
+   f=shot_frame(t*30+1)
+   return (1193+39*ease(f,974,1017)-248*ease(f,1102,1150),338-312*ease(f,1017,1088)+24*ease(f,1124,1150))
   return tuple(interp(a,b,hinge(t))for a,b in zip(fixed,goal))
- tag6(suffix,caption,xylabel,c,at,43.94,'Oswald',27)
+ tag6(suffix,caption,xylabel,c,at,43.94,'Lora',27)
 # Wood scale is centered on the mean. Only strength, never price or construction data.
 def atlevel(score):return house+N*((score-mean[2])*units[2])
 for sign,score in [(-1,0),(1,10)]:
@@ -54,16 +57,6 @@ for j in range(11):
  if j%5==0:
   sx,sy=screen(pos,22.8)
   tag6('level '+str(j),str(j),(sx-32,sy) if j==5 else (sx+32,sy) if j else (sx-39,sy+16),ink,37.42,43.91,enter=.33)
-tag6('Third axis','WOOD',(640,52),ink,36.84,43.91,'Oswald',29)
+tag6('Third axis','WOOD',(640,52),ink,36.84,43.91,'Lora',29)
 for i,at in [(7,40.07),(11,41.86)]:
- w=rows[i]['word'];score=rows[i]['wood']
- def unroll(t):
-  p=animated_xyz(tips[i],'location',F(t))
-  sx,sy=screen(p,t)
-  return (sx-2,sy-50) if i==7 else (sx+143,sy+10)
- def ready(t):
-  u,v=unroll(t)
-  return (u,v+105) if i==7 else (u,v)
- tag6('association preparing '+w,w,ready,inks[i],34.45 if i==7 else 37.07,38.24 if i==7 else at-.46)
- tag6('association score '+w,w+'  '+str(score),unroll,inks[i],at,43.91)
- flash('Read wood '+w,tips[i],inks[i],.00123,ts(at+.34),ts(at+1.52)-ts(at))
+ flash('Read wood '+rows[i]['word'],tips[i],inks[i],.00123,ts(at+.34),ts(at+1.52)-ts(at))

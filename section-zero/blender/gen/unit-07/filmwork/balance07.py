@@ -1,4 +1,4 @@
-"""Measure the rendered arrowheads, the three axes and the tilt in Direction 07 R6.
+"""Measure the rendered arrowheads, the three axes and the tilt in Direction 07 R7.
 
 Open Picture-07-GEN.blend before -P. The optional -- output.json redirects
 the report. Geometry readers below are shared by lesson07 and audit07.
@@ -150,7 +150,7 @@ def check_tilt():
 
 
 def main():
-    assert scene.get('unit_revision') == 'R6'
+    assert scene.get('unit_revision') == 'R7'
     assert scene.frame_end == read('revision')['frames'] == read('map')['frames']
     wood_end = round(read('map')['cues']['B070']*30)
     table, means, ideal, inv = measured_table()

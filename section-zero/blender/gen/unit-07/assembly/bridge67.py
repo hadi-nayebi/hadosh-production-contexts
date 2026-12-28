@@ -25,6 +25,24 @@ def require(ok, why):
     if not ok:
         raise ValueError(why)
 
+def track_hash(path,stream,codec='copy'):
+    value=subprocess.check_output(['ffmpeg','-nostdin','-v','error','-xerror','-threads','1',
+           '-i',str(path),'-map','0:'+stream+':0','-c',codec,'-f','hash','-hash','sha256','-'])
+    return value.decode().strip().split('=')[-1]
+
+def check_edition(picture=None,mix=None,lossless=False):
+    """A same-length previous picture or take can fit every clock check."""
+    if picture is not None:
+        require(track_hash(picture,'v')!='5f84939b69756b7c375e035cf03e46a5c1e2b1e81ee1ab9e06f1cdfa99587750',
+                'Previous Unit 7 R6 picture. Use the R7 material lesson.')
+    if mix is not None:
+        if lossless:
+            require(track_hash(mix,'a','pcm_s16le')=='a0467b5b2e0cc24b6d2c187497131d0f4bb050885937d9cf9d3f53be33ba1fee',
+                    'Use the R7 PCM mix')
+        else:
+            require(track_hash(mix,'a')=='e7be3d39c96be74103b01dc3d5f2aabe8901fc78c6153bb1e3a8f2bfc198871f',
+                    'Use the R7 AAC mix')
+
 def sha(buf):
     return hashlib.sha256(buf).hexdigest()
 
@@ -70,11 +88,11 @@ def raw_sound(six,seven,n7,report=None):
     folder=Path(seven)/'audio-work'
     b=folder/'Unit-07.wav'
     pins=json.loads(Path(__file__).with_name('pins67.json').read_text())
-    require(n7==N7 and pins['unit7_revision']=='R6' and pins['unit6_revision']=='R8',
+    require(n7==N7 and pins['unit7_revision']=='R7' and pins['unit6_revision']=='R8',
             'Check the paired revision and Unit 7 clock')
     for name in ('Unit-07.wav','speech.json','music07.flac'):
         require(sha((folder/name).read_bytes())==pins['seven']['audio-work/'+name],
-                f'Expected the R6 input {name}')
+                f'Expected the R7 input {name}')
     cfg=json.loads((folder/'speech.json').read_text())
     music=cfg['music']
     score=folder/music['path']

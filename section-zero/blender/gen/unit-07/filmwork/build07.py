@@ -111,6 +111,8 @@ def label(name,text,pos,height,col,a,b,font='Lora',enter=.38,leave=.33):
    if name.startswith(('Material in ','step ')): family_scale=49
  if name.startswith('word '): family_scale=40 if name!='word villa' else 35
  if name.startswith('cue '):family_scale=45
+ if name in ['Size','Era','Third axis']: family_scale=40
+ if name.startswith('score '):family_scale=44
  if name.startswith('association '):family_scale=46
  if name.startswith('ask '):family_scale=51
  if name.startswith('level '):family_scale=37
@@ -147,7 +149,7 @@ for task in turns:solve_turn(*task)
 sc.timeline_markers.clear()
 for cue,sec in spec['cues'].items():sc.timeline_markers.new(cue,frame=round(sec*48000)//1600+1)
 end=sc.frame_end
-sc["unit_revision"]="R6"
+sc["unit_revision"]="R7"
 sc["cue_clock"]=json.dumps(revision["design_seconds"])
 track=sc.sequence_editor_create().sequences.new_sound("07 • Stereo",str(P.parent/"audio-work"/"Unit-07.wav"),1,1)
 assert track.frame_final_duration==end

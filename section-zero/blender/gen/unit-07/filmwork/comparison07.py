@@ -1,71 +1,117 @@
-"""Local material reading in movie seconds, after the fixed-coordinate wood lift.
-The word tip controls, camera and origin survive the change of question. Each
-colored center is also the bearing copied into the larger map in concepts07.
+"""Animate the twelve inherited words in place, on the original R8 grid.
+All times below are measured on the final narration clock. No recap objects.
 """
-table=B.spec(str(S),'material-examples')['words']
-slot={'wood':(7,238,350,48.66,49.64),'stone':(0,990,131,50.45,51.07),'brick':(10,1018,504,52.07,52.78)}
-assert set(table)=={r['word'] for i,r in enumerate(rows)if i not in (1,6,11)}
+model=B.spec(str(S),'material-examples')
+table=model['words']
+assert set(table)=={r['word'] for r in rows}
 assert sum((V(item['delta'])for item in table.values()),V()).length<1.e-6
 for k,d in ideas.items():
- group0=[V(item['delta']) for item in table.values() if item['example']==k]
- assert len(group0)==3 and (sum(group0,V())/3-d).length<1.e-6
-def keys_now(o,path,idx,at):
- old=curve(o,path,idx)
- keys(o,path,idx,[(pt.co.x,pt.co.y)for pt in old.keyframe_points if pt.co.x<1319]+at)
+ members=[V(item['delta']) for item in table.values() if item['example']==k]
+ assert len(members)==4 and (avg(members)-d).length<1.e-6
+def carry(o,prop,j,first,pts,interp_type='BEZIER'):
+ old=curve(o,prop,j)
+ prev=[(pt.co.x,pt.co.y)for pt in old.keyframe_points if pt.co.x<first] if old else []
+ keys(o,prop,j,prev+pts,interp_type)
+def reveal(o,f,g):
+ for attr in ['hide_render','hide_viewport']:
+  carry(o,attr,0,f,[(f,0),(g+1,1)],'CONSTANT')
+def lift(o,pairs,f=974):
+ carry(o,'color',3,f,[(f,curve(o,'color',3).evaluate(f))]+pairs)
+def vectors(o,field,pts,n=3):
+ for j in range(n):carry(o,field,j,974,[(f,v[j])for f,v in pts],'LINEAR')
+def pose_live(f):
+ q=Quaternion([curve(cam,'rotation_quaternion',j).evaluate(f)for j in range(4)]).normalized()
+ e=animated_xyz(cam,'location',f);lens=curve(cam.data,'lens',0).evaluate(f)
+ return e,q,lens,curve(cam.data,'shift_y',0).evaluate(f)
+# The artwork stays on each original tip control. As the map leans, clear
+# the interior by spreading its existing perimeter drawings into two margins.
+perimeter=[[0,4,5,1,3,6],[2,8,11,10,9,7]]
+slots={i:(116+1048*side,79+109*j) for side,col in enumerate(perimeter)for j,i in enumerate(col)}
+poses={f:pose_live(f) for f in list(range(974,1683,2))+[1683]}
+# Axis title exits are on the movie clock, preserving their full reading time.
+for axis,stop in [('Era',1368),('Size',1354),('Third axis',1393)]:
+ o=ob('Type | '+axis)
+ carry(o,'color',3,1151,[(1151,1),(stop-12,1),(stop,0)])
+ reveal(o,1151,stop)
+prior=samples;priorend=end
+samples={f:initial(29.25)for f in range(1,3161)};end=3160
 for i,r in enumerate(rows):
- n=f'Home {i:02d}';word=r['word'];tip=tips[i];item=table.get(word)
- target=house+V(item['delta']) if item else house+(anchors[i]-house)*.08
+ n=f'Home {i:02d}';word=r['word'];tip=tips[i];item=table[word];key=item['example']
+ c=palette[key];initial_color=palette['word '+word]
  p=animated_xyz(tip,'location',1319)
- # Use the same continuous interpolation across every word to retain the center.
- # Unused senses dissolve before leaving the old map.
- if not item:
-  other=[j for j in (1,6,11)]
-  avg0=sum((anchors[j]-house for j in other),V())/3
-  target-=avg0*.08
- for j in range(3):keys_now(tip,'location',j,[(1319,p[j]),(1351,p[j]),(1447,target[j]),(1620,target[j])])
- tip['material_example']=item['example'] if item else ''
- groupkey=item['example'] if item else ''
- primary=item and slot[groupkey][0]==i
+ target=house+V(item['delta'])
+ # One shared interpolation parameter leaves the centroid at the hub on
+ # every frame. The displacement is entirely parallel to the grid.
+ assert abs((target-p).dot(N))<.000001
+ for j in range(3):
+  carry(tip,'location',j,1319,[(1319,p[j]),(1337,p[j]),(1449,target[j]),(1620,target[j])])
+ tip['material_example']=key
+ tip['score_order']=', '.join(model['axes']);tip['association_scores']=item['scores']
+ pair=i in (7,3)
+ emphasis=[(1319,.84),(1445,.91),(1454,.91),(1479,1 if pair else .45),(1562,1 if pair else .45),(1601,1 if key=='wood' else .79),(1628,.90),(1662,.81),(1710,.54),(1755,.32),(1795,0)]
  for part in ('head','shaft','approach'):
   o=ob(n+' | approach')if part=='approach' else ob(f'House {i:02d} • '+part)
-  if not item:
-   if part=='approach':
-    values(o,'color',3,[(44.0,0),(60.0,0)])
-   else:keys_now(o,'color',3,[(1319,curve(o,'color',3).evaluate(1319)),(1350,0),(1740,0)])
-   continue
-  c=palette[groupkey]
   if part=='approach':
    for j in range(3):o.color[j]=c[j]
-   values(o,'color',3,[(54.16,.91 if primary else .54),(54.5,.9 if primary else .54),(56.39,.65 if primary else .36),(58.33,.46 if primary else .15),(60.0,0)])
-  else:
-   old=curve(o,'color',3).evaluate(1319)
-   a=slot[groupkey][3]
-   pulse=1 if primary else .72
-   weight=.91 if primary else .54
-   keys_now(o,'color',3,[(1319,old),(1349,.81),(1445,.82 if primary else .46),(F(a-.12),weight),(F(a+.45),pulse),(1616,weight),(1664,weight),(1710,.4),(1775,.0)])
-   tint(o,[(44.55,palette['word '+word]),(47.69,c)])
-# Create local labels on a true-time hold. The analytic camera stays in the same
-# orientation throughout. Restore the design lookup for the curved return.
-prior=samples; priorend=end
-samples={f:initial(29.25) for f in range(1,3161)};end=3160
-label('reading material question','MATERIAL',(285,70),30,ink,45.75,48.45,'Oswald',.49,.42)
-for key,(ix,cx,cy,a,hit) in slot.items():
- w=rows[ix]['word'];col=palette[key];b=54.09
- name='Home %02d'%ix
- parts=[ob(name+' | '+p) for p in ('rim','line','gold','detail')]
+  else:tint(o,[(44.54,initial_color),(48.11,c)])
+  carry(o,'color',3,1319,emphasis)
+ parts=[ob(n+' | '+s)for s in ('rim','line','gold','detail')]
  pts=[V(v) for part in parts for v in part.bound_box]
  center0=V([(max(p[j]for p in pts)+min(p[j]for p in pts))/2 for j in range(3)])
- span=max(max(v[i]for v in pts)-min(v[i]for v in pts)for i in (0,1))
- plate=empty('Associated word | '+key,g='02 • Fleet');plate.parent=cam
- pp=.0000124;k=141/span
- plate.location=((cx-640)*pp,(360-cy)*pp,-1280*35/36*pp)
- plate.rotation_mode='QUATERNION'
- path(plate,'rotation_quaternion',[(a-.39,rot('Y',-11)),(b,rot('Y',11))])
- size(plate,[(a-.41,.85*pp*k),(a+.04,pp*k),(b-.32,pp*k),(b,.96*pp*k)])
- for p0 in parts:
-  p=dup(p0.name,'Associated | '+p0.name,(1,.74,.36) if p0.name.endswith('gold') else mix(col,ink,.18),'02 • Fleet')
-  p.parent=plate;p.location=-center0;fade(p,[(a-.42,0),(a,.98),(b-.53,.97),(b,0)])
- label('association '+key,w,(cx,cy+(103 if ix==10 else 95)),25,mix(col,milk,.29),a,b,enter=.40,leave=.33)
- label('local '+key,key,{'wood':(444,497),'stone':(619,106),'brick':(710,642)}[key],28,mix(col,ink,.26),hit-.08,b,'Lora',.37,.27)
- flash('Material '+key,tips[ix],col,.00133,hit,.77)
+ span=[max(v[j]for v in pts)-min(v[j]for v in pts)for j in range(2)]
+ for o in parts:
+  if not o.name.endswith('gold'):tint(o,[(44.54,homecolors[o.name]),(48.09,mix(c,ink,.16))])
+  lift(o,[(1053,.96),(1185,.98 if i in (7,11) else .75),(1282,1 if i in (7,11) else .69),(1334,.91),(1454,.93),(1478,1 if pair else .57),(1560,1 if pair else .57),(1605,.88),(1625,.88),(1676,0)])
+  reveal(o,974,1676)
+ mount=mounts[i];mat=Matrix(start['homes'][i]['drawing']);h=mat.to_scale()[0];x,y=slots[i]
+ tx=[];qt=[];sz=[];home=mat.translation
+ for f,(e,q,l,sy)in poses.items():
+  u=ease(f,974,1124)
+  a=animated_xyz(tip,'location',f)
+  # Ease from the precise inherited screen position, never teleport the ink.
+  d=interp(-(Q.inverted()@(home-cam0)).z,.176,u)
+  pp=36*d/(1280*l)
+  x0,y0=positions[i]
+  scale_px=interp(h*1280*35/(36*(cam0-house).length),min(86/span[0],51/span[1]),u)
+  v=V((interp(x0,x,u),interp(y0,y,u)))
+  bypass={5:(45,974,1025,1033,1102),6:(55,974,1046,1057,1124),2:(-56,974,1050,1066,1124),8:(-51,974,1047,1051,1124)}
+  if i in bypass:
+   amount,a0,b0,c0,d0=bypass[i]
+   v.y+=amount*(ease(f,a0,b0)-ease(f,c0,d0))
+  scl=pp*scale_px
+  loc=e+q@V(((v.x-640)*pp,(360-v.y+1280*sy)*pp,-d))-a-q@center0*(scl*u)
+  if f==974:loc=home-a;scl=h
+  tx.append((f,loc));qt.append((f,q));sz.append((f,(scl,)*3))
+ vectors(mount,'location',tx);vectors(mount,'rotation_quaternion',qt,4);vectors(mount,'scale',sz)
+ # The same word objects from the opening return beside the drawings.
+ text=ob('Type | word '+word);root=text.parent
+ pp=.000012;px=x;py=y+49
+ vectors(root,'location',[(1050,((px-640)*pp,(360-py)*pp,-1280*35/36*pp))])
+ vectors(root,'scale',[(1050,(pp*(.94 if i!=5 else 1.074),)*3)])
+ reveal(text,1050,1662)
+ lift(text,[(1119,0),(1146,.94),(1326,.97),(1451,.97),(1478,.99 if pair else .70),(1558,.99 if pair else .70),(1605,.96),(1624,.96),(1662,0)])
+ tint(text,[(44.44,inks[i]),(48.15,mix(c,ink,.35))])
+ at=40.83 if i==7 else 42.52 if i==11 else 40.91
+ lx=x-85 if x>640 else x+85
+ face=ink if i in (7,11) else mix(inks[i],ink,.46)
+ score=label('score '+word,str(r['wood']),(lx,y),28,face,at,44.33,enter=.44)
+ if i not in (7,11):fade(score,[(39.3,0),(40.78,.82),(43.76,.67),(44.33,0)])
+ if i in (7,11):
+  pos=(839,122) if i==7 else (931,283)
+  label('reading '+word,word+'  '+str(r['wood']),pos,26,inks[i],at,44.15,enter=.38)
+# Two examples demonstrate proximity, while the entire field stays visible.
+for i,at in [(7,48.72),(3,49.23)]:
+ col=palette['wood']; word=rows[i]['word']
+ label('pair '+word,word,(286,124) if i==7 else (307,243),25,mix(col,ink,.44),at,53.62,'Lora',.38,.4)
+ flash('Find '+word,tips[i],col,.00072,at,1.21)
+ ring=outline('Compare '+word,tips[i],mix(col,ink,.27),.0039,at-.16,53.35,.54)
+ ring.rotation_quaternion=initial(29.25)[1]
+for key,xy,a in [('wood',(467,63),46.96),('stone',(837,581),46.36),('brick',(932,221),47.33)]:
+ c=palette[key]
+ label('local '+key,key,xy,28,mix(c,ink,.24),a,54.78,'Lora',.48,.58)
+ center=point('Mean of words | '+key,house+ideas[key])
+ on=53.59 if key=='wood' else 54.26
+ ring=outline('Mean mark | '+key,center,mix(c,ink,.42),.0036,on,56.59,.52)
+ ring.rotation_quaternion=initial(29.25)[1]
+ flash('Mean light | '+key,center,c,.00155,on+.51,1.59)
 samples=prior;end=priorend

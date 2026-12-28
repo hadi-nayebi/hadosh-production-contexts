@@ -22,7 +22,7 @@ tail=point('House spread | tail',base)
 path(tail,'location',[(0,base),(ts(.55),base),(ts(2.45),house),(30.1,house),(36,base)])
 exec((P/'bend07.py').read_text())
 tips={};anchors={}; mounts={};positions={};inks={};lift=(22.87,25.26)
-# The three highlighted words retain their own colors in both views.
+# Every tip and every drawing belongs to the same word throughout the example.
 for i,item in enumerate(start['homes']):
  n=item['id'];word=rows[i]['word'];g='word '+word;focus=i in (7,11)
  x,y,z=xyz[i]
@@ -57,10 +57,7 @@ for i,item in enumerate(start['homes']):
  for part in parts:
   color=homecolors[part.name];solid(part,(*color,1));part.parent=mount
   fade(part,Q6([(0,1),(1.44,1),(3.07,e0),(5.53,e0),(6.41,e1),(9.59,e1),(11.27,.91),(12.31,.98),
-     (13.19,e2),(18.47,e2),(19.78,.71),(21.22,e3),(25.39,e3),(26.73,.89),(28.39,e4),(32.50,e4),(33.79,0)]))
+     (13.19,e2),(18.47,e2),(19.78,.71),(21.22,e3),(25.39,e3),(26.73,.89),(28.39,e4),(32.50,e4),(35.25,.84),(53.98,.86),(55.56,0)]))
  fixed=point('Footprint | '+n,p)
  G._line('Wood displacement '+n,fixed,tip,sc,group('03 • Coordinate guide'),(5,5,1),G._axis_material(),c,[(F(22.90),0),(F(24.43),.77 if focus else .38),(F(28.77),.53 if focus else .23),(F(29.24),0)],pixels=1.68)
- if i in (7,11):
-  arrow('Before | '+n,plane,fixed,c,[(22,.00017,.00082,.0025)],[(22.8,0),(23.26,.35),(28.51,.38),(29.1,0)])
-  dot('Wood base | '+word,fixed,ink,[(22.8,.0008),(24,.00113),(28.5,.00113)],[(22.8,0),(24,.96),(28.4,.96),(29.1,0)])
 exec((P/'localtags.py').read_text())

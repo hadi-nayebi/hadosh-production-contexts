@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse, subprocess as sp, tempfile, json, hashlib, sys
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from bridge67 import N6, N7
+from bridge67 import N6, N7, check_edition
 from fractions import Fraction
 import numpy as np
 
@@ -45,7 +45,8 @@ def pcm(file,frame,count):
     return np.frombuffer(b,'<i2').reshape(end,2).astype(np.int32)
 
 n,m=info(args.before),info(args.after)
-assert (n,m)==(N6,N7), 'Expected the full Unit 6 R8 and Unit 7 R6 movies'
+assert (n,m)==(N6,N7), 'Expected the full Unit 6 R8 and Unit 7 R7 movies'
+check_edition(args.after,args.after)
 edge=np.concatenate([visual(args.before,n-2,2),visual(args.after,0,3)])
 a,b=pcm(args.before,n-3,3),pcm(args.after,0,3)
 def rms(x): return round(float(20*np.log10(1e-9+np.sqrt((x.astype(float)**2).mean())/32768.)),2)

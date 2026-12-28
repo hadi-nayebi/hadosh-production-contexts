@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Assemble the Direction standalone and the corrected Unit 6 → Unit 7 review.
 
-    python3 join67.py solo Picture-07.mp4 Unit-07.m4a -o Unit-07-R6-review.mp4
-    python3 join67.py join Unit-06-R8.mp4 Unit-07-R6-review.mp4 --pair-wav pair.wav -o Joined.mp4
+    python3 join67.py solo Picture-07.mp4 Unit-07.m4a -o Unit-07-R7-review.mp4
+    python3 join67.py join Unit-06-R8.mp4 Unit-07-R7-review.mp4 --pair-wav pair.wav -o Joined.mp4
 
 Use Python 3.10+, NumPy, FFmpeg and ffprobe 7.1+. Use new output filenames. Each
 successful run writes a verification report beside its MP4. Supply --report to
@@ -25,7 +25,7 @@ import argparse, array, hashlib, json, math, os, struct, subprocess, sys
 
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from bridge67 import N6, N7
+from bridge67 import N6, N7, check_edition
 RATE, FPS, TICK, BLOCK = 48000, 30, 512, 1024
 SPF=RATE//FPS
 MOV=['-movie_timescale',RATE,'-movflags','+faststart','-map_metadata','-1']
@@ -280,10 +280,13 @@ def build(opt,work):
     tmp=work/'review.mp4'
     joining=opt.mode=='join'
     n,header=picture(first,N6 if joining else opt.frames)
-    if not joining:check(n==N7,f'Expected a {N7}-frame Unit 7 R6')
+    if not joining:check(n==N7,f'Expected a {N7}-frame Unit 7 R7')
+    pins=json.loads(Path(__file__).with_name('pins67.json').read_text())
+    check(pins['unit7_revision']=='R7','Check the Unit 7 R7 pins')
     if joining:
+        check_edition(second,second)
         m,header2=picture(second,opt.frames)
-        check(m==N7,f'Expected a {N7}-frame Unit 7 R6')
+        check(m==N7,f'Expected a {N7}-frame Unit 7 R7')
         check(header2==header,'AVC settings differ. Match the Unit 6 libx264 fast preset and BT.709 settings.')
         check(audio(first,n)==audio(second,m),'AAC headers differ')
         mix,keep=join_audio(first,second,n,m,work,opt.pair_wav)
@@ -291,7 +294,9 @@ def build(opt,work):
     else:
         m=keep=0
         mix=second
-        if audio(second,n,raw=True)=='lossless':
+        lossless=audio(second,n,raw=True)=='lossless'
+        check_edition(first,second,lossless)
+        if lossless:
             mix=work/'stereo.m4a'
             ff('-i',second,'-map','0:a:0',*AAC,mix)
             audio(mix,n)

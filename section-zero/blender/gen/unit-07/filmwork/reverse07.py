@@ -1,4 +1,4 @@
-"""Reject an opening replay. Check the evaluated R6 scene against the R8 handoff.
+"""Reject an opening replay. Check the evaluated R7 scene against the R8 handoff.
 
 blender -b unit7-build/Picture-07-GEN.blend -P reverse07.py [-- result.json]
 No generator or other check is imported. No scene is saved.
@@ -18,12 +18,13 @@ scene = bpy.context.scene
 objects = scene.objects
 cam = scene.camera
 assert [o for o in objects if o.type=='CAMERA'] == [cam]
-assert scene.frame_start == 1 and scene.frame_end>=974 and scene.render.fps==30
+assert scene.get("unit_revision")=="R7"
+assert scene.frame_start == 1 and scene.frame_end==3160 and scene.render.fps==30
 assert not scene.render.use_sequencer
 # Reject even dormant copies of the former opener. The inherited fleet assets
 # needed later are permitted in the file, but must stay off screen here.
 replay = ('Recall ', 'Neighbor | ', 'Word ray | ', 'Echo | ', 'Canoe | stroke ',
-          'Type | echo ', 'Type | keyidea mean', 'Type | keyidea neighborhood')
+          'Associated | ', 'Associated word | ', 'Type | echo ', 'Type | keyidea mean', 'Type | keyidea neighborhood')
 extra = [o.name for o in objects if o.name.startswith(replay)]
 assert not extra, ('replay objects', extra)
 homes = landing['homes']
@@ -47,6 +48,9 @@ matrices = [(cam, Matrix(expected['world'])), (grid, Matrix(landing['grid']['wor
             (objects['Hub | house map'], Matrix(landing['world']))]
 layer = scene.view_layers[0].layer_collection.children['Origin grid']
 old, frame = layer.exclude, scene.frame_current
+art = [objects[h['id']+' | '+part] for h in homes for part in ('rim','line','detail','gold')]
+shafts = [objects[f'House {i:02} • shaft'] for i in range(12)]
+assert len(set(art))==48 and len(set(shafts))==12
 peak = 0.
 try:
     layer.exclude = False
@@ -54,8 +58,10 @@ try:
         scene.frame_set(f)
         assert scene.camera==cam and grid['grid_alpha']>.85 and not grid.hide_render, (f,'lost landing')
         assert all(not o.hide_render and o.color[3]>.1 for o,_ in pins if o.type=='MESH'),(f,'missing cone')
-        assert all(not objects[h['id']+' | rim'].hide_render and objects[h['id']+' | rim'].color[3]>.095
-                   for h in homes), (f,'drawing lost')
+        assert all(not part.hide_render and not part.hide_viewport and part.visible_camera and part.color[3]>.095
+                   for part in art), (f,'drawing lost')
+        assert all(not part.hide_render and not part.hide_viewport and part.visible_camera and part.color[3]>.1
+                   for part in shafts), (f,'shaft lost')
         unexpected = [o.name for o in foreign if not o.hide_render and o.color[3]>.001]
         assert not unexpected, (f,'foreign opening objects',unexpected)
         error = max(abs(cam.data.lens-expected['lens']), abs(cam.data.sensor_width-expected['sensor_width']),
@@ -70,6 +76,6 @@ finally:
 out = Path(sys.argv[sys.argv.index('--')+1]) if '--' in sys.argv else here.parent/'checks/reverse.json'
 out.parent.mkdir(parents=True,exist_ok=True)
 report = dict(inherited_frame=2346, entrance_sha256=signature, held_frames=[1,974], drawings=12,
-              visible_arrowheads=12, replay_objects=extra, max_registration_error=peak)
+              visible_arrowheads=12, visible_shafts=len(shafts), drawing_parts=len(art), replay_objects=extra, max_registration_error=peak)
 out.write_text(json.dumps(report,indent=2)+'\n')
 print('OPENING LOCK', report)

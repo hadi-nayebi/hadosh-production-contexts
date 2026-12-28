@@ -1,4 +1,4 @@
-"""The inherited map, its first continuous view, and the six transfers in R6.
+"""The inherited map, its first continuous view, and the six transfers in R7.
 
 Run with Blender after opening the generated picture. Optional -- output.json.
 The opening checks apply to every frame through the start of the dimensional
@@ -50,11 +50,11 @@ radius = shared['radius']
 boats = {k:V(v) for k,v in shared['boat_examples'].items()}
 homes, means, xyz, inv = measured_table()
 heads = [Ray(f'House {i:02}') for i in range(12)]
-assert s.get('unit_revision') == 'R6' and s.render.fps == 30 and s.render.fps_base == 1
+assert s.get('unit_revision') == 'R7' and s.render.fps == 30 and s.render.fps_base == 1
 assert s.frame_end == cfg['frames'] == read('revision')['frames']==3160 and s.frame_start == 1
 assert (s.render.resolution_x,s.render.resolution_y,s.render.resolution_percentage) == (1280,720,100)
 assert not [o.name for o in ob if o.is_missing or 'Leader |' in o.name or
-            o.name.startswith(('Home pin ','Home tie ','Bundle |','Price ruler '))]
+            o.name.startswith(('Home pin ','Home tie ','Bundle |','Price ruler ','Associated | ','Associated word | '))]
 assert all(not lib.is_missing and lib.filepath.startswith('//') for lib in bpy.data.libraries)
 assert digest(spec/'entrance.json') == pin['rig']['unit6-build/continuity.json']
 for name,sha in pin['filmwork'].items():
@@ -137,11 +137,20 @@ def check_opening(f):
 grid.exclude=False
 
 # The six copies travel at full scale. Their stationary sources
-# are kept throughout the transfer. Material associations are separate
-# from the scores that put each dwelling on the plot.
+# are kept throughout the transfer. The material bearings must be those
+# measured from the arithmetic centers of these same twelve local arrows.
 links = cfg['word_links']
 assert links == {'wood':'cabin','stone':'castle','brick':'townhouse'}
-step_vectors = {k:V(v) for k,v in cfg['illustration'].items()}
+s.frame_set(math.floor(cfg['cues']['B076'] * s.render.fps) + 1)
+from persistent07 import material_data
+expected = material_data()
+step_vectors = {}
+for key,members in expected['groups'].items():
+    offsets = [heads[i].sample(.20)[1]-H for i in members]
+    center = average(offsets)
+    compare(center,expected['centers'][key])
+    compare(center,V(cfg['illustration'][key]))
+    step_vectors[key] = center
 assert set(step_vectors)==set(links)
 step_vectors.update(patrol=boats['cutter']-B,transport=boats['carrack']-B,
                     sport=average([boats[n]-B for n in cfg['groups']['sport']]))
@@ -160,8 +169,8 @@ for k,(first,last) in times.items():
     compare(loc('Travel | '+k),O)
     compare(loc('Carried tip | '+k),O+step_vectors[k].normalized()*radius,1e-5)
 
-# Only the first question is a plot of era, size and wood association. The next
-# question reuses these meshes for a separate material comparison.
+# X and Y remain fixed through the wood lift. The same twelve cones then
+# retain Z while X and Y take on the two remaining material scores.
 wood_end = round(cfg['cues']['B070']*s.render.fps)
 measure_frame=read('fans')['measure_at']
 assert hold < measure_frame < wood_end
@@ -238,6 +247,7 @@ for k,rows in measure.items():
                     from_px=rows[0][3],to_px=rows[-1][3],max_px=max(r[3] for r in rows),
                     min_step_px=min(steps),max_step_px=max(steps))
 out = dict(frames=s.frame_end,samples=s.frame_end*1600,wood_window=[1,wood_end],
+           measured_material_centers={k:list(step_vectors[k]) for k in links},
            linked=[lib.filepath for lib in bpy.data.libraries],incoming=incoming,
            max_xy=peakxy,max_mean_error=peakmean,pair_apart_px=diam,
            regroup_excursion=turn_lengths,opening=dict(through=hold,frames=hold,tail_landed=next(i for i,d in enumerate(tail_distances,1) if d<2.e-6),neighbor_angles_deg=angles,maximum_error=hold_peak),transfers=stats,largest_camera_steps=sorted(gaps,key=lambda x:-x[1])[:5])

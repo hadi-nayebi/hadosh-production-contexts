@@ -105,22 +105,22 @@
   },
   "illustration": {
     "wood": [
-      0.02799850543794199,
-      0.021564802363503093,
-      -0.02439351722141211
+      0.0377507192949454,
+      -0.0005199579159418737,
+      0.009137651190720499
     ],
     "stone": [
-      0.009383532679079314,
-      -0.028395922553480495,
-      0.028383472319896876
+      -0.017187779881556835,
+      0.039976552138974275,
+      0.009471014983020725
     ],
     "brick": [
-      -0.0373820381170213,
-      0.006831120189977395,
-      -0.0039899550984847645
+      -0.02056293941338857,
+      -0.039456594223032396,
+      -0.01860866617374122
     ]
   },
-  "illustration_note": "The connections cabin–wood, castle–stone and townhouse–brick are examples, distinct from the three word association axes. Each short step is copied from house and rescaled without changing its direction.",
+  "illustration_note": "Mean displacement of each set of words from the same local origin, computed from the centered association scores. The bearing stays fixed as each step moves to the common origin.",
   "word_links": {
     "wood": "cabin",
     "stone": "castle",

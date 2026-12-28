@@ -60,13 +60,13 @@ def length_fraction(k,t,a,b):
  elapsed=F(t)-F(a)
  if k in ("wood","stone","transport") and 0<elapsed<9:
   return factor(time(F(a)+9),a,b)*elapsed/9
- if k in ('wood','stone','sport','transport') and 0 < left <= 15:
+ if k in ('wood','stone','brick','sport','transport') and 0 < left <= 15:
   return 1-(1-factor(time(F(b)-16),a,b))*left/16
  return u
 def shortstep(k,t):
  # Keep the small steps legible at the wide scale. Each dilation is about
  # its own local origin and leaves its measured world bearing unchanged.
- if k in ideas:return interp(dev[k].length,{'wood':.243,'brick':.299,'stone':.288}[k],ease(t,34.46,38.69))
+ if k in ideas:return interp(dev[k].length,{'wood':.243,'brick':.299,'stone':.288}[k],ease(t,31.20 if k=='wood' else 34.46,36.96 if k=='wood' else 38.69))
  return interp(dev[k].length,.279,ease(t,45.03,46.98))
 def full(k,t):
  if k in ('boat','house'):
@@ -94,17 +94,19 @@ for j in range(5):
 spark=point('Follow | house',house)
 motion(spark,[(t,house.lerp(base,ease(t,32.96,35.36)))for t in sample(32.96,35.36)])
 dot('Return glint',spark,ink,[(32.95,.0043),(35.37,.013)],[(32.92,0),(33.17,.95),(35.36,1),(35.57,0)])
-label('keyidea shared again','houseness',lambda t:loc2('house',t,-250,-18),29,gold,31.56,36.52,'Lora',.55,.43)
+label('keyidea shared again','houseness',lambda t:loc2('house',t,215,46),29,gold,31.56,36.52,'Lora',.55,.43)
 flash('House and boat | shared',far,ink,.020,35.49,.80)
 
 # A complete local displacement persists while its second instance travels.
 def projection(k,a,b):
  col=palette[k];o=origin(k);root=plane if k in ideas else bo
- t0={'wood':37.18,'brick':40.5,'stone':39.0,'house':46.95,'patrol':49.54,'sport':51.04,'transport':51.76}[k]
+ t0={'wood':30.08,'brick':39.92,'stone':38.26,'house':46.95,'patrol':49.54,'sport':51.04,'transport':51.76}[k]
  finish=45.18 if k in ideas else (49.46 if k=='house' else 54.83)
  step=point('Tip | small '+k,o)
  motion(step,[(t,o+directions[k]*shortstep(k,t))for t in sample(t0-.52,max(t0+.85,a))])
  dim=[(t0-.38,.0023,.008,.025),(t0+.32,.0057,.018,.052),(a+.45,.0066,.020,.056)]
+ if k=='wood':
+  dim=[(29.49,.00028,.00112,.0029),(30.46,.00048,.00168,.0046),(31.60,.00086,.0035,.0095),(33.2,.00182,.0076,.019),(35.45,.0045,.016,.042),(37.87,.0057,.018,.052),(a+.45,.0066,.020,.056)]
  arrow('Local • '+k,root,step,col,dim,[(t0-.33,0),(t0+.16,1),(finish-.67,1),(finish,0)])
  tail=point('Travel | '+k,o);tip=point('Carried tip | '+k,o)
  motion(tail,[(t,place(k,t))for t in sample(a,b,1)])
@@ -128,20 +130,20 @@ def projection(k,a,b):
  if k=='patrol':
   aura('Find the step',step,palette[k],.054,49.38,50.24,.91)
  if k in ideas:
-  flash('Step '+k,step,col,.019,t0+.23,.62)
+  if k!='wood':flash('Step '+k,step,col,.019,t0+.23,.62)
 for k,(a,b)in K['copy_times'].items():
  if k!='house':projection(k,a,b)
 # Names are offset from the measured vector tips. No connector graphics.
-for k,dx,dy in [('wood',-85,4),('brick',83,1),('stone',-82,-13)]:
+for k,dx,dy in [('wood',-85,4),('brick',83,1),('stone',-30,62)]:
  def sm(t):
   if k=='brick' and t>=K['copy_times'][k][0]:return loc2(k,t,dx,dy)
   if k=='wood' and t>=K['copy_times'][k][0]:return loc2(k,t,dx,dy)
   if k=='stone' and t>=K['copy_times'][k][0]:
    u=ease(t,39.76,40.73)
-   return loc2(k,t,interp(dx,-12,u),interp(dy,-49,u))
+   return loc2(k,t,interp(dx,12,u),interp(dy,55,u))
   u,v=screen(house+directions[k]*shortstep(k,t),t)
   return u+dx,v+dy
- label('step '+k,k,sm,24,mix(palette[k],ink,.32),{'wood':37.38,'brick':40.67,'stone':39.1}[k],{'wood':46.33,'brick':46.19,'stone':46.32}[k])
+ label('step '+k,k,sm,24,mix(palette[k],ink,.32),{'wood':30.80,'brick':39.99,'stone':38.35}[k],{'wood':46.33,'brick':46.19,'stone':46.32}[k])
 # The full-size boats stay at the original R6 tips in source space. A uniform
 # scaling of the tiny local differences opens the spread for the short recap.
 for n,v in boats.items():

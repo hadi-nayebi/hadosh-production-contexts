@@ -4,6 +4,8 @@ from mathutils import Vector as V
 from bpy_extras.object_utils import world_to_camera_view
 P=pathlib.Path(__file__).resolve().parent
 sys.path.insert(0,str(P/'kit'))
+sys.path.insert(0,str(P))
+from persistent07 import identified, material_data
 import render_preset
 s=bpy.context.scene;obs=s.objects
 assert s.camera and s.frame_end==3160 and s.frame_start==1 and not s.render.use_sequencer
@@ -28,7 +30,7 @@ assert {b['id']:b['start_frame'] for b in audio['beats']}=={b.name:b.frame for b
 assert list(cfg['cues'])==[b['id']for b in speech['beats']]
 assert [b['text'] for b in speech['beats']]==(P.parent/'audio-work/Unit-07.txt').read_text().strip().split('\n\n')
 
-assert s.get('unit_revision')=='R6' and audio['frames']==s.frame_end==cfg['frames']
+assert s.get('unit_revision')=='R7' and audio['frames']==s.frame_end==cfg['frames']
 assert audio['samples_per_channel']==5056000 and audio['fps']==s.render.fps==30
 assert len(audio['beats'])==len(s.timeline_markers)==24
 strip,=s.sequence_editor.sequences
@@ -49,7 +51,9 @@ assert vocab==[r['word'] for r in spec('entrance')['next_entrance']['homes']]
 assert cfg['word_links']=={'wood':'cabin','stone':'castle','brick':'townhouse'}
 axes=['ERA','SIZE']
 third=axes+['WOOD','0','5','10']
-scored=third+['cabin  9','high-rise  1']
+scored=third+vocab+[str(r['wood'])for r in spec('homes')['rows']]+['cabin  9','high-rise  1']
+material_names=[obs['Type | local '+k].data.body for k in ('wood','stone','brick')]
+assert [k.lower()for k in material_names]==['wood','stone','brick']
 assert not any(t in o.name.lower() for t in ('recall ','word ray | ','defense') for o in obs)
 assert all(o.data.body.upper() not in ('DEFENSE','PRICE','FLOOR AREA') for o in obs if o.type=='FONT')
 # Test the original local view first. These frames share the camera of the
@@ -58,12 +62,9 @@ targets={
  1:[],150:['cabin','cottage','mansion'],320:['cave'],495:vocab+['SIZE','large','small'],
  745:axes+['cave','high-rise','long ago','today'],
  1137:third,1281:scored,
- 1398:['MATERIAL'],1461:['cabin'],1489:['cabin','wood'],
- 1517:['cabin','wood','castle'],1533:['cabin','wood','castle','stone'],
- 1564:['cabin','wood','castle','stone','townhouse'],
- 1584:['cabin','wood','castle','stone','townhouse','brick'],
- 1594:['cabin','wood','castle','stone','townhouse','brick'],
- 1613:['cabin','wood','castle','stone','townhouse','brick'],
+ 1469:material_names+vocab,1498:material_names+vocab,
+ 1517:material_names+vocab,1564:material_names+vocab,
+ 1584:material_names+vocab,
  1660:['houseness'],1702:['houseness'],1720:['houseness'],
  1803:['wood'],1822:['wood','stone'],1845:['wood','stone','brick'],
  1985:['boatness','cutter'],2090:['patrol'],2130:['patrol','sport','transport'],
@@ -75,8 +76,16 @@ targets={
 captured={}
 for f,need in targets.items():
  s.frame_set(f);seen=words();captured[f]=seen
- assert all(seen.count(k)==need.count(k) for k in need),(f,seen,need)
- if f in (1,2241,2389,2426) or 1461<=f<=1613:assert seen==sorted(need),(f,seen,need)
+ if 1137<=f<=1584:
+  # Side scores can repeat the axis ticks. Two dwellings also have a
+  # second, near-tip name while the narrator compares the wood group.
+  assert all(seen.count(k)>=need.count(k) for k in need),(f,seen,need)
+  if f>=1469:
+   assert all(k in ('cabin','hut') for k in set(seen)-set(need)),(f,seen,need)
+   assert all(lit(obs['Type | word '+word]) for word in vocab)
+ else:
+  assert all(seen.count(k)==need.count(k) for k in need),(f,seen,need)
+ if f in (1,2241,2389,2426):assert seen==sorted(need),(f,seen,need)
  if 1660<=f<=1846:assert not set(seen).intersection(['cabin','castle','townhouse'])
  if f<1620:assert not set(seen).intersection(['canoe','kayak','boatness','houseness','houseboat'])
  if f==495:assert (pos('Tip | Home 00')-pos('Tip | Home 02')).length<.000002
@@ -88,46 +97,36 @@ for f in (1,495,1281):
 # Compare type within each family across shots. Scale is independent of glyph bounds.
 for keys in [('word cabin','word cottage','word mansion','word cave'),
  ('cue larger','cue smaller','cue earlier','cue later'),
- ('level 0','level 5','level 10'),('association score cabin','association score high-rise'),
- ('association wood','association brick','association stone'),('local wood','local stone','local brick'),
+ ('level 0','level 5','level 10'),tuple('score '+word for word in vocab),
+ ('reading cabin','reading high-rise'),
+ ('local wood','local stone','local brick'),
  ('step wood','step brick','step stone')]:
  group=[obs['Type | '+n] for n in keys]
  assert len({round(o.scale.x,3) for o in group})==1 and len({o.data.font.name for o in group})==1,keys
-# A different question selects nine words for an example material. Validate
-# the actual tips and their means against the larger copied directions.
+# Use only the incoming twelve sets of meshes and painting strokes. Group
+# membership and centers must be recoverable from all twelve numerical rows.
+house_rays,drawings=identified()
+numeric=material_data()
 materials=spec('material-examples')['words']
-active_ids={i for i,w in enumerate(vocab) if w in materials}
-assert len(active_ids)==9 and set(vocab)-set(materials)=={'cave','cottage','high-rise'}
-assert len(materials)==9
+active_ids=set(range(12))
+assert len(materials)==len(vocab)==12 and set(vocab)==set(materials)
 material_error=0.;mean_error=0.;center_error=0.
-for f in [1447,1461,1517,1564,1594,1613]:
+for f in [1455,1461,1517,1564,1594,1613,1620]:
  s.frame_set(f)
  z=pos('Hub | house map')
- points=[pos('Tip | Home %02d'%i)-z for i in range(12)]
+ points=[r.sample(.145)[1]-z for r in house_rays]
  center_error=max(center_error,(sum(points,V())/12).length)
  for i,m in enumerate(vocab):
+  assert all(not o.hide_render and o.color[3]>.095 for o in drawings[i]),(f,m,'missing paint')
   tip=obs['Tip | Home %02d'%i]
-  head=obs['House %02d • head'%i]
-  if i in active_ids:
-   assert tip['material_example']==materials[m]['example']
-   assert not head.hide_render and head.color[3]>.40
-   material_error=max(material_error,(points[i]-V(materials[m]['delta'])).length)
-  else:
-   assert not tip['material_example'] and (head.hide_render or head.color[3]<.001)
+  assert tip['word']==m and (points[i]-(pos(tip.name)-z)).length<.000002
+  material_error=max(material_error,(points[i]-numeric['world'][i]).length)
  for key,word in cfg['word_links'].items():
-  members=[i for i in active_ids if materials[vocab[i]]['example']==key]
-  assert len(members)==3 and vocab.index(word) in members
-  mean=sum((points[i]for i in members),V())/3
+  members=numeric['groups'][key]
+  assert len(members)==4 and vocab.index(word) in members
+  mean=sum((points[i]for i in members),V())/len(members)
   mean_error=max(mean_error,(mean-V(cfg['illustration'][key])).length)
 assert max(material_error,mean_error,center_error)<.000002,(material_error,mean_error,center_error)
-# Each art example sits beside the corresponding label as the groups form.
-art={7:1461,0:1517,10:1564}
-for i,first_frame in art.items():
- for f in (first_frame,1594,1613,1625):
-  s.frame_set(f)
-  for part in ('rim','line','detail','gold'):
-   drawing=obs['Associated | Home %02d | %s'%(i,part)]
-   assert lit(drawing)==(f<1625),(i,part,f)
 # Receding tails and the moving tangent meet the actual neck.
 err=[0.,0.];active_curves=set()
 boats=[obs['Boats • '+kind] for kind in ('head','shaft')]
@@ -277,7 +276,7 @@ out=dict(preset={k:v for k,ok,v in checks},objects=len(obs),camera=s.camera.name
          label_tip_max_offset_px=max(head_offset),label_tip_max_angle_deg=max(word_gaps),min_tip_angle_deg=min(shaft_spread),
          max_group_camera_change=camera_error,max_concept_radius_error=radial_error,
          all_arcs_together=[arcs_together[0],arcs_together[-1]])
-out.update(material_examples=dict(visible_words=sorted(materials),peak_position_error=material_error,
+out.update(material_examples=dict(visible_words=sorted(materials),incoming_drawing_parts=sum(map(len,drawings)),peak_position_error=material_error,
  mean_error=mean_error,center_error=center_error,curve_count=len(active_curves)))
 out.update(homes_sha256=sha(P/'unit7-build/spec/homes.json'),audio_sha256=audio['sha256'],frames=s.frame_end,boat_entry=boat_entry,curve_test_frames=[1310,1860],growth_test_frames=[2999,3160])
 path=pathlib.Path(sys.argv[sys.argv.index('--')+1]) if '--' in sys.argv else P.parent/'checks/story.json'
