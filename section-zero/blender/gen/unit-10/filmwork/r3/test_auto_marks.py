@@ -123,6 +123,61 @@ class TimingTests(unittest.TestCase):
                 self.assertGreaterEqual(np.max(abs(audio[a:b])), m.FLOOR)
                 stop = b
 
+    @unittest.skipUnless(os.getenv("D10_CTC_CACHE"), "Set D10_CTC_CACHE for the long CPU test")
+    def test_nine_wav_review(self):
+        # Test the bridge between inference, a 24 kHz mono source, the
+        # 48 kHz guide, and the real pose map. Use only made-up color lists.
+        import json
+        import wave
+        import preview_sound as p
+        palette="red green blue gold grey pink brown white black yellow purple".split()
+        labels,infer=m.acoustic(Path(os.environ["D10_CTC_CACHE"]))
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lines=[]
+            for n in range(1,84):
+                length={16:8,24:18,61:10}.get(n,9)
+                terms=[palette[(3*n+2*j)%len(palette)] for j in range(length)]
+                lines.append(dict(id=f"D10.{n:03}",line=" ".join(terms)+"."))
+            first=0
+            for take,last in enumerate(r.ENDS,1):
+                rows=lines[first:last]
+                src=root/"spoken.wav"
+                dest=root/f"{take:02}.wav"
+                subprocess.run(["espeak-ng","-v","en-us","-s","187","-w",str(src),
+                                " ".join(line["line"] for line in rows)],check=True)
+                pcm=r.ff("-i",src,"-ar",24000,"-ac",1,"-f","s16le","-")
+                with wave.open(str(dest),"wb") as f:
+                    f.setparams((1,2,24000,0,"NONE","not compressed"))
+                    f.writeframes(pcm)
+                audio=np.frombuffer(r.ff("-i",dest,"-ar",r.SR,"-ac",1,"-f","f32le","-"),"<f4")
+                marks=m.suggest(rows,audio,infer(dest),labels,r.digest(dest))
+                r.write(root/f"{take:02}.review.json",marks)
+                first=last
+            runs,sources=p.read_inputs(lines,root,root)
+            self.assertEqual(len(sources),9)
+            guide,paragraphs,clips,joins=p.arrange(lines,runs)
+            self.assertEqual(len(paragraphs),83)
+            self.assertEqual(sum(len(x["words"]) for x in paragraphs),756)
+            self.assertEqual(sum(c["source"][1]-c["source"][0] for c in clips),
+                             sum(s["sourceSamples"] for s in sources))
+            self.assertEqual(len(guide)%r.SPF,0)
+            speech=dict(mode="automatic timing review",fps=r.FPS,totalFrames=len(guide)//r.SPF,
+                        paragraphs=paragraphs)
+            r.write(root/"speech.json",speech)
+            subprocess.run(["node",str(Path(__file__).with_name("clock.cjs")),str(root/"speech.json")],
+                           check=True,stdout=subprocess.PIPE)
+            clock=json.loads((root/"clock.json").read_text())
+            self.assertEqual(len(clock["map"]),5701)
+            self.assertGreater(clock["minStep"],.01)
+            self.assertEqual(clock["totalFrames"],len(guide)//r.SPF)
+            print("Nine synthetic WAVs • 756 color names • 83 rows •",len(guide)//r.SPF,
+                  "frames •",len(joins),"continuous joins")
+            # Changing a source must invalidate the corresponding marks.
+            with (root/"09.wav").open("ab") as f:f.write(b"x")
+            with self.assertRaisesRegex(ValueError,"Wrong source"):
+                p.read_inputs(lines,root,root)
+
 
 if __name__ == "__main__":
     unittest.main()
