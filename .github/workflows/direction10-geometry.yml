@@ -15,7 +15,7 @@ concurrency:
 jobs:
   template:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: section-zero/blender/gen/unit-10/filmwork/r3
@@ -30,7 +30,12 @@ jobs:
           node tree_r3.cjs --check
           node tree_tests.cjs
           node motion.cjs
-          if [ -f sound_r3_test.py ] && command -v ffmpeg; then python3 -m unittest -v sound_r3_test; fi
+          node motion_test.cjs
+      - name: Check sound and assembly against synthetic inputs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil
+          /usr/bin/python3 -m unittest -v sound_r3_test
       - name: Open the generated asset in a clean Blender process
         if: ${{ hashFiles('section-zero/blender/gen/unit-10/filmwork/r3/tree_r3.py') != '' }}
         run: |
@@ -45,3 +50,8 @@ jobs:
           test -s "$RUNNER_TEMP/test.png"
           "$bin" -b "$RUNNER_TEMP/tree.blend" --python-exit-code 1 --python-expr 'import bpy; assert len(bpy.data.objects)>1000; assert not list(bpy.utils.blend_paths(absolute=True,packed=False)); print("native objects",len(bpy.data.objects))'
           "$bin" -b --factory-startup --python-exit-code 1 -P outward.py -- --save "$RUNNER_TEMP/view.blend" --samples "$RUNNER_TEMP/views"
+          bin=$(realpath "$bin")
+          python3 stage_check.py --dest "$RUNNER_TEMP/Direction10-ci" --blender "$bin"
+          cd "$RUNNER_TEMP/Direction10-ci/filmwork/r3"
+          "$bin" -b --factory-startup --python-exit-code 1 -P build_r3.py -- --survey
+          "$bin" -b Direction-10-R3-Survey.blend --python-exit-code 1 -P ../render10.py -- "$RUNNER_TEMP/contacts" 1 160 501 852 1618 1951 2611 3301 3721 3991 4096 4141 4441 4831 5011 5161 5510 5699
