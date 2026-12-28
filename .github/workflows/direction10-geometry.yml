@@ -4,6 +4,10 @@ on:
     branches: [codex/direction-unit10]
     paths:
       - '.github/workflows/direction10-geometry.yml'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/tree_r3.cjs'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/tree_data.json'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/tree_tests.cjs'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/tree_r3.py'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/outward.py'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/check_contacts.py'
       - 'section-zero/blender/gen/unit-10/filmwork/r3/check_type.py'
@@ -35,7 +39,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil
-          /usr/bin/python3 -m unittest -v sound_r3_test test_scoreclock test_prior
+          /usr/bin/python3 -m unittest -v sound_r3_test test_scoreclock test_prior test_auto_marks
   template:
     runs-on: ubuntu-24.04
     timeout-minutes: 24

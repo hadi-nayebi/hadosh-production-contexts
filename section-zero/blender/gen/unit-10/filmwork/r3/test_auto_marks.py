@@ -10,6 +10,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
+import wave
 from unittest.mock import patch
 
 import numpy as np
@@ -90,7 +91,10 @@ class TimingTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             base = Path(tmp)
             for n in range(1,10):
-                (base/f"{n:02}.wav").write_bytes(b"test")
+                with wave.open(str(base/f"{n:02}.wav"), "wb") as f:
+                    width=2+n%2
+                    f.setparams((1,width,24000,0,"NONE",""))
+                    f.writeframes(bytes(24000*width))
             with patch.object(r, "script", return_value=ROWS*9), \
                     patch.object(r, "ENDS", tuple(range(2,19,2))), \
                     patch.object(r, "ff", return_value=audio.tobytes()), \
@@ -101,6 +105,26 @@ class TimingTests(unittest.TestCase):
             self.assertEqual(len(list((base/"out").glob("*.review.json"))), 9)
             self.assertEqual(len(r.load(base/"out"/"review.json")["takes"]), 9)
             self.assertFalse((base/"out"/"01.json").exists())
+
+    def test_bad_last_take_stops_before_model(self):
+        with TemporaryDirectory() as tmp:
+            base=Path(tmp)
+            for n in range(1,10):
+                path=base/f"{n:02}.wav"
+                with wave.open(str(path), "wb") as f:
+                    f.setparams((1,2,24000,0,"NONE",""))
+                    f.writeframes(bytes(48000))
+            m.preflight(base)
+            for data in [path.read_bytes()[:-17], b"short", None]:
+                if data is None:
+                    path.unlink()
+                else:
+                    path.write_bytes(data)
+                with patch.object(r,"script",return_value=ROWS*9), patch.object(m,"acoustic") as model:
+                    with self.assertRaisesRegex(ValueError, "09.wav"):
+                        m.run(base/"lock",base,base/"out",base)
+                    model.assert_not_called()
+                    self.assertFalse((base/"out").exists())
 
     @unittest.skipUnless(os.getenv("D10_CTC_CACHE"), "Set D10_CTC_CACHE for the CPU speech test")
     def test_acoustic_model(self):

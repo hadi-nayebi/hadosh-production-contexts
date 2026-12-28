@@ -148,6 +148,7 @@ def incoming_bearings():
         ori=sh.rotation_quaternion.to_matrix()
         for role,o in [('shaft',sh),('head',hd)]:
             o.animation_data_clear()
+            o['d10_word']=name
             o.color=entry['arrow'][role]['rgba']
             show(o,-lead,16.6-lead)
             gain(o,[(-lead,2.60),(.6-lead,2.60),(3.1-lead,1.16),(8.4-lead,1.30),(12-lead,1.04)])
@@ -345,6 +346,7 @@ def hero(graph):
         o.animation_data_clear()
         o.hide_render=o.hide_viewport=False
         o['continuity_id']='English/boat'
+        o['d10_word']='boat'
     q0=sh.rotation_quaternion.to_matrix()
     assert ((q0@Z)-hz).length<.001
     r0=sh.scale.x
@@ -586,6 +588,7 @@ def local_maps(graph):
         tip=V((x*.95,y*.72,z*.95))
         a=7.75+.118*((j*7)%13)
         parts=fam.bearing('Fleet | '+word,maps,boat,tip,boost(c,2.05),.0047,a,a+1.45,normal=Z)
+        parts[0]['d10_word']=word
         allparts(parts,[(a,0),(a+.66,1),(16,1),(22,.38),(34,.38),(42,1),(51.5,1),(53.4,0)])
         reverse_light(parts[0],boat,45.4+.16*(j%7),51)
         if word in ('canoe','kayak','houseboat'):
@@ -596,7 +599,7 @@ def local_maps(graph):
             first,last,dx,dy=view['recall'][word]
             px=view['fleetSize']
             title('Fleet '+word,word,at,zero,first,first+.33,last-.43,last,
-                  (dx,dy),main,tint(c,.8),px,(start,start+.72,stop-.5,stop))
+                  (dx,dy),main,tint(c,.96 if word=='canoe' else .8),px,(start,start+.72,stop-.5,stop))
             for layer in ('Text','Shade'):
                 obj=byname[layer+' | Fleet '+word]
                 before=obj.location.copy()
@@ -612,6 +615,7 @@ def local_maps(graph):
         u=57+.28*i
         c=boost(('#efae76','#7bdfff','#ffcb83','#84cdb7')[i],1.4)
         part=fam.bearing('Invention | '+w,maps,build,p,c,.003,u,u+1.23,normal=Z)
+        part[0]['d10_word']=w
         allparts(part,fade(u,u+1.2,73.12,74.2,.8))
         reverse_light(part[0],build,69+.2*i,73)
     # The 3D adjective neighborhood descends from its own branch.
@@ -635,16 +639,22 @@ def local_maps(graph):
         if j==6:first=112.0
         tint0=boost(['#8bd8ec','#fab982','#96d7bb'][j%3],1.45)
         part=fam.bearing('Meeting | '+word,maps,h,V(tip),tint0,.004,first,first+1.26,normal=Z)
-        allparts(part,fade(first,first+.75,meet+.11,meet+.84,.81))
+        if j>=6:
+            axis=BASIS@V(graph['nodes']['grammar:'+word]['xyz'])
+            assert (norm(V(tip))-norm(axis)).length<1.e-5,word
+        fall=(118,118.62) if word=='verbs' else (meet+.11,meet+.84)
+        allparts(part,fade(first,first+.75,*fall,.81))
         if j<6:
+            part[0]['d10_word']=word
             reverse_light(part[0],h,end-.75,meet)
         tag=anchor('Meeting label | '+word,V(tip),maps,h)
         ride_label('Meet '+word,word,tag,tuple(xy or (0,34)),px,begin,begin+.33,end-.32,end,tint0)
         if 3<=j<=5:
             tag['family']=['person','place','thing'][j-3]
         if j==7:
-            for k,v in enumerate(((-.35,.015,-.08),(.21,-.113,.17))):
+            for k,v in enumerate(((-.23,.023,.029),(.18,.093,.105))):
                 stem=fam.bearing(('Build','Sail')[k],maps,tag,V(v),tint0,.0035,116.3+k*.26,117.12+k*.26,normal=Z)
+                stem[0]['d10_word']=('build','sail')[k]
                 allparts(stem,fade(116.3,117,118,118.62,.8))
     return stations
 
@@ -1076,6 +1086,26 @@ def bind_audio(folder,fixture=False):
     sc.frame_set(1)
     return clock
 
+def continuity_links(scene,tree,wire=False):
+    """Connect close-ups to actual full-tree tip objects, even after moving the file."""
+    expected=set(E['active'])|{f[0] for f in fleet}|{'bridge','wheel','tool','engine','build','sail'}
+    expected.update(row[0] for row in plan['details'][:6])
+    assert len(E['active'])==len(fleet)==13
+    seen=set()
+    for o in scene.objects:
+        w=o.get('d10_word')
+        if not w: continue
+        tip=tree.heads[w]
+        if wire: o['d10_word_tip']=tip
+        assert o['d10_word_tip']==tip,(o.name,w)
+        assert tree.graph['nodes']['word:'+w]['featured'],w
+        seen.add(w)
+    assert seen==expected,(seen^expected)
+    for w,*_ in fleet:
+        assert tree.graph['nodes']['word:'+w]['parent']==ws.BOAT_LOCAL,w
+    if not wire:
+        print('Reopened all 13 English bearings, 13 boats and 4 inventions with native links')
+
 def build():
     if '--' not in sys.argv:raise RuntimeError('Provide alignment directory or --survey')
     args=sys.argv[sys.argv.index('--')+1:]
@@ -1092,6 +1122,7 @@ def build():
     stations=local_maps(graph)
     endings(stations[-1])
     tree=widen(graph,stations)
+    continuity_links(sc,tree,wire=True)
     verify_retime=native_checks(surface,traveler,sh,hd,stations,tree)
     sc['clock']='Unvoiced geometry survey' if survey else 'R3 conformed'
     if not survey:
@@ -1128,6 +1159,7 @@ def build():
     assert not any(lib.is_missing for lib in bpy.data.libraries)
     reopened=tr.Tree.from_root(bpy.data.objects['Word Sphere | Common origin'])
     assert len(reopened.heads)==500 and len(reopened.spurs)==775
+    continuity_links(scene,reopened)
     if not survey:
         assert scene.sequence_editor.sequences[0].sound.packed_file
     print('Reopened',dest,scene.frame_end,'frames and',len(reopened.heads),'words')

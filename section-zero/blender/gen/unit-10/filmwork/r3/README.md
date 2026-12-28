@@ -6,7 +6,9 @@ Open **Word-Sphere-R3.blend** to edit the map. The **Word Sphere** collection ca
 
 Five hundred word endpoints occupy one sphere. Every word follows a path from the common origin through its grammatical group and smaller families. The boat and house paths share the noun, idea and invention segments. Their local views pull the two paths apart. For a later word calculation select the complete word path once. Do not add the 3D drawing coordinates to calculate meaning.
 
-The hand-built sample has nine grammatical groups. Five dominate the entrance into grammar space. The 313 main tips and 187 quieter ones share the same address system. The 775 trimmed arcs have no word identifiers. A branch can turn toward the center, divide again and stop short of the shell. Of the 647 full segments, 182 turn inward on the way to a more distant point.
+The hand-built sample has nine grammatical groups. Five dominate the entrance into grammar space. The 313 main tips and 187 quieter ones share the same address system. The 775 trimmed arcs have no word identifiers. A branch can turn toward the center, divide again and stop short of the shell. Of the 647 full segments, 184 turn inward on the way to a more distant point.
+
+Every one of the 13 incoming English arrows and all 13 boats has a named endpoint in the wide shot. In the complete scene, select an earlier shaft and follow the `d10_word_tip` custom property to its Blender object. These are native object references and survive relocation. Twelve background words were exchanged to complete the sample. The remaining 488 words and all 147 origins kept their coordinates. The boat and house labels sit outside the turn of the route.
 
 The separate chart example displays 17 sets of three axes. Its word-by-axis matrix has rank 51. This is an illustrative map. No model weights were sampled. Local origins are copies used to change the scale and axes of the drawing. They leave the true shared origin in place. The straight chord and the bent route have identical endpoints.
 
@@ -24,7 +26,7 @@ blender -b --factory-startup --python-exit-code 1 -P outward.py -- --save Inside
 blender -b Inside-Out-R3.blend --python-exit-code 1 -P proof_movie.py -- PNG Inside-Out.mp4
 ```
 
-The last step needs FFmpeg. It checks the complete decoded duration. An empty sequencer is allowed. A sound datablock or a strip in any scene stops the export. A short encode test sets `DIRECTION_CAMERA_TEST=1` for that command only and samples 15 pictures from across the motion. The two passes keep every other frame if the first takes longer than the available time budget. The editable camera retains all 480 frames. To revise the sample, change the word data or preferred directions in `tree_r3.cjs`, regenerate with `node tree_r3.cjs --write`, then repeat the checks. Reopen an appended rig with `tree_r3.Tree.from_root`. Each joint stores the same semantic identifier in the graph and scene.
+The last step needs FFmpeg. It checks the complete decoded duration. An empty sequencer is allowed. A sound datablock or a strip in any scene stops the export. A short encode test sets `DIRECTION_CAMERA_TEST=1` for that command only and samples 15 pictures from across the motion. The two passes keep every other frame if the first takes longer than the available time budget. The editable camera retains all 480 frames. To revise the sample, change the word data or preferred directions in `tree_r3.cjs`, regenerate with `node tree_r3.cjs --write`, then repeat the checks. The seating rows assign locations. `linkExamples` wires the four reassigned slots to the actual word families. Update the verified `TREE_BLOB` in `stage_local.py` after reviewing a new atlas. Reopen an appended rig with `tree_r3.Tree.from_root`. Each joint stores the same semantic identifier in the graph and scene.
 
 ## Complete scene
 
@@ -32,15 +34,17 @@ The last step needs FFmpeg. It checks the complete decoded duration. An empty se
 
 Use the original Word-Sphere Blender ZIP for the linked assets. It predates the revised opening. The checkout supplies both `filmwork/r2` and `filmwork/r3`. The second folder depends on the first for the English camera. The standalone tree ZIP and a portable scene ZIP cannot supply these inputs.
 
-From the checkout's `filmwork/r3` directory on Linux, set `ARCHIVE` to the original ZIP and `STAGE` to a fresh path outside the checkout. Use Python 3.11 or newer, Node 18+ and Blender 4.3.2. The build also needs NumPy, FFmpeg and ffprobe.
+From the checkout's `filmwork/r3` directory on Linux, set `ARCHIVE` to the original ZIP and `STAGE` to a fresh path outside the checkout. Use Python 3.11 or newer, Node 18+ and Blender 4.3.2. The build also needs NumPy, FFmpeg and ffprobe. Put Blender 4.3.2 first on PATH and confirm it with `blender --version`. Use a local Linux filesystem with hard-link support for the cache.
 
 ```sh
 set -eu
+umask 077
+unset DIRECTION_TEST_MIX DIRECTION_TEST_CLOCK
 python3 stage_local.py "$ARCHIVE" "$STAGE"
 cd "$STAGE/filmwork/r3"
 ```
 
-Check `Stage.json` in the staging directory for the original hash, 45 verified dependencies, the geometry result, available disk space and missing tools. If Node was unavailable, run the four Node commands below after installing it. The older top-level project scripts represent an earlier cut. Run the current tools from the staged `filmwork/r3` directory. Use a fresh stage for each revision.
+Check `Stage.json` in the staging directory for the original hash, 45 verified dependencies, the geometry result, available disk space and missing tools. If Node was unavailable, run the four Node commands above after installing it. The older top-level project scripts represent an earlier cut. Run the current tools from the staged `filmwork/r3` directory. Use a fresh stage for each revision.
 
 Run `node motion.cjs` and the tests first. For the silent layout, run `blender -b --factory-startup --python-exit-code 1 -P build_r3.py -- --survey`. This creates a 5,700-frame spatial survey at 30 fps. The release clock comes from the voice. Do not put a recording directly on the survey timeline.
 
@@ -66,7 +70,7 @@ blender -b Direction-10-R3-Voice-Review.blend --python-exit-code 1 -P preview_mo
 
 The output is `playback/Direction-10-R3-Review.mp4`. The default preview samples the camera 15 times per second at 768 × 432 and delivers 30 fps with the full 48 kHz voice. There is no extra lead-in from the previous unit. Assess the turn, widen and family contacts. Listen to the uncertain words and take edges in `marks/review.json`. Check `audio/sources.json` for continuous phrases kept together because there was no safe place to insert a hold. Automatic suggestions remain separate from verified mark files. Rebuild in a fresh copy once they have been checked.
 
-The cache binds its pictures to the Blender file, packed mix, libraries, fonts, clock, renderer and device. Add `--limit 30` to stop after 30 new pictures. Repeat the same command without the limit to continue. Use a fresh cache for a changed edit or device. The default is CPU. On a compatible NVIDIA system choose `--device OPTIX` or `--device CUDA` from the first launch. These settings apply to the current process only. Keep the cache and output on the same disk when possible.
+The alignment pass checks all nine WAV headers and declared audio lengths before loading its model. The cache binds its pictures to the Blender file, packed mix, libraries, fonts, clock, renderer and device. Add `--limit 30` to stop after 30 new pictures. Repeat the same command without the limit to continue. Use a fresh cache for a changed edit or device. The default is CPU. On a compatible NVIDIA system choose `--device OPTIX` or `--device CUDA` from the first launch. These settings apply to the current process only. Keep the cache and output on the same disk when possible.
 
 Tests with a synthetic signal use disposable, unretained scenes. The short turn and bend tests examine different sections of the same saved performance.
 
@@ -83,7 +87,7 @@ blender -b Direction-10-R3.blend --python-exit-code 1 -P preview_movie.py -- "$A
 python3 review_r3.py "$PRIOR" "$WORK/master-cache/pictures" "$AUDIO" "$REVIEW"
 ```
 
-Use the full-size PNGs for the verified standalone and joined assembly. The intermediate MP4 under `full-check` is a timing check. To sample individual frames separately, use `../render10.py` with a fresh folder and explicit frame numbers. Never place trial renders in an existing checked sequence.
+Use the full-size PNGs for the verified standalone and joined assembly. When using the workstation cache, the assembler checks the audio, timing, camera cadence, resolution and each picture digest against its render record. The intermediate MP4 under `full-check` is a timing check. To sample individual frames separately, use `../render10.py` with a fresh folder and explicit frame numbers. Never place trial renders in an existing checked sequence.
 
 The unpacked mix and packed stereo strip use 48 kHz, with 1,600 sample frames per picture. For the scored review, use the authorized local score with the audio tool’s `--score` option. A short excerpt fails instead of looping. The joined review uses the actual five-second tail of the previous movie. A replacement previous cut requires its own trusted digest and matching entrance rail via `--prior-sha256` and `--prior-camera`. If that performance changes the duration, also pass `--prior-timing` with the matching measured `timing.json`. For every scored replacement give both `sound_r3.py` and `review_r3.py` the same `--prior-timing "$TIMING09" --prior-exit "$EXIT09"` files. A changed final rail requires re-registering the entrance before rendering. The assembly checks the decoded frame count and audio length, then takes the last 150 frames. Check the contact at the actual join before accepting the cut.
 

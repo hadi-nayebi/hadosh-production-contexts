@@ -27,7 +27,7 @@ WORK = HERE.parent
 ARCHIVE_SHA256 = "970728bc3ecfe9a0ac6150a70d89a47a48bc66865370b0a0dc288771af55eb0c"
 MANIFEST = "unit10-build/dependencies.json"
 MANIFEST_BLOB = "3c2a0b83de7efe48dea65a95a1430ec4ccb30144"
-TREE_BLOB = "5ea00ae25f603f5e2417deca904b6a2579b9bd48"
+TREE_BLOB = "9f1d533b358326b460965fe1b8c3aca2667c6b34"
 # Exact checkout inputs. Never glob arbitrary recordings, autosaves, generated
 # clocks, user scripts or output folders into the staged build.
 SOURCES = (

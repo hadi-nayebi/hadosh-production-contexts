@@ -42,6 +42,31 @@ class PriorCut(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,expected):
                     review.inputs(SimpleNamespace(**{**vars(opts),**changed}))
             guide=r.load(out/'speech.json')
+            cache=out/'cache'
+            pics,stamps=cache/'pictures',cache/'verified'
+            pics.mkdir(parents=True)
+            stamps.mkdir()
+            for p in out.glob("*.png"):
+                (pics/p.name).write_bytes(p.read_bytes())
+                (stamps/(p.stem+'.sha256')).write_text(r.digest(p))
+            cached=SimpleNamespace(**{**vars(opts),'pngs':pics})
+            r.write(out/'clock.json',dict(totalFrames=30))
+            spec=dict(version=1,offset=0,count=30,dimensions=[1280,720],step=1,
+                      speech=r.digest(out/'speech.json'),mix=r.digest(wav),clock=r.digest(out/'clock.json'))
+            pin=cache/'recipe.json'
+            r.write(pin,spec)
+            self.assertEqual(review.inputs(cached)[4],record['orderedImageDigest'])
+            for key,bad in [('clock','different'),('mix','other'),('speech','draft'),
+                            ('count',31),('dimensions',[768,432]),('step',2),('offset',1)]:
+                pin.unlink()
+                r.write(pin,{**spec,key:bad})
+                with self.assertRaisesRegex(ValueError,'Different render'):
+                    review.cache_stamps(pics,out,guide)
+            pin.unlink()
+            r.write(pin,spec)
+            (stamps/'00014.sha256').write_text('stale')
+            with self.assertRaisesRegex(ValueError,'cached image 14'):
+                review.inputs(cached)
             draft=out/'automatic'
             draft.mkdir()
             r.write(draft/'speech.json',dict(guide,mode="automatic timing review"))

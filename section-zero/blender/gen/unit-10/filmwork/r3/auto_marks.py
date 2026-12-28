@@ -17,6 +17,8 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 import unicodedata
+import struct
+import wave
 
 import numpy as np
 
@@ -225,9 +227,29 @@ def suggest(rows, audio, logp, labels, sha):
                 inspect_edges=any(len(side) and np.max(abs(side)) >= .02 for side in edges))
 
 
+def preflight(takes):
+    """Reject damaged or incomplete inputs before loading the acoustic model."""
+    r.require(len(r.ENDS) == 9, "Expected nine takes")
+    for number in range(1, 10):
+        name = f"{number:02}.wav"
+        path = takes / name
+        try:
+            r.require(path.is_file(), f"Missing {name}")
+            with path.open("rb") as src, wave.open(src, "rb") as w:
+                rate, width, count = w.getframerate(), w.getsampwidth(), w.getnframes()
+                r.require(w.getcomptype() == "NONE" and w.getnchannels() == 1
+                          and width in (2, 3) and rate > 0 and 2*count >= rate,
+                          f"Expected mono 16/24-bit PCM lasting at least half a second in {name}")
+                r.require(src.tell() + count * width <= os.fstat(src.fileno()).st_size,
+                          f"Truncated PCM in {name}")
+        except (OSError, EOFError, struct.error, wave.Error):
+            raise ValueError(f"Cannot read WAV header for {name}") from None
+
+
 def run(lock, takes, dest, cache):
     r.require(not dest.exists(), "Use a fresh private review directory")
     lines = r.script(lock)
+    preflight(takes)
     labels, infer = acoustic(cache)
     summary = dict(mode="unverified_ctc_review", modelSHA256=WEIGHTS, takes=[])
     offset = 0

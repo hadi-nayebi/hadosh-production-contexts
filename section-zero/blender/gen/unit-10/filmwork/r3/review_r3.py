@@ -116,6 +116,24 @@ def verify_score(args, meta, sha, frames):
             "Score sources do not match preceding cut")
 
 
+def cache_stamps(pictures, sound, meta):
+    """Bind a workstation image sequence to its exact sound and animation clock."""
+    root = pictures.parent
+    pin, stamps = root/"recipe.json", root/"verified"
+    if not (pin.exists() or pin.is_symlink() or stamps.exists()):
+        return None  # An independent uncached render from render10.py.
+    require(pictures.name == "pictures" and not pictures.is_symlink()
+            and pin.is_file() and not pin.is_symlink() and stamps.is_dir()
+            and not stamps.is_symlink(), "Incomplete local cache")
+    recipe = load(pin)
+    expected = dict(version=1, offset=0, count=meta["totalFrames"], step=1,
+                    dimensions=[1280, 720], mix=meta["mixSHA256"],
+                    clock=digest(sound/"clock.json"), speech=digest(sound/"speech.json"))
+    for name, value in expected.items():
+        require(recipe.get(name) == value, f"Different render or recording ({name})")
+    return stamps
+
+
 def inputs(args):
     sha = digest(args.prior)
     measured = getattr(args, "prior_timing", None)
@@ -142,6 +160,7 @@ def inputs(args):
                 if re.fullmatch(r"[0-9]{5}", p.stem)]
     require(sorted(i for i in numbered if i <= n) == list(range(1, n+1)) and
             (args.first_frames is not None or len(numbered) == n), "Missing or extra PNGs")
+    stamps = cache_stamps(args.pngs, args.sound, meta)
     pngs = hashlib.sha256()
     for i in range(1, n+1):
         path = args.pngs / f"{i:05}.png"
@@ -149,7 +168,12 @@ def inputs(args):
             header = f.read(24)
         require(header[:8] == b"\x89PNG\r\n\x1a\n" and
                 header[16:24] == struct.pack(">II", 1280, 720), f"Check image {i}")
-        pngs.update(bytes.fromhex(digest(path)))
+        identity = digest(path)
+        if stamps is not None:
+            stamp = stamps / f"{i:05}.sha256"
+            require(not path.is_symlink() and stamp.is_file() and not stamp.is_symlink()
+                    and stamp.read_text() == identity, f"Wrong or incomplete cached image {i}")
+        pngs.update(bytes.fromhex(identity))
     return sha, meta, mix, n, pngs.hexdigest(), prior
 
 

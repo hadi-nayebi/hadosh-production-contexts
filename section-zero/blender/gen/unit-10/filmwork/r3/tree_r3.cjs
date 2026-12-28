@@ -20,12 +20,15 @@ const chartIds=[
   'grammar:determiners','grammar:prepositions','grammar:conjunctions',
   'grammar:interjections','family:nouns/idea/design'
 ];
-const vocab=`nouns/idea/invention boat house bridge wheel tool invention engine computer
-nouns/idea/invention/boat canoe kayak yacht houseboat cutter galleon speedboat sailboat ferry ship barge raft vessel dinghy
-nouns/idea/invention/house houses cabin cottage hut castle palace apartment villa bungalow mansion tent chalet
-nouns/idea/design design rig hull shape blueprint sketch diagram pattern
+// These rows allocate the existing illustration's fixed seats. Four
+// replacement samples change parent *after* seating (see linkExamples).
+// That keeps every returning word in its original place on the sphere.
+const seating=`nouns/idea/invention boat house bridge wheel tool invention engine computer
+nouns/idea/invention/boat canoe kayak yacht houseboat cutter galleon speedboat longship coracle ship runabout hovercraft vessel carrack
+nouns/idea/invention/house houses cabin cottage hut castle palace apartment villa bungalow mansion trireme chalet
+nouns/idea/design design age hull shape blueprint size diagram speed
 nouns/idea/plan/outlines plan project schedule route
-nouns/idea/plan/objectives strategy goal journey mission
+nouns/idea/plan/objectives patrol sport journey transport
 nouns/idea/story/narrative story voyage tale chapter page book sentence
 nouns/idea/story/expression paragraph word phrase definition dictionary storybook prompt
 nouns/idea/concept idea number thought meaning family direction calculation training language model dimension equation token origin space noun adjective verb suffix grammar
@@ -107,6 +110,7 @@ interjections/reaction/voice oh wow ah
 interjections/greeting/voice hello hey
 interjections/reply/voice yes no well`;
 const required=`boat house bridge tool wheel computer sail build imagine invention idea story sailor anchor harbor design plan canoe kayak yacht cabin cottage galleon cutter houseboat speedboat houses ship new useful clever
+longship coracle runabout hovercraft carrack trireme age patrol size speed sport transport engine brick glass stone wood
 a vessel made to travel on water store container the crossed lake before dawn bring keeper home lantern waited far shore bank`.split(/\s+/);
 const targets={
   boat:[0,0],house:[-17,14],canoe:[15,10],kayak:[20,17],
@@ -162,7 +166,7 @@ function surface(n){
 function hierarchy(){
   const nodes={origin:{parent:null,role:null,level:0,count:0}},words=[];
   const formats=['grammar:','meaning:','family:','neighborhood:'];
-  for(const line of vocab.split('\n')){
+  for(const line of seating.split('\n')){
     const [route,...entries]=line.split(' '),parts=route.split('/');
     for(const word of entries){
       let parent='origin';
@@ -403,8 +407,23 @@ function lines(data){
   }
   return out;
 }
+// These slots used to depict a tent and three drawings. They now
+// supply one more boat and three measurable concepts. Only the last
+// edge changes. Both sides must share the very same grandparent.
+function linkExamples({nodes,words}){
+  const move=(word,destination)=>{
+    const row=words.find(w=>w.word===word),tip=nodes['word:'+word];
+    const first=nodes[tip.parent],second=nodes[destination];
+    invariant(first.parent===second.parent&&first.level===second.level,'unexpected slot '+word);
+    first.count--;second.count++;
+    tip.parent=destination;
+    row.path=[...destination.split(':')[1].split('/'),word];
+  };
+  move('trireme',boatPath[4]);
+  for(const key of ['age','size','speed'])move(key,'family:nouns/idea/concept');
+}
 function solve(){
-  const data=hierarchy();distribute(data);layout(data);
+  const data=hierarchy();distribute(data);linkExamples(data);layout(data);
   return data;
 }
 

@@ -149,7 +149,7 @@ result.readings=readings;
 // Perspective checks for the teaching labels at a 1280 x 720 review size.
 // These are padded planning boxes. The Blender pass measures the real glyphs.
 const view={
-  fleetSize:44, boatWide:[0,52], houseWide:[0,-36], fleet:[
+  fleetSize:44, boatWide:[104,0], houseWide:[96,-32], fleet:[
     ['canoe',[-.486,.136,.151],[26,-34],43,51.5],
     ['kayak',[-.417,.243,.052],[0,37],45,51.5],
     ['houseboat',[.238,-.050,.139],[0,-98],47.1,51.5]],
@@ -216,7 +216,7 @@ const details=[
  ['harbor',4.68,[.034,.238,.06],105.83,108.5,38],
  ['anchor',4.68,[.33,.254,.26],106.36,109.4,38],
  ['adjectives',0,adj,113.6,117.76,34,0,-88],
- ['verbs',0,[-.42,-.23,-.59],116.46,118,34,0,-47],
+ ['verbs',0,[-0.10319862601788447,-0.2911622867920853,0.21154178390574352],116.46,118,34,0,-47],
 ];result.details=details;
 function labels(i) {
   const a=state(i/fps),{t,s}=a, boxes=[];

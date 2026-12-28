@@ -50,7 +50,15 @@ function inspect(graph){
   requireTrue(independent===51,'redundant channel');
   const house=path(graph,'house');
   requireTrue(house.length===5&&house.slice(0,4).every((k,i)=>k===atlas.boatPath[i]),'fork drift');
-  for(const w of ['canoe','kayak','houseboat']){
+  const boats='canoe kayak longship coracle runabout speedboat galleon yacht hovercraft houseboat cutter carrack trireme'.split(' ');
+  const english='age boat brick glass house patrol size speed sport stone transport water wood'.split(' ');
+  for(const w of english.concat(boats,['engine','wheel','tool','bridge'])){
+    const row=graph.words.find(v=>v.word===w),route=path(graph,w);
+    requireTrue(row&&graph.nodes['word:'+w].featured,'hidden or lost word '+w);
+    requireTrue(route[1]==='grammar:nouns','English role '+w);
+    requireTrue(row.path.slice(0,-1).join('/')===graph.nodes['word:'+w].parent.split(':')[1],'two parents '+w);
+  }
+  for(const w of boats){
     requireTrue(path(graph,w)[4]===atlas.boatPath[4],'fleet membership '+w);
   }
   for(const w of ['new','useful','clever']){
@@ -79,6 +87,8 @@ function main(){
     ['duplicate address',g=>g.nodes['word:house'].address=0],
     ['untrimmed fork',g=>g.spurs[2].points[3]=[31,31,31]],
     ['changed fork',g=>g.nodes['word:house'].parent='grammar:nouns'],
+    ['trireme under houses',g=>g.nodes['word:trireme'].parent='neighborhood:nouns/idea/invention/house'],
+    ['stale age path',g=>g.words.find(v=>v.word==='age').path[2]='design'],
     ['premature adjective',g=>g.nodes['word:new'].parent='grammar:nouns']
   ];
   const rejected=[];

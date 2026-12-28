@@ -123,6 +123,37 @@ for(let i=22*30;i<139*30;i++){
   }
 }
 check(separated===25&&clearLabels>9000,'inadequate collision coverage');
+// From the outside, a chord between the endpoints misses the actual
+// curve. Include every turn, the last straight neck and every word tip.
+// The white route and the competing endpoints must clear BOTH words,
+// including the frames where the final camera is still moving.
+const atlas=require('./tree_r3.cjs'),drawing=require('./tree_data.json');
+const cameraPoint=([x,y,z])=>[-z,y,x];
+for(const [role,,tip] of result.details.slice(6)){
+  const axis=cameraPoint(drawing.nodes['grammar:'+role].xyz);
+  const scale=Math.hypot(...tip)/Math.hypot(...axis);
+  check(tip.every((x,i)=>close(x,axis[i]*scale)),'grammar branch drift '+role);
+}
+const highlighted=atlas.lines(drawing)
+  .filter(s=>atlas.boatPath.includes(s.key)||s.key==='word:house')
+  .flatMap(s=>s.points.map(cameraPoint));
+highlighted.push([0,0,drawing.radius-.76*.89-.2],[0,0,drawing.radius-.76*.89]);
+const allTips=drawing.words.map(({word})=>cameraPoint(drawing.nodes['word:'+word].xyz));
+let wideTags=0,minWide=Infinity;
+for(let i=155.6*30;i<176*30;i++){
+  const {project}=state(i/30);
+  const names=labels(i).filter(v=>['boat','house'].includes(v.name));
+  for(const label of names){
+    for(const point of highlighted.concat(allTips)){
+      const [x,y]=project(point);
+      const gap=Math.max(Math.abs(x-label.x)-label.w,Math.abs(y-label.y)-label.h);
+      minWide=Math.min(minWide,gap);
+      check(gap>=16,'final route or tip crosses '+label.name+' at '+i);
+    }
+    wideTags++;
+  }
+}
+check(wideTags===1152,'missing wide labels');
 let witness=0;
 for(let i=0;i<5280;i++){
   const a=state(i/30),names=labels(i).map(b=>b.name);
@@ -141,4 +172,4 @@ for(let i=0;i<5280;i++){
   }
 }
 check(witness===100,'insufficient contact coverage');
-console.log({cases,separated,clearLabels,rejected:7,wordPoses:positions.length,witness,inside:result.checks.insideSamples,axisIncidence:result.checks.incidence});
+console.log({cases,wideTags,minWide,separated,clearLabels,rejected:7,wordPoses:positions.length,witness,inside:result.checks.insideSamples,axisIncidence:result.checks.incidence});
