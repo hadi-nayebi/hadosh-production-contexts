@@ -6,10 +6,12 @@ import unittest
 
 import numpy as np
 from split_session09 import split, PICKUP, template
-from ingest09 import read, digest, take, decode, IDS, REST, SR
+from ingest09 import read, digest, take, decode, IDS, REST, SR, stage
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"kit"))
-from clock09 import curve
+from clock09 import curve, S
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from preflight09 import check_take
 
 class Session(unittest.TestCase):
     def test_two_units(self):
@@ -52,6 +54,19 @@ class Session(unittest.TestCase):
             self.assertEqual(len(read(out/"Unit09.json")["words"]),11)
             self.assertLess(pickup["words_10ms"][7][1],pickup["split_tick"])
             self.assertLess(pickup["split_tick"],pickup["words_10ms"][8][0])
+            staged=p/'staged'
+            stage(lock,out/'Unit09.wav',out/'Unit09.json',staged,S/'staging.json')
+            def check():
+                return check_take(staged/'filmwork',lock,out,staged/'private')
+            self.assertEqual(check()['performance'],'measured')
+            for name in ('Unit09.wav','Unit09.json','Pickup07.wav','Original.wav'):
+                file=out/name
+                saved=file.read_bytes()
+                file.write_bytes(saved+b' ')
+                with self.assertRaises(ValueError):
+                    check()
+                file.write_bytes(saved)
+            self.assertEqual(check()['performance'],'measured')
             with self.assertRaises(ValueError):
                 split(lock,wav,marks,out,160,167)
             words.pop()

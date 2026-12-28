@@ -54,5 +54,7 @@ jobs:
       - name: Exercise Cycles recovery and assembly on three temporary frames
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-          BLENDER="$RUNNER_TEMP/blender-4.3.2-linux-x64/blender" /usr/bin/python3 test_batch09.py
+          sudo apt-get install -y -qq ffmpeg python3-numpy python3-scipy python3-pil
+          export BLENDER="$RUNNER_TEMP/blender-4.3.2-linux-x64/blender"
+          /usr/bin/python3 preflight09.py --destination "$RUNNER_TEMP"
+          /usr/bin/python3 test_batch09.py

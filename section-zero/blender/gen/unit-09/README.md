@@ -16,6 +16,12 @@ From this directory, run `python3 test_clock09.py --synthetic` for the timing ca
 
 From filmwork/audio, `python3 split_session09.py "$APPROVED" "$COMBINED" "$MARKS" --template` prepares one blank alignment for the recording and its trailing pickup. Verify the measured times, then use the split command with both edit ticks. The single-unit template in ingest09.py is for a separate take. Start each ingest from staging.json to avoid inheriting speech offsets from a prior edit.
 
+## Host and media verification
+
+Set BLENDER to the Blender executable. Run `python3 preflight09.py --destination "$INTERVALS"` on the intended host. Read the free space and memory figures before allocating render batches. These readings describe the machine running the command. Host checks alone do not validate any production files.
+
+After the split, ingest, overlay and mix, run `python3 preflight09.py --destination "$INTERVALS" --inputs "$APPROVED" "$SESSION" "$STAGE09/private"`. SESSION is the split output, and STAGE09 is the separate ingest output. This checks the master, word alignments, pickup, dialogue, linked files, mix and measured frame count. Listen to the recording and both splice points. Retain all private evidence outside the viewer package.
+
 ## Working copy and clock
 
 Use Blender 4.3.2, Python 3.12, NumPy, SciPy for the Unit 7 pickup, Pillow, FFmpeg and ffprobe. Start from a fresh duplicate of the verified R2 production package. Run its verification first. Overlay this folder on the duplicate, keeping all linked assets, local fonts, the common grid, original recordings and music intact. Work outside the protected package. Keep one separate directory for each build and its render cache.
