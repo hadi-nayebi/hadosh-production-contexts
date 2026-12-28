@@ -41,7 +41,7 @@ def run(a,b):
  assert int(n)==b-a+1
  tmp.rename(folder/('%05d.mp4'%a))
  for f in range(a,b+1):
-  if not (f%90==1 or f in [210,211,212,301,863,2699,2700]):png(f).unlink()
+  if not (f%90==1 or f in [210,211,212,301,863,1361,1659,1938,2010,2201,2420,2699,2700]):png(f).unlink()
 if __name__=='__main__':
  start,end=map(int,sys.argv[2:4])
  for a in range(start,end+1,135):run(a,min(a+134,end))

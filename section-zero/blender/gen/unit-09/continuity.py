@@ -43,9 +43,52 @@ samples=[];err=[];deltas=[];last=[];steps=[];boat=[];words=[];prefix=[]
 def pose(f):
  p=cam.matrix_world.copy()
  return {'frame':f,'optical_world':rows(p),'position':list(p.translation),'lens':cam.data.lens,'boat_pixel':list(project(E+offset))}
+proof=json.loads((spec/'examples.json').read_text())
+def ftime(t):return 1+round(t*30)
+calc={k:ftime(v) for k,v in proof['calculation'].items()}
+names=set(layout['language'])
+shift=[];excursion=[];paper=[];paired=[];deviation=[];measurements={}
+def point(k):return pos('Mean | '+k)
+R=Matrix(e['camera']['optical_world']).to_quaternion().to_matrix()
+base={k:point(k) for k in names}
+directions={k:(b-O).normalized() for k,b in base.items()}
+def angle(a,b):return math.degrees(directions[a].angle(directions[b]))
+sizes={}
+for k,ks in layout['families'].items():
+ if len(ks)<2:continue
+ inside=max(angle(a,b) for a in ks for b in ks)
+ outside=min(angle(a,b) for a in ks for b in names.difference(ks))
+ assert inside<outside,(k,inside,outside)
+ sizes[k]={'largest_angle_inside':inside,'closest_other_group':outside}
+depths=[(R.transposed()@(point(k)-O)).z for k in names]
+assert min(depths)<-10 and max(depths)>20
+type_obs=[o for o in s.objects if o.type=='FONT' and not o.name.startswith('Shade')]
+def shown():
+ return {o.data.body for o in type_obs if not o.hide_render and o.color[3]>.51}
+def diffvec(a,b):
+ return (a-b).length
+checks=[]
+from itertools import combinations
+def lettering(f):
+ boxes=[];overlap=[];clipped=[]
+ vp=cam.matrix_world.inverted()
+ for o in type_obs:
+  if o.hide_render or o.color[3]<.38:continue
+  M=vp@o.matrix_world
+  pts=[M@V(v) for v in o.bound_box]
+  extent=1280*35/36
+  xs=[640-extent*b.x/b.z for b in pts];ys=[360+extent*b.y/b.z for b in pts]
+  box=(o.name,min(xs),min(ys),max(xs),max(ys))
+  if box[1]<6 or box[2]<5 or box[3]>1274 or box[4]>715:clipped.append(box)
+  boxes.append(box)
+ for a,b in combinations(boxes,2):
+  if min(a[3],b[3])-max(a[1],b[1])>1 and min(a[4],b[4])-max(a[2],b[2])>1:
+   overlap.append([a[0],b[0]])
+ if overlap or clipped:checks.append({'frame':f,'overlap':overlap,'outside':clipped})
 for f in range(1,2702):
  s.frame_set(f)
  p=cam.matrix_world.copy();pixel=project(E+offset)
+ if f<=2700:lettering(f)
  if samples:
   d=(p.translation-samples[-1].translation).length
   deltas.append(d)
@@ -60,14 +103,53 @@ for f in range(1,2702):
   if 148<=f<=301:
    assert (world('Carry · head')@V((0,0,1))-b).length<2e-5
    boat.append(project(b))
- if 1219<=f<=1713:assert diff(p,samples[1218])<.00002
+ if 661<=f<=951:
+  assert names.issubset(shown()),(f,names-shown())
+ if 896<=f<=951:assert 'Language space' in shown(),f
+ if 1023<=f<=1717:
+  assert set(list(layout['language'])[:6])<=shown(),(f,shown())
+ if 1236<=f<=1705:
+  for row in proof['pairs']:
+   u,v=row['languages']
+   paired.append(diffvec(point(u)-point(v),base[u]-base[v]))
+  shift.append((f,diffvec(point('English'),E)))
+ if 1797<=f<=2020:
+  a=pos('Calculate • base');b=pos('Calculate • result')
+  deviation.append(diffvec(b-a,offset))
+  if f<=calc['subtract']:assert (a-E).length<.00003
+  elif f<calc['isolate']:assert (a-O).cross((E-O).normalized()).length<.00003
+  elif f<=calc['add']:assert (a-O).length<.00003,(f,(a-O).length)
+  elif f<calc['resolve']:assert (a-O).cross((S-O).normalized()).length<.00003
+  else:assert (b-S-offset).length<.00003
+  if f<calc['resolve']:assert not {'barco','El barco navega.'}&shown(),(f,shown())
+  if calc['subtract']+3<f<calc['isolate'] or calc['add']+3<f<calc['resolve']:
+   term='Remove English' if f<calc['isolate'] else 'Add Spanish'
+   src=E+offset if term=='Remove English' else O+offset
+   assert (pos(term+' · shaft')-src).length<.00003
+   assert ((world(term+' · head')@V((0,0,1)))-b).length<.00004,f
+  if calc['resolve']+15<=f<=2015:
+   assert {'boat','English','Spanish','barco','El barco navega.','Text calculator'}<=shown(),(f,shown())
+   assert ((world('Result • barco · head')@V((0,0,1)))-b).length<.00004,f
+ if 2110<=f<=2220:
+  paper.append(diffvec(pos('Reapply • result')-pos('Return to the model'),offset))
+  if f>=2188:assert diffvec(pos('Reapply • result'),point('French')+offset)<.00003
+ if f in (661,783,855,900,1091,1432,1630,1850,1928,2007,2208,2420):
+  measurements[f]=dict(labels=sorted(shown()),hub=list(project(O)),language_tips={k:list(project(point(k))) for k in sorted(names)})
  if f in [1,211,301,490,862,1218,1713,1958,2520,2650,2698,2699,2700,2701]:
   words.append([f,sorted(set(o.data.body for o in s.objects if o.type=='FONT' and not o.hide_render and o.color[3]>.30))])
  if f>=2698:last.append(pose(f))
  if f in [1,2,3]:prefix.append(pose(f))
+print('LETTERING exceptions',len(checks),flush=True)
+if '--write' in sys.argv:(P/'checks'/'lettering.json').write_text(json.dumps({'tested':2700,'exceptions':checks},indent=2)+'\n')
 assert max(err)<.00002
 assert min(deltas[-30:])>.00001 and len(last)==4
-assert max(len(x) for f,x in words)<=6
+assert max(deviation+paired+paper)<.00005
+max_free=max(d for f,d in shift if 1300<=f<=1450)
+min_free=max(d for f,d in shift if 1681<=f<=1705)
+assert max_free>2.7 and min_free<.18,(max_free,min_free)
+check={'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':calc,'sampled_views':measurements}
+if '--write' in sys.argv:(P/'checks'/'visual-story.json').write_text(json.dumps(check,indent=2)+'\n')
+print('STORY',json.dumps({k:v for k,v in check.items() if k!='sampled_views'}),flush=True)
 s.frame_set(2700)
 assert len([o for o in s.objects if o.name.startswith('Concept | ') and not o.hide_render])==26
 def emit():
@@ -78,7 +160,7 @@ def emit():
    ob=s.objects['Concept | '+k+' · '+part]
    ray[part]={'world':rows(ob.matrix_world),'rgba':list(ob.color),'mesh':ob.data.name}
   rays[k]=ray
- return {'schema':'direction.language-exit.v1','state':'R1 review, provisional','from_beat':'B086.6','to_beat':'B087','frames':2700,'fps':30,
+ return {'schema':'direction.language-exit.v1','state':'R2 review, provisional','from_beat':'B086.6','to_beat':'B087','frames':2700,'fps':30,
  'camera':{'last_three':last[:3],'next_sample':last[-1],'sensor_width':36,'sensor_height':24,'sensor_fit':'HORIZONTAL','next_velocity':list(V(last[-1]['position'])-V(last[-2]['position']))},
  'world_origin':list(O),'english_mean':list(E),'boat_step_world':list(offset),'active':rays,
  'languages':{k:list(pos('Mean | '+k)) for k in layout['language']},
@@ -92,6 +174,7 @@ if '--write' in sys.argv:
  (P/'exit.json').write_text(json.dumps(data,indent=1,ensure_ascii=False)+'\n')
  (P/'checks'/'geometry.json').write_text(json.dumps(audit,indent=2,ensure_ascii=False)+'\n')
 if '--verify' in sys.argv:
+ assert not checks,checks[:2]
  saved=json.loads((P/'exit.json').read_text())
  assert diff(data['camera']['next_sample']['optical_world'],saved['camera']['next_sample']['optical_world'])<.00002
  assert data['active']==saved['active'] and data['labels']==saved['labels']

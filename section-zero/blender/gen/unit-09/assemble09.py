@@ -35,7 +35,7 @@ def join(directory,stage,previous=None,joined_sound=None,lead=None,lead_sound=No
  v=stage/'Unit09.picture.mp4'
  if not v.exists():picture(files,stage/'intervals.txt',v)
  movie(v,count,False)
- review=stage/'Direction-Unit-09-R1.mp4'
+ review=stage/'Direction-Unit-09-R2.mp4'
  if not review.exists():mux(v,P/'filmwork/audio/Unit-09.wav',review)
  movie(review,count)
  for stem,before,size,sound,copy in [('Units-01-09',previous,22106,joined_sound,True),('08-into-09',lead,360,lead_sound,False)]:
@@ -50,7 +50,7 @@ def join(directory,stage,previous=None,joined_sound=None,lead=None,lead_sound=No
   temp=stage/(stem+'.picture.mp4')
   if not temp.exists():picture([prefix,v],stage/(stem+'.txt'),temp)
   movie(temp,size+count,False)
-  out=stage/('Direction-'+stem+'-R1.mp4')
+  out=stage/('Direction-'+stem+'-R2.mp4')
   if not out.exists():mux(temp,sound,out,copy)
   movie(out,size+count)
   print('Joined',out.name,flush=True)

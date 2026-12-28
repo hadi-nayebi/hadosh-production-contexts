@@ -22,7 +22,7 @@ def inherited():
    d=row['arrow'][role]
    o=item('Concept | '+k+' · '+role,'Shared '+role,g,a,zero,d['rgba'])
    m=Matrix(d['world']);m.translation-=V(row['tip']);o.matrix_basis=R0.transposed().to_4x4()@m
-   gain(o,[(0,1),(1.5,1),(3.7,.56 if k=='boat' else .70),(6.1,.38 if k=='boat' else .52),(10,.62 if k=='boat' else .71),(14.5,.75),(16.32,.75),(18.43,.12),(84,.12),(86.7,.70 if k=='boat' else 1.91),(89.97,1.14 if k=='boat' else 2.6)])
+   gain(o,[(0,1),(1.5,1),(3.7,.56 if k=='boat' else .70),(6.1,.38 if k=='boat' else .52),(10,.62 if k=='boat' else .71),(13.9,.75),(15.35,1.80),(16.42,1.36),(18.43,.12),(84,.12),(86.7,.70 if k=='boat' else 1.91),(89.97,1.14 if k=='boat' else 2.6)])
    exposed(o,[(0,1),(16.43,1),(18.3,0),(84,0),(86.68,1),(91,1)])
  a=anchor('Arithmetic mean of 13',en,g)
  for role in ('shaft','head'):
