@@ -546,10 +546,21 @@ def local_maps(graph):
             at=anchor('Fleet name | '+word,tip,maps,boat)
             _,source,(left,up),start,stop=next(v for v in view['fleet'] if v[0]==word)
             assert (V(source)-V((x,y,z))).length<1e-5
-            ride_label('Fleet '+word,word,at,(left,up),38,start,start+.72,stop-.5,stop,tint(c,.8))
+            # The same endpoint, lettering and shadow are seen on both passes.
+            first,last,dx,dy=view['recall'][word]
+            title('Fleet '+word,word,at,zero,first,first+.33,last-.43,last,
+                  (dx,dy),main,tint(c,.8),38,(start,start+.72,stop-.5,stop))
+            for layer in ('Text','Shade'):
+                obj=byname[layer+' | Fleet '+word]
+                before=obj.location.copy()
+                go(obj,last,before)
+                go(obj,start,before+V(((left-dx)/38,(up-dy)/38,0)))
     arrival('Invention',build,'house','houseness',V(plan['readings'][0][2]),59,66.5,73,view['formExit'][0],boost('#ffbd76',1.4))
     # Unnamed inventions share the light at the same meeting as house.
-    for i,w in enumerate(['bridge','wheel','tool','ship']):
+    examples=['bridge','wheel','tool','engine']
+    paths={r['word']:r['path'] for r in json.loads((D/'tree_data.json').read_text())['words']}
+    for i,w in enumerate(examples):
+        assert paths[w]==['nouns','idea','invention',w],w
         p=V([(-.33,.24,.16),(.08,.29,-.24),(.46,.146,.052),(-.56,.16,-.27)][i])
         u=57+.28*i
         c=boost(('#efae76','#7bdfff','#ffcb83','#84cdb7')[i],1.4)
@@ -671,7 +682,10 @@ def widen(graph,stations):
     for j in range(len(choices)):
         a=(5055+2*j)/30
         b=a+2/30 if j<16 else 170.31
-        ride_label('Axis tally %02d'%j,str(3*j+3),stations[-1],(-501,226),46,a,a+1/30,b,b+1/30,c)
+        # Make the handover exclusive, even when the speech clock stretches it.
+        name='Axis tally %02d'%j
+        ride_label(name,str(3*j+3),stations[-1],(-501,226),46,a-1/30,a,b,b+1/30,c)
+        for layer in ('Text','Shade'):show(byname[layer+' | '+name],a,b)
     a=byname['Source word | house']
     target=BASIS@V(graph['nodes'][house[-1]]['xyz'])-BASIS@V(graph['nodes'][primary[3]]['xyz'])
     assert (BASIS@V(graph['nodes'][house[-1]]['xyz'])-V(plan['house'])).length<.001
@@ -795,19 +809,55 @@ def native_checks(shell,traveler,sh,hd,stations):
     sc.frame_set(1)
 
 
-def bind_audio(folder):
-    clock=json.loads((folder/'clock.json').read_text())
-    speech=json.loads((folder/'speech.json').read_text())
-    assert clock['fps']==speech['fps']==30
-    assert clock['totalFrames']==speech['totalFrames']
-    assert speech['rawLockBlob']=='b90c27c0f6ad69bd83305180d5096703aaddfdc8'
-    assert len(clock['paragraphs'])==len(speech['paragraphs'])==83
-    for c,p in zip(clock['paragraphs'],speech['paragraphs']):
-        assert all(c[k]==p[k] for k in ('id','start','end'))
-    assert speech['mixSHA256']==digest(folder/'mix.wav')
+    def verify_retime(clock):
+        # Sample the evaluated Blender scene with its new clock. A cue can
+        # land between frames. Also inspect the frames a viewer will see.
+        m=clock['map']
+        samples=set()
+        for i,(name,_,t) in enumerate(pins):
+            pos=m[frame(t)-1]
+            key=math.floor(pos)
+            sc.frame_set(key,subframe=pos-key)
+            p=traveler.matrix_world.translation
+            assert (stations[i].matrix_world.translation-p).length<.0005,(name,pos)
+            mark=byname['Local map | '+name]
+            assert not mark.hide_render and mark['grid_alpha']>.18
+            words={'invention':['house'],'common':['new','useful','clever']}.get(name,[])
+            for word in words:
+                assert (byname['Source | '+word].matrix_world.translation-p).length<.0005,(word,pos)
+            samples.update(range(key-4,key+6))
+        for t in (9.55,11.14,12.9,14,15.6,56.6,113.6,145.2,150,152.43,155.7,158,161.45,171.35):
+            pos=round(m[frame(t)-1])
+            samples.update(range(pos-3,pos+4))
+        start=m[frame(168.5)-1]
+        stop=m[frame(170.31)-1]
+        tally=[o for o in labels if o.name.startswith('Text | Axis tally ')]
+        assert len(tally)==17
+        samples.update(range(math.floor(start)-1,math.ceil(stop)+2))
+        for f in sorted(samples):
+            sc.frame_set(f)
+            assert_labels()
+            if start+.01<f<stop-.01:
+                active=[o.name for o in tally if not o.hide_render and o.color[3]>.16]
+                assert len(active)==1,(f,active)
+        assert not issues,issues
+        print('Checked all five retimed contacts and',len(samples),'display frames')
+        sc.frame_set(1)
+    return verify_retime
+
+def conform_actions(clock):
     from array import array
     m=clock['map']
-    assert len(m)==5701 and all(y>x for x,y in zip(m,m[1:]))
+    assert len(m)==5701 and all(math.isfinite(x) for x in m)
+    assert all(y-x>.01 for x,y in zip(m,m[1:]))
+    assert all(abs(m[i]-i-1)<.0001 for i in range(19))
+    assert abs(m[-1]-clock['totalFrames']-1)<.0001
+    for _,_,t in pins:
+        expected=clock['frames'][str(t)]
+        assert abs(m[frame(t)-1]-expected)<=.50001,(t,expected)
+    for t,s in clock['knots']:
+        if abs(t*30-round(t*30))<.0001:
+            assert abs(m[frame(t)-1]-1-30*s)<.0001,(t,s)
     def when(f):
         if f<=1:return f
         if f>=len(m):return m[-1]+f-len(m)
@@ -828,6 +878,19 @@ def bind_audio(folder):
                 pts.foreach_set(keyname,xy)
             fcu.update()
     for marker in sc.timeline_markers:marker.frame=round(when(marker.frame))
+
+
+def bind_audio(folder):
+    clock=json.loads((folder/'clock.json').read_text())
+    speech=json.loads((folder/'speech.json').read_text())
+    assert clock['fps']==speech['fps']==30
+    assert clock['totalFrames']==speech['totalFrames']
+    assert speech['rawLockBlob']=='b90c27c0f6ad69bd83305180d5096703aaddfdc8'
+    assert len(clock['paragraphs'])==len(speech['paragraphs'])==83
+    for c,p in zip(clock['paragraphs'],speech['paragraphs']):
+        assert all(c[k]==p[k] for k in ('id','start','end'))
+    assert speech['mixSHA256']==digest(folder/'mix.wav')
+    conform_actions(clock)
     for p in clock['paragraphs']:
         sc.timeline_markers.new(p['id'],frame=1+round(p['start']*30))
     sc.frame_end=clock['totalFrames']
@@ -841,6 +904,7 @@ def bind_audio(folder):
     assert audio.sound.packed_file
     sc.render.use_sequencer=False
     sc.frame_set(1)
+    return clock
 
 def build():
     if '--' not in sys.argv:raise RuntimeError('Provide alignment directory or --survey')
@@ -858,12 +922,19 @@ def build():
     stations=local_maps(graph)
     endings(stations[-1])
     tree=widen(graph,stations)
-    native_checks(surface,traveler,sh,hd,stations)
+    verify_retime=native_checks(surface,traveler,sh,hd,stations)
     sc['clock']='Unvoiced geometry survey' if survey else 'R3 conformed'
-    if not survey:bind_audio(Path(args[0]).resolve())
+    if not survey:verify_retime(bind_audio(Path(args[0]).resolve()))
     bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True,relative_remap=True)
     bpy.ops.file.make_paths_relative()
     bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
+    # Exercise the same clock change on the disposable open copy. Discard
+    # those changes by reloading the untouched silent survey from disk.
+    if survey and os.environ.get('DIRECTION_TEST_CLOCK'):
+        assert (D.parent.parent/'public-survey.json').is_file()
+        trial=json.loads(Path(os.environ['DIRECTION_TEST_CLOCK']).read_text())
+        conform_actions(trial)
+        verify_retime(trial)
     bpy.ops.wm.open_mainfile(filepath=str(dest),load_ui=False)
     scene=bpy.context.scene
     assert not any(lib.is_missing for lib in bpy.data.libraries)
