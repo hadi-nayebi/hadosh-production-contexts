@@ -53,3 +53,12 @@ studio/
 watch/                     the delivered 720p render and poster
 ```
 Rendered frames stay out of git (local disk and the Claude Drive folder); the branch keeps the .blend files, scripts, documents and the watch copy.
+
+## Dec 28 change of order (after Hadi's 10/100 on camera and detail)
+Hadi watched animatic v7: the big arc holds; camera angles, attention to detail and the rest are 10/100. An independent cinematographer scored it 14/100 (03-animatic/review-camera-v7.md) and a fresh art reviewer scored the style frames 28/100 (04-style/review-style-v3.md). Cause, in our process: the camera was solved from rules (speeds, stops, text size) and frames were checked against rules; no frame was composed as a picture for its line, and no style was defined beyond palette and contrast. Our story and rules reviewers scored 90 because they checked rules, not pictures.
+
+What studios do here, and what we now do:
+- **Visual development before style frames** (04-style/bible/): a one-page style bible with a reference board (painted-storybook 3D, in the spirit of Blender Studio's open films), one design for the token cloud used everywhere, character designs, a colour script across the film, and a render-rule test (lighting and shading approach) recorded here before any asset.
+- **Key frames before the camera path** (05-keyframes/): 20-25 composed hero frames, each with a stated subject, angle, height, lens and depth planes, drawn as layout thumbnails and then painted to the bible; each must score at least 7/10 from a fresh cinematographer and a fresh art reviewer, frame by frame.
+- **Layout then solves the one continuous camera through the approved key frames** (05-layout/), dropping any camera rule that fights a good frame (e.g. always facing west), and keeping the client's motion rules.
+- **Reviewers are calibrated to Hadi's scores**: every review scores pictures as he does (his 10/100 on v7 is the anchor), not only rule compliance.
