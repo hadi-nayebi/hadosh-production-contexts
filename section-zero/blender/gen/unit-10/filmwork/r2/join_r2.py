@@ -27,7 +27,7 @@ def make(prior,pictures,output,guide=None):
         verify(hashlib.sha256(r.read()).hexdigest()==PIN,'Expect exact R2. Do not use a provisional substitute.')
     files=sorted(pictures.glob('[0-9][0-9][0-9][0-9][0-9].png'))
     n=len(files)
-    verify(5<=n<=5280 and [int(p.stem) for p in files]==list(range(1,n+1)),'Missing pictures')
+    verify(5<=n<=5700 and [int(p.stem) for p in files]==list(range(1,n+1)),'Missing pictures')
     sources=['-i',prior,'-framerate','30','-start_number','1','-i',pictures/'%05d.png']
     if guide:
         with wave.open(str(guide),'rb') as mix:

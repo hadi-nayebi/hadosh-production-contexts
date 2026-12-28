@@ -44,7 +44,7 @@ const shots=[
  [20,905,357,3.45,38,2,6],[24,883,407,1.76,31,2.4,0],
  [30,814,419,1.45,30,2.7,0],[35,769,383,1.38,31,3,0],
  [40,752,357,1.35,32,3,0],[58,752,357,1.35,32,3,0],[66,911,350,1.35,35,3,0],[74,911,350,1.35,35,3,0],[82,974,350,1.35,35,3,0],[96,974,350,1.35,35,3,0],[108,752,357,1.35,42,3,0],[115,752,357,1.35,42,3,0],
- [121,720,383,1.39,35,3,0],[124,678,461,1.44,39,3,0],
+ [121,720,383,1.39,35,3,0],[124,678,429,1.44,39,3,0],
  [129,651,523,2.1,48,3,0],[134,572,519,3.78,61,3,0],
  [139,479,495,6.62,72,3.5,0],[142,438,436,11.5,79,4.5,0],
  [147,356,427,43,86,5,0],[152,326,406,79,92,5,0],
@@ -137,9 +137,9 @@ result.checks.diameterRatioAt40=(1280-640+F*Math.tan(32*deg)/Math.cos(3*deg))/
 // Coarse projected bounds for the sibling traces at naming time. Blender
 // will additionally check the real font, z-order and perceived contrast.
 const readings=[['house',20.93,[-.023,-.465,.32],61.45,66.5],
-  ['new',11.45,[-.08,-.631,.26],83.15,87.5],
-  ['useful',11.45,[.53,-.667,.35],84.15,87.5],
-  ['clever',11.45,[1.36,-.749,.36],85.15,87.5]];
+  ['new',11.45,[0,-.631,.26],83.15,87.5],
+  ['useful',11.45,[.606,-.667,.35],84.15,87.5],
+  ['clever',11.45,[1.475,-.836,.36],85.15,87.5]];
 result.readings=readings;
 for(const [name,z,[x,y,d],a,b] of readings){
   for(let i=Math.ceil(a*fps);i<=b*fps;i++){
@@ -150,8 +150,140 @@ for(const [name,z,[x,y,d],a,b] of readings){
                 'Clipped or crowded '+name+' at '+i);
   }
 }
+
+// Perspective checks for the teaching labels at a 1280 x 720 review size.
+// These are padded planning boxes. The Blender pass measures the real glyphs.
+const view={
+  boatWide:[0,52], houseWide:[0,-36], fleet:[
+    ['canoe',[-.486,.136,.151],[26,-34],43,51.5],
+    ['kayak',[-.417,.243,.052],[0,37],45,51.5],
+    ['houseboat',[.238,-.050,.139],[-62,-67],39.7,46.7]],
+  family:[['invention',68],['idea',94.8],['noun',104]],familyY:[105,151,197], familyExit:[124.25,125.65],
+  roles:[['verbs',1,[24,68]],['adjectives',2,[-24,44]]],
+  kinds:[['word pieces',.22,127.7,-143],['endings',.46,129.5,-143],['noun-forming endings',.78,132.3,-209]],
+  kindExit:[138.15,139.65],
+  peers:[['-ity',[.47,.45,.55]],['-ment',[-.1,.05,1.30]]],
+  peerExit:[139.35,140.54], stepExit:[138.5,139.9],
+  formExit:[69.65,90.6,90.1,89.1],
+};
+result.view=view;
+// Follow the same equal-area spiral and address constraint as word_sphere.py.
+// House is the second constrained word, immediately after boat.
+function housePoint(count) {
+  const a=-17*deg,b=14*deg,want=[Math.cos(a)*Math.cos(b),Math.sin(a)*Math.cos(b),Math.sin(b)];
+  const u=1-1/count,v=Math.sqrt(1-u*u);
+  let best=-Infinity,tip;
+  for(let i=1;i<count;i++){
+    const x=1-(2*i+1)/count,theta=i*Math.PI*(3-Math.sqrt(5));
+    const y=Math.sqrt(1-x*x)*Math.cos(theta),z=Math.sqrt(1-x*x)*Math.sin(theta);
+    const p=[u*x+v*y,u*y-v*x,z];
+    if(dot(p,want)>best){best=dot(p,want);tip=[-p[2]*L,p[1]*L,p[0]*L];}
+  }
+  return tip;
+}
+const house=housePoint(500);
+result.house=house;
+// Match family08.bearing() including its terminal head overlap. The small
+// quality step glides from the visible tip to the hub on this exact support.
+function support(tip){
+  const c=[0,0,length(tip)*.19];
+  const stop=plus(tip,unit(plus(tip,c,-1)),.004*(2-10.95));
+  const positions=[],dist=[0];
+  for(let i=0;i<=240;i++){
+    const s=i/240,p=plus(c.map(v=>2*v*s*(1-s)),stop,s*s);
+    if(i)dist.push(dist.at(-1)+length(plus(p,positions.at(-1),-1)));
+    positions.push(p);
+  }
+  const poly=Array.from({length:81},(_,i)=>{
+    const d=dist.at(-1)*i/80;
+    const j=Math.max(1,dist.findIndex(r=>r>=d-1e-9));
+    return plus(positions[j-1],plus(positions[j],positions[j-1],-1),(d-dist[j-1])/(dist[j]-dist[j-1]));
+  });
+  poly[79]=plus(stop,unit(plus(tip,c,-1)),-dist.at(-1)/80);
+  poly.push(tip);
+  return progress=>{
+    const f=(poly.length-1)*(1-progress),k=Math.min(poly.length-2,Math.floor(f));
+    return plus(poly[k],plus(poly[k+1],poly[k],-1),f-k);
+  };
+}
+const tracks=readings.map(r=>support(r[2]));
+function labels(i) {
+  const a=state(i/fps),{t,s}=a, boxes=[];
+  const put=(name,p,offset,size,start,end)=>{
+    if(i<Math.round(start*fps)||i>=Math.round(end*fps))return;
+    const [x0,y0,d]=a.project(p);
+    const x=x0+offset[0], y=y0-offset[1];
+    const w=size*[...name].reduce((sum,c)=>sum+('iltfj'.includes(c)?.39:'mw'.includes(c)?.9:' -'.includes(c)?.38:.61),0)/2+3;
+    const h=.45*size+2;
+    boxes.push({name,x,y,d,w,h,edge:Math.min(x-w,1280-x-w,y-h,720-y-h)});
+  };
+  put('boat',[0,0,s],[0,-52],56,6.8,133);
+  put('boat',[0,0,L],view.boatWide,56,154,176);
+  put('house',house,view.houseWide,36,165,176);
+  put('boatness',[0,.178,L],[0,51],51,14,33.6);
+  put('ness',[0,result.height[i],s],[86,-33],46,21.4,view.stepExit[1]);
+  view.family.forEach(([w,start],j)=>put(w,[0,0,s],[0,-view.familyY[j]],41,start,view.familyExit[1]));
+  for(const [word,[x,y,z],off,begin,end] of view.fleet)
+    put(word,[x*.95,y*.72,z*.95+pins[0][1]],off,38,begin,end);
+  readings.forEach(([word,z,where,read,move],j)=>{
+    const t0=read-2.45,meet=j?96:73;
+    put(word,plus([0,0,z],where),[0,-36],36,t0+1,move+.54);
+    put(word+'ness',plus([0,.178,z],tracks[j](ramp(t,move,meet))),[0,28],34,read,view.formExit[j]);
+  });
+  view.roles.forEach(([word,k,off],j)=>{
+    const p=2*Math.PI*(k+.13)/8;
+    put(word,[.65*Math.cos(p),.27*Math.sin(p),.14*Math.sin(2*p)],off,36,118.5+.5*j,125);
+  });
+  for(const [name,h,start,dx] of view.kinds)
+    put(name,[0,h,0],[dx,0],34,start,view.kindExit[1]);
+  view.peers.forEach(([name,off],j)=>put(name,plus([0,.78,0],off),[37,24],36,135.1+1.19*j,view.peerExit[1]));
+  return boxes;
+}
+function audit() {
+ const errors={},edge={},seen={};let tested=0;
+ const bad=(name,i)=>{let t=i/fps;errors[name]??=[t,t,0];errors[name][1]=t;errors[name][2]++};
+ for(let i=6*fps;i<result.frames.length;i++){
+   const b=labels(i);
+   b.forEach(({name,x,y,d,w,h,edge:e},j)=>{
+     tested++;
+     seen[name]=(seen[name]||0)+1;
+     edge[name]=Math.min(edge[name]??Infinity,e);
+     if(d<=0||e<28)bad('border '+name,i);
+     for(let k=0;k<j;k++){
+       const r=b[k];
+       if(Math.abs(x-r.x)<w+r.w+4 && Math.abs(y-r.y)<h+r.h+2)bad(name+' / '+r.name,i);
+     }
+   });
+ }
+ return {errors,edge,tested,seen};
+}
+
+const layoutAudit=audit();
+requireTrue(!Object.keys(layoutAudit.errors).length,'Projected name bounds: '+JSON.stringify(layoutAudit.errors));
+result.checks.nameSamples=layoutAudit.tested;
+result.checks.leastNameMargin=Math.min(...Object.values(layoutAudit.edge));
+result.checks.namedItems=Object.keys(layoutAudit.seen).length;
+result.contacts={};
+for(const [index,[word,z,where,read,move]] of readings.entries()){
+  const end=index?96:73;
+  const points=[];
+  for(let i=Math.round(move*fps);i<=Math.round((end+.8)*fps);i++){
+    const t=i/fps,s=result.frames[i][1];
+    const pos=t>=end?[0,0,s-z]:tracks[index](ramp(t,move,end));
+    if(t>=end)requireTrue(length(plus(pos,[0,0,z-s]))<1e-7,'Released '+word+' early');
+    points.push([t,...pos]);
+  }
+  result.contacts[word]=points;
+}
+result.checks.contactSamples=Object.values(result.contacts).reduce((s,a)=>s+a.filter(r=>r[0]>=a.at(-1)[0]-.801).length,0);
 if(typeof module!=='undefined'&&require.main===module){
   const fs=require('node:fs'),path=require('node:path');
+  const spec=name=>JSON.parse(fs.readFileSync(path.join(__dirname,'../unit10-build/spec',name+'.json'),'utf8'));
+  const first=require('./english.cjs');
+  result.first=first(spec('entrance').shared_scene,spec('camera').rail,
+    {F,deg,unit,plus,dot,length,ramp,spline,camera,state,requireTrue});
+  result.checks.english=result.first.report;
+  result.checks.totalFrames=result.checks.numberOfFrames+fps*result.first.lead;
   fs.writeFileSync(path.join(__dirname,'blocking.json'),JSON.stringify(result));
   console.log(JSON.stringify(result.checks,null,2));
 }

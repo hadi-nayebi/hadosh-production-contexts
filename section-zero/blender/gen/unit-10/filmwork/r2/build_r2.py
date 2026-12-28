@@ -9,6 +9,15 @@ sys.path[:0] = [str(PARENT/'kit'), str(PARENT)]
 plan = json.loads((D/'blocking.json').read_text())
 assert plan['fps'] == 30 and len(plan['frames']) == 5280
 from space10 import *
+import space10 as shared
+# Keep the archived ride timings editable in their own clock. The new
+# opening precedes that clock. Shift key creation, never Unit 9.
+opening=plan['first']
+lead=opening['lead']
+view=plan['view']
+source_frame=shared.frame
+def frame(t):return source_frame(t+lead)
+shared.frame=frame
 import approach10 as prev
 import family08 as fam
 import word_sphere as ws
@@ -18,8 +27,9 @@ from map_study import BASIS
 frames = plan['frames']
 pins = plan['pins']
 normal = norm(plan['normal'])
+assert round(lead*30)+len(frames)==plan['checks']['totalFrames']
 duration = len(frames)/30
-sc.frame_start, sc.frame_end = 1, len(frames)
+sc.frame_start, sc.frame_end = 1, len(frames)+round(lead*30)
 sc.name = '10 • In through the raised boat map • R2 blocking'
 for marker in list(sc.timeline_markers):
     sc.timeline_markers.remove(marker)
@@ -31,7 +41,9 @@ assert abs(L-frames[0][1]) < 1e-4 and abs(E['radius']-frames[0][2]) < 1e-4
 assert (home-en-offset).length < 1e-4 and abs(cam.data.lens-35) < .01
 for name, z, t in pins:
     sc.timeline_markers.new('Pass • '+name, frame=frame(t))
-for t, name in ((0,'09 R2 + 1 frame'), (6,'Lift'), (22,'Compare tips'), (34,'Follow boat'),
+for t, name in ((-lead,'09 R2 + 1 frame'), (5.25-lead,'English end-on'),
+                (7.2-lead,'English grid'), (10.5-lead,'English sphere'),
+                (12-lead,'Find boat'), (6,'Lift'), (22,'Compare tips'), (34,'Follow boat'),
                 (56.6,'Through the shell'), (126,'The quality of being'),
                 (139,'Pull back'), (158,'One bent path'), (171,'Hand off')):
     sc.timeline_markers.new(name,frame=frame(t))
@@ -42,7 +54,7 @@ maps='11 • Local origins'
 endgroup='12 • Endings'
 gap=Y*.178
 def rows(a,b):
-    return frames[max(0,frame(a)-1):min(len(frames),frame(b))]
+    return frames[max(0,source_frame(a)-1):min(len(frames),source_frame(b))]
 def envelope(o,seq):
     # Remove a review unit's old visibility keys before extending a lifetime.
     if o.animation_data and o.animation_data.action:
@@ -61,17 +73,145 @@ def turn(o,t,q,prior):
         v.negate()
     key(o,'rotation_quaternion',t,v)
     return v
+def show(o,begin,stop):
+    if o.animation_data and o.animation_data.action:
+        action=o.animation_data.action
+        for fc in list(action.fcurves):
+            if fc.data_path in ('hide_render','hide_viewport'):
+                action.fcurves.remove(fc)
+    for field in ('hide_render','hide_viewport'):
+        keys(o,field,[(begin-1/30,True),(begin,False),(stop,True)])
+
+def inherit_english():
+    """Replay the spatial operation in Unit 8 in reverse at the Unit 9 exit.
+    The mean of the 13 tips and the center of the chart differ. They must
+    coincide optically before the small translation to the local origin.
+    """
+    import hubgrid
+    sc.frame_set(frame(0))
+    assert (V(opening['mean'])-en).length<.0001
+    assert (V(opening['C'])-prev.C).length<.0001
+    ref=obj('English map | apparent origin',None,prev.RECALL,None,O+R0@prev.C)
+    ref['stabilized_common_grid']=True
+    bpy.context.view_layer.update()
+    # Same linked geometry, two depth rulers, size and reveal as reveal08.
+    occurrence=hubgrid.occurrence(sc,ref,.798*prev.R,dict(
+        name='English map',window=[frame(7.2-lead),frame(14.2-lead)],
+        open=56,exit=45,level=.72,z_axis=True,
+        reason='Return from the aligned English direction to its original map'))
+    ref.rotation_quaternion=(R0@Matrix(opening['grid'])).to_quaternion()
+    occurrence['english_return']=True
+    for role in ('shaft','head'):
+        mean=byname['English • mean · '+role]
+        mean.animation_data_clear()
+        show(mean,-lead,6.6-lead)
+        mean.color=E['languages']['English'][role]['rgba']
+        gain(mean,[(-lead,.55),(.6-lead,.55),(2.35-lead,1.05),(5.4-lead,1.21)])
+        opacity(mean,[(-lead,1),(5.8-lead,1),(6.6-lead,0)])
+    label('Return to English','English',byname['Arithmetic mean of 13'],(136,-56),43,
+          fade(2.1-lead,2.9-lead,5.2-lead,6.48-lead),tint(gold),prev.RECALL)
+    # Transport the real origin glow along the collapsed mean onto the
+    # apparent local center. Inherit all seven radii at the first sample.
+    for record in [E['distant_marker']]+E['glow']:
+        o=byname[record['name']]
+        s=o.scale.copy()
+        o.animation_data_clear()
+        o.color=record['rgba']
+        show(o,-lead,15.2-lead)
+        level=record['rgba'][3]
+        opacity(o,[(-lead,level),(11.1-lead,level),(15.2-lead,0)])
+        for k in opening['points']:
+            t=k['t']
+            if t>15.2:break
+            go(o,t-lead,R0@V(k['tail']))
+            v=interp(1,.83,ramp(t,.6,5.35))*interp(1,.16,ramp(t,5.35,6.6))
+            key(o,'scale',t-lead,s*v)
+    # Keep the same original yacht and word attachment as the preceding
+    # unit. Give up the label only during the search, then find it again.
+    vessel_root=byname['Yacht | English return']
+    vessel_root.animation_data_clear()
+    vessel_root.scale=(128,)*3
+    vessel_root.location=(0,54,3)
+    for child in vessel_root.children:
+        child.animation_data_clear()
+        show(child,-lead,16.5-lead)
+        opacity(child,[(-lead,1),(1.24-lead,1),(2.74-lead,0),(11.8-lead,0),
+                       (12.85-lead,1),(15.3-lead,1),(16.5-lead,0)])
+    return occurrence
+
+def incoming_bearings():
+    """Retain all 13 actual tip pivots. Repin their tails only after alignment."""
+    sc.frame_set(frame(0))
+    for name,entry in E['active'].items():
+        if name=='boat':continue
+        tip=loc(entry['tip'])
+        sh,hd=[byname['Concept | '+name+' · '+role] for role in ('shaft','head')]
+        r,w,h,l=sh.scale.x,hd.scale.x,hd.scale.z,sh.scale.z
+        ori=sh.rotation_quaternion.to_matrix()
+        for role,o in [('shaft',sh),('head',hd)]:
+            o.animation_data_clear()
+            o.color=entry['arrow'][role]['rgba']
+            show(o,-lead,16.6-lead)
+            gain(o,[(-lead,2.60),(.6-lead,2.60),(3.1-lead,1.16),(8.4-lead,1.30),(12-lead,1.04)])
+            opacity(o,[(-lead,1),(11.7-lead,1),(14.1-lead,.52),(16.6-lead,0)])
+        old=None
+        for k in opening['points']:
+            t=k['t']
+            if t>16.6:break
+            a=t-lead
+            v=tip-V(k['tail'])
+            axis=norm(v)
+            q=(norm(tip).rotation_difference(axis).to_matrix()@ori)
+            old=turn(sh,a,q,old)
+            key(hd,'rotation_quaternion',a,old)
+            u=ramp(t,.6,6.6)
+            h1=interp(h,.054,u)
+            g=interp(r,.006,u)
+            b=interp(w,.018,u)
+            go(sh,a,-v)
+            go(hd,a,-axis*h1)
+            key(sh,'scale',a,(g,g,interp(l,v.length-h1*.89,u) if t<=5.35 else v.length-h1*.89))
+            key(hd,'scale',a,(b,b,h1))
+
+def opening_hero(sh,hd,q0,r0,w0,h0,l0):
+    old=None
+    for k in opening['points']:
+        t=k['t']
+        a=t-lead
+        tail=V(k['tail']) if t<17 else V(k['origin'])
+        v=home-tail
+        axis=norm(v)
+        q=hz.rotation_difference(axis).to_matrix()@q0
+        # Circular profile. Resolve its remaining roll before the side ride.
+        if t>17:
+            relative=Matrix(opening['points'][17*30]['chart']).transposed()@hz.rotation_difference(prev.N).to_matrix()@q0
+            q=Matrix(k['chart'])@qblend(relative,Matrix.Identity(3),ramp(t,17,20))
+        old=turn(sh,a,q,old)
+        key(hd,'rotation_quaternion',a,old)
+        u=ramp(t,.6,6.6)
+        zoom=ramp(t,17,20)
+        h=interp(interp(h0,.054,u),.177,zoom)
+        w=interp(interp(w0,.018,u),.059,zoom)
+        g=interp(interp(r0,.006,u),.027,zoom)
+        go(sh,a,-v)
+        go(hd,a,-axis*h)
+        key(sh,'scale',a,(g,g,interp(l0,v.length-h*.89,u) if t<=5.35 else v.length-h*.89))
+        key(hd,'scale',a,(w,w,h))
+    return old
+
 def camera_and_shell():
     # Keep the 13 addresses at the inherited coordinates until the camera has
     # isolated boat. Register the local chart about that point. Rotating the
     # camera by the same basis cancels the re-registration in the projection.
     prev.recall()
     prev.surface()
+    inherit_english()
+    incoming_bearings()
     root=byname['ATLAS • English']
     paper=byname['English • fixed shell']
-    envelope(paper,[(.65,0),(2.35,.83),(6,.74),(14,.64),(27,.47),(45,.5),
+    envelope(paper,[(-3.5,0),(-1.1,.75),(6,.74),(14,.64),(27,.47),(45,.5),
                     (51,.46),(53.2,.32),(55.6,.075),(56.6,0),(147,0),(157,.29),(176,.21)])
-    vis(paper,[(.65,56.6),(147,176)])
+    vis(paper,[(-3.5,56.6),(147,176)])
     for o in root.children:
         if o.name.startswith('Map of English | '):
             material=o.material_slots[0].material
@@ -79,7 +219,7 @@ def camera_and_shell():
             tree.animation_data_clear()
             strength=tree.nodes['Chart exposure'].outputs[0]
             level=.94 if 'lines' in o.name else 1.24
-            for t,a in [(1,0),(2.9,1),(9,1),(17,.64),(27,.44),(49,.6),(52,.47),(55.9,0)]:
+            for t,a in [(-3,0),(-.76,1),(9,1),(17,.64),(27,.44),(49,.6),(52,.47),(55.9,0)]:
                 strength.default_value=a*level
                 strength.keyframe_insert(data_path='default_value',frame=frame(t))
             if o.animation_data and o.animation_data.action:
@@ -87,38 +227,27 @@ def camera_and_shell():
                 for fc in list(action.fcurves):
                     if fc.data_path in ('hide_render','hide_viewport'):
                         action.fcurves.remove(fc)
-            vis(o,[(1,56)])
+            vis(o,[(-3,56)])
         if o.name.startswith('Surface tips | '):
-            envelope(o,[(.82,0),(2.28,.83),(3.4,.44),(5.6,0)])
-    # Chart axes are carried in the same frame as its camera. The contour
-    # patch stays at the pole. Only the local radius changes during the lift.
-    n=prev.N
-    ex=-norm(Z-n*n.z)
-    initial=Matrix((ex,n.cross(ex),n)).transposed()
-    pre=prev.PATH[:7]+[[1.6,635,352,6.9],[3,549,428,5.3],[6,478,492,8.8],
-                      [9,639,367,8.55],[13,810,270,7.65]]
+            envelope(o,[(-3.23,0),(-.80,.83),(2.9,.44),(5.6,0)])
     lastcam=lastsphere=None
+    for k in opening['points']:
+        t=k['t']-lead
+        go(root,t,V(k['origin']))
+        lastsphere=turn(root,t,Matrix(k['chart']),lastsphere)
+        key(root,'scale',t,(k['r'],)*3)
+        go(cam,t,O+R0@V(k['p']))
+        lastcam=turn(cam,t,R0@Matrix(k['q']),lastcam)
     for row in frames:
         t,s,r,hubz,x,y,d,side,down,bank,*eye=row
-        a=qblend(initial,Q,ramp(t,3,6))
-        if t<=6:
-            go(root,t,home-a@Z*r)
-        else:
-            go(root,t,zero)
-        lastsphere=turn(root,t,a,lastsphere)
+        if t<=6:continue
+        go(root,t,zero)
+        lastsphere=turn(root,t,Q,lastsphere)
         key(root,'scale',t,(r,)*3)
         qlocal=rot('Y',-radians(side))@rot('X',-radians(down))@rot('Z',-radians(bank))
         p,q=Q@V(eye),Q@qlocal
-        if t<6:
-            p9,q9=pose09(90+t)
-            x,y,d=pchip(pre,t)
-            q=qblend(q9,a@qlocal,ramp(t,.56,3.85))
-            p=home+q@V(((640-x)*d/F,(y-360)*d/F,d))
-            if t<=.56:
-                p,q=p9,q9
         go(cam,t,O+R0@p)
         lastcam=turn(cam,t,R0@q,lastcam)
-        row.extend([p,q])
     # The beginning, seam and later optically checked poses are frame samples.
     for fc in cam.animation_data.action.fcurves:
         for k in fc.keyframe_points:
@@ -204,7 +333,7 @@ def depth_on(o):
 def hero(graph):
     # Use the actual incoming shaft, its actual head and attached name. Make
     # only the mesh local for the bend. No edits to shared library datablocks.
-    sc.frame_set(1)
+    sc.frame_set(frame(0))
     sh,hd=[byname['Concept | boat · '+k] for k in ('shaft','head')]
     assert sh.parent==hd.parent and (sh.parent.location-home).length<1e-4
     for o in (sh,hd):
@@ -232,22 +361,20 @@ def hero(graph):
     for part in ('Text','Shade'):
         text=byname[part+' | Home']
         off=text.location.copy()
-        keys(text,'location',[(0,off),(3.2,off),(6.8,off+V((144,-104,0))/56)])
-        envelope(text,[(-1,0),(0,1),(130,1),(133,0),(154,0),(156,1),(176,1)])
-        vis(text,[(0,133),(154,176)])
+        under=off+V((144,-104,0))/56
+        above=under+V((view['boatWide'][0],view['boatWide'][1]+52,0))/56
+        keys(text,'location',[(-lead,off),(.55,off),(4.7,under),(145,under),(153,above)])
+        envelope(text,[(-lead,1),(1.54-lead,1),(2.83-lead,0),(-2.2,0),(-1,1),
+                       (130,1),(133,0),(154,0),(156,1),(176,1)])
+        show(text,-lead,176)
     go(byname['Tag | Home'],133,zero)
     go(byname['Tag | Home'],153,home)
-    last=None
+    last=opening_hero(sh,hd,q0,r0,w0,h0,l0)
     for row in frames:
-        t,s,r,hubz,x,y,d,side,down,bank,ex,ey,ez,p,q=row
-        u=ramp(t,.56,6)
-        qsh=qblend(q0,Q,u)
-        # During the chart rotation transport the bearing in the camera
-        # frame so its tip stays the same visible point on the globe.
-        if .56<t<6:
-            oq=pose09(90+t)[1]
-            qlocal=rot('Y',-radians(side))@rot('X',-radians(down))@rot('Z',-radians(bank))
-            qsh=q@qblend(oq.transposed()@q0,qlocal.transposed(),u)
+        t,s,r,hubz,x,y,d,side,down,bank,ex,ey,ez=row
+        go(traveler,t,Q@Z*s)
+        if t<=6:continue
+        qsh=Q
         axis=qsh@Z
         a=ramp(t,.64,5.7)
         b=ramp(t,14,24)
@@ -261,7 +388,6 @@ def hero(graph):
         key(hd,'rotation_quaternion',t,last)
         key(sh,'scale',t,(gauge,gauge,interp(l0,L-h*.89,a)))
         key(hd,'scale',t,(w,w,h))
-        go(traveler,t,Q@Z*s)
     # Sample the original physical route. The suffix and the common origin
     # stay fixed while the SAME white shaft opens into its bent projection.
     route=ws.physical_route(graph,'boat')
@@ -305,8 +431,8 @@ def suffix(traveler):
     # As in Unit 5 the shared direction extends through the raised origin.
     # Only the short amber comparison segment originates at the local hub.
     base=Z*pins[0][1]
-    result=beam('The mean we named',main,road,base,Z*L+gap,steel,.008,12,17,
-                fade(12,13,31.2,34),head=7)
+    result=beam('The mean we named',main,road,base,Z*L+gap,steel,.008,10.15,14.,
+                fade(10.15,11.15,31.2,34),head=7)
     ride_label('Boatness tip','boatness',end,(0,51),51,14,15,32,33.6,steel)
     go(end,12,Q@gap)
     go(end,22.5,Q@gap)
@@ -317,14 +443,14 @@ def suffix(traveler):
         strength=1+.18*ramp(t,50,52)+.35*ramp(t,72,74)+.52*ramp(t,94,97)
         # Local examples reinforce one displacement. Only the discovery
         # expands the scale, leaving the base anchored at the common center.
-        length=plan['height'][frame(t)-1]*max(.001,ramp(t,21,22.5))
+        length=plan['height'][source_frame(t)-1]*max(.001,ramp(t,21,22.5))
         v=.0042*strength+.013*ramp(t,126,134)+.064*ramp(t,144,157)
         h=min(length*.3,.031+.095*ramp(t,126,134)+.14*ramp(t,144,157))
         morph(side,t,zero,Q@Y*length,v,h,v*2.55)
         if t>=22.5:go(end,t,Q@Y*length)
-    ride_label('Suffix','ness',end,(86,-33),46,21.4,22.6,139,142,mint)
-    for j,(name,start) in enumerate((('invention',68),('idea',94.8),('noun',104)),2):
-        ride_label('Family '+name,name,traveler,(0,-47*j),41,start,start+1.2,128,130)
+    ride_label('Suffix','ness',end,(86,-33),46,21.4,22.6,*view['stepExit'],mint)
+    for j,(name,start) in enumerate(view['family']):
+        ride_label('Family '+name,name,traveler,(0,-view['familyY'][j]),41,start,start+1.2,*view['familyExit'])
     return side
 
 # Previous boat-family spokes, in the same order and color relationships.
@@ -371,10 +497,15 @@ def arrival(name,hub,word,derived,where,t0,move,meet,stop,c):
     tip=anchor('Quality | '+word,gap,maps,foot)
     pair=arrow('Ending | '+word,maps,foot,zero,gap,mint,.004,.027,.012)
     allparts(pair,fade(t0+1.75,t0+2.9,meet+.18,meet+.75))
-    for t,*_ in rows(move,meet):
-        u=(len(track)-1)*(1-ramp(t,move,meet))
-        j=min(int(u),len(track)-2)
-        go(foot,t,track[j].lerp(track[j+1],u-j))
+    route=plan['contacts'][word]
+    assert (V(route[0][1:])-where).length<.00001
+    for t,x,y,z in route:
+        if t<meet:
+            u=(len(track)-1)*(1-ramp(t,move,meet))
+            j=min(int(u),len(track)-2)
+            assert (track[j].lerp(track[j+1],u-j)-V((x,y,z))).length<.0003
+        # Follow the carrier after contact so the fading step cannot split off.
+        go(foot,t,V((x,y,z)))
     # Keep the spoke's name at its original tip until the moving step departs.
     mark=anchor('Source word | '+word,where,maps,hub)
     ride_label('Name '+word,word,mark,(0,-36),36,t0+1,t0+1.6,move-.12,move+.54)
@@ -406,19 +537,19 @@ def local_maps(graph):
         reverse_light(parts[0],boat,45.4+.16*(j%7),51)
         if word in ('canoe','kayak','houseboat'):
             at=anchor('Fleet name | '+word,tip,maps,boat)
-            left,up,start,stop={'canoe':(7,-34,43,51.5),'kayak':(0,37,45,51.5),
-                                'houseboat':(-10,-49,39.7,46.7)}[word]
+            _,source,(left,up),start,stop=next(v for v in view['fleet'] if v[0]==word)
+            assert (V(source)-V((x,y,z))).length<1e-5
             ride_label('Fleet '+word,word,at,(left,up),38,start,start+.72,stop-.5,stop,tint(c,.8))
-    arrival('Invention',build,'house','houseness',V(plan['readings'][0][2]),59,66.5,73,69.65,boost('#ffbd76',1.4))
+    arrival('Invention',build,'house','houseness',V(plan['readings'][0][2]),59,66.5,73,view['formExit'][0],boost('#ffbd76',1.4))
     for i,(word,_,point,read,move) in enumerate(plan['readings'][1:]):
         arrival('Describing an idea',idea,word,word+'ness',V(point),read-2.45,move,96,
-                (90.6,90.1,89.1)[i],boost('#89dcbb',1.4))
+                view['formExit'][i+1],boost('#89dcbb',1.4))
     # Familiar examples spread from the subsequent horizons. Keep grammar
     # roles at the center distinct from the noun examples at the noun hub.
     for h,t0,t1,words in [(build,57,73,['bridge','wheel','tool','ship']),
                             (idea,78,96,['plan','question','design']),
                             (noun,99,110,['person','place','thing']),
-                            (center,113,124,['verbs','adjectives','adverbs','pronouns',
+                            (center,113,124,['adverbs','verbs','adjectives','pronouns',
                                           'determiners','prepositions','conjunctions','interjections'])]:
         for j,w in enumerate(words):
             phi=2*pi*(j+.13)/len(words)
@@ -430,20 +561,21 @@ def local_maps(graph):
             part=fam.bearing('Other bearing | '+w,maps,h,p,col,.003,u,u+1.8,normal=Z)
             allparts(part,fade(u,u+1.2,t1+.15,t1+1.15,.66))
             reverse_light(part[0],h,t1-3.8,t1)
-            if h==center and j in (0,1):
+            if h==center and j in (1,2):
+                name,index,off=view['roles'][j-1]
+                assert name==w and index==j
                 endpoint=anchor('Role | '+w,p,maps,h)
-                ride_label('Grammar '+w,w,endpoint,(0,38),36,118.5+j*.5,119.5+j*.5,123.8,125,col)
+                ride_label('Grammar '+w,w,endpoint,off,36,118.5+(j-1)*.5,119.5+(j-1)*.5,123.8,125,col)
     return stations
 
 def endings(center):
     # A local view of morphology. Keep suffixes off the 500-word index.
-    for j,(word,h,t) in enumerate([('word pieces',.22,127.7),('endings',.46,129.5),
-                                   ('noun-forming endings',.78,132.3)]):
+    for word,h,t,dx in view['kinds']:
         p=anchor('On the same suffix | '+word,Y*h,endgroup,center)
         bulb=dot('Join | '+word,endgroup,p,zero,mint,.021)
         exposed(bulb,fade(t,t+.65,139,142))
-        ride_label('Kind '+word,word,p,(-143 if j<2 else -209,0),34,t,t+.75,138.7,141.5)
-    for j,(word,offset) in enumerate([('-ity',(.47,.45,.55)),('-ment',(-.33,.88,.81))]):
+        ride_label('Kind '+word,word,p,(dx,0),34,t,t+.75,*view['kindExit'])
+    for j,(word,offset) in enumerate(view['peers']):
         a=Y*.78
         b=a+V(offset)
         t=134.1+1.19*j
@@ -451,9 +583,9 @@ def endings(center):
                          t,t+1.34,normal=Y)
         node=anchor('Same branch '+word,a,endgroup,center)
         for o in pair:o.parent=node
-        allparts(pair,fade(t,t+.6,139.8,142))
+        allparts(pair,fade(t,t+.6,*view['peerExit']))
         mark=anchor('Sibling '+word,b,endgroup,center)
-        ride_label('Ending name '+word,word,mark,(37,24),36,t+1,t+1.65,139.8,142,mint)
+        ride_label('Ending name '+word,word,mark,(37,24),36,t+1,t+1.65,*view['peerExit'],mint)
 
 def widen(graph,stations):
     world=anchor('Reference sphere',zero,'13 • The word sphere',road)
@@ -497,6 +629,7 @@ def widen(graph,stations):
         size(o,[(0,.015),(138,.015),(156,.34),(164,.38)])
     a=byname['Source word | house']
     target=BASIS@V(graph['nodes'][house[-1]]['xyz'])-BASIS@V(graph['nodes'][primary[3]]['xyz'])
+    assert (BASIS@V(graph['nodes'][house[-1]]['xyz'])-V(plan['house'])).length<.001
     go(a,145,a.location.copy())
     go(a,164,target)
     for part in ('Text','Shade'):
@@ -505,7 +638,8 @@ def widen(graph,stations):
         envelope(o,[(60,0),(60.6,gain0),(66.38,gain0),(67.04,0),(165,0),(166,gain0),(174,gain0),(176,0)])
         vis(o,[(60,67.04),(165,176)])
         v=o.location.copy()
-        keys(o,'location',[(145,v),(164,v+V((-.25,2.13,0)))])
+        dx,dy=view['houseWide']
+        keys(o,'location',[(145,v),(164,v+V((dx,dy+36,0))/36)])
     return tree
 
 def native_checks(shell,traveler,sh,hd,stations):
@@ -513,7 +647,45 @@ def native_checks(shell,traveler,sh,hd,stations):
     # is still required: opacity, occlusion, haze, pacing, text and sound.
     from bpy_extras.object_utils import world_to_camera_view
     assert len([o for o in sc.objects if o.type=='CAMERA'])==1
-    grids=[o for o in sc.objects if o.get('grid_asset')]
+    grids=[o for o in sc.objects if o.get('grid_asset') and not o.get('english_return')]
+    english_grid,=[o for o in sc.objects if o.get('english_return')]
+    def pixel3(where):
+        u=world_to_camera_view(sc,cam,where)
+        return V((u.x*1280,(1-u.y)*720,u.z))
+    for sample in opening['points']:
+        at=sample['t']
+        sc.frame_set(1+round(30*at))
+        p0=O+R0@en
+        if at<=.60:
+            p,q=pose09(90+at)
+            assert (cam.matrix_world.translation-(O+R0@p)).length<.00015
+            assert all((cam.matrix_world.to_3x3()[j]-(R0@q)[j]).length<.0001 for j in range(3))
+        if 5.25<=at<=6.6:
+            assert (pixel3(p0)-pixel3(O)).xy.length<.02
+        if 9.15<=at<=10.4:
+            assert not english_grid.hide_render and english_grid['grid_alpha']>.25
+            assert shell.hide_render
+            for word in E['active']:
+                base=byname['Concept | '+word+' · shaft']
+                assert not base.hide_render and (base.matrix_world.translation-(O+R0@prev.C)).length<.0002
+        if 11.8<=at<=13.1:
+            assert not shell.hide_render and not english_grid.hide_render
+        if at<=16:
+            pivot=byname['Tip | boat'].matrix_world.translation
+            assert (pivot-(O+R0@home)).length<.0001
+        assert (cam.matrix_world.translation-shell.matrix_world.translation).length>shell.scale.x
+    def assert_labels():
+        boxes=[]
+        for o in labels:
+            if o.hide_render or o.color[3]<.16:continue
+            b=[pixel3(o.matrix_world@V(v)) for v in o.bound_box]
+            x1,x2=min(v.x for v in b),max(v.x for v in b)
+            y1,y2=min(v.y for v in b),max(v.y for v in b)
+            assert min(v.z for v in b)>0 and min(x1,y1,1280-x2,720-y2)>10,(sc.frame_current,o.name,x1,x2,y1,y2)
+            for name,l,r,u,d in boxes:
+                assert x2<=l or x1>=r or y2<=u or y1>=d,(sc.frame_current,name,o.name)
+            boxes.append((o.name,x1,x2,y1,y2))
+    labels=[o for o in sc.objects if o.type=='FONT' and o.name.startswith('Text | ')]
     assert len(grids)==len(stations)
     assert sum(o.parent==stations[0] for o in grids)==1
     for i,(name,z,t) in enumerate(pins):
@@ -527,13 +699,18 @@ def native_checks(shell,traveler,sh,hd,stations):
                 obj=byname['Source | '+word]
                 assert (obj.matrix_world.translation-p).length<.0002
                 assert not byname['Ending | '+word+' · head'].hide_render
+            # Keep the incoming bases coincident through their entire fade.
+            for i0 in range(1,24):
+                sc.frame_set(frame(t)+i0)
+                for word in (['house'] if name=='invention' else ['new','useful','clever']):
+                    foot=byname['Source | '+word]
+                    assert (foot.matrix_world.translation-traveler.matrix_world.translation).length<.0002
     prev_side=True
     events=[]
     for i,entry in enumerate(frames):
         t=entry[0]
-        if not (t<7 or 55<=t<=58 or 143<=t<=147 or i%15==0):
-            continue
-        sc.frame_set(i+1)
+        sc.frame_set(frame(t))
+        assert_labels()
         assert not sh.hide_render and not hd.hide_render
         outside=(cam.matrix_world.translation-shell.matrix_world.translation).length>shell.scale.x
         if outside!=prev_side:
@@ -555,7 +732,10 @@ def native_checks(shell,traveler,sh,hd,stations):
             assert left.z>0 and left.x<0 and (right.z<0 or right.x>1),(t,left,right)
             assert not byname['Text | Home'].hide_render
     assert len(events)==2 and abs(events[0]-56.6)<.08 and abs(events[1]-144.87)<.08,events
-    print('R2 native camera crossings',events)
+    for i in range(round(lead*30)):
+        sc.frame_set(i+1)
+        assert_labels()
+    print('R2 native camera crossings in unit seconds',[t+lead for t in events])
     sc.frame_set(1)
 
 def build():
