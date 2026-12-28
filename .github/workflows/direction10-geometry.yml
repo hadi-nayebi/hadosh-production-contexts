@@ -1,0 +1,43 @@
+name: Direction 10 geometry test
+on:
+  push:
+    branches: [codex/direction-unit10]
+    paths:
+      - '.github/workflows/direction10-geometry.yml'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/tree*'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/build_r3.py'
+permissions:
+  contents: read
+concurrency:
+  group: direction10-geometry
+  cancel-in-progress: true
+jobs:
+  template:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: section-zero/blender/gen/unit-10/filmwork/r3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check camera, tree and Python sources
+        run: |
+          python3 -m compileall -q .
+          node tree_r3.cjs --write
+          node tree_r3.cjs --check
+          node motion.cjs
+      - name: Open the generated asset in a clean Blender process
+        if: ${{ hashFiles('section-zero/blender/gen/unit-10/filmwork/r3/tree_r3.py') != '' }}
+        run: |
+          set -euo pipefail
+          base=https://download.blender.org/release/Blender4.3
+          file=blender-4.3.2-linux-x64.tar.xz
+          curl --fail --retry 2 -sSL "$base/$file" -o "$file"
+          curl --fail --retry 2 -sSL "$base/blender-4.3.2.sha256" | grep -F "$file" | sha256sum -c -
+          tar xf "$file"
+          bin=./blender-4.3.2-linux-x64/blender
+          "$bin" -b --factory-startup --python-exit-code 1 -P tree_r3.py -- --save "$RUNNER_TEMP/tree.blend" --still "$RUNNER_TEMP/test.png"
+          test -s "$RUNNER_TEMP/test.png"
+          "$bin" -b "$RUNNER_TEMP/tree.blend" --python-exit-code 1 --python-expr 'import bpy; assert len(bpy.data.objects)>1000; assert not list(bpy.utils.blend_paths(absolute=True,packed=False)); print("native objects",len(bpy.data.objects))'
