@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+exec flock -x "${TMPDIR:-/tmp}/direction-six-review.lock" blender -b --factory-startup --disable-autoexec --python-exit-code 1 -t "${THREADS:-4}" "$@"

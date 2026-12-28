@@ -1,0 +1,43 @@
+name: Direction 07 · Transport lettering
+on:
+  push:
+    branches: [codex/direction-unit07]
+    paths:
+      - '.github/workflows/direction07-transport.yml'
+      - 'section-zero/blender/gen/unit-07/test_transport07.py'
+      - 'section-zero/blender/gen/unit-07/test_arrival07.py'
+      - 'section-zero/blender/gen/unit-07/assembly/lead-in/filmwork/**'
+      - 'section-zero/blender/gen/unit-07/filmwork/**'
+permissions:
+  contents: read
+concurrency:
+  group: direction07-transport
+  cancel-in-progress: false
+jobs:
+  framing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: section-zero/blender/gen/unit-07
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - name: Check the incoming camera, grid timing, purpose labels and frame recovery
+        run: |
+          set -euo pipefail
+          base=https://download.blender.org/release/Blender4.3
+          file=blender-4.3.2-linux-x64.tar.xz
+          pushd "$RUNNER_TEMP"
+          curl -fsSL --retry 2 "$base/blender-4.3.2.sha256" -o sums
+          grep -F "$file" sums > linux.sha256
+          for host in "$base" https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.3 https://mirrors.dotsrc.org/blender/release/Blender4.3; do
+            if curl -fsSL --max-time 115 "$host/$file" -o "$file" && sha256sum -c linux.sha256; then break; fi
+          done
+          sha256sum -c linux.sha256
+          tar xf "$file"
+          popd
+          for test in test_transport07.py test_arrival07.py; do
+            "$RUNNER_TEMP/blender-4.3.2-linux-x64/blender" -b --factory-startup --disable-autoexec --python-exit-code 1 -t 2 -P "$PWD/$test"
+          done

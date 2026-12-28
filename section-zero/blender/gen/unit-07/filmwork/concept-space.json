@@ -1,0 +1,40 @@
+{
+  "boat_center": [
+    3.7927,
+    2.2242,
+    1.027
+  ],
+  "boat_axis": [
+    -1,
+    -1,
+    1
+  ],
+  "radius": 1.023,
+  "grid_scale": 0.33,
+  "wide": [
+    -120,
+    8,
+    1.63,
+    0.35
+  ],
+  "meshes_sha256": "77d76ca1a26340f066a7a0d80c66eb587a54ee4d4c0096279fe182ec25a669a3",
+  "slots": [
+    "boat",
+    "house",
+    "patrol",
+    "sport",
+    "transport",
+    "wood",
+    "brick",
+    "stone",
+    "size",
+    "age",
+    "speed",
+    "home",
+    "floor area"
+  ],
+  "aliases": {
+    "boat": "boatness"
+  },
+  "future": "The house map keeps floor area and age. Material comes next. Global concept rays start at one hub and have equal lengths. The local boat deviations have their own scale."
+}

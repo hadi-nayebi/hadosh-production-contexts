@@ -1,0 +1,129 @@
+{
+  "assets": "sources/fleet06.blend",
+  "sha256": "665f8cac3e8b388f36fbf6474c53d1d66ccdd6cdbc682a9be7ad50cf88011f4f",
+  "origin": [
+    3.7927,
+    2.2242,
+    1.027
+  ],
+  "direction": [
+    -1,
+    -1,
+    1
+  ],
+  "distance": 1.023,
+  "fleet": [
+    "canoe",
+    "kayak",
+    "longship",
+    "coracle",
+    "runabout",
+    "speedboat",
+    "galleon",
+    "yacht",
+    "hovercraft",
+    "houseboat",
+    "cutter",
+    "carrack",
+    "trireme"
+  ],
+  "groups": {
+    "transport": [
+      "galleon",
+      "carrack",
+      "trireme",
+      "longship"
+    ],
+    "sport": [
+      "kayak",
+      "canoe",
+      "coracle",
+      "runabout",
+      "speedboat"
+    ],
+    "patrol": [
+      "hovercraft",
+      "cutter"
+    ],
+    "staying aboard": [
+      "houseboat",
+      "yacht"
+    ]
+  },
+  "group_colors": [
+    [
+      1,
+      0.48,
+      0.17,
+      1
+    ],
+    [
+      1,
+      0.35,
+      0.53,
+      1
+    ],
+    [
+      0.31,
+      0.65,
+      1,
+      1
+    ],
+    [
+      0.23,
+      0.95,
+      0.72,
+      1
+    ]
+  ],
+  "frames": 3160,
+  "cues": {
+    "B066": 0.5,
+    "B066.1": 6.05,
+    "B066.2": 8.55,
+    "B067": 12.9,
+    "B067.2": 18.9,
+    "B067.1": 21.8,
+    "B068": 25.75,
+    "B068.1": 31.95,
+    "B068.2": 34.5,
+    "B068.3": 39.9,
+    "B070": 43.97,
+    "B076": 48.52,
+    "B071": 53.99,
+    "B071.1": 58.16,
+    "B073": 63.16,
+    "B074": 67.27,
+    "B078": 71.64,
+    "B078.1": 76.4,
+    "B081": 80.85,
+    "B081.1": 83.25,
+    "B081.2": 86.55,
+    "B081.3": 90.5,
+    "B082": 94.55,
+    "B079": 99.98
+  },
+  "illustration": {
+    "wood": [
+      0.0377507192949454,
+      -0.0005199579159418737,
+      0.009137651190720499
+    ],
+    "stone": [
+      -0.017187779881556835,
+      0.039976552138974275,
+      0.009471014983020725
+    ],
+    "brick": [
+      -0.02056293941338857,
+      -0.039456594223032396,
+      -0.01860866617374122
+    ]
+  },
+  "illustration_note": "Mean displacement of each set of words from the same local origin, computed from the centered association scores. The bearing stays fixed as each step moves to the common origin.",
+  "word_links": {
+    "wood": "cabin",
+    "stone": "castle",
+    "brick": "townhouse"
+  }
+}

@@ -1,0 +1,17 @@
+{
+ "description": "Measure visible positions at the wood reveal. Keep the word anchors fixed. Readability never overrides a coordinate.",
+ "measure_at": 1281,
+ "coordinates": [
+  "era",
+  "size",
+  "wood"
+ ],
+ "bounds": {
+  "min_gap": 35,
+  "min_radius": 45,
+  "min_span": [
+   580,
+   300
+  ]
+ }
+}
