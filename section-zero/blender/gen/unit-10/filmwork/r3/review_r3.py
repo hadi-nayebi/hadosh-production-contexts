@@ -6,7 +6,9 @@
 
 For an independently verified replacement Unit 9 with the same exit, pass both
 --prior-sha256 and --prior-camera (unit9-build/spec/camera.json). Re-register
-the shot before use if the duration, rail or picture format has changed.
+the shot before use if the rail or picture format has changed. If a new
+performance changes the duration, also supply --prior-timing with Unit 9's
+measured timing.json. The count must match the decoded movie.
 The review lead-in contributes exactly 150 frames to the joined movie only.
 Keep the lossless join for checks. Inspect the MP4s at playback speed before
 sharing. A correct clock alone cannot establish an approved performance.
@@ -93,12 +95,21 @@ def correlation(x, y):
 
 def inputs(args):
     sha = digest(args.prior)
-    if args.prior_sha256 or args.prior_camera:
+    prior=PRIOR
+    measured=getattr(args,'prior_timing',None)
+    if args.prior_sha256 or args.prior_camera or measured:
         require(args.prior_camera and args.prior_sha256 == sha, "Unverified preceding cut")
         require(load(args.prior_camera)["rail"][-4:] == EXIT, "Preceding shot changed")
     else:
         require(sha == PIN, "Expect the verified Unit 9 R2 or supply the replacement digest and rail")
-    clock(args.prior, PRIOR)
+    if measured:
+        mark=load(measured)
+        prior=mark["frames"]
+        require(type(prior) is int and prior >= LEAD and
+                mark["performance"]=="measured" and mark["fps"]==FPS and
+                mark["sample_rate"]==SR and mark["samples"]==prior*SPF,
+                "Wrong preceding performance clock")
+    clock(args.prior, prior)
     meta = load(args.sound / "speech.json")
     mix = args.sound / "mix.wav"
     require(meta["rawLockBlob"] == BLOB and meta["fps"] == FPS and meta["sampleRate"] == SR
@@ -121,12 +132,12 @@ def inputs(args):
         require(header[:8] == b"\x89PNG\r\n\x1a\n" and
                 header[16:24] == struct.pack(">II", 1280, 720), f"Check image {i}")
         pngs.update(bytes.fromhex(digest(path)))
-    return sha, meta, mix, n, pngs.hexdigest()
+    return sha, meta, mix, n, pngs.hexdigest(), prior
 
 
 def make(args):
     require(not args.output.exists(), "Choose a new review directory")
-    sha, meta, mix, n, images = inputs(args)
+    sha, meta, mix, n, images, prior = inputs(args)
     args.output.parent.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(dir=args.output.parent) as tmp:
         dst = Path(tmp) / "ready"
@@ -135,12 +146,12 @@ def make(args):
         standalone = dst / "Unit-10-R3.mp4"
         review = dst / "Unit-09-tail-10-R3.mp4"
         graph = (
-            f"[0:v]trim=start_frame={PRIOR-LEAD}:end_frame={PRIOR},setpts=PTS-STARTPTS,"
+            f"[0:v]trim=start_frame={prior-LEAD}:end_frame={prior},setpts=PTS-STARTPTS,"
             "setsar=1,format=yuv420p[u9];"
             f"[1:v]trim=end_frame={n},setpts=PTS-STARTPTS,setsar=1,"
             "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[u10];"
             "[u9][u10]concat=n=2:v=1:a=0[v];"
-            f"[0:a]atrim=start_sample={(PRIOR-LEAD)*SPF}:end_sample={PRIOR*SPF},"
+            f"[0:a]atrim=start_sample={(prior-LEAD)*SPF}:end_sample={prior*SPF},"
             "asetpts=PTS-STARTPTS,aformat=sample_fmts=s32:channel_layouts=stereo[a9];"
             f"[2:a]atrim=end_sample={n*SPF},asetpts=PTS-STARTPTS,"
             "aformat=sample_fmts=s32:channel_layouts=stereo[a10];"
@@ -152,7 +163,7 @@ def make(args):
         clock(join, n + LEAD)
         prefix = {}
         for kind in ("video", "audio"):
-            prefix[kind] = segment(args.prior, kind, PRIOR-LEAD, LEAD)
+            prefix[kind] = segment(args.prior, kind, prior-LEAD, LEAD)
             require(prefix[kind] == segment(join, kind, 0, LEAD), "Altered prefix " + kind)
         require(segment(join, "audio", LEAD, n) == segment(mix, "audio", 0, n),
                 "Lossless join changed the new mix")
@@ -169,6 +180,7 @@ def make(args):
             require(corr > .99, "Encoded audio alignment failed")
             quality[target.name] = dict(sha256=digest(target), correlation=corr)
         write(dst / "review.json", dict(priorSHA256=sha, pictureCount=n, fps=FPS,
+                                         priorFrames=prior, prefixStartFrameZeroBased=prior-LEAD,
                                          prefix=prefix, prefixFrames=LEAD, mode=meta["mode"],
                                          completeLength=n == meta["totalFrames"],
                                          orderedImageDigest=images, speechSHA256=digest(
@@ -184,6 +196,7 @@ def main():
         parser.add_argument(field, type=Path)
     parser.add_argument("--prior-sha256")
     parser.add_argument("--prior-camera", type=Path)
+    parser.add_argument("--prior-timing", type=Path)
     parser.add_argument("--first-frames", type=int)
     make(parser.parse_args())
 
