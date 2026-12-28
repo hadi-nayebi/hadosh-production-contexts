@@ -119,6 +119,9 @@ def relationship(index,row,at,begin,end,reprise=False):
  # Reuse each recorded link on the way out, with no invented connections.
  a,b=row['languages']
  bend=V(row['bend'])
+ # The returning map fills the frame. Keep the upper link and its
+ # travelling marker below the title without moving either language.
+ if reprise and index==2:bend*=.55
  def coord(f,u):
   slack=1.-.78*ramp((f-1)/30,begin+.86,end-.53)
   return at(a,f).lerp(at(b,f),u)+bend*(4*u*(1-u)*slack)

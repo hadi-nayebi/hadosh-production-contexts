@@ -81,6 +81,9 @@ page_gaps=[]
 trials=[o for o in s.objects if o.name.startswith('Possible | ')]
 assert len(trials)==24
 trial_gaps=[]
+recall=[o for o in s.objects if o.name.startswith('Recall | ')]
+assert len(recall)==6
+recall_gaps=[]
 def lettering(f):
  boxes=[];overlap=[];clipped=[]
  vp=cam.matrix_world.inverted()
@@ -94,6 +97,22 @@ def lettering(f):
   if box[1]<6 or box[2]<5 or box[3]>1274 or box[4]>715:clipped.append(box)
   boxes.append(box)
   if o.name=='Text | Language space':
+   # Test the full deformed recall curves and their moving beads. The
+   # text can clear all spheres and still touch a connecting stroke.
+   for link in recall:
+    if link.hide_render or link.color[3]<.04:continue
+    evaluated=link.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    transform=vp@evaluated.matrix_world
+    mesh=evaluated.to_mesh()
+    try:
+     if not mesh.vertices:continue
+     points=[transform@v.co for v in mesh.vertices]
+     # Conservative rule: even the highest ink on the uppermost link
+     # must sit below the bottom of the title's whole projected box.
+     gap=min(360+extent*p.y/p.z for p in points)-box[4]
+     recall_gaps.append((gap,f,link.name))
+    finally:
+     evaluated.to_mesh_clear()
    # A letter can collide with a sphere even without a second text label.
    for globe in globes:
     if globe.hide_render or globe.color[3]<.12:continue
@@ -264,6 +283,8 @@ assert page_gaps and min(page_gaps)[0]>12., ('source page covers language', min(
 print('PAGE09 minimum label clearance',min(page_gaps),flush=True)
 print('TRIAL09 minimum dot clearance',min(trial_gaps,default=None),flush=True)
 assert trial_gaps and min(trial_gaps)[0]>12.,('trial dots touch type',min(trial_gaps,default=None))
+print('RECALL09 minimum heading clearance',min(recall_gaps,default=None),flush=True)
+assert recall_gaps and min(recall_gaps)[0]>9.,('recall meets title',min(recall_gaps,default=None))
 print('ATLAS09 nearest title clearance',min(atlas_gaps),flush=True)
 print('WORDS09 frames at full contrast',full_local,flush=True)
 if s['read_type']=='measured':
@@ -342,7 +363,7 @@ assert leader_gap<1e6
 with Path(bpy.data.filepath).open('rb') as blend:
  scene_sha=hashlib.file_digest(blend,'sha256').hexdigest()
 check={'scene_sha256':scene_sha,'minimum_yacht_or_pin_alpha':lowest_signal,'carrier_position_error':carrier_error,
- 'meaning_clearance_px':leader_gap,'trial_clearance_px':min(trial_gaps)[0],'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
+ 'meaning_clearance_px':leader_gap,'trial_clearance_px':min(trial_gaps)[0],'recall_clearance_px':min(recall_gaps)[0],'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
 if '--write' in sys.argv:(P/'checks'/'visual-story.json').write_text(json.dumps(check,indent=2)+'\n')
 print('STORY',json.dumps({k:v for k,v in check.items() if k!='sampled_views'}),flush=True)
 s.frame_set(s.frame_end)
