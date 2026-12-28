@@ -41,9 +41,11 @@ class PriorCut(unittest.TestCase):
                                      (dict(prior_sha256='stale'),'Unverified')):
                 with self.assertRaisesRegex(ValueError,expected):
                     review.inputs(SimpleNamespace(**{**vars(opts),**changed}))
+            opts.prior_timing=out/'stale-timing.json'
             r.write(opts.prior_timing,dict(mark,samples=230400))
             with self.assertRaisesRegex(ValueError,'preceding performance clock'):
                 review.inputs(opts)
+            opts.prior_camera=out/'wrong-rail.json'
             r.write(opts.prior_camera,dict(rail=review.EXIT[:-1]))
             with self.assertRaisesRegex(ValueError,'shot changed'):
                 review.inputs(opts)
