@@ -139,9 +139,18 @@ const highlighted=atlas.lines(drawing)
   .flatMap(s=>s.points.map(cameraPoint));
 highlighted.push([0,0,drawing.radius-.76*.89-.2],[0,0,drawing.radius-.76*.89]);
 const allTips=drawing.words.map(({word})=>cameraPoint(drawing.nodes['word:'+word].xyz));
-let wideTags=0,minWide=Infinity;
+let wideTags=0,minWide=Infinity,framedTips=0,tipBorder=Infinity;
 for(let i=155.6*30;i<176*30;i++){
   const {project}=state(i/30);
+  if(i>=155.7*30){
+    for(const point of allTips){
+      const [x,y,d]=project(point);
+      const gap=Math.min(x,y,1280-x,720-y);
+      check(d>0&&gap>=34,'wide crop '+i+' '+gap);
+      tipBorder=Math.min(tipBorder,gap);
+      framedTips++;
+    }
+  }
   const names=labels(i).filter(v=>['boat','house'].includes(v.name));
   for(const label of names){
     for(const point of highlighted.concat(allTips)){
@@ -153,6 +162,7 @@ for(let i=155.6*30;i<176*30;i++){
     wideTags++;
   }
 }
+check(framedTips===304500,'incomplete envelope');
 check(wideTags===1152,'missing wide labels');
 let witness=0;
 for(let i=0;i<5280;i++){
@@ -172,4 +182,4 @@ for(let i=0;i<5280;i++){
   }
 }
 check(witness===100,'insufficient contact coverage');
-console.log({cases,wideTags,minWide,separated,clearLabels,rejected:7,wordPoses:positions.length,witness,inside:result.checks.insideSamples,axisIncidence:result.checks.incidence});
+console.log({cases,framedTips,tipBorder,wideTags,minWide,separated,clearLabels,rejected:7,wordPoses:positions.length,witness,inside:result.checks.insideSamples,axisIncidence:result.checks.incidence});

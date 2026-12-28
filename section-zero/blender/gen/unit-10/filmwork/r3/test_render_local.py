@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 import zlib
 
-from render_local import FrameStore,inspect_png
+from render_local import FrameStore,inspect_png,landmarks
 
 
 def rgb(n):
@@ -51,6 +51,19 @@ class Resume(unittest.TestCase):
         for field in ('scene','mix','step'):
             with self.assertRaisesRegex(ValueError,'Different scene'):
                 with FrameStore(self.folder,dict(self.spec,**{field:'changed'})):self.fail()
+
+    def test_landmarks_follow_audio(self):
+        clock=dict(map=[1+i+(i/5700)**2*1500 for i in range(5701)],totalFrames=7200,fps=30)
+        for step in (1,2,3,5):
+            rows=landmarks(clock,step)
+            self.assertEqual(len(rows),24)
+            self.assertEqual(len(set(r['frame'] for r in rows)),24)
+            for row in rows:
+                self.assertEqual((row['frame']-1)%step,0)
+                self.assertLessEqual(abs(clock['map'][row['surveyFrame']-1]-row['frame']),step/2)
+        self.assertNotEqual(rows[-1]['frame'],rows[-1]['surveyFrame'])
+        clock['map'][173]=0
+        with self.assertRaisesRegex(ValueError,'Bad survey map'):landmarks(clock,2)
 
     def test_damage(self):
         with self.store() as io:

@@ -18,7 +18,9 @@ def digest(p):
 def run(*parts):
     return subprocess.check_output([str(x) for x in parts])
 
-def render(audio,dest,step,percent,samples,test,cache=None,limit=0,device='CPU'):
+def render(audio,dest,step,percent,samples,test,cache=None,limit=0,device='CPU',landmarks_only=False):
+    if landmarks_only and (not cache or limit or test):
+        raise ValueError('The 24-picture pass needs a cache and no limit or clip option')
     if limit<0 or (limit and not cache):raise ValueError('A render limit requires a cache')
     if cache is not None and (cache==dest or dest in cache.parents or cache in dest.parents):
         raise ValueError('Use separate cache and output folders')
@@ -28,7 +30,11 @@ def render(audio,dest,step,percent,samples,test,cache=None,limit=0,device='CPU')
     assert s.frame_start==1 and s.render.fps==30 and s.render.fps_base==1
     assert not any(x.is_missing for x in bpy.data.libraries)
     meta=json.loads((audio/'speech.json').read_text())
-    assert (meta['mode']=='synthetic')==bool(test)
+    if landmarks_only and meta['mode']=='synthetic':
+        assert s['clock']=='Synthetic join verification only'
+        assert os.environ.get('DIRECTION_TEST_MIX')==str(audio)
+    else:
+        assert (meta['mode']=='synthetic')==bool(test)
     clock=json.loads((audio/'clock.json').read_text())
     assert json.loads(s['source_clock'])==clock['knots']
     assert clock['totalFrames']==s.frame_end and clock['fps']==30
@@ -83,8 +89,14 @@ def render(audio,dest,step,percent,samples,test,cache=None,limit=0,device='CPU')
         movie=out/(f'Synthetic-{test}.mp4' if test else 'Direction-10-R3-Review.mp4')
         num=math.ceil(count/step)
         seen=set()
-        for j in range(num):
-            f=offset+j*step+1
+        if landmarks_only:
+            from render_local import landmarks
+            rows=landmarks(clock,step)
+            assert len(rows)==24
+            numbers=[v['frame'] for v in rows]
+        else:
+            numbers=range(offset+1,offset+count+1,step)
+        for j,f in enumerate(numbers):
             def draw(path):
                 s.frame_set(f)
                 r.filepath=str(path)
@@ -104,17 +116,40 @@ def render(audio,dest,step,percent,samples,test,cache=None,limit=0,device='CPU')
                     if err.errno!=errno.EXDEV:raise
                     shutil.copyfile(file,image)
             if image.stat().st_size<1000:raise ValueError('Small frame '+str(f))
-            if j%60==0 or j==num-1:
+            if landmarks_only or j%60==0 or j==num-1:
                 with image.open('rb') as h:
                     head=h.read(24)
                     assert int.from_bytes(head[16:20],'big')==rx and int.from_bytes(head[20:24],'big')==ry
                     h.seek(-8,2)
                     assert h.read(4)==b'IEND'
                 seen.add(digest(image))
-                print('Review sample',j+1,'of',num,'elapsed',round(time.monotonic()-t0,2),flush=True)
+                print('Review sample',j+1,'of',len(numbers),'elapsed',round(time.monotonic()-t0,2),flush=True)
         if frames is not None:
-            assert frames.made+frames.reused==num
+            assert frames.made+frames.reused==len(numbers)
             print('Frame cache verified',frames.reused,'reused',frames.made,'new',flush=True)
+        if landmarks_only:
+            assert len(seen)>=20
+            sheet=out/'Camera.png'
+            run(encoder,'-nostdin','-v','error','-xerror','-n',
+                '-start_number',0,'-i',tmp/'%06d.png',
+                '-vf','scale=320:180:flags=area,tile=4x6:nb_frames=24:padding=2:margin=2,format=rgb24',
+                '-frames:v',1,'-threads','1','-update','1',sheet)
+            from render_local import inspect_png
+            inspect_png(sheet,1290,1094)
+            elapsed=time.monotonic()-t0
+            sizes=[]
+            for i,row in enumerate(rows):
+                photo=tmp/f'{i:06}.png'
+                row['sha256']=digest(photo)
+                sizes.append(photo.stat().st_size)
+            summary=dict(samples=rows,columns=4,seconds=round(elapsed,3),new=frames.made,
+                         reused=frames.reused,device=frames.recipe['device'],
+                         estimatedImageBytes=math.ceil(sum(sizes)*num/len(sizes)),
+                         picturesBeyondSheet=num-len(rows),sourceFrames=count)
+            (out/'Camera.json').write_text(json.dumps(summary,indent=2)+'\n')
+            print('Verified 24 landmarks',numbers,'in',round(elapsed,2),'seconds',flush=True)
+            out.rename(dest)
+            return
         assert len(seen)>=min(2,num)
         # Exact source clock even if the last picture only covers one tick.
         filt=f'fps=30,trim=end_frame={count},settb=1/30,setpts=N,format=yuv420p'
@@ -170,10 +205,11 @@ if __name__=='__main__':
     p.add_argument('--samples',type=int,choices=range(1,17),default=2)
     p.add_argument('--cache',type=Path,help='Keep checked PNGs across Linux sessions')
     p.add_argument('--limit',type=int,default=0,help='Stop after this many new pictures. Zero runs to completion.')
+    p.add_argument('--landmarks',action='store_true',help='Render 24 checked pictures across the edit and stop')
     p.add_argument('--device',choices=['CPU','OPTIX','CUDA'],default='CPU')
     group=p.add_mutually_exclusive_group()
     for key in ('turn','bend'):
         group.add_argument('--test-'+key,action='store_const',const=key,dest='test')
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:])
     render(args.audio.resolve(),args.output.resolve(),args.step,args.size,args.samples,args.test,
-           args.cache.absolute() if args.cache else None,args.limit,args.device)
+           args.cache.absolute() if args.cache else None,args.limit,args.device,args.landmarks)

@@ -1106,10 +1106,79 @@ def continuity_links(scene,tree,wire=False):
     if not wire:
         print('Reopened all 13 English bearings, 13 boats and 4 inventions with native links')
 
+def match_exit(previous):
+    """Compare the picture delivered by the previous edit with our first frame."""
+    from bpy_extras.object_utils import world_to_camera_view
+    sc.frame_set(1)
+    c=previous['camera']
+    nxt=c['next_sample']
+    assert previous['schema']=='direction.language-exit.v1' and previous['fps']==30
+    assert nxt['frame']==previous['frames']+1 and c['sensor_fit']==cam.data.sensor_fit
+    assert abs(c['sensor_width']-cam.data.sensor_width)<.0001 and abs(nxt['lens']-cam.data.lens)<.0001
+    delta=max(abs(cam.matrix_world[i][j]-nxt['optical_world'][i][j])
+              for i in range(4) for j in range(4))
+    assert delta<.00025,('Check preceding camera',delta)
+    assert (V(previous['world_origin'])-O).length<.0002
+    assert (V(previous['english_mean'])-V(E['english_mean'])).length<.0002
+    assert (V(previous['boat_step_world'])-V(E['transfer']['idea_offset_world'])).length<.0002
+    assert set(previous['active'])==set(E['active'])
+    for name,row in previous['active'].items():
+        assert (V(row['tip'])-byname['Tip | '+name].matrix_world.translation).length<.0002,name
+    target=V(previous['english_mean'])+V(previous['boat_step_world'])
+    p=world_to_camera_view(sc,cam,target)
+    gap=(V((1280*p.x,720*(1-p.y)))-V(nxt['boat_pixel'])).length
+    assert p.z>0 and gap<.08,('Projected start mismatch',gap)
+    print('Verified next optical sample and 13 English tips. Pixel gap',gap)
+
+
+def test_exit_check():
+    # A source-only handoff witness. Do not mistake it for a prior performance.
+    from bpy_extras.object_utils import world_to_camera_view
+    sc.frame_set(1)
+    p,q=pose09(90)
+    world=(R0@q).to_4x4()
+    world.translation=O+R0@p
+    tip=V(E['english_mean'])+V(E['transfer']['idea_offset_world'])
+    u=world_to_camera_view(sc,cam,tip)
+    sample=dict(frame=2701,lens=35,optical_world=[list(v) for v in world],
+                boat_pixel=[u.x*1280,720*(1-u.y)])
+    stub=dict(schema='direction.language-exit.v1',frames=2700,fps=30,
+              world_origin=list(O),english_mean=E['english_mean'],active=E['active'],
+              boat_step_world=E['transfer']['idea_offset_world'],
+              camera=dict(next_sample=sample,sensor_width=36,sensor_fit='HORIZONTAL'))
+    match_exit(stub)
+    sample['optical_world'][0][3]+=.01
+    try: match_exit(stub)
+    except AssertionError: pass
+    else: raise AssertionError('Unregistered camera accepted')
+
+
+def check_reopened_wide(scene,tree,clock=None):
+    """Read the real tip parents after reopening, including the closest pass."""
+    from bpy_extras.object_utils import world_to_camera_view as project
+    old=scene.frame_current
+    margin=1280.
+    poses=[155.9,158,161,162.5,163,164,165,166,167,168,169,172,175.5]
+    for t in poses:
+        source=frame(t)
+        at=round(clock['map'][source-1]) if clock is not None else source
+        scene.frame_set(at)
+        for name,head in tree.heads.items():
+            p=project(scene,scene.camera,head.parent.matrix_world.translation)
+            gap=min(p.x*1280,(1-p.x)*1280,p.y*720,(1-p.y)*720)
+            assert gap>=28 and p.z>0,(at,name,gap)
+            margin=min(margin,gap)
+    scene.frame_set(old)
+    print('Reopened wide camera',len(poses),'poses with all 500 tips. Edge margin',round(margin,2))
+
 def build():
     if '--' not in sys.argv:raise RuntimeError('Provide alignment directory or --survey')
     args=sys.argv[sys.argv.index('--')+1:]
-    if len(args)!=1:raise RuntimeError('Expected private audio directory or --survey')
+    prior=None
+    if len(args)==3 and args[1]=='--prior-exit':
+        prior=json.loads(Path(args[2]).read_text())
+        args=args[:1]
+    if len(args)!=1:raise RuntimeError('Expected audio directory or --survey and optional --prior-exit')
     survey=args[0]=='--survey'
     dest=D/('Direction-10-R3-Survey.blend' if survey else 'Direction-10-R3.blend')
     if dest.exists():raise FileExistsError('Preserve previous cuts. Use a fresh working copy.')
@@ -1123,6 +1192,8 @@ def build():
     endings(stations[-1])
     tree=widen(graph,stations)
     continuity_links(sc,tree,wire=True)
+    if prior is not None: match_exit(prior)
+    elif survey: test_exit_check()
     verify_retime=native_checks(surface,traveler,sh,hd,stations,tree)
     sc['clock']='Unvoiced geometry survey' if survey else 'R3 conformed'
     if not survey:
@@ -1131,7 +1202,8 @@ def build():
             dest=D/'Direction-10-R3-Voice-Review.blend'
             if dest.exists(): raise FileExistsError(dest)
             sc['clock']='R3 automatic timing review'
-        verify_retime(bind_audio(audio_dir))
+        edit_clock=bind_audio(audio_dir)
+        verify_retime(edit_clock)
     bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True,relative_remap=True)
     bpy.ops.file.make_paths_relative()
     bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
@@ -1144,7 +1216,8 @@ def build():
         verify_retime(trial)
     if survey and os.environ.get('DIRECTION_TEST_MIX'):
         assert not os.environ.get('DIRECTION_TEST_CLOCK')
-        verify_retime(bind_audio(Path(os.environ['DIRECTION_TEST_MIX']).resolve(),fixture=True))
+        test_clock=bind_audio(Path(os.environ['DIRECTION_TEST_MIX']).resolve(),fixture=True)
+        verify_retime(test_clock)
         sc['clock']='Synthetic join verification only'
         trial=D/'Synthetic-check.blend'
         if trial.exists():raise FileExistsError(trial)
@@ -1153,6 +1226,7 @@ def build():
         test=bpy.context.scene
         assert test['review_only'] and test.sequence_editor.sequences[0].sound.packed_file
         assert not any(lib.is_missing for lib in bpy.data.libraries)
+        check_reopened_wide(test,tr.Tree.from_root(bpy.data.objects['Word Sphere | Common origin']),test_clock)
         print('Verified synthetic audio after reopen',test.frame_end)
     bpy.ops.wm.open_mainfile(filepath=str(dest),load_ui=False)
     scene=bpy.context.scene
@@ -1160,6 +1234,7 @@ def build():
     reopened=tr.Tree.from_root(bpy.data.objects['Word Sphere | Common origin'])
     assert len(reopened.heads)==500 and len(reopened.spurs)==775
     continuity_links(scene,reopened)
+    check_reopened_wide(scene,reopened,None if survey else edit_clock)
     if not survey:
         assert scene.sequence_editor.sequences[0].sound.packed_file
     print('Reopened',dest,scene.frame_end,'frames and',len(reopened.heads),'words')

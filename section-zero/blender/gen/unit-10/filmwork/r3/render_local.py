@@ -86,6 +86,35 @@ def recipe(bpy,audio,fx,dimensions,offset,count,step,samples,device):
                 device=hardware(scene,bpy,device),blender=bpy.app.version_string)
 
 
+# Survey seconds, one frame number per source sample after voice conform.
+# Keep the ordered list separate from narration and the actual output time.
+LANDMARKS=(
+    (-14,'English handoff'),(-8.2,'Alignment'),(-4.6,'Grid'),(-1.3,'Surface'),
+    (10.2,'Rise'),(13.6,'Fleet'),(22.8,'Difference'),(35,'Ride'),
+    (49,'Fleet return'),(51,'First crossing'),(64,'House'),(73,'Invention'),
+    (90,'Design and story'),(96,'Idea'),(107.6,'Noun examples'),(110,'Noun'),
+    (117.3,'Grammar'),(123,'Five steps'),(124,'Common origin'),(137,'Endings'),
+    (147,'From the center'),(153.5,'Widen'),(166,'Copies'),(173.8,'Complete sphere'),
+)
+
+
+def landmarks(clock,step):
+    mapping=clock['map']
+    require(len(mapping)==5701 and clock['fps']==30 and mapping[0]==1
+            and all(a<b for a,b in zip(mapping,mapping[1:])), 'Bad survey map')
+    last=(clock['totalFrames']-1)//step
+    rows=[]
+    for t,name in LANDMARKS:
+        i=round((t+14)*30)
+        source=mapping[i]
+        j=min(last,round((source-1)/step))
+        frame=1+j*step
+        require(abs(frame-source)<=step and (not rows or rows[-1]['frame']<frame),
+                'Cannot separate these landmarks at this camera cadence')
+        rows.append(dict(beat=name,surveyFrame=i+1,frame=frame,seconds=(frame-1)/30))
+    return rows
+
+
 class FrameStore:
     """The presence of a verified PNG and digest is the commit point."""
     def __init__(self,folder,recipe):
