@@ -77,6 +77,7 @@ globes=[o for o in s.objects if o.name.startswith('Concept atlas | ')]
 assert len(globes)==len(names)
 atlas_radius=max(v.co.length for v in globes[0].data.vertices)
 atlas_gaps=[]
+page_gaps=[]
 def lettering(f):
  boxes=[];overlap=[];clipped=[]
  vp=cam.matrix_world.inverted()
@@ -103,6 +104,15 @@ def lettering(f):
     gap=math.hypot(max(0.,box[1]-cx,cx-box[3]),max(0.,box[2]-cy,cy-box[4]))-radius
     atlas_gaps.append((gap,f,globe.name))
     assert gap>2.,('title near globe',atlas_gaps[-1])
+ # The source panel is opaque geometry, so comparing text with text
+ # alone misses a word passing behind the page during its entrance.
+ page=s.objects['Page • field']
+ if not page.hide_render and page.color[3]>.07:
+  mat=vp@page.matrix_world
+  edge=min(640-(1280*35/36)*p.x/p.z for p in (mat@V(v) for v in page.bound_box))
+  for name,x0,y0,x1,y1 in boxes:
+   if name.startswith('Text | Study | '):
+    page_gaps.append((edge-x1,f,name))
  for a,b in combinations(boxes,2):
   if a[0].startswith('Yacht | ') and b[0].startswith('Yacht | '):continue
   if min(a[3],b[3])-max(a[1],b[1])>1 and min(a[4],b[4])-max(a[2],b[2])>1:
@@ -236,6 +246,8 @@ assert min(travel_times)>=13,('unreadable pair motion',travel_times)
 backtrack=sum(max(0.,b.x-a.x) for a,b in zip(first_ride,first_ride[1:]))
 print('RIDE09 reverse drift px',backtrack,'seat range',min(seat_depth),max(seat_depth),flush=True)
 assert len(first_ride)>30 and backtrack<1.,('yacht backtrack',backtrack)
+assert page_gaps and min(page_gaps)[0]>12., ('source page covers language', min(page_gaps,default=None))
+print('PAGE09 minimum label clearance',min(page_gaps),flush=True)
 print('ATLAS09 nearest title clearance',min(atlas_gaps),flush=True)
 print('WORDS09 frames at full contrast',full_local,flush=True)
 if s['read_type']=='measured':

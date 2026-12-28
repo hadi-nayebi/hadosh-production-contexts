@@ -8,8 +8,9 @@ def page():
  # The text of the translation pair remains stable while its sources accumulate.
  h=sheet('Translation • leaf',SOURCE,974,362)
  g=SOURCE
- env=fade(33.08,34.01,38.99,40.16)
- keys(h,'location',[(33.08,V((377,-4,0))),(34.61,V((334,-2,0))),(39.67,V((334,-2,0)))])
+ # Give the linked names room before the sheet takes the right side.
+ env=fade(33.63,34.22,38.99,40.16)
+ keys(h,'location',[(33.63,V((379,-4,0))),(34.62,V((334,-2,0))),(39.67,V((334,-2,0)))])
  plate('Page • field',g,h,(0,0,0),495,336,13,ocean,env)
  plate('Page • rim',g,h,(0,0,1),495,336,13,(.25,.51,.54,1),env,1.55,(33.15,34.24))
  # Four spoken nouns can arrive only a few frames apart. Each source
