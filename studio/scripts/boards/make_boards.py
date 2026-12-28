@@ -68,7 +68,7 @@ KEYS = [
     B('K12', '36', 126.8, 'The newborn cloud swells into the wall again, side-on', ['back'], 'K',
       "C13 (rev 8): line 5's vantage, mid-truck north (36 m/s) through the swell: K03's frame again", near=1.0),
     B('K13', '40', 143.0, 'The last word rises over the river', ['up'], 'K',
-      'C15: "river" on C1\'s own curve, 121 m up; no halo, the underside darkened in its clear zone (rev 8)', near=0.5),
+      'C15 (rev 8.2): one eased rise; "river" leads, the camera 0.0507 of its height below; no halo, no zone, the rain out of focus', near=0.5),
 ]
 
 

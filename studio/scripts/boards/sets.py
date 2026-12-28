@@ -523,6 +523,16 @@ def eraser_path():
     return path, float(sl[i_on]), float(sl[i_off]), float(sl[-1])
 
 
+def eraser_pass_ends():
+    """revision 8.2 (R82-2): the arc length at which each of the three passes has fully crossed the board (pass 1 the
+    English line, pass 2 the German and French, pass 3 the next-word sentence and its "cup")"""
+    path, s_on, s_off, Ltot = eraser_path()
+    a0, a1 = 0.22, 2.16
+    L1 = a1-a0
+    turn = math.pi*0.185*13/14
+    return (s_on+L1, s_on+2*L1+turn, s_off)
+
+
 def eraser_s(t, Ltot):
     """arc length along the path at time t: the approach eased in from rest, the wipe at a steady speed (about 5 m/s),
     the exit eased out to rest past the frame's edge; speed continuous at the touch and the lift (no stop)"""
@@ -591,28 +601,56 @@ def board_drawings(stage):
             sc = eraser_s(et, Ltot)
             pt = lambda s_: path(min(max(s_, 0.0), Ltot))
             if sc > s_on:
-                sm = np.linspace(s_on, min(sc, s_off), max(2, int((min(sc, s_off)-s_on)/0.03)))
-                pts = [(x, ys+pt(q)[0], fl+pt(q)[1]) for q in sm]
-                pc = cam.to_cam(np.array([x, ys+1.2, fl+1.05]))
-                for j_, (wf, al) in enumerate(((1.08, 0.5), (1.0, 0.8), (0.9, 0.92))):
-                    wpx = 0.40*wf*cam.fpx/max(pc[2], 0.1)
-                    cv.line(pts, '#EEECE6', w=wpx, alpha=al, depth=dmin-0.002-0.00001*j_)
+                # revision 8.2 (R82-2, V6-02): the smear in pieces of 0.12 m, each 0.40 m wide where it lies (one stroke's
+                # width was set at one point of the board, so where the camera came nearer the north end the smear drew
+                # narrower than the pad and "cup" showed through it again)
+                se = min(sc, s_off)
+                nseg = max(1, int(math.ceil((se-s_on)/0.12)))
+                edges = np.linspace(s_on, se, nseg+1)
+                for i_ in range(nseg):
+                    sm = np.linspace(edges[i_], edges[i_+1], 6)
+                    pts = [(x, ys+pt(q)[0], fl+pt(q)[1]) for q in sm]
+                    qm = pt(0.5*(edges[i_]+edges[i_+1]))
+                    pc = cam.to_cam(np.array([x, ys+qm[0], fl+qm[1]]))
+                    if pc[2] <= 0.05:
+                        continue
+                    for j_, (wf, al) in enumerate(((1.08, 0.5), (1.0, 0.8), (0.9, 0.92))):
+                        wpx = 0.40*wf*cam.fpx/pc[2]
+                        cv.line(pts, '#EEECE6', w=wpx, alpha=al, depth=dmin-0.002-0.00001*j_)
             if sc < Ltot:                          # the felt pad, 0.12 x 0.40 m, wherever it is on its path
+                # revision 8.2 (R82-3, V6-05): with its motion streak back to where it was one drawing (0.1 s) before, eight
+                # (eight in the plan's wording) pad shapes at falling strength, so the drawings join into one continuous path (it moved over four pad
+                # widths a drawing and strobed); sixteen shapes, so the streak has no steps
+                sp = eraser_s(max(et-0.1, ERASE[0]), Ltot)
+                for j_ in range(16, 0, -1):
+                    q_ = sc+(sp-sc)*j_/16.0
+                    py, pz = pt(q_)
+                    cv.poly([(x, ys+py+dy, fl+pz+dz) for (dy, dz) in ((-0.06, -0.20), (0.06, -0.20), (0.06, 0.20), (-0.06, 0.20))],
+                            fill='#4E5A6A', alpha=0.18*(1.0-j_/17.0), depth=dmin-0.0025+0.00001*j_)
                 py, pz = pt(sc)
                 cv.poly([(x, ys+py+dy, fl+pz+dz) for (dy, dz) in ((-0.06, -0.20), (0.06, -0.20), (0.06, 0.20), (-0.06, 0.20))],
                         fill='#4E5A6A', line=P['outline'], w=2, depth=dmin-0.003)
 
+        # revision 8.2 (R82-2): a line the pad has fully passed is gone, not drawn under the smear, so nothing can return
+        gone = [False, False, False]
+        if et is not None and et > ERASE[0]:
+            _sc = eraser_s(et, eraser_path()[3])
+            gone = [_sc >= e_ for e_ in eraser_pass_ends()]
+
         def T(s, a, up, col=ink, measure=None, k=None):
             if k is not None and er_on:
                 measure = None                     # being erased: no longer read
+            if k is not None and gone[k]:
+                return
             cv.text(s, F['hand'], np.array([x, ys+a, fl+up]), u, v, L, col, align='left', depth=D(a+0.7, up)-0.001, measure=measure)
         if stage.get('trans'):
             T('The cat sat on the mat.', 0.30, 1.43, measure='board: English (recognition)', k=0)
             T('Die Katze saß auf der Matte.', 0.45, 1.16, measure='board: German (recognition)', k=1)
             T('Le chat était assis sur le tapis.', 0.45, 0.89, measure='board: French (recognition)', k=1)
-            cv.line([(x, ys+0.36, fl+1.40), (x, ys+0.37, fl+1.24), (x, ys+0.44, fl+1.22)], ink, w=4, depth=D(0.4, 1.3))
-            cv.line([(x, ys+0.33, fl+1.40), (x, ys+0.34, fl+0.97), (x, ys+0.44, fl+0.95)], ink, w=4, depth=D(0.4, 1.1))
-        if stage.get('next'):
+            if not (gone[0] and gone[1]):
+                cv.line([(x, ys+0.36, fl+1.40), (x, ys+0.37, fl+1.24), (x, ys+0.44, fl+1.22)], ink, w=4, depth=D(0.4, 1.3))
+                cv.line([(x, ys+0.33, fl+1.40), (x, ys+0.34, fl+0.97), (x, ys+0.44, fl+0.95)], ink, w=4, depth=D(0.4, 1.1))
+        if stage.get('next') and not gone[2]:
             T('She poured coffee into her', 0.45, 0.63, measure='board: next-word sentence', k=2)
             blank0 = 0.45+F['hand'].width('She poured coffee into her ', L)
             cv.line([(x, ys+blank0, fl+0.62), (x, ys+blank0+0.24, fl+0.62)], ink, w=4, depth=D(1.8, 0.62))

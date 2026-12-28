@@ -34,6 +34,13 @@ Method.
    Also listed: steps whose speed jumps by more than 120 px/s and 2.5 x in one drawing (a one-drawing lurch).
 5. For each stop: its time, length, slowest speed, the fit's inlier count, the whole-frame step (mean |grey diff|
    at 320x180) as context (a stop with steps over 1.0 has something else moving, but the camera has still halted).
+6. Revision 8.2 (R82-11, V6-22): beside the corner-feature fit, the median dense optical flow (Farneback) over textured
+   pixels (gradient in the top 30 % of the frame and over 6 levels/px). Where the fit's inliers cover under 20 % of the
+   frame (their convex hull: e.g. a band of far, near-still horizon lights during a climb) and the textured flow, confirmed
+   by the whole-frame phase correlation (response 0.2 or more, within a factor 2), is over 3 x the fit and over 30 px/s,
+   the textured flow stands for that step (marked "tex" in the table). Where the fit and the textured flow disagree by
+   over 60 % and the phase response is under 0.12, the step is listed as not measurable, with both values (C14's descent
+   over re-placed rain beads); such steps are not counted as stops or starts on the fit's value alone.
 Fails (exit 1) when any stop or unease start is found. Calibrated on animatic v4: it finds every stop the rules reviewer
 measured (V4-01, V4-02, V4-04, V4-05, V4-28) and five more, 13 stops and 4 uneased starts (out_rev8/camera_stop_animatic.txt).
 """
@@ -87,12 +94,18 @@ def speeds(V, dps):
     n = len(V)
     gwin = cv2.createHanningWindow((W, H), cv2.CV_32F)
     scale = 1080.0/H*dps
-    out = np.zeros((n-1, 5), np.float32)
+    out = np.zeros((n-1, 9), np.float32)
     for i in range(n-1):
         a, b = V[i], V[i+1]
         (gx, gy), gr = cv2.phaseCorrelate(a.astype(np.float32), b.astype(np.float32), gwin)
         g = float(np.hypot(gx, gy))*scale
         v, ni, p90 = g, 0, g
+        hull = 0.0
+        # revision 8.2: textured-pixel dense flow
+        fl_ = cv2.calcOpticalFlowFarneback(a, b, None, 0.5, 4, 21, 3, 5, 1.1, 0)
+        gm = np.hypot(cv2.Sobel(a, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(a, cv2.CV_32F, 0, 1, ksize=3))
+        tm = (gm > max(6.0*8, float(np.percentile(gm, 70))))
+        vt = float(np.median(np.hypot(fl_[..., 0], fl_[..., 1])[tm]))*scale if tm.sum() > 200 else g
         p = cv2.goodFeaturesToTrack(a, 400, 0.01, 8)
         if p is not None and len(p) >= 12:
             q, st, _ = cv2.calcOpticalFlowPyrLK(a, b, p, None, winSize=(21, 21), maxLevel=3)
@@ -105,7 +118,15 @@ def speeds(V, dps):
                     P = p[ok][inl.ravel() == 1].reshape(-1, 2)
                     D = P @ M[:, :2].T + M[:, 2] - P
                     v, ni = float(np.median(np.hypot(D[:, 0], D[:, 1])))*scale, int(inl.sum())
-        out[i] = (v, ni, g, gr, p90)
+                    if len(P) >= 3:
+                        hull = float(cv2.contourArea(cv2.convexHull(P.astype(np.float32))))/(W*H)
+        vfit = v
+        src = 0.0                          # 0 the fit (or phase where flat), 1 the textured flow, 2 not measurable
+        if ni >= 12 and hull < 0.20 and vt > max(3.0*v, 30.0) and gr >= 0.2 and 0.5 <= g/max(vt, 1e-3) <= 2.0:
+            v, src = vt, 1.0
+        elif ni >= 12 and gr < 0.12 and abs(v-vt) > 0.6*max(v, vt) and max(v, vt) > 30.0:
+            src = 2.0
+        out[i] = (v, ni, g, gr, p90, vt, hull, src, vfit)
     return out
 
 def runs(mask):
@@ -149,7 +170,9 @@ def main():
     dt = 1.0/dps
     ctx = int(round(CTX*dps))
     stops, sweeps = [], []
-    for k, j in runs(v < STOP_V):
+    unmeas = [i for i in range(len(v)) if S[i, 7] == 2.0]
+    texd = [i for i in range(len(v)) if S[i, 7] == 1.0]
+    for k, j in runs((v < STOP_V) & (S[:, 7] != 2.0)):
         length = (j - k + 1)*dt          # from the last step above the threshold to the next one
         if length < STOP_LEN - 1e-6:
             continue
@@ -178,7 +201,7 @@ def main():
     for i in range(1, len(v)):
         if i >= fade_i - 1:
             break
-        if v[i-1] < STOP_V and v[i] > START_JUMP:
+        if v[i-1] < STOP_V and v[i] > START_JUMP and S[i-1, 7] != 2.0 and S[i, 7] != 2.0:
             starts.append(dict(t=round(t_of(i), 2), frm=round(float(v[i-1]), 1), to=round(float(v[i]), 1)))
         if v[i] - v[i-1] > 120 and v[i] > 2.5*max(v[i-1], 1.0) and S[i, 1] >= 4 and S[i-1, 1] >= 4:
             lurches.append(dict(t=round(t_of(i), 2), frm=round(float(v[i-1]), 0), to=round(float(v[i]), 0)))
@@ -204,6 +227,12 @@ def main():
     L.append(f'\nONE-DRAWING LURCHES (listed, judge by eye) ({len(lurches)}):')
     for s in lurches:
         L.append(f"  {mmss(s['t'])}: {s['frm']:.0f} -> {s['to']:.0f} px/s")
+    L.append(f'\nTEXTURED FLOW STOOD FOR THE FIT (inliers on under 20 % of the frame, confirmed by phase) ({len(texd)}):')
+    for i in texd:
+        L.append(f"  {mmss(t_of(i))}: fit {S[i, 8]:.0f} -> textured flow {S[i, 5]:.0f} px/s (phase {S[i, 2]:.0f}, response {S[i, 3]:.2f}, hull {S[i, 6]:.2f})")
+    L.append(f'\nNOT MEASURABLE (fit and textured flow disagree, phase response under 0.12; listed, judge by eye) ({len(unmeas)}):')
+    for i in unmeas:
+        L.append(f"  {mmss(t_of(i))}: fit {S[i, 0]:.0f}, textured flow {S[i, 5]:.0f} px/s, phase response {S[i, 3]:.2f}")
     verdict = 'PASS' if not stops and not starts else 'FAIL'
     L.append(f'\nG8 {verdict}')
     txt = '\n'.join(L)

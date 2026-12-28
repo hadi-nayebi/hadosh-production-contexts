@@ -1,0 +1,611 @@
+[
+{
+"frame": 141,
+"t": 4.7,
+"board": "L02",
+"sec": 14.01,
+"ok": true,
+"measures": [
+{
+"name": "hero line",
+"em": 87.5,
+"width": 874,
+"dist": 58.69,
+"box": [
+521.7,
+646.4,
+1398.3,
+760.3
+]
+}
+],
+"notes": []
+},
+{
+"frame": 153,
+"t": 5.1,
+"board": "L02",
+"sec": 10.57,
+"ok": true,
+"measures": [
+{
+"name": "hero line",
+"em": 88.9,
+"width": 883,
+"dist": 78.09,
+"box": [
+516.5,
+758.9,
+1403.5,
+874.7
+]
+}
+],
+"notes": []
+},
+{
+"frame": 165,
+"t": 5.5,
+"board": "L02",
+"sec": 12.11,
+"ok": true,
+"measures": [
+{
+"name": "hero line",
+"em": 89.4,
+"width": 893,
+"dist": 105.59,
+"box": [
+511.5,
+786.8,
+1408.5,
+903.2
+]
+}
+],
+"notes": []
+},
+{
+"frame": 177,
+"t": 5.9,
+"board": "L02",
+"sec": 11.06,
+"ok": true,
+"measures": [
+{
+"name": "hero line",
+"em": 84.1,
+"width": 876,
+"dist": 149.93,
+"box": [
+519.7,
+631.9,
+1400.3,
+741.3
+]
+}
+],
+"notes": []
+},
+{
+"frame": 189,
+"t": 6.3,
+"board": "L02",
+"sec": 10.0,
+"ok": true,
+"measures": [
+{
+"name": "hero line",
+"em": 75.5,
+"width": 838,
+"dist": 210.5,
+"box": [
+539.0,
+390.2,
+1381.0,
+488.4
+]
+}
+],
+"notes": []
+},
+{
+"frame": 201,
+"t": 6.7,
+"board": "L02",
+"sec": 8.09,
+"ok": true,
+"measures": [
+{
+"name": "hero line",
+"em": 68.7,
+"width": 799,
+"dist": 267.71,
+"box": [
+558.8,
+209.2,
+1361.2,
+298.5
+]
+}
+],
+"notes": []
+},
+{
+"frame": 213,
+"t": 7.1,
+"board": "L02",
+"sec": 8.18,
+"ok": true,
+"measures": [
+{
+"name": "hero line",
+"em": 66.4,
+"width": 776,
+"dist": 295.9,
+"box": [
+570.2,
+197.6,
+1349.8,
+284.0
+]
+}
+],
+"notes": []
+},
+{
+"frame": 225,
+"t": 7.5,
+"board": "L03a",
+"sec": 8.14,
+"ok": true,
+"measures": [
+{
+"name": "hamburger at rest",
+"em": 65.5,
+"width": 403,
+"dist": 304.58,
+"box": [
+572.6,
+250.3,
+977.0,
+335.4
+]
+}
+],
+"notes": []
+},
+{
+"frame": 237,
+"t": 7.9,
+"board": "L03a",
+"sec": 8.04,
+"ok": true,
+"measures": [
+{
+"name": "hamburger at rest",
+"em": 64.7,
+"width": 393,
+"dist": 312.3,
+"box": [
+572.7,
+309.4,
+967.1,
+393.6
+]
+}
+],
+"notes": []
+},
+{
+"frame": 249,
+"t": 8.3,
+"board": "L03b",
+"sec": 8.09,
+"ok": true,
+"measures": [],
+"notes": []
+},
+{
+"frame": 261,
+"t": 8.7,
+"board": "L03b",
+"sec": 8.7,
+"ok": true,
+"measures": [],
+"notes": []
+},
+{
+"frame": 273,
+"t": 9.1,
+"board": "L04",
+"sec": 9.51,
+"ok": true,
+"measures": [],
+"notes": []
+},
+{
+"frame": 4176,
+"t": 139.2,
+"board": "L40a",
+"sec": 13.61,
+"ok": true,
+"measures": [
+{
+"name": "message",
+"em": 115.5,
+"width": 1146,
+"dist": 7.4,
+"box": [
+549.2,
+447.8,
+1695.3,
+598.0
+]
+}
+],
+"notes": [
+"rain threads drawn: 443 (brightness 1.00)"
+]
+},
+{
+"frame": 4188,
+"t": 139.6,
+"board": "L40a",
+"sec": 13.99,
+"ok": true,
+"measures": [
+{
+"name": "message",
+"em": 117.7,
+"width": 1168,
+"dist": 7.27,
+"box": [
+541.4,
+476.9,
+1709.2,
+629.9
+]
+}
+],
+"notes": [
+"rain threads drawn: 443 (brightness 1.00)"
+]
+},
+{
+"frame": 4200,
+"t": 140.0,
+"board": "L40a",
+"sec": 15.49,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 112.9,
+"width": 260,
+"dist": 7.52,
+"box": [
+1415.6,
+257.5,
+1675.9,
+404.3
+]
+}
+],
+"notes": [
+"rain threads drawn: 404 (brightness 1.00)"
+]
+},
+{
+"frame": 4212,
+"t": 140.4,
+"board": "L40a",
+"sec": 18.33,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 102.6,
+"width": 237,
+"dist": 8.04,
+"box": [
+1320.8,
+167.0,
+1557.4,
+300.3
+]
+}
+],
+"notes": [
+"rain threads drawn: 387 (brightness 1.00)"
+]
+},
+{
+"frame": 4224,
+"t": 140.8,
+"board": "L40c",
+"sec": 19.86,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 94.6,
+"width": 218,
+"dist": 8.89,
+"box": [
+1084.7,
+196.0,
+1302.9,
+319.1
+]
+}
+],
+"notes": [
+"rain threads drawn: 403 (brightness 1.00)"
+]
+},
+{
+"frame": 4236,
+"t": 141.2,
+"board": "L40c",
+"sec": 15.8,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 91.6,
+"width": 211,
+"dist": 10.61,
+"box": [
+916.6,
+206.9,
+1128.0,
+326.0
+]
+}
+],
+"notes": [
+"rain threads drawn: 416 (brightness 1.00)"
+]
+},
+{
+"frame": 4248,
+"t": 141.6,
+"board": "L40c",
+"sec": 15.27,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 91.1,
+"width": 210,
+"dist": 13.64,
+"box": [
+865.6,
+208.9,
+1075.7,
+327.3
+]
+}
+],
+"notes": [
+"rain threads drawn: 413 (brightness 1.00)"
+]
+},
+{
+"frame": 4260,
+"t": 142.0,
+"board": "L40c",
+"sec": 14.96,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 90.6,
+"width": 209,
+"dist": 18.58,
+"box": [
+855.7,
+210.8,
+1064.5,
+328.6
+]
+}
+],
+"notes": [
+"rain threads drawn: 406 (brightness 1.00)"
+]
+},
+{
+"frame": 4272,
+"t": 142.4,
+"board": "L40b",
+"sec": 15.8,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 90.1,
+"width": 208,
+"dist": 26.14,
+"box": [
+856.1,
+212.3,
+1063.9,
+329.5
+]
+}
+],
+"notes": [
+"rain threads drawn: 397 (brightness 1.00)"
+]
+},
+{
+"frame": 4284,
+"t": 142.8,
+"board": "L40b",
+"sec": 16.13,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 89.8,
+"width": 207,
+"dist": 36.93,
+"box": [
+856.4,
+213.4,
+1063.6,
+330.2
+]
+}
+],
+"notes": [
+"rain threads drawn: 389 (brightness 1.00)"
+]
+},
+{
+"frame": 4296,
+"t": 143.2,
+"board": "L40b",
+"sec": 16.45,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 89.6,
+"width": 207,
+"dist": 51.24,
+"box": [
+856.6,
+214.2,
+1063.4,
+330.7
+]
+}
+],
+"notes": [
+"rain threads drawn: 371 (brightness 1.00)"
+]
+},
+{
+"frame": 4308,
+"t": 143.6,
+"board": "L40b",
+"sec": 15.59,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 89.5,
+"width": 206,
+"dist": 69.31,
+"box": [
+856.8,
+214.7,
+1063.2,
+331.0
+]
+}
+],
+"notes": [
+"rain threads drawn: 241 (brightness 1.00)"
+]
+},
+{
+"frame": 4320,
+"t": 144.0,
+"board": "L40b",
+"sec": 14.81,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 89.4,
+"width": 206,
+"dist": 92.92,
+"box": [
+856.9,
+215.0,
+1063.1,
+331.2
+]
+}
+],
+"notes": [
+"rain threads drawn: 221 (brightness 1.00)"
+]
+},
+{
+"frame": 4332,
+"t": 144.4,
+"board": "L40b",
+"sec": 13.18,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 89.3,
+"width": 206,
+"dist": 123.16,
+"box": [
+857.0,
+215.3,
+1063.0,
+331.4
+]
+}
+],
+"notes": [
+"rain threads drawn: 155 (brightness 1.00)"
+]
+},
+{
+"frame": 4344,
+"t": 144.8,
+"board": "L40b",
+"sec": 13.52,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 89.3,
+"width": 206,
+"dist": 146.86,
+"box": [
+857.0,
+215.4,
+1063.0,
+331.5
+]
+}
+],
+"notes": [
+"rain threads drawn: 124 (brightness 1.00)"
+]
+},
+{
+"frame": 4356,
+"t": 145.2,
+"board": "L40b",
+"sec": 13.62,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 89.3,
+"width": 206,
+"dist": 155.64,
+"box": [
+857.0,
+215.4,
+1063.0,
+331.5
+]
+}
+],
+"notes": [
+"rain threads drawn: 112 (brightness 1.00)"
+]
+}
+]

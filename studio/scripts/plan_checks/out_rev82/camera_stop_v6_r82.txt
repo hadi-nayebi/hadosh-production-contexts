@@ -1,0 +1,66 @@
+G8 camera-stop test: ../../03-animatic/animatic.mp4
+1454 drawings at 10.00 per second (every 3 film frames, offset 0); fade from 2:24.4
+rule: no stretch of 0.3 s or more under 10 px/s (fade excepted); no one-drawing start from under 10 to over 30 px/s
+image speed: median 162 px/s; drawings under 10 px/s: 7 of 1453
+
+STOPS (0):
+
+Not counted (a fast sweep: the camera fit follows far, slow features while a near surface sweeps; whole-frame step 4 or more) (0):
+
+UNEASED STARTS (0):
+
+ONE-DRAWING LURCHES (listed, judge by eye) (14):
+  0:01.8: 233 -> 612 px/s
+  0:07.0: 62 -> 225 px/s
+  0:10.2: 219 -> 552 px/s
+  0:12.3: 115 -> 529 px/s
+  0:42.0: 196 -> 1106 px/s
+  1:19.7: 136 -> 340 px/s
+  1:20.4: 153 -> 483 px/s
+  1:22.8: 279 -> 801 px/s
+  1:57.3: 63 -> 298 px/s
+  2:02.8: 108 -> 424 px/s
+  2:13.7: 132 -> 1340 px/s
+  2:19.7: 64 -> 236 px/s
+  2:19.8: 236 -> 601 px/s
+  2:20.2: 81 -> 478 px/s
+
+TEXTURED FLOW STOOD FOR THE FIT (inliers on under 20 % of the frame, confirmed by phase) (16):
+  1:11.6: fit 30 -> textured flow 114 px/s (phase 88, response 0.51, hull 0.05)
+  1:11.7: fit 31 -> textured flow 124 px/s (phase 90, response 0.50, hull 0.05)
+  1:13.0: fit 41 -> textured flow 179 px/s (phase 178, response 0.31, hull 0.06)
+  1:13.1: fit 28 -> textured flow 185 px/s (phase 196, response 0.31, hull 0.05)
+  1:13.2: fit 35 -> textured flow 200 px/s (phase 203, response 0.32, hull 0.05)
+  1:13.3: fit 35 -> textured flow 215 px/s (phase 222, response 0.32, hull 0.04)
+  1:13.4: fit 37 -> textured flow 230 px/s (phase 234, response 0.32, hull 0.04)
+  1:13.5: fit 38 -> textured flow 244 px/s (phase 255, response 0.32, hull 0.04)
+  1:13.6: fit 36 -> textured flow 256 px/s (phase 267, response 0.32, hull 0.05)
+  1:13.7: fit 34 -> textured flow 260 px/s (phase 283, response 0.35, hull 0.05)
+  1:13.8: fit 31 -> textured flow 267 px/s (phase 291, response 0.36, hull 0.05)
+  1:13.9: fit 32 -> textured flow 272 px/s (phase 308, response 0.36, hull 0.04)
+  1:14.0: fit 27 -> textured flow 275 px/s (phase 311, response 0.32, hull 0.04)
+  1:14.1: fit 20 -> textured flow 272 px/s (phase 310, response 0.32, hull 0.04)
+  1:14.2: fit 13 -> textured flow 266 px/s (phase 305, response 0.30, hull 0.05)
+  1:14.3: fit 9 -> textured flow 252 px/s (phase 282, response 0.28, hull 0.04)
+
+NOT MEASURABLE (fit and textured flow disagree, phase response under 0.12; listed, judge by eye) (18):
+  0:09.6: fit 260, textured flow 45 px/s, phase response 0.12
+  0:09.7: fit 432, textured flow 21 px/s, phase response 0.11
+  0:09.8: fit 266, textured flow 39 px/s, phase response 0.11
+  0:42.0: fit 1106, textured flow 170 px/s, phase response 0.04
+  0:42.1: fit 876, textured flow 330 px/s, phase response 0.01
+  0:53.9: fit 21, textured flow 100 px/s, phase response 0.05
+  0:54.0: fit 32, textured flow 136 px/s, phase response 0.06
+  1:27.2: fit 564, textured flow 188 px/s, phase response 0.06
+  1:27.7: fit 291, textured flow 116 px/s, phase response 0.09
+  1:29.9: fit 451, textured flow 117 px/s, phase response 0.11
+  1:30.1: fit 227, textured flow 76 px/s, phase response 0.03
+  1:59.5: fit 814, textured flow 258 px/s, phase response 0.07
+  1:59.6: fit 883, textured flow 181 px/s, phase response 0.01
+  1:59.7: fit 802, textured flow 262 px/s, phase response 0.06
+  2:13.7: fit 1340, textured flow 173 px/s, phase response 0.00
+  2:13.8: fit 1232, textured flow 230 px/s, phase response 0.08
+  2:13.9: fit 1122, textured flow 141 px/s, phase response 0.11
+  2:14.1: fit 476, textured flow 176 px/s, phase response 0.11
+
+G8 PASS

@@ -29,7 +29,7 @@ P = dict(
     # rev 4 (R4-10): the deck's underside is shaded deep honey, relative luminance <= 0.13
     # (#8A5A14 = 0.128); brighter honey only in soft pockets where tokens enter or leave
     # and along the cliff face, never behind must-read text
-    deck_base='#8A5A14', deck_base_hz='#6E5560', deck_pocket='#B8802C', deck_cliffband='#9A661C',
+    deck_base='#82550F', deck_base_hz='#6E5560', deck_pocket='#B8802C', deck_cliffband='#9A661C',
     deck_line='#99681F',
     skin='#C09478', hair='#3B302C', sage_cloth='#86957A', blue_cloth='#56698A', warm_cloth='#9A6B55',
     desk='#6E5A4A', lamp='#B38A4A', lampglow='#D8B47A', plant='#5E7354', screen='#8A9AA8',
@@ -1200,8 +1200,10 @@ def fall_profile(zr):
     return f, vc
 
 
-def draw_bead(cv, cam, p, dia, smear=0.0, glyph=None, font=None, layer=5, depth=None, alpha=1.0, fade=False):
-    """a honey bead (warm-white centre) facing the camera. fade=True applies the size fade."""
+def draw_bead(cv, cam, p, dia, smear=0.0, glyph=None, font=None, layer=5, depth=None, alpha=1.0, fade=False, defocus=0.0):
+    """a honey bead (warm-white centre) facing the camera. fade=True applies the size fade. defocus 0-1 (revision 8.2,
+    R82-4): out of focus, the bead is what a blurred point is, a soft honey disc up to twice its width with no bright
+    centre, its light spread over the disc"""
     p = np.asarray(p, float)
     cc = cam.to_cam(p)
     if cc[2] <= cam.near:
@@ -1213,6 +1215,20 @@ def draw_bead(cv, cam, p, dia, smear=0.0, glyph=None, font=None, layer=5, depth=
             return
     if depth is None:
         depth = float(np.linalg.norm(cc))
+    if defocus > 0.0:
+        u = cam.right
+        v = np.cross(cam.fwd, u)
+        v = -v if v[2] < 0 else v
+        r = dia/2*(1.0+defocus)
+        for (rf, af) in ((1.0, 0.18), (0.8, 0.3)):          # (its light over four times the area: dim)
+            a_ = alpha*(1.0-defocus+defocus*af)
+            pts = [p+u*r*rf*math.cos(a)+v*r*rf*math.sin(a) for a in np.linspace(0, 2*math.pi, 16, endpoint=False)]
+            cv.poly(pts, fill=P['honey'], depth=depth+(1e-4 if rf == 1.0 else 0.0), layer=layer, alpha=a_)
+        if defocus < 1.0 and pxs > 8:
+            rr = dia/2*0.45
+            pts2 = [p+u*rr*math.cos(a)+v*rr*math.sin(a) for a in np.linspace(0, 2*math.pi, 14)]
+            cv.poly(pts2, fill=P['warm_white'], alpha=0.9*alpha*(1.0-defocus), depth=depth-1e-4, layer=layer)
+        return
     if pxs < 4.5 and not glyph:
         cv.dot(p, P['honey'], max(2.0, pxs), layer=layer, depth=depth, alpha=alpha)
         return
@@ -1287,7 +1303,8 @@ def thread(cv, cam, x, y, ztop, zr, layer=5, alpha=0.3, nseg=8, col=None, minpx=
         cv.line([(x, y, za), (x, y, zb)], col or P['honey'], w=min(w, 9.0), alpha=alpha, depth=float(np.linalg.norm(cc))+0.5, layer=layer)
 
 
-def shaft_beads(cv, cam, x, y, zr, phase, ztop=BASE, layer=5, age=99.0, every=1, fade=True, dia=None, alpha=1.0, back=False, cut=None):
+def shaft_beads(cv, cam, x, y, zr, phase, ztop=BASE, layer=5, age=99.0, every=1, fade=True, dia=None, alpha=1.0, back=False, cut=None,
+                defocus=0.0):
     """a shaft's beads sliding down its thread: released 6 per second (every=2 halves it),
     each falling in the fixed 1.2 s; age = seconds since the shaft's first release"""
     f, vc = fall_profile(zr)
@@ -1301,7 +1318,7 @@ def shaft_beads(cv, cam, x, y, zr, phase, ztop=BASE, layer=5, age=99.0, every=1,
             continue
         dd = dia if dia else bead_d(z)
         sway = 0.3*math.sin(tau*3+x*0.01)
-        draw_bead(cv, cam, (x+sway, y, z), dd, smear=v/240.0, layer=layer, fade=fade, alpha=alpha)
+        draw_bead(cv, cam, (x+sway, y, z), dd, smear=v/240.0, layer=layer, fade=fade, alpha=alpha, defocus=defocus)
 
 
 def rain_shafts(select, brk=None, region=None):
@@ -1392,6 +1409,7 @@ def draw_rain(cv, cam, select, t=0.0, maxd=7000, age=99.0, every=1, region=None,
     """rev 4 rain (R4-11): every active shaft is a faint thread from the deck base to its roof
     with its beads sliding down it; threads stand >= `spacing` px apart at the base line on
     screen (nearest kept first); beyond 2.5 km the rain is a soft striated curtain card."""
+    dfc = min(max((1.0-dof[1])/0.75, 0.0), 1.0)      # revision 8.2 (R82-4): the beads' defocus from the lens's pull to "river"
     cand, far = [], {}
     for (x, y, h, ph, b) in rain_shafts(select, brk, region):
         dh = math.hypot(x-cam.pos[0], y-cam.pos[1])
@@ -1491,13 +1509,14 @@ def draw_rain(cv, cam, select, t=0.0, maxd=7000, age=99.0, every=1, region=None,
         if zlow > h+0.01:
             cut = (h-1.0, zlow+3.0)
             # the retreating tip carries its last bead, drawn 1.5 x brighter: the brightest moving point of its thread
-            draw_bead(cv, cam, (x, y, zlow), bead_d(zlow)*1.5, layer=5, fade=False, alpha=dof[1]*min(1.0, 1.5*far_k))   # (8.1: out of focus too)
+            draw_bead(cv, cam, (x, y, zlow), bead_d(zlow)*1.5, layer=5, fade=False, alpha=dof[1]*min(1.0, 1.5*far_k), defocus=dfc)   # (8.1: out of focus too)
         if back and isinstance(keep, dict):
             # (revision 7: the beads reverse without a jump: at the turn their phase equals the forward phase)
             phs = t-ph-2.0*keep['t0']
         else:
             phs = ph+t
-        shaft_beads(cv, cam, x, y, h, phs, ztop=ztop, age=age, every=every, alpha=dof[1]*min(1.0, bright*1.2)*far_k, back=back, cut=cut)
+        shaft_beads(cv, cam, x, y, h, phs, ztop=ztop, age=age, every=every, alpha=dof[1]*min(1.0, bright*1.2)*far_k, back=back, cut=cut,
+                    defocus=dfc)
         if vis < 0.999:
             for it in cv.items[n0_:]:
                 it['alpha'] *= vis

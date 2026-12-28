@@ -280,14 +280,75 @@ _T300 = LIFT-1.0+P12.T300
 _REST = herm5(300.0, float(P12.h(P12.T300, 1)), 0.0, 430.0, 0.0, 0.0, 145.4-_T300)
 
 
-def river_word_h(t):
+def river_word_h81(t):
     """revision 6 (R6-18): "river" rises on C1's own curve (at rest 22 m on "turn", 40 m two seconds
-    later, 300 m at 2:24.22), then one ease to rest at 430 m at 2:25.4 (r6_act4)"""
+    later, 300 m at 2:24.22), then one ease to rest at 430 m at 2:25.4 (r6_act4). Superseded by revision 8.2"""
     if t < LIFT:
         return 22.0
     if t <= _T300:
         return float(P12.h(t-LIFT+1.0))
     return float(_REST(min(t, 145.4)-_T300))
+
+
+# Shot plan revision 8.2 (R82-5, V6-06): C15 is one eased rise. On revision 8.1's camera, on "turn" the camera dropped
+# 1.4 m below the word (C1's law easing in over 0.6 s) while the word had not yet risen, then rose with the word on C1's
+# curve: a move down, a near-stop (13-26 px/s, 2:21.1-2:22.1) and a rise again, with the facade and her roof sweeping the
+# frame's foot at 900-1,800 px/s. Now the camera never moves down: its height carries on from the push's 0.25 m/s and
+# rises on one curve of log-height, G(u) = g0 T (u - u^2/2) + A F(u), u = (t - LIFT)/T, F' = u^a (1 - u)^b normalised
+# (the rate grows smoothly from the pre-lift rise, slow while the facade and her roof fill the frame's foot, then
+# keeps growing as the roofs fall away, easing at the last frame), and "river" leads it: it lifts from 22 m and reaches
+# C1's place (the camera 0.0507 of its height below it, 8/22 of it east) over its first 0.8 s, so on screen it rises
+# from the line to its place above the frame centre. a, b and the end height from plan_checks/r82_c15.py.
+C15_A, C15_B, C15_ZEND = 2.4, 0.5, 260.0
+_T15 = 145.4-LIFT
+_u15 = np.linspace(0.0, 1.0, 4001)
+_F15 = np.zeros_like(_u15)
+
+
+def c15_shape(a=None, b=None):
+    global C15_A, C15_B
+    C15_A = C15_A if a is None else a
+    C15_B = C15_B if b is None else b
+    f = _u15**C15_A*(1.0-_u15)**C15_B
+    F = np.concatenate([[0.0], np.cumsum(0.5*(f[1:]+f[:-1])*np.diff(_u15))])
+    _F15[:] = F/F[-1]
+
+
+c15_shape()
+
+
+def c15_z82(t):
+    """revision 8.2 (R82-5): the camera's height in C15 (from LIFT)"""
+    z0 = zpre8(LIFT)
+    g0 = 0.25/z0
+    u = min(max((t-LIFT)/_T15, 0.0), 1.0)
+    A = math.log(C15_ZEND/z0)-g0*_T15*0.5
+    return float(z0*math.exp(g0*_T15*(u-0.5*u*u)+A*float(np.interp(u, _u15, _F15))))
+
+
+C15_BACK = (0.5, 139.8, 141.5, 142.5, 143.9)     # (extra share, out from, out by, back from, back by)
+
+
+def c15_back(t):
+    """revision 8.2 (R82-5): the camera passes her facade's top and roof farther out (to 1 + C15_BACK[0] times C1's
+    distance east of the word), then makes the distance up with a push while it rises (§2.5's roof-crossing rule)"""
+    k, a, b, c, d = C15_BACK
+    if t <= a or t >= d:
+        return 1.0
+    if t < b:
+        return 1.0+k*S((t-a)/(b-a))
+    if t < c:
+        return 1.0+k
+    return 1.0+k*(1.0-S((t-c)/(d-c)))
+
+
+def river_word_h(t):
+    """revision 8.2 (R82-5): "river" at rest 22 m on "turn"; it leads the camera to C1's place over 0.8 s, then rides
+    0.0507 of its height above it (the camera's c15_z82)"""
+    if t < LIFT:
+        return 22.0
+    hz = c15_z82(t)/(1.0-0.0507)
+    return float(22.0+(hz-22.0)*S(min((t-LIFT)/0.8, 1.0)))
 
 
 def c15(t):
@@ -597,10 +658,14 @@ def _c14b_8(t):
     o, p, y, f = cam_at7(t)
     o = np.array(o, float)
     h = river_word_h(t)
-    s = S(min((t-LIFT)/0.6, 1.0))
-    z_pre = zpre8(LIFT)
-    o[2] = h*(1-0.0507*s)+(z_pre-22.0)*(1-s)
-    o[0] = XW_+push8(t)*(1-s)+(8/22*h)*s if t < LIFT+0.6 else o[0]
+    # revision 8.2 (R82-5): the camera's height is its own one curve (c15_z82), never moving down; its distance east of
+    # the word eases from the push to C1's 8/22 h over the word's first 0.8 s
+    s = S(min((t-LIFT)/0.8, 1.0))
+    o[2] = c15_z82(t)
+    # (the widening 42 -> 35 mm rides the whole rise, 2:19.66-2:25.4, instead of its first 1.6 s, where it ended while the
+    # rise was still slow and left the picture nearly still: §2.5's focal rule, at most the camera's own rate)
+    f = float(log_ease(t, LIFT, 145.4, 42.0, 35.0))
+    o[0] = XW_+push8(t)*(1-s)+(8/22*h)*s*c15_back(t)
     return o, p, y, f
 
 
