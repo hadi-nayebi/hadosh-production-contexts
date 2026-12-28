@@ -96,6 +96,25 @@ try:
     assert lit(obs['Type | intro '+name]),(f,name,'lost purpose')
 finally:
  layer.exclude=excluded
+# The guide has no sport or transport words here. For the pickup, check
+# the first frame of the actual word and the tint peak on its moving tip.
+purpose_frames={}
+if s['purpose_pickup']:
+ for cue in audio['beats'][15]['words'][-8:]:
+  name=cue['word'].lower().strip('.,')
+  if name not in ('patrol','sport','transport'):continue
+  label=obs['Type | intro '+name]
+  head=obs['Copy • '+name+' • head']
+  frames=[cue['frame'],round((cue['start']+.08)*30)+1]
+  for f in frames:
+   s.frame_set(f)
+   assert lit(label) and label.color[3]>.90 and lit(head),(f,name,'purpose cue hidden')
+   assert label.data.body==name
+   assert all(0<q<1 for p in label.bound_box for q in
+              world_to_camera_view(s,s.camera,label.matrix_world@V(p))[:2]),(f,name,'outside picture')
+  assert max(abs(a-b)for a,b in zip(label.color[:3],(1,.91,.71)))<.045,(name,'missing word accent')
+  purpose_frames[name]=frames
+ assert list(purpose_frames)==['patrol','sport','transport']
 captured={}
 for f,need in targets.items():
  s.frame_set(f);seen=words();captured[f]=seen
@@ -292,7 +311,7 @@ for f in range(2999,3161):
 assert len(first)==len(land)==28 and max(land.values())==3160
 assert max(moving)==3160 and len(moving)==max(moving)-min(moving)+1
 assert words()==sorted(['age','boats','brick','house','patrol','size','speed','sport','stone','transport','wood'])
-out=dict(preset={k:v for k,ok,v in checks},objects=len(obs),camera=s.camera.name,drawings=12,
+out=dict(purpose_frames=purpose_frames,preset={k:v for k,ok,v in checks},objects=len(obs),camera=s.camera.name,drawings=12,
          readouts=captured,curve_connection_error_px=err,groups=groups,
          launch=first,arrival=land,continuous_growth_window=[min(moving),max(moving)],
          visible_names_last=words(),all_families_together=[joint[0],joint[-1]],heading_first_frame=early_group,

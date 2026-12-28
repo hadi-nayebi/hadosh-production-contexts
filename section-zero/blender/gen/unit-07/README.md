@@ -20,6 +20,8 @@ python3 prep.py
 
 Use the locally separated, aligned mono 48 kHz integer PCM take starting at “Patrol.” and ending at “its own.” The alignment JSON needs the exact WAV `sha256`, `text`, measured `words_10ms` pairs and `split_tick` in silence before “Size”. In the source beat B074, measure `retain_ticks` through the quiet interval following “origin.” and `insert_tick` at the placement of the new recording. All ticks are 10 ms. The optional `trim_db` applies only to the pickup. Check the splice and level against both neighbors. A recording that cannot fit naturally needs a separate timing edit. Keep the master intact.
 
+During the purpose pickup, each label follows the moving tip early enough to be readable when its word starts. Check the word and the highlight together. The story check records the first frame and accent frame for patrol, sport and transport from the measured take. Inspect each in motion, including its position relative to the cutter and the grid.
+
 Run both builds, then the retained pose checks, `audit.py`, `audit07.py`, `lesson07.py`, `storycheck07.py`, `typeaudit.py` and the continuity exports. Confirm that the first 2,085 inherited frames, both boundary poses and all twelve house tips match. Inspect the moving guide, material handoff and labels at phone size and listen through both joins. Replace the release pins only with hashes of the inspected candidate files. The old audio checks and assembly pins still identify the earlier release and must reject a substituted source.
 
 ## Earlier paired release

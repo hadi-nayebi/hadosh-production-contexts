@@ -157,6 +157,10 @@ tag('boat',-170,-14,46.42,49.4,'boatness')
 # Keep the original three names attached while the narrator says "join
 # them". Give transport the space above wood where the rays foreshorten.
 for name,dx,dy,a in [('patrol',-18,44,51.62),('sport',74,0,53.12),('transport',-121,-26,53.86)]:
+ # A shorter read may name the bearing while the copy is still moving.
+ # Start the same tracking rig and its fade together before the spoken word.
+ if name in recall:
+  a=min(a,ts(recall[name]-.08))
  tag(name,dx,dy,a,ts(75.94),title='intro '+name)
  word=ob('Type | intro '+name)
  shift=recall.get('size',71.64)-71.64
