@@ -30,7 +30,7 @@ def calculator():
  e=fade(61.76,62.88,67.19,68.02)
  plate('Calculator • display',CAL,h,(0,162,2),878,98,15,(.007,.065,.088,1),e)
  plate('Display lip',CAL,h,(0,162,4),878,98,15,(.14,.42,.46,1),e,1.64,(61.76,62.84))
- caption('Calculator • identity',CAL,h,'Text calculator',(0,249,5),46,pale,fade(62.38,63.02,67.29,67.96))
+ caption('Calculator • identity',CAL,h,'Text calculator',(0,249,5),46,pale,fade(61.76,62.33,67.29,67.96))
  # The actual English phrase from the lectern becomes the input.
  # Resolve the word before evaluating the contextual sentence.
  caption('Display 1',CAL,h,params['pairs'][0]['lines'][1],(0,163,10),

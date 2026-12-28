@@ -9,7 +9,7 @@ import tempfile
 from unittest.mock import patch
 
 import bpy
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from test_clock09 import clock09, performance, test_words
 from rail09 import bind_camera
@@ -45,6 +45,15 @@ def run(path, pattern):
     start=s.camera.matrix_world
     assert max(abs(start[i][j]-ref[i][j]) for i in range(4) for j in range(4))<.000045
     largest=angle=0.
+    # A smooth lens path can still lurch on screen after speech retiming.
+    # Project the same fixed English mean, independent of the moving artwork.
+    mean=Vector(entry['english_mean'])
+    def pixel(mat):
+        x,y,z=mat.inverted()@mean
+        assert z<0
+        return Vector((-x/z,-y/z))*(1280*35/36.)
+    projected=[pixel(start)]
+    peak=(0.,0)
     last=[]
     prev=start.copy()
     for f in range(2,s.frame_end+2):
@@ -58,7 +67,13 @@ def run(path, pattern):
         if f>=s.frame_end-2:
             assert step>.00001
             last.append(current)
+        projected.append(pixel(current))
+        if len(projected)>2:
+            accel=(projected[-1]-2*projected[-2]+projected[-3]).length
+            peak=max(peak,(accel,f-1))
         prev=current
+    print('OPTICAL09',pattern,'max change in screen velocity',peak,flush=True)
+    assert peak[0]<1.1,(pattern,peak)
     print('CAMERA',pattern,'frames',s.frame_end,'max step',largest,'max turn',angle,flush=True)
     return last
 

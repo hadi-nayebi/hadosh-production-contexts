@@ -5,34 +5,38 @@ TRAIN='08 • Training'
 details=B.spec(str(S),'examples')
 
 def page():
- # Preserve the text and its contrast. Only the peripheral marks change.
+ # The text of the translation pair remains stable while its sources accumulate.
  h=sheet('Translation • leaf',SOURCE,974,362)
  g=SOURCE
  env=fade(33.08,34.01,38.99,40.16)
  keys(h,'location',[(33.08,V((377,-4,0))),(34.61,V((334,-2,0))),(39.67,V((334,-2,0)))])
  plate('Page • field',g,h,(0,0,0),495,336,13,ocean,env)
  plate('Page • rim',g,h,(0,0,1),495,336,13,(.25,.51,.54,1),env,1.55,(33.15,34.24))
- for i,(name,on) in enumerate(details['sources']):
-  end=details['sources'][i+1][1] if i<3 else 39.43
-  win=fade(on-.14,on+.05,end-.29,end-.14)
-  caption('Source • '+name,g,h,name,(0,113,4),46,pale,win)
-  for sign in [-1,1]:
-   # Header ornaments remain outside the two lines the eye is reading.
-   x=sign*170
-   if i==0:
-    for side in (-1,1):
-     points=[(x,101,4),(x,129,4),(x+side*22,134,4),(x+side*22,106,4),(x,101,4)]
-     stroke('Book leaf',g,h,points,paper,1.55,win)
-   elif i==1:
-    caption('Section mark',g,h,'§',(x,114,4),49,paper,win)
-   elif i==2:
-    plate('Browser rim',g,h,(x,115,4),62,37,5,teal,win,1.4)
-    for j in range(3):mark('Navigation',g,h,(x-20+8*j,125,6),2.55,[tones['Spanish'],gold,teal][j],win)
-   else:
-    for j in (-1,1):
-     plate('Subtitle',g,h,(x,114+6*j,3),44+6*j,4,1,chalk,win)
-    for s in (-1,1):
-     stroke('Film gate',g,h,[(x+s*26,134,4),(x+s*34,134,4),(x+s*34,95,4),(x+s*26,95,4)],teal,1.6,win)
+ # Four spoken nouns can arrive only a few frames apart. Each source
+ # gets a permanent place above the same two sentences. Once named it
+ # remains available through the pause before the first equation.
+ sources=details['sources']
+ for i,(name,on) in enumerate(sources):
+  x,y=(-210+232*(i%2),131-47*(i//2))
+  win=fade(on-.24,on,39.43,40.06)
+  word=caption('Source • '+name,g,h,name,(x+113,y,4),38,pale,win)
+  end=sources[i+1][1] if i+1<len(sources) else 38.44
+  gain(word,[(on-.2,.9),(on,1.16),(end-.22,1.1),(end,.78)])
+  if i==0:
+   for side in (-1,1):
+    points=[(x,y-11,4),(x,y+11,4),(x+side*16,y+14,4),(x+side*16,y-8,4),(x,y-11,4)]
+    stroke('Book leaf',g,h,points,paper,1.55,win)
+  elif i==1:
+   caption('Section mark',g,h,'§',(x,y,4),37,paper,win)
+  elif i==2:
+   plate('Browser rim',g,h,(x,y,4),36,26,4,teal,win,1.55)
+   stroke('Browser bar',g,h,[(x-17,y+5,5),(x+17,y+5,5)],teal,1.15,win)
+  else:
+   for j in (-1,1):
+    plate('Subtitle',g,h,(x,y+5*j,4),23+4*j,3.2,1,chalk,win)
+   for side in (-1,1):
+    stroke('Film gate',g,h,[(x+side*12,y+13,4),(x+side*18,y+13,4),
+           (x+side*18,y-13,4),(x+side*12,y-13,4)],teal,1.55,win)
  return h
 
 def pivot():
@@ -89,7 +93,10 @@ def observations(pairs):
    on=pairs[i-1]['start']
    for typ in ('Text','Shade'):
     txt=bpy.data.objects[typ+' | Study | '+k]
-    opacity(txt,[(34.1,.56),(on-.4,.56),(on+.33,.98)])
+    # Replace the opening key itself. A later override flashed both names
+    # at full strength before either language had been introduced here.
+    strength=.84 if typ=='Shade' else 1.
+    opacity(txt,[(t,v*strength) for t,v in ((33.95,.56),(on-.4,.56),(on+.33,.98))])
   mark('Bearing • '+k,TRAIN,p,zero,.25,tint(tones[k],.61),fade(33.27,34.05,56.99,57.86))
  for i,row in enumerate(pairs):
   for j,k in enumerate(row['languages']):

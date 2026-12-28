@@ -27,7 +27,7 @@ def test_words():
         'B083':{12:'boat'},
         'B086':{17:'bateau',18:'Boot',19:'fune',20:'ghayegh'},
         'B086.2':{11:'books',12:'laws',13:'websites',14:'subtitles'},
-        'B086.3':{14:'one',21:'millions',23:'training'},
+        'B086.3':{14:'one',21:'millions',23:'training',26:'solving',35:'tightens'},
         'B086.4':{4:'language',7:'chatbots',15:'calculators',17:'numbers',
                   20:'now',23:'calculate',27:'keep',30:'change',32:'language.'},
         'B086.5':{3:'2017',4:'Google',14:'translation'},
@@ -90,6 +90,11 @@ def trial(lock,rate,pause,variation):
     require(at(frame(calc['resolve']))==frame(spoken[-1]['end']),'Early translation')
     require(at(frame(calc['hold_until']))-at(frame(calc['sentence']))>=42,'Short reading time')
     require(all(abs(at(f)-end-(f-2700))<1.e-6 for f in range(2670,2702)),'Handoff speed')
+    examples=clock09.read('examples')
+    flights=[at(frame(row['start']+.92))-at(frame(row['start'])) for row in examples['pairs']]
+    require(min(flights)>=13.,'Pair moves too quickly '+str(flights))
+    source_starts=[at(frame(on)) for name,on in examples['sources']]
+    require(at(frame(39.43))-max(source_starts)>=24,'Too little time to read all four sources')
     last=0
     for i in range(4,2701*4+1):
         t=at(i/4)

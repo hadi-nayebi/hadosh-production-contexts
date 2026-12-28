@@ -136,4 +136,4 @@ def field(bases,ends):
    exposed(halo,fade(t-.38,t+.11,t+.32,t+.87,.13-j*.068))
  # The landmark belongs to the common coordinate grid.
  titleenv=fade(29.18,29.92,31.96,33.06)+fade(75.57,76.69,82.0,83.38)
- label('Language space','Language space',hub,(0,260),63,titleenv,pale,FIELD)
+ label('Language space','Language space',hub,(0,290),63,titleenv,pale,FIELD)

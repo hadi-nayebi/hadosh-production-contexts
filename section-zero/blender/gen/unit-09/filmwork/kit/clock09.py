@@ -58,7 +58,11 @@ def points():
     examples=read('examples')
     for key,time in examples['sources']:
         word('B086.2',key.lower(),time)
-    for key,time in [('one',44.65),('millions',48.79),('training',51.43)]:
+    # The new observation must not be squeezed between "millions" and
+    # "training". Give the next link the solving beat and the contraction
+    # its own spoken anchor.
+    for key,time in [('one',44.65),('millions',48.79),('training',49.61),
+                     ('solving',51.43),('tightens',54.57)]:
         word('B086.3',key,time)
     for key,time in [('chatbots',60.61),('calculators',62.33),('numbers',62.61)]:
         word('B086.4',key,time)
@@ -107,6 +111,44 @@ def curve(knots):
                 +h[i]*u*(1-u)*((1-u)*deriv[i]-u*deriv[i+1]))
     return at
 
+def steady_camera(cam,end):
+    """Take the word-by-word speed changes out of the optical move only.
+
+    A centered eleven-frame window has no look-ahead bias. Keep the opening
+    sample and launch, the final second, and the next optical sample intact.
+    All narration, source and action keys keep their measured times.
+    """
+    action = cam.animation_data.action
+    loc = [action.fcurves.find('location',index=i) for i in range(3)]
+    rot = [action.fcurves.find('rotation_quaternion',index=i) for i in range(4)]
+    assert all(loc+rot) and cam.rotation_mode=='QUATERNION'
+    channels=loc+rot
+    raw=[[fc.evaluate(f) for fc in channels] for f in range(end+2)]
+    # The camera is continuous in quaternion space. Never average across
+    # an antipodal sign change.
+    for a,b in zip(raw,raw[1:]):
+        assert sum(i*j for i,j in zip(a[3:],b[3:]))>0., 'Discontinuous camera rotation'
+    smoothed=[[] for fc in channels]
+    for f in range(1,end+2):
+        u=max(0.,min(1.,(f-2)/10.,(end-30-f)/10.))
+        weight=u*u*(3.-2.*u)
+        pose=list(raw[f])
+        if weight:
+            for i,v in enumerate(pose):
+                avg=sum((6-abs(j))*raw[max(1,f+j)][i] for j in range(-5,6))/36.
+                pose[i]+=weight*(avg-v)
+            length=sum(x*x for x in pose[3:])**.5
+            pose[3:]=[x/length for x in pose[3:]]
+        for dst,value in zip(smoothed,pose):
+            dst.extend((f,value))
+    for fc,keys in zip(channels,smoothed):
+        pts=fc.keyframe_points
+        pts.clear()
+        pts.add(end+1)
+        pts.foreach_set('co',keys)
+        for p in pts:p.interpolation='LINEAR'
+        fc.update()
+
 def apply(bpy,scene):
     knots=points()
     scene['staging_clock']=json.dumps(knots)
@@ -123,6 +165,7 @@ def apply(bpy,scene):
                 pt.handle_left.x=at(l)
                 pt.handle_right.x=at(r)
             fc.update()
+    steady_camera(scene.camera,int(knots[-1][1]))
     # Shared-library markers are already in output frames.
     marks=dict(read('render')['markers'])
     for m in scene.timeline_markers:

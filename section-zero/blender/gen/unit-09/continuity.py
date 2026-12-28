@@ -22,7 +22,7 @@ def diff(a,b):return max(abs(a[i][j]-b[i][j]) for i in range(4) for j in range(4
 s.frame_set(1)
 assert cam.data.lens==35 and cam.data.sensor_width==36 and not cam.data.dof.use_dof
 O=V(e['distant_origin']);E=V(e['english_mean']);offset=V(e['transfer']['idea_offset_world'])
-S=pos('Mean | Spanish')
+S=pos('Mean | Spanish').copy()
 errors={'camera':diff(cam.matrix_world,Matrix(e['camera']['optical_world'])),'hub':(pos('Hub | common')-O).length,'mean':(pos('Arithmetic mean of 13')-E).length,'grid':diff(world(e['grid']['name']),Matrix(e['grid']['world']))}
 for k,row in e['active'].items():
  errors['Tip '+k]=(pos('Tip | '+k)-V(row['tip'])).length
@@ -50,7 +50,7 @@ names=set(layout['language'])
 shift=[];excursion=[];paper=[];paired=[];deviation=[];measurements={}
 def point(k):return pos('Mean | '+k)
 R=Matrix(e['camera']['optical_world']).to_quaternion().to_matrix()
-base={k:point(k) for k in names}
+base={k:point(k).copy() for k in names}
 directions={k:(b-O).normalized() for k,b in base.items()}
 def angle(a,b):return math.degrees(directions[a].angle(directions[b]))
 sizes={}
@@ -73,6 +73,10 @@ from itertools import combinations
 # lettering through both fades as well as during the stable holds.
 wire=[o for o in s.objects if o.type=='CURVE' and o.name.startswith('Yacht | ')]
 assert len(wire)==4,len(wire)
+globes=[o for o in s.objects if o.name.startswith('Concept atlas | ')]
+assert len(globes)==len(names)
+atlas_radius=max(v.co.length for v in globes[0].data.vertices)
+atlas_gaps=[]
 def lettering(f):
  boxes=[];overlap=[];clipped=[]
  vp=cam.matrix_world.inverted()
@@ -85,6 +89,20 @@ def lettering(f):
   box=(o.name,min(xs),min(ys),max(xs),max(ys))
   if box[1]<6 or box[2]<5 or box[3]>1274 or box[4]>715:clipped.append(box)
   boxes.append(box)
+  if o.name=='Text | Language space':
+   # A letter can collide with a sphere even without a second text label.
+   for globe in globes:
+    if globe.hide_render or globe.color[3]<.12:continue
+    center=vp@globe.matrix_world.translation
+    x,y,z=center.x,center.y,-center.z
+    r=atlas_radius*max(globe.matrix_world.to_scale())
+    assert z>r
+    # Bound perspective growth on the near surface of the globe.
+    radius=extent*r/(z-r)*math.sqrt(1.+(x*x+y*y)/(z*z))
+    cx,cy=640+extent*x/z,360-extent*y/z
+    gap=math.hypot(max(0.,box[1]-cx,cx-box[3]),max(0.,box[2]-cy,cy-box[4]))-radius
+    atlas_gaps.append((gap,f,globe.name))
+    assert gap>2.,('title near globe',atlas_gaps[-1])
  for a,b in combinations(boxes,2):
   if a[0].startswith('Yacht | ') and b[0].startswith('Yacht | '):continue
   if min(a[3],b[3])-max(a[1],b[1])>1 and min(a[4],b[4])-max(a[2],b[2])>1:
@@ -117,6 +135,10 @@ assert pin.parent==tip and all(follows(o,tip) for o in wire)
 prev=None
 screen_step=0
 story=['English','Spanish','French','German']
+source_ranges={key:(frame_number(ftime(t)),frame_number(ftime(39.43))) for key,t in proof['sources']}
+source_counts=dict.fromkeys(source_ranges,0)
+source_words=set(source_counts)
+source_full=0
 for fi in range(1,s.frame_end+1):
  s.frame_set(fi)
  lettering(fi)
@@ -129,7 +151,19 @@ for fi in range(1,s.frame_end+1):
  assert diffvec(pos('Boat • continuous tip')-pos('Boat • continuous base'),offset)<.00004
  if fi<=output(490):
   assert sum(o.type=='FONT' and o.data.body=='English' and not o.hide_render and o.color[3]>.05 for o in type_obs)<=1,fi
+ if min(v[0] for v in source_ranges.values())<=fi<=frame_number(ftime(39.43)):
+  for name,(on,off) in source_ranges.items():
+   if on<=fi<=off:
+    header=s.objects['Source • '+name]
+    assert header.data.body==name and alpha(header)>.95,(fi,'missing source',name)
+    source_counts[name]+=1
+  if source_words.issubset(shown()):source_full+=1
+  assert set(proof['pairs'][0]['lines']).issubset(shown()),(fi,'source lost its translation')
  if output(1023)<=fi<=output(1712):
+  for pair in proof['pairs'][1:]:
+   if fi<=output(ftime(pair['start']-.4)):
+    language=pair['languages'][1]
+    assert alpha(s.objects['Text | Study | '+language])<.60,(fi,'premature highlight',language)
   distance=min((project(point(a))-project(point(b))).length for a,b in combinations(story,2))
   visible_separation=min(visible_separation,distance)
   assert distance>54,(fi,distance)
@@ -166,6 +200,10 @@ for fi in range(1,s.frame_end+1):
     margin=min((d.x*(v.y-u.y)-d.y*(v.x-u.x))/d.length for v in pts)
     leader_gap=min(leader_gap,margin)
     assert margin>3.,(fi,'meaning pointer touches English',margin)
+ if frame_number(ftime(62.33))<=fi<=frame_number(calc['hold_until']):
+  assert alpha(s.objects['Calculator • identity'])>.95,(fi,'late calculator title')
+ if frame_number(calc['subtract'])<=fi<=frame_number(calc['resolve']):
+  assert all(alpha(s.objects['Entry | '+k])>.94 for k in ('boat','English','Spanish')),(fi,'missing input key')
  if output(calc['add'])<=fi<=output(calc['resolve']):
   # The completed subtraction stays on screen until addition lands.
   leg=s.objects['Remove English · shaft']
@@ -174,6 +212,11 @@ for fi in range(1,s.frame_end+1):
  if output(calc['sentence'])<=fi<=output(calc['hold_until']):
   assert {'Text calculator','barco','El barco navega.'}<=shown(),(fi,'answer obscured')
   assert s.objects['Display 1'].color[3]>.95,(fi,'faint translation')
+assert source_full>=24,(source_counts,source_full)
+travel_times=[frame_number(ftime(r['start']+.92))-frame_number(ftime(r['start'])) for r in proof['pairs']]
+assert min(travel_times)>=13,('unreadable pair motion',travel_times)
+print('ATLAS09 nearest title clearance',min(atlas_gaps),flush=True)
+print('SOURCE09',source_counts,'frames together',source_full,'pair travel',travel_times,flush=True)
 for f in range(1,2702):
  seek(f)
  p=cam.matrix_world.copy();pixel=project(E+offset)
@@ -200,7 +243,11 @@ for f in range(1,2702):
  if 1236<=f<=1705:
   for row in proof['pairs']:
    u,v=row['languages']
-   if f>=ftime(row['lock']):paired.append(diffvec(point(u)-point(v),base[u]-base[v]))
+   if f>=ftime(row['lock']):
+    paired.append(diffvec(point(u)-point(v),base[u]-base[v]))
+    if v in ('French','German'):
+     head=world('Bearing | '+v+' · head')@V((0,0,1))
+     assert diffvec(head,point(v))<.0001,(f,'bearing detached',v,diffvec(head,point(v)))
   shift.append((f,diffvec(point('English'),E)))
  if 1797<=f<=2020:
   a=pos('Calculate • base');b=pos('Calculate • result')

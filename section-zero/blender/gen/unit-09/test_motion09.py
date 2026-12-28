@@ -33,7 +33,7 @@ def image_changes(path,count):
 def window(dest,label,first,last,full_count):
     cache=dest/label
     n=last-first+1
-    assert 135<n<270 and last<=full_count
+    assert 135<n<=405 and last<=full_count
     env=dict(os.environ,SIZE='100',SAMPLES='4',GLOW='1',THREADS='3')
     cmd=[sys.executable,'batch09.py',str(cache),str(first),str(last)]
     started=time.monotonic()
@@ -47,7 +47,7 @@ def window(dest,label,first,last,full_count):
     settings=json.loads((cache/'render-inputs.json').read_text())['settings']
     assert settings=={'GLOW':1,'SIZE':100,'SAMPLES':4}
     clips=sorted(cache.glob('[0-9][0-9][0-9][0-9][0-9].mp4'))
-    assert len(clips)==2
+    assert len(clips)==(n+134)//135
     expected=[]
     for index,clip in enumerate(clips):
         left=first+135*index
@@ -102,6 +102,11 @@ def window(dest,label,first,last,full_count):
           aac_samples=n*1600,scene_frames=full_count)),flush=True)
 
 def exercise(dest,at,full_count):
+    # Cover the four named sources, changing evidence and the approach to the chat frame.
+    first=round(at(1023))
+    window(dest,'sources',first,max(first+147,round(at(1198))),full_count)
+    first=round(at(1428))
+    window(dest,'training',first,max(first+147,round(at(1612))),full_count)
     # Time the actual calibrated handoff, including both calculator operations.
     window(dest,'arithmetic',round(at(1892)),round(at(2062)),full_count)
     window(dest,'approach',full_count-156,full_count,full_count)
