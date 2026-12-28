@@ -40,14 +40,13 @@ def make(frames,dest):
     fps=15
     if time.monotonic()-t0 < float(os.environ.get('DOUBLE_PASS_IF','225')):
         batch(range(2,481,2));fps=30
-    manifest=frames/'concat.txt'
-    with manifest.open('w') as w:
-        for i in range(1,481,30//fps):
-            w.write("file '%04d.png'\nduration %.9f\n"%(i,1/fps))
-    # Use a continuous frame counter for timing, independent of PNG demuxer rate.
+    seq=frames/'encode'
+    seq.mkdir()
+    for i,number in enumerate(range(1,481,30//fps)):
+        os.link(frames/f'{number:04d}.png',seq/f'{i:04d}.png')
     subprocess.run([encoder,'-loglevel','error','-xerror','-nostdin','-n',
-                    '-f','concat','-safe','1','-i',str(manifest),'-vf',f'settb=1/{fps},setpts=N',
-                    '-r',str(fps),'-an','-c:v','libx264','-preset','veryfast','-crf','14',
+                    '-framerate',str(fps),'-i',str(seq/'%04d.png'),
+                    '-an','-c:v','libx264','-preset','veryfast','-crf','14',
                     '-pix_fmt','yuv420p','-movflags','+faststart',str(dest)],check=True)
     out=subprocess.check_output([encoder,'-v','error','-xerror','-i',str(dest),
                                  '-vf','scale=16:9','-pix_fmt','gray','-f','rawvideo','-'])
