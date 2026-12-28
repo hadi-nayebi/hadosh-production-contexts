@@ -153,6 +153,7 @@ const view={
     ['canoe',[-.486,.136,.151],[26,-34],43,51.5],
     ['kayak',[-.417,.243,.052],[0,37],45,51.5],
     ['houseboat',[.238,-.050,.139],[-62,-67],39.7,46.7]],
+  recall:{kayak:[9.55,16.15,-56,42],canoe:[11.14,16.38,-53,-43],houseboat:[12.9,16.65,94,0]},
   family:[['invention',71.55],['idea',95.1],['noun',109.38]],familyY:[105,151,197], familyExit:[124.25,125.65],
   kinds:[['word pieces',.22,127.7,-143],['endings',.46,129.5,-143],['noun-forming endings',.78,132.3,-209]],
   kindExit:[138.15,139.65],
@@ -234,8 +235,12 @@ function labels(i) {
   put('boatness',[0,.178,L],[0,51],51,14,33.6);
   put('ness',[0,result.height[i],s],[86,-33],46,21.4,view.stepExit[1]);
   view.family.forEach(([w,start],j)=>put(w,[0,0,s],[0,-view.familyY[j]],41,start,view.familyExit[1]));
-  for(const [word,[x,y,z],off,begin,end] of view.fleet)
-    put(word,[x*.95,y*.72,z*.95+pins[0][1]],off,38,begin,end);
+  for(const [word,[x,y,z],off,begin,end] of view.fleet){
+    const tip=[x*.95,y*.72,z*.95+result.frames[i][3]];
+    const [first,last,dx,dy]=view.recall[word];
+    put(word,tip,[dx,dy],38,first,last);
+    put(word,tip,off,38,begin,end);
+  }
   readings.forEach(([word,z,where,read,move],j)=>{
     const t0=j?113.45+j*.32:read-2.45,meet=j?124:73;
     put(word,plus([0,0,z],where),[0,-36],36,t0+1,move+(j?-.03:.54));
