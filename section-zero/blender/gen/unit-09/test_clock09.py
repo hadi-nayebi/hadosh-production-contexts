@@ -20,9 +20,26 @@ def require(ok,message):
     if not ok:
         raise ValueError(message)
 
-def trial(lock,rate,pause,variation):
+def test_words():
+    """Timing markers with inert filler. No script or voice file required."""
+    counts=[13,12,7,5,0,21,4,22,40,33,15,32]
+    anchors={
+        'B083':{12:'boat'},
+        'B086':{17:'bateau',18:'Boot',19:'fune',20:'ghayegh'},
+        'B086.2':{11:'books',12:'laws',13:'websites',14:'subtitles'},
+        'B086.3':{14:'one',21:'millions',23:'training'},
+        'B086.4':{4:'language',7:'chatbots',15:'calculators',17:'numbers',
+                  20:'now',23:'calculate',27:'keep',30:'change',32:'language.'},
+        'B086.5':{3:'2017',4:'Google',14:'translation'},
+        'B086.6':{12:'relationship',22:'back'}}
+    rows=[]
+    for (key,_),count in zip(clock09.read('staging')['markers'],counts,strict=True):
+        words=[anchors.get(key,{}).get(i,'x') for i in range(count)]
+        rows.append(dict(id=key,text=' '.join(words) or None))
+    return dict(cues=rows)
+
+def performance(lock,rate,pause,variation):
     base=clock09.read('staging')
-    calc=clock09.read('examples')['calculation']
     previous=-.32
     n=0
     cues=[]
@@ -51,6 +68,13 @@ def trial(lock,rate,pause,variation):
     end=max(base['frame_end'],math.ceil(30*(previous+.76)))
     timings=dict(performance='measured',fps=30,frames=end,samples=end*1600,cues=cues)
     files=dict(approved=lock,render=dict(base,frame_end=end,markers=markers),timing=timings)
+    return files,n
+
+def trial(lock,rate,pause,variation):
+    files,n=performance(lock,rate,pause,variation)
+    cues=files['timing']['cues']
+    end=files['timing']['frames']
+    calc=clock09.read('examples')['calculation']
     read=clock09.read
     def source(name):
         return files[name] if name in files else read(name)
@@ -75,9 +99,11 @@ def trial(lock,rate,pause,variation):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('approved',type=Path)
+    group=parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('approved',nargs='?',type=Path)
+    group.add_argument('--synthetic',action='store_true')
     args=parser.parse_args()
-    lock=json.loads(args.approved.read_text())
+    lock=test_words() if args.synthetic else json.loads(args.approved.read_text())
     results=[trial(lock,speed,hold,jitter) for speed in range(120,211,10)
              for hold in (0,.4,1.15,2.5) for jitter in (0,.15,.29)]
     require(set(results)=={204},'Check approved wording')

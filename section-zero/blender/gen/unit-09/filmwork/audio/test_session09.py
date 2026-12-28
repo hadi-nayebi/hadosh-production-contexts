@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 import numpy as np
-from split_session09 import split, PICKUP
+from split_session09 import split, PICKUP, template
 from ingest09 import read, digest, take, decode, IDS, REST, SR
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"kit"))
@@ -29,7 +29,17 @@ class Session(unittest.TestCase):
                 src[a*tick:b*tick]=100000*(1 if i%2 else -1)
                 words.append(dict(word=w,start=a/100,end=b/100))
             take(wav,src)
-            marks.write_text(json.dumps(dict(master_sha256=digest(wav),words=words)))
+            template(lock,wav,marks)
+            draft=read(marks)
+            self.assertEqual(draft["master_sha256"],digest(wav))
+            self.assertEqual([w["word"] for w in draft["words"]],script)
+            self.assertTrue(all(w["start"] is None and w["end"] is None for w in draft["words"]))
+            with self.assertRaises(FileExistsError):
+                template(lock,wav,marks)
+            with self.assertRaises(ValueError):
+                split(lock,wav,marks,p/"unmarked",160,167)
+            draft["words"]=words
+            marks.write_text(json.dumps(draft))
             out=p/"session"
             split(lock,wav,marks,out,160,167)
             info=read(out/"session.json")

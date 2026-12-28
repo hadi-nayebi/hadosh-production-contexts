@@ -18,6 +18,12 @@ PICKUP = ("Patrol. Other boats point toward sport and transport. "
           "Size, age, and speed join them, each with a direction of its own.")
 TICK = SR // 100
 
+def template(lock, master, marks):
+    """Write blank spans for the complete performance, including the pickup."""
+    lines = [*script(read(lock)).values(), PICKUP]
+    words = [dict(word=w, start=None, end=None) for line in lines for w in line.split()]
+    write(marks, dict(master_sha256=digest(master), words=words))
+
 def boundary(x, lo, hi, step):
     """Find silence between measured words, preserving the whole recording."""
     margin = TICK
@@ -72,8 +78,19 @@ def split(lock, master, marks, out, retain_ticks, insert_tick):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    for name in ("lock","master","marks","out"):
+    for name in ("lock","master","marks"):
         parser.add_argument(name,type=Path)
-    parser.add_argument("--retain-ticks",required=True,type=int)
-    parser.add_argument("--insert-tick",required=True,type=int)
-    split(**vars(parser.parse_args()))
+    parser.add_argument("out",nargs="?",type=Path)
+    parser.add_argument("--template",action="store_true")
+    parser.add_argument("--retain-ticks",type=int)
+    parser.add_argument("--insert-tick",type=int)
+    args=vars(parser.parse_args())
+    edit=(args["out"],args["retain_ticks"],args["insert_tick"])
+    if args.pop("template"):
+        if any(v is not None for v in edit):
+            parser.error("Omit the destination and edit ticks when making a template")
+        template(args["lock"],args["master"],args["marks"])
+    else:
+        if None in edit:
+            parser.error("A split requires a fresh destination and both edit ticks")
+        split(**args)

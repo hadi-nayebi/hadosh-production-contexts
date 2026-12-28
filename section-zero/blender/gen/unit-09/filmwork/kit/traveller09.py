@@ -27,11 +27,13 @@ def bind():
     follow(objs['Mean | English'],83.61,86.57)
 
     # A smaller pin remains attached when the drawing is too small to read.
-    anchor_env=fade(16.14,17.32,58.87,59.89,.88)+fade(73.76,74.94,86.93,87.9,.9)
+    anchor_env=fade(16.14,17.32,58.87,59.89,.88)+fade(71.92,72.30,86.93,87.9,.9)
     pin=dot('Boat • idea pin','03 • Carry one idea',tip,zero,pale,.225)
     exposed(pin,anchor_env)
-    hull_env=(fade(3.72,4.17,16.46,17.48)+fade(59.07,60.11,67.23,68.01)
-              +fade(70.18,70.73,71.94,72.31)+fade(86.45,87.97,93,94))
+    # Carry the same hull back through the hub under the paper. The pin
+    # takes over before the drawing could obscure the French label.
+    hull_env=(fade(3.72,4.17,16.46,17.48)+fade(59.07,60.11,71.94,72.31)
+              +fade(86.45,87.97,93,94))
     hull=vessel('traveller',tip,117,46,hull_env,'03 • Carry one idea')
     size(hull,[(3.6,72),(4.27,129),(5.2,124),(7.02,98),(9.7,117),
                (10.16,138),(10.79,118),(16.5,118),(59,119),(68,119),

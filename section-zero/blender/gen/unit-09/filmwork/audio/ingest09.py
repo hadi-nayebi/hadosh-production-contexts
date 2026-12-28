@@ -330,7 +330,7 @@ def main():
         parser.add_argument(name, type=Path)
     parser.add_argument("output", nargs="?", type=Path)
     parser.add_argument("--template", action="store_true", help="Write a blank, take-specific marks file")
-    parser.add_argument("--render", type=Path, default=HERE.parent/SPEC/"render.json")
+    parser.add_argument("--render", type=Path, default=HERE.parent/SPEC/"staging.json")
     parser.add_argument("--frames", type=int, help="Minimum frame count, extended to retain full speech")
     parser.add_argument("--gain-db", type=float, default=0, help="Single linear gain applied before quantizing")
     args = parser.parse_args()

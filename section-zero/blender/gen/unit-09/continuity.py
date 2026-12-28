@@ -102,6 +102,18 @@ def frame_number(f):return round(output(f))
 # Audit every delivered frame as well as exact animation landmarks.
 visible_separation=1e6
 leader_gap=1e6
+lowest_signal=1.
+carrier_error=0.
+def alpha(ob):
+ return 0. if ob.hide_render else ob.color[3]
+pin=s.objects['Boat • idea pin']
+tip=s.objects['Boat • continuous tip']
+def follows(ob,target):
+ while ob is not None:
+  if ob==target:return True
+  ob=ob.parent
+ return False
+assert pin.parent==tip and all(follows(o,tip) for o in wire)
 prev=None
 screen_step=0
 story=['English','Spanish','French','German']
@@ -121,8 +133,26 @@ for fi in range(1,s.frame_end+1):
   distance=min((project(point(a))-project(point(b))).length for a,b in combinations(story,2))
   visible_separation=min(visible_separation,distance)
   assert distance>54,(fi,distance)
- if output(1797)<=fi<=output(2018):
-  assert diffvec(pos('Boat • continuous tip'),pos('Calculate • result'))<.00004
+ # Check the object actually carrying the drawing and pin at every
+ # delivered frame, including the paper reveal and the English return.
+ if fi>=output(127):
+  hull=min(alpha(o) for o in wire)
+  signal=max(hull,alpha(pin))
+  lowest_signal=min(lowest_signal,signal)
+  assert signal>.15,(fi,'lost yacht and pin',signal)
+  if output(1805)<=fi<=output(2159):assert hull>.90,(fi,'boat lost under paper')
+ actual=tip.matrix_world.translation.copy()
+ expected=None
+ if output(146)<=fi<=output(305):expected=pos('Transfer • tip')
+ elif output(391)<=fi<=output(1665):expected=point('Spanish')+offset
+ elif output(1797)<=fi<=output(2018):expected=pos('Calculate • result')
+ elif output(2021)<=fi<=output(2198):expected=pos('Reapply • result')
+ elif output(2221)<=fi<=output(2457):expected=point('French')+offset
+ elif fi>=output(2599):expected=point('English')+offset
+ if expected is not None:
+  distance=diffvec(actual,expected)
+  carrier_error=max(carrier_error,distance)
+  assert distance<.00004,(fi,'detached boat',distance)
  if output(calc['isolate']-8)<=fi<=output(calc['add']+10):
   leader=s.objects['Meaning leader']
   text=s.objects['Text | Remainder']
@@ -210,7 +240,8 @@ max_free=max(d for f,d in shift if 1300<=f<=1450)
 min_free=max(d for f,d in shift if 1681<=f<=1705)
 assert max_free>2.7 and min_free<.18,(max_free,min_free)
 assert leader_gap<1e6
-check={'meaning_clearance_px':leader_gap,'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
+check={'minimum_yacht_or_pin_alpha':lowest_signal,'carrier_position_error':carrier_error,
+ 'meaning_clearance_px':leader_gap,'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
 if '--write' in sys.argv:(P/'checks'/'visual-story.json').write_text(json.dumps(check,indent=2)+'\n')
 print('STORY',json.dumps({k:v for k,v in check.items() if k!='sampled_views'}),flush=True)
 s.frame_set(s.frame_end)

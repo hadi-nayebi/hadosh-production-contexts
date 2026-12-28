@@ -14,9 +14,7 @@ spec=B.spec(str(S),'map')
 def frame(t):return round(t*30)+1
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def interp(a,b,x):return a+(b-a)*x
-def clamp(v):return max(0.,min(1.,v))
-def ease(t):t=clamp(t);return t*t*(3-2*t)
-def ramp(t,a,b):return ease((t-a)/(b-a))
+from rail09 import bind_camera, pchip, rot, clamp, ease, ramp, kf, F
 def sample(t,keys,smooth=True):
  if t<=keys[0][0]:return keys[0][1]
  if t>=keys[-1][0]:return keys[-1][1]
@@ -75,7 +73,6 @@ def opacity(o,pts):
  for t,x in pts:o.color[3]=x;o.keyframe_insert(data_path='color',index=3,frame=frame(t))
 def size(o,pts):keys(o,'scale',[(t,(v,)*3) for t,v in pts])
 def norm(x):return V(x).normalized()
-def rot(axis,ang):return Matrix.Rotation(ang,3,axis)
 def sphere(u,v):return V((sin(u)*cos(v),sin(v),cos(u)*cos(v)))
 def quat(o,d):o.rotation_quaternion=norm(d).to_track_quat('Z','Y')
 def quatkeys(o,angles):
@@ -117,18 +114,6 @@ def arc(n,g,par,ps,c,r,begin=None,finish=None):
  m.materials.append(profiles['Origin'].materials[0]);o=obj(n,m,g,par);o.color=color(c)
  if begin!=None:keys(m,'bevel_factor_end',[(begin,.0001),(finish,1.)])
  return o
-def pchip(rows,t):
- if t<=rows[0][0]:return rows[0][1:]
- if t>=rows[-1][0]:return rows[-1][1:]
- i=bisect_right([r[0] for r in rows],t)-1
- def tangent(k,j):
-  if k in (0,len(rows)-1):return 0.
-  a,b,c=rows[k-1:k+2];l=b[0]-a[0];r=c[0]-b[0]
-  s=(b[j]-a[j])/l;w=(c[j]-b[j])/r
-  if s*w<=0:return 0.
-  return 3*(l+r)/((2*r+l)/s+(2*l+r)/w)
- a,b=rows[i:i+2];dt=b[0]-a[0];f=(t-a[0])/dt
- return [a[j]+(b[j]-a[j])*ease(f)+dt*f*(1-f)*((1-f)*tangent(i,j)-f*tangent(i+1,j)) for j in range(1,len(a))]
 def bill(o):
  c=o.constraints.new('COPY_ROTATION');c.target=cam;c.owner_space=c.target_space='WORLD'
 def title(n,word,par,p,begin,show,fade,stop,offset=(0,0),g='07 • Names',tint=None,px=26,window2=None):
@@ -182,34 +167,12 @@ tones={k:color('#'+r[2],1.21) for k,r in spec['language'].items()};tones['Englis
 ink=profiles['Origin'].materials[0]
 G='01 • Camera paths'
 cam=obj('Camera • One journey',bpy.data.cameras.new('09 • 35 mm'),G);sc.camera=cam
-cam.data.type='PERSP';cam.data.sensor_width=36;cam.data.sensor_fit='HORIZONTAL'
-cam.data.clip_start=.0008;cam.data.clip_end=145.;cam.data.lens=35
-cam.data.shift_x,cam.data.shift_y=E['camera']['shift'];F=1280*35/36.
 rail=B.spec(str(S),'camera')['rail']
-prior=loc(E['camera']['position'])
-rail[0]=[0,640-F*prior.x/prior.z,360+F*prior.y/prior.z,prior.z,0,0]
-def pose(t):
- x,y,z,a,b=pchip(rail,t);q=rot('Y',b)@rot('X',a)
- return q@V(((640-x)*z/F,(y-360)*z/F,z)),q
+pose=bind_camera(cam,E,rail)
 def optics(t,point):
  pos,q=pose(t);v=q.transposed()@(point-pos);return -v.z/F
 def pixel(t,point):
  pos,q=pose(t);v=q.transposed()@(point-pos);return V((640-F*v.x/v.z,360+F*v.y/v.z))
-# Compensate the final move for the changing distance to the English mean.
-for i,r in enumerate(rail):
- if r[0]>=86.7:
-  t,x,y,z,a,b=r; u,v,w=(rot('Y',b)@rot('X',a)).transposed()@en
-  tx,ty={86.7:(812,386),88.9:(776,399),90.8:(758,420),93:(731,438)}[t]
-  r[1]=640+((tx-640)*(z-w)-F*u)/z;r[2]=360+((ty-360)*(z-w)+F*v)/z
-def kf(o,k,f,v):
- setattr(o,k,v);o.keyframe_insert(data_path=k,frame=f)
-for f in range(1,2704,2):
- p,q=pose((f-1)/30);kf(cam,'location',f,O+R0@p);kf(cam,'rotation_quaternion',f,(R0@q).to_quaternion())
-for curve in cam.animation_data.action.fcurves:
- for k in curve.keyframe_points:k.interpolation='LINEAR'
-cam['source']='R7 • frame 3294'
-cam['rail']='camera.json'
-cam['handoff']='Continue through B087 without a second landing'
 from yacht09 import yacht
 def exposed(o,env):
  opacity(o,env)

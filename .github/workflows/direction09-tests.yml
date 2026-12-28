@@ -1,0 +1,53 @@
+name: Direction 09 camera and assembly tests
+on:
+  push:
+    branches: [codex/direction-unit09]
+    paths:
+      - '.github/workflows/direction09-tests.yml'
+      - 'section-zero/blender/gen/unit-09/**/*.py'
+      - 'section-zero/blender/gen/unit-09/filmwork/unit9-build/spec/*.json'
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: section-zero/blender/gen/unit-09
+jobs:
+  timing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile and check clocks
+        run: |
+          /usr/bin/python3 -m compileall -q .
+          /usr/bin/python3 test_clock09.py --synthetic
+      - name: Check the edit with temporary test signals
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil
+          /usr/bin/python3 -m unittest discover -v -s filmwork/audio -p 'test_*09.py'
+          /usr/bin/python3 -m unittest -v test_through08
+  rail:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reopen the camera in Blender 4.3.2 and check every frame
+        run: |
+          set -euo pipefail
+          base=https://download.blender.org/release/Blender4.3
+          file=blender-4.3.2-linux-x64.tar.xz
+          pushd "$RUNNER_TEMP"
+          curl -fsSL --retry 2 "$base/blender-4.3.2.sha256" -o sums
+          grep -F "$file" sums > linux.sha256
+          for host in "$base" https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.3 https://mirrors.dotsrc.org/blender/release/Blender4.3; do
+            if curl -fsSL --max-time 115 "$host/$file" -o "$file" && sha256sum -c linux.sha256; then break; fi
+          done
+          sha256sum -c linux.sha256
+          tar xf "$file"
+          popd
+          "$RUNNER_TEMP/blender-4.3.2-linux-x64/blender" -b --factory-startup --disable-autoexec --python-exit-code 1 -t 2 -P test_rail09.py
