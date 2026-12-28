@@ -16,6 +16,8 @@ From this directory, run `python3 test_clock09.py --synthetic` for the timing ca
 
 From filmwork/audio, `python3 split_session09.py "$APPROVED" "$COMBINED" "$MARKS" --template` prepares one blank alignment for the recording and its trailing pickup. Verify the measured times, then use the split command with both edit ticks. The single-unit template in ingest09.py is for a separate take. Start each ingest from staging.json to avoid inheriting speech offsets from a prior edit.
 
+The optional `test_scene09.py` integration test runs entirely in a temporary directory. Its argument is the shared grid fixture folder selected in the workflow. It uses the historical Unit 5 profile meshes and yacht, the GEN grid with test depth rulers, synthetic word timings and silence. It checks the saved scene and rendered pixel ranges. Keep all production dependencies pinned and verify the final scene separately with its actual assets and performance.
+
 ## Host and media verification
 
 Set BLENDER to the Blender executable. Run `python3 preflight09.py --destination "$INTERVALS"` on the intended host. Read the free space and memory figures before allocating render batches. These readings describe the machine running the command. Host checks alone do not validate any production files.

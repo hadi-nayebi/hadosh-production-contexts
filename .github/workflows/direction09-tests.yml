@@ -8,6 +8,9 @@ on:
       - 'section-zero/blender/gen/unit-09/filmwork/unit9-build/spec/*.json'
 permissions:
   contents: read
+concurrency:
+  group: direction09-checks
+  cancel-in-progress: false
 defaults:
   run:
     working-directory: section-zero/blender/gen/unit-09
@@ -31,7 +34,7 @@ jobs:
           /usr/bin/python3 -m unittest -v test_through08
   rail:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
@@ -58,3 +61,17 @@ jobs:
           export BLENDER="$RUNNER_TEMP/blender-4.3.2-linux-x64/blender"
           /usr/bin/python3 preflight09.py --destination "$RUNNER_TEMP"
           /usr/bin/python3 test_batch09.py
+      - name: Read only the shared grid test helpers at the reviewed revision
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          ref: 73b2cd6988f5447ac7605a09213d91d1854a3258
+          persist-credentials: false
+          path: grid-survey
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /section-zero/blender/gen/unit-10/filmwork/hubgrid.py
+            /section-zero/blender/gen/unit-10/filmwork/r3/stage_dash.py
+      - name: Exercise the Unit 9 builder with public source geometry and a synthetic clock
+        run: |
+          export BLENDER="$RUNNER_TEMP/blender-4.3.2-linux-x64/blender"
+          /usr/bin/python3 test_scene09.py "$GITHUB_WORKSPACE/grid-survey/section-zero/blender/gen/unit-10/filmwork"
