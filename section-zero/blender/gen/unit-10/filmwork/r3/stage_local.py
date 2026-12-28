@@ -4,7 +4,7 @@
 
 Python 3.11+. No network or Blender execution. The two locations must be
 local. Use a fresh output outside the checkout in an existing private folder.
-Only the verified dependencies are read from the archive. No guide, score,
+Read archived dependencies and the pinned grid helper. No guide, score,
 prior scene or old render is copied. The trusted checkout supplies the code.
 """
 from pathlib import Path
@@ -117,6 +117,10 @@ def select(z, manifest):
     chosen = {}
     for path in manifest:
         item = names.get(root + path)
+        # The original export lists this module but omits the member.
+        # Allow this exact omission only. A present member must still verify.
+        if path == "hubgrid.py" and item is None:
+            continue
         check(item and not item.is_dir() and not stat.S_ISDIR(item.external_attr >> 16)
               and 0 < item.file_size <= LIMIT,
               "Missing or invalid production dependency: " + path)
@@ -131,13 +135,22 @@ def copy_assets(source, work, manifest):
               "Expected the verified original Word-Sphere ZIP")
         reader.seek(0)
         with zipfile.ZipFile(reader) as z:
-            for path, item in select(z, manifest).items():
+            archived = select(z, manifest)
+            for path, item in archived.items():
                 target = work / path
                 target.parent.mkdir(parents=True, exist_ok=True)
                 with z.open(item) as src, target.open("xb") as dst:
                     shutil.copyfileobj(src, dst, length=1024*1024)
                 check(target.stat().st_size == item.file_size and sha(target) == manifest[path],
                       "Dependency hash mismatch: " + path)
+            if "hubgrid.py" in manifest and "hubgrid.py" not in archived:
+                source_grid = local_file(WORK, "hubgrid.py")
+                check(sha(source_grid) == manifest["hubgrid.py"], "Wrong checkout grid helper")
+                with source_grid.open("rb") as src, (work / "hubgrid.py").open("xb") as dst:
+                    shutil.copyfileobj(src, dst)
+                check(sha(work / "hubgrid.py") == manifest["hubgrid.py"], "Grid changed during staging")
+                return ["hubgrid.py"]
+            return []
 
 
 def geometry(root):
@@ -176,7 +189,7 @@ def stage(source, output):
     manifest, inputs = inspect_checkout()
     with TemporaryDirectory(dir=parent, prefix=".direction10-") as tmp:
         work = Path(tmp) / "filmwork"
-        copy_assets(source, work, manifest)
+        supplied = copy_assets(source, work, manifest)
         for name in inputs:
             target = work / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -199,7 +212,7 @@ def stage(source, output):
             if name not in inputs:
                 needed.append(name)
         report = dict(archiveSHA256=ARCHIVE_SHA256, dependencies=manifest, checkout=inputs,
-                      geometry=status, missing=needed, freeBytes=shutil.disk_usage(parent).free,
+                      checkoutDependencies=supplied, geometry=status, missing=needed, freeBytes=shutil.disk_usage(parent).free,
                       blockingSHA256=sha(work/"r3/blocking.json") if status == "passed" else None,
                       next="Check Blender 4.3.2 and verify the private performance separately",
                       renderVerified=False)

@@ -32,7 +32,7 @@ The last step needs FFmpeg. It checks the complete decoded duration. An empty se
 
 ### Set up a local copy
 
-Use the original Word-Sphere Blender ZIP for the linked assets. It predates the revised opening. The checkout supplies both `filmwork/r2` and `filmwork/r3`. The second folder depends on the first for the English camera. The standalone tree ZIP and a portable scene ZIP cannot supply these inputs.
+Use the original Word-Sphere Blender ZIP for the linked assets. It predates the revised opening. The archive lists 45 dependencies but contains 44. Staging reads the missing `filmwork/hubgrid.py` from this checkout only when its SHA-256 matches the original manifest. `Stage.json` records its source. A mismatched helper or any other missing asset stops the build. The checkout supplies both `filmwork/r2` and `filmwork/r3`. The second folder depends on the first for the English camera. The standalone tree ZIP and a portable scene ZIP cannot supply these inputs.
 
 From the checkout's `filmwork/r3` directory on Linux, set `ARCHIVE` to the original ZIP and `STAGE` to a fresh path outside the checkout. Use Python 3.11 or newer, Node 18+ and Blender 4.3.2. The build also needs NumPy, FFmpeg and ffprobe. Put Blender 4.3.2 first on PATH and confirm it with `blender --version`. Use a local Linux filesystem with hard-link support for the cache.
 

@@ -100,6 +100,21 @@ class StageTests(unittest.TestCase):
         self.make()
         self.rejected("Archive manifest differs")
 
+    def test_original_grid_omission(self):
+        self.make(omit="hubgrid.py")
+        self.rejected("Missing or indirect")
+        grid = self.work / "hubgrid.py"
+        grid.write_bytes(b"unrelated")
+        self.rejected("Wrong checkout grid")
+        grid.write_bytes(self.payload["hubgrid.py"])
+        self.make(contents={"hubgrid.py": b"wrong archived copy"})
+        self.rejected("Dependency hash mismatch")
+        self.make(omit="hubgrid.py")
+        with patch.object(s.shutil, "which", return_value=None):
+            report = s.stage(self.archive, self.dest)
+        self.assertEqual(report["checkoutDependencies"], ["hubgrid.py"])
+        self.assertEqual((self.dest / "filmwork/hubgrid.py").read_bytes(), self.payload["hubgrid.py"])
+
     def test_unsafe_archive(self):
         link = zipfile.ZipInfo("link")
         link.create_system = 3
