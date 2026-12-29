@@ -71,9 +71,13 @@ class Geo:
         self.P = []
         self.cnt = []
         self.col = []
+        self.alb = []      # round 3: the unlit albedo and a lit flag per face, for the painted-light materials (r3lib)
+        self.lit = []
 
     def face(self, pts, col, lit=True):
         pts = [tuple(map(float, p)) for p in pts]
+        self.alb.append(col)
+        self.lit.append(1.0 if lit else 0.0)
         if lit:
             p0, p1, p2 = (np.array(pts[0]), np.array(pts[1]), np.array(pts[2]))
             n = np.cross(p1 - p0, p2 - p0)
@@ -86,6 +90,7 @@ class Geo:
 
     def extend(self, other):
         self.P.extend(other.P); self.cnt.extend(other.cnt); self.col.extend(other.col)
+        self.alb.extend(other.alb); self.lit.extend(other.lit)
 
     # axis-aligned box; sides is a subset of 'nsewtb'
     def box(self, x0, x1, y0, y1, z0, z1, col, sides='nsewt', lit=True, cols=None):
@@ -194,6 +199,12 @@ def to_mesh(name, g, haze=True, coll=None):
     at = me.color_attributes.new('Col', 'FLOAT_COLOR', 'CORNER')
     at.data.foreach_set('color', cols.ravel())
     me.color_attributes.active_color = at
+    if len(getattr(g, 'alb', [])) == len(g.col):
+        al = np.repeat(np.array(g.alb, dtype=np.float32), cnt, axis=0)
+        at2 = me.color_attributes.new('Alb', 'FLOAT_COLOR', 'CORNER')
+        at2.data.foreach_set('color', al.ravel())
+        at3 = me.attributes.new('Lit', 'FLOAT', 'FACE')
+        at3.data.foreach_set('value', np.array(g.lit, dtype=np.float32))
     ob = bpy.data.objects.new(name, me)
     (coll or bpy.context.scene.collection).objects.link(ob)
     if haze:

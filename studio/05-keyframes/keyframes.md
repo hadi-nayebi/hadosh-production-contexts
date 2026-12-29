@@ -7,6 +7,12 @@
 
 - Dec 28 (end of session): 36 key frames rendered in their final layout state, `keyframes-sheet.jpg` built, `keyframes.blend` saved (43 MB, the shared world with all 36 cameras named KFnn_<time>), path feasibility estimated (`scripts/path_check.py`). Self-scores in section 4; frames under 7/10 and why are listed there.
 
+### Round 3 (Dec 28, after the client 10/100 and the round-2 self-scores ~5.8)
+- R3-0 Round-2 thumbs, sheet, measure.json and scripts copied whole to `v2/` (v2/*.png, v2/keyframes-sheet.jpg, v2/measure-v2.json, v2/scripts-v2/). Round 3 works in place.
+- R3-1 Staging (story director) in `scripts/keys3.py`: rows S1-S8 (decisions in section R3.1). `scripts/path3.py` measures them; `path3-r3.txt` was the first pass (35/35 by its own measure).
+- R3-2 (second session, after a cut) path3 made at least as strict as round 2: it had added a 1 km region grid whose slow far points can lower a p95; each step now takes the larger p95 with and without it (`--loose` gives the old). Strict re-measure: 34/35, KF05->KF06 yaw 8.0; KF06 turned 296 -> 298 (S8). Table in `path3-r3-strict.txt` (R3.2).
+- R3-3 Render driver `scripts/r3run.py` (one Blender process per frame; `--probe` names what is under the image) + `scripts/r3frames.py` (round-3 per-frame overrides). Fixes found on KF04: the haze distance now per frame from the stage scale (`haze_D` = the layout's H; 900 m washed the city out at 2 km); the bible deck's cells crossed the east face and hung 1 km over the sea (r3lib.deck_cells now ends the bank at x = FACE_X); the film's key cheated to azimuth 208 (R3-L1). KF04 total 34 s (world 15, deck 10, render 8) at 960x540, 16 spp.
+
 ### Round 2 (Dec 28, after review-keyframes-v1: 27/100, 0 of 36 at 7)
 - v1 kept whole in `v1/` (thumbs, sheet, measure-v1.json, scripts-v1/). Round 2 works in place in `scripts/`, `thumbs/`.
 - Round-2 geography (decided before rebuilding; reasons in section 1b):

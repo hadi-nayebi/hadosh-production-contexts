@@ -1,0 +1,38 @@
+{
+ "pos": [
+  7.35,
+  44.89,
+  22.6
+ ],
+ "height": 22.6,
+ "pitch": -7.4,
+ "bearing": 327.9,
+ "lens": 70.0,
+ "hfov": 28.8,
+ "vfov": 16.5,
+ "t": 0.8,
+ "line": "1",
+ "file": "KF01_0008.png",
+ "res": [
+  960,
+  540
+ ],
+ "spp": 16,
+ "render_s": 35.4,
+ "total_s": 63.1,
+ "act": 1,
+ "texts": [
+  {
+   "name": "f_query",
+   "em_px": 71.1,
+   "bbox": [
+    373,
+    205,
+    576,
+    318
+   ],
+   "safe": true,
+   "must": true
+  }
+ ]
+}

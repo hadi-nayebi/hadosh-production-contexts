@@ -1,0 +1,98 @@
+{
+ "pos": [
+  205.0,
+  -55.0,
+  238.0
+ ],
+ "height": 238.0,
+ "pitch": 12.0,
+ "bearing": 306.0,
+ "lens": 35.0,
+ "hfov": 54.4,
+ "vfov": 32.3,
+ "t": 8.3,
+ "line": "3",
+ "file": "KF03_0083.png",
+ "res": [
+  960,
+  540
+ ],
+ "spp": 16,
+ "render_s": 7.5,
+ "total_s": 34.2,
+ "act": 1,
+ "texts": [
+  {
+   "name": "f_tok0",
+   "em_px": 67.4,
+   "bbox": [
+    140,
+    766,
+    242,
+    803
+   ],
+   "safe": true,
+   "must": true
+  },
+  {
+   "name": "f_tok1",
+   "em_px": 66.0,
+   "bbox": [
+    336,
+    749,
+    417,
+    786
+   ],
+   "safe": true,
+   "must": false
+  },
+  {
+   "name": "f_tok2",
+   "em_px": 65.1,
+   "bbox": [
+    519,
+    768,
+    592,
+    809
+   ],
+   "safe": true,
+   "must": false
+  },
+  {
+   "name": "f_tok3",
+   "em_px": 64.1,
+   "bbox": [
+    740,
+    798,
+    835,
+    823
+   ],
+   "safe": true,
+   "must": false
+  },
+  {
+   "name": "f_tok4",
+   "em_px": 63.3,
+   "bbox": [
+    925,
+    804,
+    985,
+    828
+   ],
+   "safe": true,
+   "must": false
+  },
+  {
+   "name": "f_tok5",
+   "em_px": 62.2,
+   "bbox": [
+    1090,
+    777,
+    1108,
+    809
+   ],
+   "safe": true,
+   "must": false
+  }
+ ]
+}
