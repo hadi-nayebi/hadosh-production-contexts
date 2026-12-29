@@ -168,7 +168,7 @@ ink=profiles['Origin'].materials[0]
 G='01 • Camera paths'
 cam=obj('Camera • One journey',bpy.data.cameras.new('09 • 35 mm'),G);sc.camera=cam
 rail=B.spec(str(S),'camera')['rail']
-pose=bind_camera(cam,E,rail)
+pose=bind_camera(cam,E,rail,B.spec(str(S),'camera').get('reference_rail'))
 def optics(t,point):
  pos,q=pose(t);v=q.transposed()@(point-pos);return -v.z/F
 def pixel(t,point):

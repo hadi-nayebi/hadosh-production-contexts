@@ -23,27 +23,36 @@ def kf(o,k,f,v):
 
 F=1280*35/36.
 
-def bind_camera(cam,E,rail):
+def bind_camera(cam,E,rail,reference=None):
  """Key the inherited camera and return its local optical pose function."""
+ if not all(a[0]<b[0] for a,b in zip(rail,rail[1:])):raise ValueError('Camera times must increase')
  O=V(E['distant_origin'])
  R0=Matrix(E['camera']['optical_world']).to_quaternion().to_matrix()
  en=R0.transposed()@(V(E['english_mean'])-O)
  prior=R0.transposed()@(V(E['camera']['position'])-O)
  cam.rotation_mode='QUATERNION'
  cam.data.type='PERSP';cam.data.sensor_width=36;cam.data.sensor_fit='HORIZONTAL'
- cam.data.clip_start=.0008;cam.data.clip_end=145.;cam.data.lens=35
+ cam.data.clip_start=.0008;cam.data.clip_end=260.;cam.data.lens=35
  cam.data.shift_x,cam.data.shift_y=E['camera']['shift']
  rail[0]=[0,640-F*prior.x/prior.z,360+F*prior.y/prior.z,prior.z,0,0]
  def pose(t):
-  x,y,z,a,b=pchip(rail,t);q=rot('Y',b)@rot('X',a)
+  values=pchip(rail,t)
+  if reference and 10.2<=t<86.7:
+   weight=max(ramp(t,15.73,19.3)*(1-ramp(t,56.2,58.03)),ramp(t,73.37,77.18)*(1-ramp(t,82.85,84.60)))
+   base=pchip(reference,t)
+   values=[v+(u-v)*weight for u,v in zip(values,base)]
+  x,y,z,a,b=values;q=rot('Y',b)@rot('X',a)
   return q@V(((640-x)*z/F,(y-360)*z/F,z)),q
  # Compensate the final move for the changing distance to the English mean.
- for i,r in enumerate(rail):
+ for r in rail:
   if r[0]>=86.7:
    t,x,y,z,a,b=r; u,v,w=(rot('Y',b)@rot('X',a)).transposed()@en
    tx,ty={86.7:(812,386),88.9:(776,399),90.8:(758,420),93:(731,438)}[t]
    r[1]=640+((tx-640)*(z-w)-F*u)/z;r[2]=360+((ty-360)*(z-w)+F*v)/z
- for f in range(1,2704,2):
+ if reference:reference[-4:]=rail[-4:]
+ # Sample the swift transfer to the calculator on every frame.
+ # Preserve the original cadence at both camera handoffs.
+ for f in sorted(set(range(1,2704,2)).union(range(1641,1745))):
   p,q=pose((f-1)/30);kf(cam,'location',f,O+R0@p);kf(cam,'rotation_quaternion',f,(R0@q).to_quaternion())
  for curve in cam.animation_data.action.fcurves:
   for k in curve.keyframe_points:k.interpolation='LINEAR'

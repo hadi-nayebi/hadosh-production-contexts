@@ -73,9 +73,24 @@ from itertools import combinations
 # lettering through both fades as well as during the stable holds.
 wire=[o for o in s.objects if o.type=='CURVE' and o.name.startswith('Yacht | ')]
 assert len(wire)==4,len(wire)
-globes=[o for o in s.objects if o.name.startswith('Concept atlas | ')]
-assert len(globes)==len(names)
-atlas_radius=max(v.co.length for v in globes[0].data.vertices)
+assert not any(o.name.startswith('Concept atlas | ') for o in s.objects)
+cones=[o for o in s.objects if o.name.startswith('Cone | ')]
+assert {o['axis_target'] for o in cones}==names
+heads=[o for o in s.objects if o.name.startswith('Words | ') and o.name.endswith(' | head')]
+for cone in cones:
+ k=cone['axis_target']
+ assert cone.constraints[0].type=='DAMPED_TRACK' and cone.constraints[0].target==s.objects['Mean | '+k]
+ assert sum(o['words'] for o in heads if o.parent==cone)==45,k
+for a,b,w in layout['atlas']['shared']:
+ t=pos('Shared word | '+w)-O
+ assert (t.normalized()-(directions[a]+directions[b]).normalized()).length<.00002
+ assert s.objects['Text | Between | '+w].data.body==w
+# Real fitted aperture of each word population. A disjoint cap bound
+# handles overlap conservatively, including the unoccupied rear side.
+apertures={c['axis_target']:max(math.acos(min(1.,r[2])) for o in heads if o.parent==c for r in json.loads(o['directions'])) for c in cones}
+occupied=sum(.5*(1-math.cos(x)) for x in apertures.values())
+assert 0.<occupied<.18,apertures
+print('FIELD09 occupied cap bound',occupied,flush=True)
 atlas_gaps=[]
 page_gaps=[]
 trials=[o for o in s.objects if o.name.startswith('Possible | ')]
@@ -113,19 +128,17 @@ def lettering(f):
      recall_gaps.append((gap,f,link.name))
     finally:
      evaluated.to_mesh_clear()
-   # A letter can collide with a sphere even without a second text label.
-   for globe in globes:
-    if globe.hide_render or globe.color[3]<.12:continue
-    center=vp@globe.matrix_world.translation
-    x,y,z=center.x,center.y,-center.z
-    r=atlas_radius*max(globe.matrix_world.to_scale())
-    assert z>r
-    # Bound perspective growth on the near surface of the globe.
-    radius=extent*r/(z-r)*math.sqrt(1.+(x*x+y*y)/(z*z))
-    cx,cy=640+extent*x/z,360-extent*y/z
-    gap=math.hypot(max(0.,box[1]-cx,cx-box[3]),max(0.,box[2]-cy,cy-box[4]))-radius
-    atlas_gaps.append((gap,f,globe.name))
-    assert gap>2.,('title near globe',atlas_gaps[-1])
+   for layer in heads:
+    if layer.hide_render or layer.color[3]<.12:continue
+    # Test projected vertices of the actual arrowheads, including the
+    # far side. A projected box around a cone would fill the open space.
+    M=vp@layer.matrix_world
+    for vert in layer.data.vertices:
+     p=M@vert.co
+     if p.z>=0:continue
+     x,y=640-extent*p.x/p.z,360+extent*p.y/p.z
+     gap=math.hypot(max(0.,box[1]-x,x-box[3]),max(0.,box[2]-y,y-box[4]))
+     if not atlas_gaps or gap<atlas_gaps[-1][0]:atlas_gaps.append((gap,f,layer.name))
  # Check projected marker geometry even at low opacity. A pair of
  # labels can be separated and still have dots running through the type.
  for dot in trials:
@@ -137,15 +150,13 @@ def lettering(f):
    if name.startswith('Text | Study | '):
     gap=math.hypot(max(0.,x0-max(x),min(x)-x1),max(0.,y0-max(y),min(y)-y1))
     trial_gaps.append((gap,f,dot.name,name))
- # The source panel is opaque geometry, so comparing text with text
- # alone misses a word passing behind the page during its entrance.
- page=s.objects['Page • field']
- if not page.hide_render and page.color[3]>.07:
-  mat=vp@page.matrix_world
-  edge=min(640-(1280*35/36)*p.x/p.z for p in (mat@V(v) for v in page.bound_box))
+ # Source signs are aligned below this horizontal rule.
+ rule=s.objects['Source rule']
+ if not rule.hide_render and rule.color[3]>.07:
+  mat=vp@rule.matrix_world
+  edge=min(360+(1280*35/36)*p.y/p.z for p in (mat@V(v) for v in rule.bound_box))
   for name,x0,y0,x1,y1 in boxes:
-   if name.startswith('Text | Study | '):
-    page_gaps.append((edge-x1,f,name))
+   if name.startswith('Text | Study | '):page_gaps.append((edge-y1,f,name))
  for a,b in combinations(boxes,2):
   if a[0].startswith('Yacht | ') and b[0].startswith('Yacht | '):continue
   if min(a[3],b[3])-max(a[1],b[1])>1 and min(a[4],b[4])-max(a[2],b[2])>1:
@@ -286,6 +297,7 @@ assert trial_gaps and min(trial_gaps)[0]>12.,('trial dots touch type',min(trial_
 print('RECALL09 minimum heading clearance',min(recall_gaps,default=None),flush=True)
 assert recall_gaps and min(recall_gaps)[0]>9.,('recall meets title',min(recall_gaps,default=None))
 print('ATLAS09 nearest title clearance',min(atlas_gaps),flush=True)
+assert min(atlas_gaps)[0]>2.,min(atlas_gaps)
 print('WORDS09 frames at full contrast',full_local,flush=True)
 if s['read_type']=='measured':
  assert min(full_local.values())>=24,full_local
@@ -311,7 +323,7 @@ for f in range(1,2702):
  if 661<=f<=951:
   assert names.issubset(shown()),(f,names-shown())
  if 896<=f<=951:assert 'Language space' in shown(),f
- if 1023<=f<=1717:
+ if 1023<=f<=1705:
   assert set(story)<=shown(),(f,shown())
  if 1236<=f<=1705:
   for row in proof['pairs']:
@@ -363,7 +375,7 @@ assert leader_gap<1e6
 with Path(bpy.data.filepath).open('rb') as blend:
  scene_sha=hashlib.file_digest(blend,'sha256').hexdigest()
 check={'scene_sha256':scene_sha,'minimum_yacht_or_pin_alpha':lowest_signal,'carrier_position_error':carrier_error,
- 'meaning_clearance_px':leader_gap,'trial_clearance_px':min(trial_gaps)[0],'recall_clearance_px':min(recall_gaps)[0],'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
+ 'word_count':sum(o['words'] for o in heads),'word_cap_fraction_bound':occupied,'title_clearance':min(atlas_gaps)[0],'meaning_clearance_px':leader_gap,'trial_clearance_px':min(trial_gaps)[0],'recall_clearance_px':min(recall_gaps)[0],'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
 if '--write' in sys.argv:(P/'checks'/'visual-story.json').write_text(json.dumps(check,indent=2)+'\n')
 print('STORY',json.dumps({k:v for k,v in check.items() if k!='sampled_views'}),flush=True)
 s.frame_set(s.frame_end)
@@ -376,7 +388,7 @@ def emit():
    ob=s.objects['Concept | '+k+' · '+part]
    ray[part]={'world':rows(ob.matrix_world),'rgba':list(ob.color),'mesh':ob.data.name}
   rays[k]=ray
- return {'schema':'direction.language-exit.v1','state':'R3 candidate • '+s['read_type'],'from_beat':'B086.6','to_beat':'B087','frames':s.frame_end,'fps':30,
+ return {'schema':'direction.language-exit.v1','state':'R4 candidate • '+s['read_type'],'from_beat':'B086.6','to_beat':'B087','frames':s.frame_end,'fps':30,
  'camera':{'last_three':last[:3],'next_sample':last[-1],'sensor_width':36,'sensor_height':24,'sensor_fit':'HORIZONTAL','next_velocity':list(V(last[-1]['position'])-V(last[-2]['position']))},
  'world_origin':list(O),'english_mean':list(E),'boat_step_world':list(offset),'active':rays,
  'languages':{k:list(pos('Mean | '+k)) for k in layout['language']},

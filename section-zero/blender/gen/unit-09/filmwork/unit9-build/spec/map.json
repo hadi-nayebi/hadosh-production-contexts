@@ -19,9 +19,9 @@
     ],
     "French": [
       [
-        -10.9,
-        12.8,
-        30.9
+        -13.9,
+        15.4,
+        25.8
       ],
       "bateau",
       "FFB18B",
@@ -29,9 +29,9 @@
     ],
     "German": [
       [
-        14.3,
-        11.8,
-        25.85
+        15.7,
+        15.7,
+        24.8
       ],
       "Boot",
       "EACA80",
@@ -39,9 +39,9 @@
     ],
     "Japanese": [
       [
-        -8.6,
-        -19.2,
-        -20.8
+        -15.9,
+        -23.3,
+        -16.3
       ],
       "fune",
       "65DBEC",
@@ -49,9 +49,9 @@
     ],
     "Persian": [
       [
-        12.6,
-        -14.9,
-        11.2
+        12.2,
+        -23.9,
+        -18.5
       ],
       "ghayegh",
       "D09CFF",
@@ -59,9 +59,9 @@
     ],
     "Portuguese": [
       [
-        -16.1,
-        -1.05,
-        24.8
+        -21.2,
+        -5.9,
+        24.0
       ],
       "barco",
       "FA6C46",
@@ -69,9 +69,9 @@
     ],
     "Dutch": [
       [
-        21.6,
-        -1.6,
-        20.2
+        23.6,
+        -6.6,
+        21.4
       ],
       "boot",
       "FFE67C",
@@ -110,14 +110,45 @@
     "return": 83.81
   },
   "local_words": {
-    "English": [0.33, 0.11, 25.64, 26.12],
-    "Spanish": [0.33, 0.11, 25.64, 26.12],
-    "French": [0.34, 0.12, 29.07, 29.67],
-    "German": [0.34, 0.12, 29.07, 29.67],
-    "Japanese": [0.33, 0.11, 29.82, 30.36],
-    "Persian": [0.33, 0.11, 29.82, 30.36]
+    "English": [
+      0.33,
+      0.11,
+      25.64,
+      26.12
+    ],
+    "Spanish": [
+      0.33,
+      0.11,
+      25.64,
+      26.12
+    ],
+    "French": [
+      0.34,
+      0.12,
+      29.07,
+      29.67
+    ],
+    "German": [
+      0.34,
+      0.12,
+      29.07,
+      29.67
+    ],
+    "Japanese": [
+      0.33,
+      0.11,
+      29.82,
+      30.36
+    ],
+    "Persian": [
+      0.33,
+      0.11,
+      29.82,
+      30.36
+    ]
   },
   "atlas": {
+    "radius": 32.6,
     "seed": 228031,
     "points": 11520,
     "palette": [
@@ -129,6 +160,31 @@
       "#bda9fa"
     ],
     "stride": 53,
-    "source": "08-R7 sphere08.tipdirs"
+    "source": "08-R7 sphere08.tipdirs",
+    "banks": 5,
+    "per_bank": 9,
+    "spread": [
+      0.147,
+      0.148,
+      0.145,
+      0.154,
+      0.18,
+      0.174,
+      0.139,
+      0.145
+    ],
+    "shared": [
+      [
+        "Spanish",
+        "Portuguese",
+        "barco"
+      ],
+      [
+        "English",
+        "Dutch",
+        "water"
+      ]
+    ],
+    "scope": "Schematic word neighborhoods. English and Spanish retain the transfer bearings. Shared words use the same spelling and the same sense here, without implying that every context matches."
   }
 }

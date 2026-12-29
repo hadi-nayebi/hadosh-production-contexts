@@ -1,16 +1,38 @@
 # Direction · Unit 9 · Language space
 
-R3 is a Blender source candidate. The previous film and portable archive match [the R2 checkpoint](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/4f26979df857ea69b89b15162397ef8dbc6dc750/section-zero/blender/gen/unit-09). Retain both. The new picture, recorded sound, assembly and viewer package require verification before release.
+R4 changes the language map in Unit 9. The [R3 checkpoint](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/9ad96b760e89d6ff4698e8490db583e6cd11ded3/section-zero/blender/gen/unit-09) is the base. Retain that release candidate and use a new working directory, cache and output folder. The moving shot and its source stay paired.
 
 ## Follow the boat
 
 Unit 8's final optical pose, common origin, grid, thirteen concept tips, mean, font, 35 mm lens and arrow profiles open this shot. The inherited English label now travels on its original anchor. The four curves from the linked Unit 5 yacht remain on one physical carrier across all scales. The small pale step keeps its world-space direction. Only its thickness and the visibility of the wire drawing change. The calculator removes English, pauses over the actual step and adds Spanish. The word resolves before its sentence.
 
-The source panel holds the English and Spanish lines in one place. The four source names appear in two rows, each arriving on its spoken word. Earlier names stay in place. The second and third connections arrive on the explanation of training and solving. Its colored underlines correspond to pins on the map. The first direction pair moves while its difference remains fixed. Faint samples reveal the range of possible positions. A new observation shares English with the first and introduces French. The next shares French and introduces German. Each additional observation contracts the range. The examples illustrate a simplified representation. Their angles are authored, not measured language distances. The original English line becomes the calculator input. Only previously established links return when the map opens again.
+The language map and the concept sphere use the same common origin. Eight word populations have different positions and depths. Each group has five banks of nine narrow arrows. Some fade and return while others remain as spatial landmarks. The empty regions separate neighborhoods. A single spelling with the same meaning can fall between two populations. The examples are Spanish and Portuguese *barco* and English and Dutch *water*. This picture illustrates the lesson. The angles and group sizes are authored examples.
+
+Books, laws, websites and subtitles arrive on their spoken cues under the map. Each curved link carries a translation and joins two example directions. These move closer while retaining their different language identities. The possible locations of the language means narrow as observations accumulate. English and Spanish supply the first example. A new observation shares English with the first and introduces French. The next shares French and introduces German. The first sentence moves into the calculator, and those same links return during the approach to English.
 
 Speech controls each teaching action. A centered eleven-frame average on the retimed camera takes abrupt changes in speech rate out of the camera motion. It preserves the first two samples, final second and continuation sample. The Blender rail test measures the frame-to-frame change in projected velocity of both the fixed English mean and the common origin. The yacht's first trip is checked for backwards movement in the frame. A separate joint check keeps the shaft seated as the English head shrinks on the approach.
 
 The outgoing picture is still approaching the English mean. Preserve the oblique shaft, boat, neighboring tips and following optical sample. Axis alignment, return to a local English grid and the sphere belong to the following unit.
+
+## Rebuild or inspect R4
+
+The portable R4 archive contains the matching scene, its linked resources, timing, sound, entry points and verification records. Start with its README. To reproduce from an existing verified R3 extraction, work in a disposable copy, preserving the original media, speech timing and render marks. Copy only the following generators and specifications from this directory, preserving relative paths.
+
+- `continuity.py`
+- `filmwork/kit/{atlas09,passage09,rail09,space09,training09}.py`
+- `filmwork/unit9-build/spec/{map,camera}.json`
+
+Run the commands below in that copy. Replace the last script path with the absolute path to the test from this checkout.
+
+```sh
+python3 -B run.py build
+python3 -B run.py audit
+python3 -B run.py export
+python3 -B run.py handoff
+blender -b --factory-startup --disable-autoexec filmwork/unit9-final/Picture-09-GEN.blend --python-exit-code 1 -P /path/to/r4pack/test_languages09.py
+```
+
+The language test checks projected lettering around evaluated curves, active arrow tips, changing word groups, shared bearings and the orbit. The full camera and text audit lives in `continuity.py`. For the R4 assembly use `r4tools/assemble_r4.py`. Use `r4pack/pack.py` for the offline package. A fresh edit needs its own measured range. The two edit ranges in the current example apply to this revision only. The previous end-to-end R3 setup below is retained for reproducing the baseline from its pinned revision.
 
 ## Checks before the full build
 
@@ -23,6 +45,10 @@ The optional `test_scene09.py` integration test runs entirely in a temporary dir
 For continuous motion checks set `RUN_MOTION_09=1` when running the disposable scene test. It times the first transfer, source list, training observations, calculator and final approach separately at 1280 × 720, 30 fps, glow enabled and four Cycles samples. Each window crosses an interval boundary. The test checks decoded pictures before and after concatenation, restart behavior, two-pass phone encoding, AAC packet identity and extraction of the last 150 pictures. It reports numeric measurements only. The temporary signals, historical library versions and simulated reading cannot establish final playback quality or the cost of the complete film.
 
 The integration test also compresses a temporary scene, extracts it elsewhere and makes the original folder unavailable. It reopens the scene, verifies the outgoing motion, tests a reversible title edit and renders the first frame. A one-byte change to the external mix must fail even when the WAV duration and file size stay correct. Timing files from this study cannot pass the production checks.
+
+## Earlier baseline workflow
+
+The rest of this guide documents the previous sound and media pipeline. For that whole process use the pinned R3 checkout.
 
 ## Host and media verification
 

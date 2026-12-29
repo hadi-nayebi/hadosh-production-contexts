@@ -22,7 +22,8 @@ def run(path, pattern):
     scene.camera=cam
     scene.render.fps=30
     entry=clock09.read('entrance')['shared_scene']
-    bind_camera(cam,entry,clock09.read('camera')['rail'])
+    layout=clock09.read('camera')
+    bind_camera(cam,entry,layout['rail'],layout.get('reference_rail'))
     original=clock09.read('staging')
     for name,f in original['markers']:
         scene.timeline_markers.new(name,frame=f)
