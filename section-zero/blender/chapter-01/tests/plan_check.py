@@ -3,7 +3,7 @@ from pathlib import Path
 import csv, json, shutil, sys, tempfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from timeline import Production, ROOT, load, write, valid, seal, digest
-from studio import lookup
+from studio import lookup, control_change
 from engine import scene_id, pending
 from latency import compare
 
@@ -21,7 +21,24 @@ def check():
     warm=groups['reuse']
     assert (warm['observations'], warm['previous_estimate_s'], warm['measured_s'],
             warm['error_percent'], warm['next_estimate_s']) == (7,4,1,-75.0,3)
+    job=dict(stage='joined-review',mode='print',renders=14,seconds=10)
+    groups=compare([dict(job,profile=[[3,'picture',14,t,scene,photo]]) for t,scene,photo in
+                    [(3,'ready',False),(8,'ready',False),(8,'generate',False),(8,'generate',True)]])
+    assert len(groups)==4
     p=Production()
+    if (ROOT/'inputs/spoken.json').exists():
+        line=lookup(p,'choose the numbers')[0]
+        assert line['joined']==2806 and line['speech_window'][1]<2932
+        edit=line['edit_focus']['size']
+        assert edit['joined_window']==(3214,3363) and edit['command']=='python3 studio.py quick size'
+    for value in (True,False,None,float('nan'),float('inf'),'0.1'):
+        try:control_change(p,3,{'hold_shift':value},'capture',False)
+        except ValueError as e:assert 'finite' in str(e)
+        else:raise AssertionError('Invalid capture accepted')
+    for unit,k,x in [(1,'sign_lift',1e-9),(2,'size',1.6000000000000003),(4,'arc_top',294.00000000000006)]:
+        try:control_change(p,unit,{k:x},'test',False)
+        except ValueError as e:assert 'precision' in str(e)
+        else:raise AssertionError('Sub-precision change scheduled work')
     assert p.length==10150 and p.spf*p.length==16240000
     assert p.offset=={1:0,2:1356,3:4104,4:8188}
     for f in range(1,p.length+1):
@@ -75,6 +92,12 @@ def check():
             q=Production(root)
             return [i for i in p.units if q.signature(i)!=p.signature(i)]
         assert not changed()
+        encoder=root/'kit/encode.py'
+        with encoder.open('ab') as f:f.write(b'\n# disposable encoding tweak')
+        assert not changed()
+        for i in (3,4):
+            assert Production(root).exposure_key(i,p.controls(i))==p.exposure_key(i,p.controls(i))
+        shutil.copyfile(ROOT/'kit/encode.py',encoder)
         for file,users in [('kit/assets/grid.blend',[3,4]),('kit/workshop_set.blend',[1,2,3,4]),
                            ('unit1-build/spec/anim.json',[1]),('unit3-build/assets/u3_props.blend',[3,4])]:
             # Digest test only. A real shared property edit is a separate render trial.

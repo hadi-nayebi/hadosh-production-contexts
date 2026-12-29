@@ -104,9 +104,49 @@ def compare(path_a, path_b, edited):
                 added_hold_frame=403 if edited else None)
 
 
+def check_size_ink(scene):
+    """Confirm local label shading and the approved ten-frame black interval."""
+    label = scene.objects['Ink | SIZE']
+    assert label.data.font.name == 'Oswald Bold' and label.data.body == 'SIZE'
+    slot = label.material_slots[0]
+    original = label.data.materials[0]
+    assert slot.link == 'OBJECT' and original.library and original.name == 'Inlay | #FFF0CA'
+    material = slot.material
+    assert material.library is None and material.users == 1
+    graph = material.node_tree
+    source = original.node_tree
+    def topology(tree):
+        return (sorted((n.name, n.bl_idname) for n in tree.nodes),
+                sorted((link.from_node.name, link.from_socket.identifier,
+                        link.to_node.name, link.to_socket.identifier) for link in tree.links))
+    assert topology(graph) == topology(source)
+    channels = graph.animation_data.action.fcurves
+    assert len(channels) == 6 and not graph.animation_data.drivers
+    cream = (1., 0.8713670969009399, 0.5906188488006592, 1.)
+    for name in ('Body', 'Bounce'):
+        assert tuple(source.nodes[name].inputs[0].default_value) == cream
+        path = graph.nodes[name].inputs[0].path_from_id('default_value')
+        for i in range(3):
+            c = channels.find(path, index=i)
+            assert c and not c.mute and not c.modifiers and not c.sampled_points
+            assert c.extrapolation == 'CONSTANT'
+            assert [(tuple(k.co), k.interpolation) for k in c.keyframe_points] == [
+                ((119, cream[i]), 'CONSTANT'), ((120, 0), 'CONSTANT'),
+                ((130, cream[i]), 'CONSTANT')], (path, i)
+    for f in (1, 119, *range(120, 130), 130, 2964, 4084):
+        scene.frame_set(f)
+        expected = (0., 0., 0., 1.) if 120 <= f <= 129 else cream
+        for name in ('Body', 'Bounce'):
+            assert tuple(graph.nodes[name].inputs[0].default_value) == expected
+            assert tuple(source.nodes[name].inputs[0].default_value) == cream
+    return dict(object=label.name, material=material.name, black=[120, 129],
+                restored=130, rgb_curves=len(channels), interpolation='CONSTANT')
+
+
 def validate(sc):
     assert all(lib.filepath.startswith('//') for lib in bpy.data.libraries)
     opening = check_opening(sc)
+    size_ink = check_size_ink(sc)
     photo, = [im for im in bpy.data.images if im.name.startswith('B033 | ')]
     assert photo.packed_file and tuple(photo.size) == (1280, 720)
     assert photo.name == sc['unit3_exposure'] and sc['B033 shutter frame'] == 2964
@@ -121,7 +161,7 @@ def validate(sc):
     sc.frame_set(4084)
     pins = [o for o in sc.objects if o.name.startswith('Map pin | ') and not o.hide_render]
     assert len(pins) == 12
-    return dict(objects=len(sc.objects), visible_pins=len(pins), opening=opening,
+    return dict(objects=len(sc.objects), visible_pins=len(pins), opening=opening, size_ink=size_ink,
                 contact_error=error, exposure_sha256=sc['B033 exposure sha256'])
 
 

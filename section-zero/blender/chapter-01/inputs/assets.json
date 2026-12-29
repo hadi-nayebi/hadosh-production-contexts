@@ -156,6 +156,13 @@
     "optional": false
   },
   {
+    "pattern": "tests/map4_register.py",
+    "consumers": [
+      4
+    ],
+    "optional": false
+  },
+  {
     "pattern": "map4.py",
     "consumers": [
       4

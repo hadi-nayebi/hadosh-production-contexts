@@ -10,7 +10,7 @@ from engine import execute, commit_copy, log
 import media
 from media import ff, command, MUX
 
-SOURCE='be520da46a74ba0c7838de86a19c2bdca72bf50a2c23cfccbe7de2f27be91a1e'
+SOURCE='e688acdacbf3def4ee10d6b37647f05c0b0b1f376e9a54fab579648c2d101ea4'
 FILM='3b863ffd991ef39dfe863a0d825605bc072f6cb4d57d6c60b28cb0b831397647'
 BASE='ac8314477466f575afe737139f28b81f0b912b9948be8bca28251f3777f08ea0'
 FRAMES='c84d5e378bffa00dcab4a9659230855e36c706f724e5cf1e68d3b2d6033849c4'
@@ -32,6 +32,7 @@ def check(p):
     return folder
 
 def changes(p):
+    import struct
     selection={}
     ranges=[]
     names=[]
@@ -43,6 +44,9 @@ def changes(p):
         if c.keys()!=default.keys() or any(c[k]!=v for k,v in LOCKED.get(i,{}).items()):
             raise ValueError('Nonlocal control change. Use the source build.')
         if default==c:continue
+        for name,prior in default.items():
+            if c[name]!=prior and struct.pack('!f',c[name])==struct.pack('!f',prior):
+                raise ValueError('Change below Blender precision for '+name)
         names.extend(k for k,r in rules.items() if c[r['key']]!=r['default'])
         for layer,v in p.change(i,default,c)['layers'].items():
             selection[i,layer]={f for a,b in v['poses'] for f in range(a,b+1)}
@@ -169,6 +173,25 @@ def validate(path,folder,ranges,parts):
     return dict(decoded=len(actual),changed_intervals=runs(diff),unchanged=DURATION-len(diff),
                 independent_segments=len(parts),audio_packets_and_clock=True)
 
+def review_poses(p,selection):
+    return [p.pose(i,p.controls(i),layer,f) for (i,layer),poses in sorted(selection.items()) for f in sorted(poses)]
+
+def approved_output(path,token,poses):
+    """A verified film is a result in its own right. Discarded intermediate
+    files do not invalidate it. Conflicting intermediate content does."""
+    receipt=path.with_suffix('.json')
+    if not path.exists():return None
+    if not receipt.is_file() or not valid(path):
+        raise ValueError('Untracked or damaged review. Save it separately before continuing.')
+    saved=load(receipt)
+    if saved.get('sha256')!=digest(path):
+        raise ValueError('Review receipt mismatch')
+    if saved.get('token')!=token:return None
+    inputs=saved.get('pose_hashes',{})
+    if set(inputs)!={x.name for x in poses}:raise ValueError('Review input list mismatch')
+    if any(x.exists() and (not valid(x) or digest(x)!=inputs[x.name]) for x in poses):return None
+    return saved
+
 def run(p,threads=6,plan=False):
     start=time.monotonic()
     folder=check(p)
@@ -176,18 +199,21 @@ def run(p,threads=6,plan=False):
     zones=groups(folder/'R5.mp4',ranges) if names else []
     scope=dict(controls=names,source_intervals=[v[:2] for v in ranges],encode_intervals=[z[:2] for z in zones])
     units=sorted({i for i,layer in selection})
-    work=execute(p,units,plan=plan,threads=threads,selection=selection)
-    if plan:return dict(**scope,**work)
     out=p.out/'Joined-review.mp4'
     receipt=out.with_suffix('.json')
-    if out.exists() and (not valid(out) or not receipt.exists() or load(receipt)['sha256']!=digest(out)):
-        raise ValueError('Untracked joined review. Save it separately before continuing.')
+    poses=review_poses(p,selection)
     token=key('joined-review',FILM,p.revision(),digest(__file__),digest(media.__file__),codec(),
-              [digest(p.pose(i,p.controls(i),layer,pose)) for (i,layer),poses in selection.items() for pose in sorted(poses)])
+              [x.name for x in poses])
     def seconds():return round(time.monotonic()-start,3)
-    if out.is_file() and load(receipt).get('token')==token:
-        log(p,stage='joined-review',seconds=seconds(),status=0,mode='reuse',renders=0)
-        return load(receipt)
+    cached=approved_output(out,token,poses)
+    if cached:
+        if plan:return dict(**scope,finished=True,requested=0,cache_hits=0,to_render=0,profile=[],exposure_jobs=[],affected={})
+        elapsed=seconds()
+        log(p,stage='joined-review',seconds=elapsed,status=0,mode='reuse',renders=0,profile=[])
+        return dict(cached,rendered=0,hits=0,profile=[],finished=True,
+                    elapsed_seconds={'reuse':elapsed},previously_verified=True)
+    work=execute(p,units,plan=plan,threads=threads,selection=selection)
+    if plan:return dict(**scope,**work,finished=False)
     timings={'pictures_ready':seconds()}
     with tempfile.TemporaryDirectory(dir=p.out) as d:
         tmp=Path(d);target=tmp/'review.mp4'
@@ -208,8 +234,8 @@ def run(p,threads=6,plan=False):
         if p.revision()!=Production(p.root).revision():raise ValueError('Source changed during joined review')
         timings['verified']=seconds()
         result=dict(kind='Verified warm review only',token=token,source=p.revision(),sha256=digest(target),
-                    **scope,**proof,elapsed_seconds=timings,rendered=work['to_render'],hits=work['cache_hits'])
+                    **scope,**proof,pose_hashes={x.name:digest(x) for x in poses},profile=work['profile'],elapsed_seconds=timings,rendered=work['to_render'],hits=work['cache_hits'])
         os.replace(target,out)
         seal(out);write(receipt,result)
-    log(p,stage='joined-review',seconds=seconds(),status=0,mode=','.join(names) or 'rollback',renders=work['to_render'])
+    log(p,stage='joined-review',seconds=seconds(),status=0,mode=','.join(names) or 'rollback',renders=work['to_render'],profile=work['profile'])
     return result

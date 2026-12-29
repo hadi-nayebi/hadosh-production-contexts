@@ -14,8 +14,10 @@ def group(e):
                 ','.join(e.get('layers',[])),','.join(e.get('exposures',[])))
     if stage=='encode':return (stage,e['unit'],e['frames'])
     if stage=='verify':return (stage,e.get('reference'))
-    if stage=='quick':return (stage,e['mode'],e['control'],e['renders'],e.get('threads'))
-    if stage=='joined-review':return (stage,e['mode'],e['renders'])
+    if stage in ('quick','joined-review'):
+        # Legacy observations without a complete cost profile stay separate.
+        profile=json.dumps(e.get('profile','unknown'),separators=(',',':'))
+        return (stage,e['mode'],e.get('control'),e['renders'],e.get('threads'),profile)
     if stage in ('master','check','verify_master','composite'):return (stage,e.get('unit'))
 
 def compare(events):
@@ -39,3 +41,49 @@ def report(p):
     events=[json.loads(line) for line in path.read_text().splitlines() if line.strip()] if path.exists() else []
     return {'basis':'Wall seconds per comparable trial. Positive error means slower. Nested stages overlap.',
             'groups':compare(events),'recent':events[-10:]}
+
+def estimate(p,control,threads):
+    """Show observed costs for a control alongside this revision's real work."""
+    from timeline import load
+    from quick import short
+    import review_cut
+    if control not in p.rules:raise ValueError('Choose a control ID from inspect')
+    study=load(p.root/'inputs/benchmarks.json')
+    row=study['rows'][control]
+    focused=short(p,control,threads,plan=True)
+    full=review_cut.run(p,threads,plan=True)
+    current=full['controls']==[control]
+    total=full['to_render']
+    request=focused['renders']
+    # Do not pretend that a mixed cache, separate host or changed control set
+    # is equivalent to a benchmark. Prefer a complete local observation.
+    history=p.out/'times.jsonl'
+    events=[json.loads(s) for s in history.read_text().splitlines() if s.strip()] if history.exists() else []
+    def predict(stage,mode,renders,profile,prior):
+        sample=[x['seconds'] for x in events if x.get('stage')==stage
+               and x.get('status',0)==0 and x.get('mode')==mode and x.get('renders')==renders
+               and x.get('profile')==profile and (stage!='quick' or x.get('control')==control)]
+        if not sample:return dict(seconds=prior,basis='development trial' if prior is not None else 'unmeasured')
+        return dict(seconds=round(statistics.median(sample[-5:]),3),basis='local median',observations=len(sample[-5:]))
+    trials=row.get('direct_quick_trials',[])
+    values=[trial['seconds'] for trial in trials if trial['profile']==focused['profile']]
+    fast=row['clip_s'] if not request else round(statistics.median(values),3) if values else None
+    forecast={}
+    if current:
+        forecast['new_quick_clip']=predict('quick','edited',request,focused['profile'],fast)
+        forecast['same_finished_clip']=predict('quick','reuse',0,[],row['repeat_s'])
+        forecast['new_verified_join']=predict('joined-review',control,total,full['profile'],row['verified_join_s'] if total==0 else None)
+        if focused['finished']:forecast.pop('new_quick_clip')
+        if full['finished']:
+            forecast.pop('new_verified_join')
+            forecast['same_verified_join']=predict('joined-review','reuse',0,[],None)
+    return dict(control=control,active=full['controls'],
+                already_finished=dict(clip=focused['finished'],join=full['finished']),
+                missing_now=dict(five_seconds=request,whole_review=total,exposures=full['exposure_jobs']),
+                estimates=forecast,
+                interpretation=('These are separate operations. First generate the clip, then run estimate again for the remaining join. '
+                                'Use times for measured errors.' if current else
+                                'Reference only. A local forecast requires this one control to be changed.'),
+                profile_fields=['unit','layer','missing poses','threads','scene work','new photo'],
+                preview_work=focused['profile'],join_work=full['profile'],
+                reference_seconds=study['basis'],measurements=row)

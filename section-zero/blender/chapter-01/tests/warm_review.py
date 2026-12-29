@@ -14,7 +14,7 @@ from visible import measure
 def copy(dst):
     p=Production()
     files={'chapter.json','studio.py','engine.py','editor.py','media.py','latency.py',
-           'review_cut.py','quick.py','locate.py','inputs/assets.json','inputs/cues.json',
+           'review_cut.py','quick.py','locate.py','inputs/assets.json','inputs/cues.json','inputs/benchmarks.json',
            p.data['mix'],p.data['aac'],'Chapter-1.blend','Chapter-1.source.json'}
     for i,u in p.units.items():
         files.update(p.inventory(i));files.add(u['controls'])
@@ -38,6 +38,7 @@ def check(folder):
         rule=p.rules[key]
         path=folder/p.units[rule['unit']]['controls']
         write(path,{**load(path),rule['key']:value})
+    from latency import estimate
     cases={}
     for name,count in dict(sign=20,dolly=3,size=72,galleon=38,hold=1,print=14,question=34).items():
         controls(name,CASES[name])
@@ -48,8 +49,21 @@ def check(folder):
         assert full['exposure_jobs']==(['B033'] if name=='print' else [])
         assert focus['renders']==(22 if name=='size' else count)
         assert focus['window'][1]-focus['window'][0]==149
+        assert len(focus['profile'])==1
+        unit,layer,n,threads,state,photo=focus['profile'][0]
+        assert unit==q.rules[name]['unit'] and n==focus['renders'] and photo==(name=='print')
+        assert threads==(2 if name in ('dolly','sign') else 6) and state in ('generate','relink','ready')
+        if name=='hold':
+            forecast=estimate(q,name,6)
+            assert forecast['preview_work']==focus['profile']
+            assert forecast['missing_now']['five_seconds']==1
         cases[name]=[count,focus['renders']]
         controls(name,p.rules[name]['default'])
+    controls('size',1.6000000000000003)
+    try:run(Production(folder),plan=True)
+    except ValueError as e:assert 'precision' in str(e)
+    else:raise AssertionError('Sub-precision change in a control file')
+    controls('size',p.rules['size']['default'])
     controls('hold',CASES['hold']);controls('galleon',CASES['galleon'])
     combo=run(Production(folder),plan=True)
     assert combo['requested']==39 and combo['encode_intervals']==[[4105,4354],[4355,4604]]
@@ -92,7 +106,13 @@ def trial(folder,k,original):
     assert cut['encode_intervals']==plan['encode_intervals']
     visible=measure(Production(folder),k)
     assert visible['passed'],visible
-    assert invoke('review-cut')['sha256']==cut['sha256']
+    # Drop one sealed intermediate only in this temporary test project.
+    # A completed review should still be usable without rendering.
+    removed=next(x for x in (folder/'cache').glob('*/*/*/*.png') if x.name in cut['pose_hashes'])
+    removed.unlink()
+    repeat=invoke('review-cut')
+    assert repeat['sha256']==cut['sha256'] and repeat['rendered']==0 and repeat['previously_verified']
+    assert invoke('quick',k)['mode']=='reuse' and not removed.exists()
     invoke('restore')
     assert all(digest(folder/f)==h for f,h in original.items() if not f.endswith('.source.json'))
     back=invoke('review-cut')

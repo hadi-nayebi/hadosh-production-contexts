@@ -12,8 +12,11 @@ def dialogue(p, query, unit=None):
         if unit is not None and cue['unit']!=unit:continue
         phrase=phrases.get(cue['cue'],'')
         if not phrase or query.casefold() not in phrase.casefold():continue
-        matches.append({**cue,'phrase':phrase,'joined':p.offset[cue['unit']]+cue['local'],
-            'controls':[k for k,v in p.rules.items() if v['unit']==cue['unit'] and v['cue']==cue['cue']]})
+        ids=[k for k,v in p.rules.items() if v['unit']==cue['unit'] and v['cue']==cue['cue']]
+        speech=p.offset[cue['unit']]+cue['local']
+        matches.append({**cue,'phrase':phrase,'joined':speech,'speech_window':p.window(speech),
+            'controls':ids,'edit_focus':{k:dict(joined_window=p.lookup(k)[0]['review'],
+                command='python3 studio.py quick '+k) for k in ids}})
     return matches
 
 def owners(p,query,unit=None):

@@ -19,7 +19,12 @@ def blender(p,mode,unit=0,source=None,**params):
     cmd=['blender','--background','--factory-startup','--disable-autoexec','-t',str(params.get('threads',4))]
     if mode=='master':cmd+=['--app-template','Video_Editing']
     if source:cmd.append(str(source))
-    cmd+=['--python-exit-code','1','-P',str(ROOT/'worker.py'),'--',str(job)]
+    cmd+=['--python-exit-code','1','-P',str(ROOT/'worker.py')]
+    if mode=='check' and p.units[unit].get('scene_check'):
+        test=p.units[unit]['scene_check']
+        if test not in p.inventory(unit):raise ValueError('Unregistered scene check')
+        cmd+=['-P',str(p.root/test)]
+    cmd+=['--',str(job)]
     start=time.monotonic()
     with report.open('wb') as out:
         proc=subprocess.run(cmd,stdout=out,stderr=subprocess.STDOUT,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
@@ -149,7 +154,20 @@ def execute(p,units,window=None,plan=False,threads=6,selection=None):
         if not any(pair[0]==i for pair in groups):continue
         ex=p.exposure_key(i,p.controls(i))
         if ex and not valid(p.cache/'photos'/(ex+'.png')):exposure.append(p.units[i]['exposure'])
-    result=dict(requested=total,cache_hits=total-n,to_render=n,exposure_jobs=exposure,
+    # Record the actual work BEFORE any scene is regenerated. Never use the
+    # cost of re-encoding ready poses to predict a new scene or photograph.
+    profile=[]
+    for (i,layer),tasks in groups.items():
+        base=bool(layer=='picture' and p.units[i].get('base'))
+        token=scene_id(p,i,base)
+        actual=min(2,threads) if layer=='picture' and p.units[i]['profile'].startswith('gen') else threads
+        cached=p.units[i].get('exposure') not in exposure
+        if cached and has_scene(scene_file(p,i,base),token):state='ready'
+        elif cached and valid(p.cache/'scenes'/(token+'.blend')):state='relink'
+        else:state='generate'
+        profile.append([i,layer,len(tasks),actual,state,not cached])
+    profile.sort()
+    result=dict(requested=total,cache_hits=total-n,to_render=n,exposure_jobs=exposure,profile=profile,
                 affected={f'{i}/{layer}':runs(f for f,path in tasks) for (i,layer),tasks in groups.items()})
     if plan:return result
     log(p,stage='render-plan',seconds=round(time.monotonic()-start,3),**result)

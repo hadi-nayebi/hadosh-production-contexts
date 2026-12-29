@@ -52,6 +52,7 @@
       "controls": "unit4-build/controls.json",
       "profile": "map",
       "operations": "map4",
+      "scene_check": "tests/map4_register.py",
       "cadence": "inputs/cadence/unit-04-R5.json",
       "exposure": "B040",
       "shutter": 697,

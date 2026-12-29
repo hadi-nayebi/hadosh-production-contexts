@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Chapter 1 command line. All edits operate on sources in the current project copy."""
-import io, argparse, json, os, sys, time, fcntl, contextlib
+import io, math, struct, argparse, json, os, sys, time, fcntl, contextlib
 from pathlib import Path
 from timeline import Production, ROOT, load, write, digest, valid, seal
 from engine import assemble_scenes, execute, blender, scene_file, scene_id, ensure_scene, log
@@ -11,10 +11,22 @@ def show(v):
 def control_change(p,i,values,label,apply):
     old=p.controls(i)
     if set(values)-set(old):raise ValueError('Unknown controls')
+    if any(type(v) not in (int,float) or not math.isfinite(v) for v in values.values()):
+        raise ValueError('Each captured control must be a finite number')
     changed={k:v for k,v in values.items() if v!=old[k]}
     rules={v['key']:v for v in p.rules.values() if v['unit']==i}
     for k,v in changed.items():
         if k not in rules or not rules[k]['min']<=v<=rules[k]['max']:raise ValueError(f'Unsupported edit {k}={v}')
+        # Blender stores the editable animation values at single precision.
+        # Reject a decimal-only change before spending time on scene generation.
+        if k=='sign_lift' and rules[k]['object']=='B007 | On the back bench':
+            anim=load(p.root/'unit1-build/spec/anim.json')
+            ch,=[a for a in anim['channels'] if a['owner']==rules[k]['object'] and a['path']=='location' and a['index']==2]
+            handles=(ch['keys'][0]['hr'][1],ch['keys'][1]['hl'][1])
+            if all(struct.pack('!f',h+v)==struct.pack('!f',h+old[k]) for h in handles):
+                raise ValueError('Sign handles have the same value at Blender precision')
+        if struct.pack('!f',v)==struct.pack('!f',old[k]):
+            raise ValueError(f'{k} has the same value at Blender precision')
     new={**old,**changed}
     delta=p.change(i,old,new)
     data=dict(action=label,before=old,after=new,work=delta)
@@ -149,6 +161,7 @@ def main():
     sub=a.add_parser('review-cut',help='Generate a separate verified joined review against the approved cache')
     sub.add_argument('--plan',action='store_true')
     a.add_parser('verify').add_argument('--reference',type=Path)
+    a.add_parser('estimate',help='Measured control timings and pending work').add_argument('id')
     a.add_parser('times')
     args=par.parse_args()
     p=Production(args.project)
@@ -161,6 +174,9 @@ def main():
     mode=args.action
     if getattr(args,'unit',None) is not None and args.unit not in p.units:par.error('Unknown unit')
     if mode=='inspect':return show(lookup(p,args.query,args.unit))
+    if mode=='estimate':
+        from latency import estimate
+        return show(estimate(p,args.id,args.threads))
     if mode=='times':
         from latency import report
         return show(report(p))

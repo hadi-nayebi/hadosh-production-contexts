@@ -22,18 +22,21 @@ def short(p,name,threads=6,plan=False):
         selection[i,t]=set(clock[a-1-p.offset[i]:b-p.offset[i]])
     elif name in names:raise ValueError('Focus does not see the current edit')
     units=sorted({u for u,t in selection})
-    work=execute(p,units,plan=plan,threads=threads,selection=selection)
-    scope=dict(control=name,window=[first,last],source_intervals=[v[:2] for v in spans],
-               renders=work['to_render'],hits=work['cache_hits'],exposures=work['exposure_jobs'])
-    if plan:return dict(**scope,affected=work['affected'])
+    poses=cut.review_poses(p,selection)
     token=key('quick',cut.FILM,name,first,last,p.revision(),codec(),
-              digest(__file__),digest(cut.__file__),digest(media.__file__),
-              [digest(p.pose(i,p.controls(i),t,f)) for (i,t),poses in selection.items() for f in sorted(poses)])
+              digest(__file__),digest(cut.__file__),digest(media.__file__),[x.name for x in poses])
     target=p.out/'quick'/f'{name}-{first}-{last}-{token[:16]}.mp4'
+    cached=cut.approved_output(target,token,poses)
+    reused=bool(cached)
+    if reused:
+        work=dict(to_render=0,cache_hits=0,exposure_jobs=[],affected={},profile=[])
+    else:
+        work=execute(p,units,plan=plan,threads=threads,selection=selection)
+    scope=dict(control=name,window=[first,last],source_intervals=[v[:2] for v in spans],
+               renders=work['to_render'],hits=work['cache_hits'],exposures=work['exposure_jobs'],profile=work['profile'])
+    if plan:return dict(**scope,affected=work['affected'],finished=reused)
     target.parent.mkdir(exist_ok=True,parents=True)
-    reused=valid(target)
     if not reused:
-        if target.exists():raise ValueError('Untracked or damaged preview. Move it aside first.')
         with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
             tmp=Path(tmp)
             video=tmp/'picture.mp4'
@@ -63,8 +66,9 @@ def short(p,name,threads=6,plan=False):
     elapsed=round(time.monotonic()-start,3)
     actual=(min(2,threads) if spans and t=='picture' and p.units[i]['profile'].startswith('gen') else threads)
     log(p,stage='quick',control=name,mode=label,seconds=elapsed,renders=scope['renders'],
-        threads=actual if scope['renders'] else None)
+        threads=actual if scope['renders'] else None,profile=scope['profile'])
     result=dict(**scope,kind='Warm five-second review',mode=label,seconds=elapsed,
                 file=target.relative_to(p.root).as_posix(),sha256=digest(target),revision=p.revision())
-    write(target.with_suffix('.json'),result)
+    if not reused:
+        write(target.with_suffix('.json'),dict(result,token=token,pose_hashes={x.name:digest(x) for x in poses}))
     return result

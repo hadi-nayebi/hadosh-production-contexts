@@ -149,7 +149,11 @@ class Production:
     def signature(self,i):
         if i not in self._scopes:
             u=self.units[i]
-            self._scopes[i]=key(self.inventory(i),u,self.fps,self.data['dimensions'],self.data['toolchain']['blender'],executable('blender'))
+            # The encoder is distributed with the kit. It never runs inside
+            # Blender. Keep its digest for movie revisions and exclude it from
+            # scene, shutter and picture signatures.
+            sources={k:v for k,v in self.inventory(i).items() if k not in ('kit/encode.py','shared/kit/encode.py')}
+            self._scopes[i]=key(sources,u,self.fps,self.data['dimensions'],self.data['toolchain']['blender'],executable('blender'))
         return self._scopes[i]
     def link(self,i,controls):
         return key(self.signature(i),controls,self.hash(self.data['mix']) if self.data.get('mix') else None,self.offset[i])
@@ -220,7 +224,7 @@ class Production:
         return dict(unit=i,exposure=self.exposure_key(i,before)!=self.exposure_key(i,after),layers=delta)
     def revision(self):
         return key(self.data,self.rules,self.cues,{i:self.link(i,self.controls(i)) for i in self.units},
-                   self.hash(self.data['aac']) if self.data.get('aac') else None)
+                   self.hash(self.data['aac']) if self.data.get('aac') else None,digest(ROOT/'kit/encode.py'))
 def valid(path):
     """An output is usable only with a matching complete content receipt."""
     path=Path(path)

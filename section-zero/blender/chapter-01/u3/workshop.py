@@ -30,7 +30,27 @@ def _optics(scene, layout):
             c.set_inverse_pending = False
 
 
-
+def _flight_ink(scene, cue):
+    """Reproduce the short ink change retained in the approved SIZE flight."""
+    slot = scene.objects[cue['object']].material_slots[0]
+    # Many inlays share this library material. Localize only this label's slot.
+    material = slot.material.copy()
+    material.name = 'B021 | SIZE flight ink'
+    slot.link = 'OBJECT'
+    slot.material = material
+    first, last = cue['first'], cue['last']
+    for name in ('Body', 'Bounce'):
+        color = material.node_tree.nodes[name].inputs[0]
+        original = tuple(color.default_value)
+        assert not color.is_linked and len(original) == 4
+        ink = (*cue['rgb'], original[3])
+        for frame, value in ((first-1, original), (first, ink), (last+1, original)):
+            color.default_value = value
+            for index in range(3):
+                color.keyframe_insert('default_value', frame=frame, index=index)
+    for curve in material.node_tree.animation_data.action.fcurves:
+        for key in curve.keyframe_points:
+            key.interpolation = 'CONSTANT'
 
 
 def install(sc,adjust,layout):
@@ -45,6 +65,7 @@ def install(sc,adjust,layout):
         ob=sc.objects['Ink | '+name]
         if ob.data.library or ob.data.users>1: ob.data=ob.data.copy()
         ob.data.size *= size / 0.22452829778194427
+    _flight_ink(sc, adjust['flight_ink'])
     # Preserve the grid's linked geometry. Use the workshop ink on the light tray.
     grid=sc.objects['Origin grid | Grid • size and history']
     md=grid.modifiers[G.MOD_WIDTH]
