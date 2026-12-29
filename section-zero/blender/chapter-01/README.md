@@ -1,8 +1,9 @@
 # Direction · Chapter 1
 
-The opening workshop is one 10,150-frame chapter. Its four scenes remain editable on local clocks. **R5 is the creative authority.** This working edition is for source editing and verification. The generated camera master has no baked playback layer until a conform has been built. It will show continuous motion where the approved release uses held poses. Keep the approved R5 film for viewing until a fresh full comparison passes.
+**Clean arrowheads · 29 December 2026 · Units 1–4**
+Play [out/Chapter-1.mp4](out/Chapter-1.mp4) for the full 10,150-frame workshop. The four scenes keep local clocks. Watch the first vector take over from a location marker at 03:02.63 and the houseboat comparison at 05:18.57. The camera looks nearly along the trireme shaft in part of the sequence, so the back of that short cone can look round. The separate endpoint pieces are absent.
 
-**Production R2.** Start with [READINESS.md](READINESS.md) for measured edit times, scope and remaining release checks. R2 identifies the tools. The approved picture and sound are still R5.
+**Edit the source in a writable copy.** The master plays the finished conform on channel 3. Mute that channel to inspect the continuous cameras on channel 2. Channel 1 carries the locked mix. The delivery clock includes holds and a Unit 2 type pass. The movie is the authority for previewing that cadence. See [the arrowhead check](METHOD.md) for the saved-scene tests and [the production notes](READINESS.md) for the scope of the change.
 
 ## Open the working edition
 
@@ -18,8 +19,8 @@ python3 tests/plan_check.py
 python3 studio.py inspect 05:25:13
 python3 studio.py inspect "choose the numbers"
 python3 studio.py inspect "Head | canoe" --unit 4
-python3 studio.py scenes
 python3 studio.py verify
+python3 tests/points.py
 ```
 
 Run the checksum command on a newly extracted private package. The files change when you work. Verify the supplied scenes on the original renderer or regenerate them on a new build. The master check reopens the files and tests the linked cameras, lengths and sound. The independent film check below has a separate, higher standard.
@@ -46,11 +47,11 @@ python3 studio.py verify
 python3 studio.py times
 ```
 
-1. Open the file printed by `quick` in `out/quick/`. It contains five seconds centered on the control. The first frame in this example is 4432. Frame 76 in the clip is joined frame 4507. The listening file in `out/listen/` covers exactly the selected five frames, 8,000 stereo sample frames. For any named control in the table below, replace `preview` with `quick` for the same five-second interval with approved context.
+1. Open the file printed by `quick` in `out/quick/`. It contains five seconds centered on the control. The first frame in this example is 4432. Frame 76 in the clip is joined frame 4507. The listening file in `out/listen/` covers exactly the selected five frames, 8,000 stereo sample frames. For any named control in the table below, replace `preview` with `quick` for the same five-second interval with the current context.
 2. Open `out/Joined-review.mp4` after the continuous decode check finishes. Its adjacent JSON lists the source change, affected encoding groups, validation results and timing. The visibility test is designed for the exact trial value in the table. A verified clip remains usable after its temporary pictures are discarded. Use `resume` to repair missing source pictures when needed. Keep the previous review separately if needed. Undo moves it to `out/previous-reviews/`.
-3. `restore` returns the exact control file bytes. It restores cached generated scenes, photographs and a matching unconformed Blender master when the sealed originals are present. Read its `next_step` field. Run `scenes` if it requests a relink. A hand-modified generated file must first be saved separately. With every control back at default, `review-cut` restores the exact approved movie. The delivery conform stays separate.
+3. `restore` returns the exact control file bytes. When the sealed originals are present, it recovers the scenes, photographs, Blender master and matching movie. Read its `next_step` field. Run `scenes` if it requests a relink. A hand-modified generated file must first be saved separately. With every control back at default, `review-cut` restores the exact clean-arrow review movie. The delivery conform stays separate.
 
-**Which path to use.** The private R2 archive includes a removable `review-inputs/` directory. Its R5 movie supplies unchanged surroundings. The earlier scale pass in the R3 opening is used only underneath the freshly drawn B016 strip. No reference picture is entered in a Blender pose cache. Warm review checks the reference files, audio, registered inputs and allowed controls. Changing other source material, including a shared asset, requires `preview` and `build`. Run those commands for the independent source path. They have no dependency on `review-inputs/`. All trials belong in disposable copies. Do not publish the review files.
+**Which path to use.** This archive includes a removable `review-inputs/` directory. Its pinned clean-arrow movie supplies unchanged surroundings. The earlier scale pass in the R3 opening is used only underneath the freshly drawn B016 strip. No reference picture is entered in a Blender pose cache. Warm review checks the reference files, audio, registered inputs and allowed controls. Changing other source material, including a shared asset, requires `preview` and `build`. Run those commands for the independent source path. They have no dependency on `review-inputs/`. All trials belong in disposable copies. Do not publish the review files.
 
 **If a process stops.** Rerun the same command in the same project. A verified pose survives an interrupted batch. On a memory-constrained machine, keep the cache on disk, avoid running several Cycles jobs together and try `python3 studio.py --threads 3 quick hold`. Back up the source and use `scenes` for a linked editing master at the new revision. Previewing pictures alone does not refresh the master.
 
@@ -60,14 +61,13 @@ Run `python3 studio.py estimate hold` after applying a change. Replace `hold` wi
 
 A phrase search returns both the speech window and any corresponding control windows. For example, “choose the numbers” begins at joined 2806. The revised SIZE appears from 2932. Run `python3 studio.py quick size` for the edit. Use `python3 studio.py preview 2806` for the spoken moment.
 
-## Check the renderer before a long job
+## Verify the working copy
 
-The private package carries a copy of the independent reference hashes in `verification/`. Keep the original reference ZIP separately. Run `python3 tests/preflight.py` on an unedited project to regenerate 21 sensitive poses from source in a fresh directory. This checks Unit 2's first pose, both recovered Unit 3 details and six Unit 4 poses spanning the first differences, largest measured pixel count, highest peak and later held pose. The script prints exact hashes and affected presentation frames. Exit 2 with a completed report is a comparison failure. A pass still requires full verification. Use `python3 tests/picture_audit.py --reference verification --all` after a full map render. Without `--all` a partial match is reported separately with the missing count.
+On a clean extraction, check the files with `sha256sum --check SHA256SUMS`, then run `python3 studio.py verify` and `python3 tests/points.py`. The first command checks the transfer. The second reopens the scenes, evaluates the saved marker rules and verifies the edit master. The third checks every decoded picture against the clean-arrow movie and compares the compressed soundtrack and its packet timing with the locked mix.
 
-### Narrow the Unit 2 difference
+The private package keeps the five scenes, both photographs, the final conform, the review references and their receipts. It omits the multi-gigabyte working cache. A new machine renders missing poses as needed. After a complete source build, use `python3 tests/points.py --poses` for an additional comparison of all 2,924 uncompressed map poses on the reference renderer.
 
-
-Run `python3 tests/renderer_probe.py` in an unchanged working copy. This renders Unit 2 frame 1 in temporary storage and compares the raw RGB digest to the archived reference. The supplied scene is held fixed so this check can be repeated with `--blender /path/to/blender` on a different installation. Use `--scene /path/to/Picture-02-GEN.blend` to test the original scene from its intact archive. An optional `--reference-png /path/to/p1.png` reports pixel differences after verifying the archival image hash. Exit 2 indicates a mismatch when the JSON result says `"exact": false`. The optional archive image is supplied in `evidence/r2/opening-p1.png`. See READINESS.md before committing to a full render. A passing probe checks one pose only.
+The older R5 comparison remains available for historical investigation. Its pictures include the endpoint pieces. The historical acceptance, preflight, print and arc comparison scripts use that older artwork. Keep those records separate from the current review. Do not replace any of the files in `review-inputs/` with an older cut.
 
 ## Make an edit in a disposable copy
 
@@ -123,9 +123,9 @@ python3 studio.py plan --unit 3 --range 401 405
 python3 studio.py pictures --unit 3 --range 401 405
 python3 studio.py resume --unit 3 --range 401 405
 python3 studio.py build
-python3 studio.py verify --reference verification
+python3 studio.py verify
 ```
 
 `pictures` and `resume` both check complete pose receipts and render missing or corrupt work. An interrupted pose has no valid receipt. Reissue the interrupted command with the same range. Finish a full job with `build`. It creates `out/Chapter-1.mp4` and adds the current conform to channel 3 in the master. Mute that channel to inspect the continuous cameras. The movie uses the original AAC stream. Short previews encode only the corresponding PCM excerpt. Run one writer per project copy. Inspect the job log and the named input on failure before retrying.
 
-Keep the full independent reference archive outside the working project. The review inputs are excluded from the source-only acceptance copy. The reference check requires both original hold maps, 2,924 matching pre-encode RGB hashes and the independent 10,150-frame comparison, including audio payload, packet timing and decoded PCM. An incomplete cold test cannot certify the movie. See `METHOD.md` for the from-scratch and transfer procedures and `READINESS.md` for current measurements. `STATUS.md` preserves the previous checkpoint.
+The source builder never reads the finished film to draw a frame. The quick reviewer checks a separate pinned copy and uses only the unchanged context around an edit. If the source, controls outside the supported set, film or decoded frame ledger have changed, build from source. The archived history in STATUS.md and the earlier measurements in READINESS.md describe prior revisions.

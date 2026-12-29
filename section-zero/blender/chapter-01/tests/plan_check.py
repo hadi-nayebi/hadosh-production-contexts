@@ -103,12 +103,16 @@ def check():
         for i in (3,4):
             assert Production(root).exposure_key(i,p.controls(i))==p.exposure_key(i,p.controls(i))
         shutil.copyfile(ROOT/'kit/encode.py',encoder)
-        for file,users in [('kit/assets/grid.blend',[3,4]),('kit/workshop_set.blend',[1,2,3,4]),
+        for file,users in [('arrow_tips.py',[3,4]), ('kit/assets/grid.blend',[3,4]),('kit/workshop_set.blend',[1,2,3,4]),
                            ('unit1-build/spec/anim.json',[1]),('unit3-build/assets/u3_props.blend',[3,4])]:
             # Digest test only. A real shared property edit is a separate render trial.
             target=root/file
             with target.open('ab') as f:f.write(b'probe')
+            probe=Production(root)
             assert changed()==users,file
+            if file=='arrow_tips.py':
+                for j in (3,4):
+                    assert probe.exposure_key(j,p.controls(j))!=p.exposure_key(j,p.controls(j))
             shutil.copyfile(ROOT/file,target)
             assert not changed()
         p.cache=root/'cache'

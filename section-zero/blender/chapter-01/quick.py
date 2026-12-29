@@ -54,7 +54,7 @@ def short(p,name,threads=6,plan=False):
                 mapped=p.units[p.at(first)[0]]['profile']=='map'
                 colors=(['-vf','setparams=color_primaries=unknown:color_trc=unknown','-colorspace','bt709']
                         if mapped else media.encode.COLOR_TAGS)
-                media.ff('-threads',2,'-ss',cut.stamp(first),'-i',folder/'R5.mp4','-map','0:v:0','-an',
+                media.ff('-threads',2,'-ss',cut.stamp(first),'-i',folder/cut.REFERENCE,'-map','0:v:0','-an',
                          '-frames:v',n,'-threads',3,'-c:v','libx264','-preset','fast','-crf',14,
                          '-pix_fmt','yuv420p',*colors,*media.MUX,video)
             movie=tmp/'preview.mp4'
@@ -62,7 +62,7 @@ def short(p,name,threads=6,plan=False):
             if Production(p.root).revision()!=p.revision():raise ValueError('Source changed during preview')
             os.replace(movie,target)
             seal(target)
-    label='reuse' if reused else 'edited' if spans else 'approved'
+    label='reuse' if reused else 'edited' if spans else 'baseline'
     elapsed=round(time.monotonic()-start,3)
     actual=(min(2,threads) if spans and t=='picture' and p.units[i]['profile'].startswith('gen') else threads)
     log(p,stage='quick',control=name,mode=label,seconds=elapsed,renders=scope['renders'],

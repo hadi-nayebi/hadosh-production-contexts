@@ -9,6 +9,7 @@ SOURCE = ROOT / 'unit3-build'
 sys.path[:0] = [str(ROOT / 'kit'), str(ROOT)]
 import bpy
 import build_unit as gen
+import arrow_tips
 from u3 import exposure as shutter
 from u3 import launch, register, workshop
 
@@ -77,6 +78,7 @@ def generate(out_path, controls=None, exposure=None):
             register.install(sc)
             launch.install(sc, read('flights'), params)
             hold(sc, layout['hold'], params['hold_shift'])
+            arrow_tips.install(sc, 3)
             shutter.install(sc, target, layout['shutter'], params['print_shift'], exposure)
             sc['R5 | Removed label connections'] = json.dumps(read('omissions'))
             sc['Map | controls'] = json.dumps(params, sort_keys=True)

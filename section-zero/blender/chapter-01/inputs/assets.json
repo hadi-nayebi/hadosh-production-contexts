@@ -128,6 +128,14 @@
     "optional": false
   },
   {
+    "pattern": "arrow_tips.py",
+    "consumers": [
+      3,
+      4
+    ],
+    "optional": false
+  },
+  {
     "pattern": "map3.py",
     "consumers": [
       3

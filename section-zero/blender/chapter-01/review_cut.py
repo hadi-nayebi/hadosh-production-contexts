@@ -10,10 +10,11 @@ from engine import execute, commit_copy, log
 import media
 from media import ff, command, MUX
 
-SOURCE='e688acdacbf3def4ee10d6b37647f05c0b0b1f376e9a54fab579648c2d101ea4'
-FILM='3b863ffd991ef39dfe863a0d825605bc072f6cb4d57d6c60b28cb0b831397647'
+REFERENCE = 'Chapter-1-Points.mp4'
+SOURCE='ac8bca97113c836ca96cba66672d2c95458fa6556efec11f618ff6f2e46b7349'
+FILM='24fc186a28084ba568cb2aec021fb4f6c21f60b1d6b0804b0ffa70ec1e5e24a9'
 BASE='ac8314477466f575afe737139f28b81f0b912b9948be8bca28251f3777f08ea0'
-FRAMES='c84d5e378bffa00dcab4a9659230855e36c706f724e5cf1e68d3b2d6033849c4'
+FRAMES='4aeab01c7888d862a3ad0778ebff1c960b165410ffd1389ec4edd53db3b7df6f'
 DURATION=10150
 LOCKED={4:dict(lift_clearance=0.30,lift_height=1.30,register_slot=0.974,
                camera_pitch=18.,exit_start=1842,exit_end=1861,shutter=697)}
@@ -25,7 +26,7 @@ def check(p):
     if any('version '+p.data['toolchain']['ffmpeg'] not in v['version'] for v in codec().values()):
         raise ValueError('Unverified FFmpeg version')
     folder=p.root/'review-inputs'
-    for f,expected in [('R5.mp4',FILM),('Opening-R3.mp4',BASE),('picture.framehash',FRAMES)]:
+    for f,expected in [(REFERENCE,FILM),('Opening-R3.mp4',BASE),('picture.framehash',FRAMES)]:
         path=folder/f
         if not path.is_file() or digest(path)!=expected:
             raise ValueError(f'Missing or changed reference {f}. See the editing guide.')
@@ -89,7 +90,7 @@ def frame_list(path):
     return [l.rsplit(b',',1)[1].strip() for l in path.read_bytes().splitlines() if not l.startswith(b'#')]
 
 def draw(p,folder,zone,dest):
-    """Use new Blender pictures for changed poses. The approved cache supplies guard
+    """Use new Blender pictures for changed poses. The pinned review copy supplies guard
     pictures within a keyframe group. The type layer uses the unlettered base.
     """
     first,last,spans=zone
@@ -121,7 +122,7 @@ def draw(p,folder,zone,dest):
                    f"[0:v][new]overlay=0:0:format=yuv420:eof_action=pass:repeatlast=0:enable='between(n,{a-first},{b-first})'[v]")
             encoding=(['-threads',4,'-preset','fast','-crf',14,'-colorspace','bt709'] if mapped else
                       ['-threads',2,'-preset','medium','-crf',15,*media.encode.COLOR_TAGS])
-            ff('-threads',2,'-ss',stamp(first),'-i',folder/'R5.mp4',
+            ff('-threads',2,'-ss',stamp(first),'-i',folder/REFERENCE,
                '-threads',2,'-framerate',30,'-start_number',1,'-i',seq/'f%05d.png',
                '-filter_complex',graph,'-map','[v]','-frames:v',n,'-an','-c:v','libx264',
                *encoding,'-pix_fmt','yuv420p','-g',250,'-sc_threshold',0,*MUX,dest)
@@ -140,7 +141,7 @@ def join(p,folder,parts,path):
         for a,b,new in [*parts,(DURATION+1,DURATION,None)]:
             if a>position:
                 file=tmp/f'kept-{position}.mp4'
-                ff('-ss',stamp(position),'-i',folder/'R5.mp4','-map','0:v:0','-an',
+                ff('-ss',stamp(position),'-i',folder/REFERENCE,'-map','0:v:0','-an',
                    '-c:v','copy','-frames:v',a-position,*MUX,file)
                 add(file,a-position)
             if new:add(new,b-a+1)
@@ -196,7 +197,7 @@ def run(p,threads=6,plan=False):
     start=time.monotonic()
     folder=check(p)
     names,ranges,selection=changes(p)
-    zones=groups(folder/'R5.mp4',ranges) if names else []
+    zones=groups(folder/REFERENCE,ranges) if names else []
     scope=dict(controls=names,source_intervals=[v[:2] for v in ranges],encode_intervals=[z[:2] for z in zones])
     units=sorted({i for i,layer in selection})
     out=p.out/'Joined-review.mp4'
@@ -218,9 +219,9 @@ def run(p,threads=6,plan=False):
     with tempfile.TemporaryDirectory(dir=p.out) as d:
         tmp=Path(d);target=tmp/'review.mp4'
         if not names:
-            commit_copy(folder/'R5.mp4',target)
+            commit_copy(folder/REFERENCE,target)
             if digest(target)!=FILM:raise ValueError('Rollback mismatch')
-            proof=dict(identical_R5=True,decoded=None,audio_packets_and_clock=True)
+            proof=dict(identical_baseline=True,decoded=None,audio_packets_and_clock=True)
         else:
             parts=[]
             for a,b,spans in zones:

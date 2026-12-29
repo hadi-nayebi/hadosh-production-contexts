@@ -77,6 +77,26 @@ def mark_stale(p):
         Path(str(review)+'.receipt').unlink(missing_ok=True)
         seal(old)
     write(p.out/'changed.json',dict(rebuild='python3 studio.py build',reason='Control source changed'))
+def recover_movie(q, expected):
+    """Restore a matching sealed conform. Leave unrelated or untracked files alone."""
+    movie = q.out / 'Chapter-1.mp4'
+    revision = movie.with_suffix('.revision')
+    if any(f.exists() for f in (movie, revision, Path(str(movie) + '.receipt'))):
+        return False
+    for old in sorted(q.out.glob('Previous-*.mp4'), reverse=True):
+        meta = old.with_suffix('.revision')
+        if not meta.is_file() or not valid(old) or digest(old) != expected:
+            continue
+        if load(meta).get('source') != q.revision():
+            continue
+        os.replace(old, movie)
+        os.replace(meta, revision)
+        seal(movie)
+        Path(str(old) + '.receipt').unlink(missing_ok=True)
+        return True
+    return False
+
+
 def undo(p):
     items=sorted((p.out/'undo').glob('*.json'))
     if not items:raise ValueError('No pending changes')
@@ -103,16 +123,21 @@ def undo(p):
     if not master.exists() and not master.with_suffix('.source.json').exists():
         for receipt in sorted(q.root.glob('Previous-*.source.json'),reverse=True):
             info=load(receipt)
-            if info.get('conform') or info.get('revision')!=q.revision():continue
+            if info.get('revision')!=q.revision():continue
             original=receipt.with_suffix('').with_suffix('.blend')
             if not original.exists() or digest(original)!=info['hash']:continue
             try:
                 if not all(has_scene(scene_file(q,j,b),scene_id(q,j,b))
                      for j,u in q.units.items() for b in ([False,True] if u.get('base') else [False])):continue
             except RuntimeError:continue
-            args=dict(revision=q.revision(),conform=None,conform_sha=None)
+            conform=info.get('conform')
+            if conform not in (None,'out/Chapter-1.mp4'):continue
+            args=dict(revision=q.revision(),conform=conform,conform_sha=info.get('conform_sha'))
             signature=key(args,digest(ROOT/'editor.py'),[digest(scene_file(q,j)) for j in q.units])
             if info['signature']!=signature:continue
+            if conform:
+                if not recover_movie(q, args['conform_sha']):continue
+                relinked.append(conform)
             os.replace(original,master)
             os.replace(receipt,master.with_suffix('.source.json'))
             relinked.append(master.name)
@@ -160,7 +185,7 @@ def main():
     a.add_parser('restore')
     sub=a.add_parser('listen',help='Exact inclusive WAV from the continuous mix')
     sub.add_argument('first');sub.add_argument('last');sub.add_argument('--unit',type=int)
-    sub=a.add_parser('quick',help='Fast five-second review with the approved unchanged context')
+    sub=a.add_parser('quick',help='Fast five-second review with the pinned unchanged context')
     sub.add_argument('id')
     sub.add_argument('--plan',action='store_true')
     for action in ('plan','pictures','resume','scenes','preview'):

@@ -1,4 +1,4 @@
-"""Run disposable R5 review tests. No original project file is edited.
+"""Run disposable Chapter 1 review tests. No original project file is edited.
 Default is planning and rejection tests only. Use --edit hold or --edit all
 to time live previews, joined reviews, visibility and exact rollback.
 """
@@ -6,7 +6,7 @@ from pathlib import Path
 import argparse, json, os, shutil, subprocess, sys, tempfile, time
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from timeline import ROOT, Production, digest, load, write, valid
-from review_cut import run, FILM
+from review_cut import run, FILM, REFERENCE
 from quick import short
 from acceptance import CASES
 from visible import measure
@@ -24,6 +24,8 @@ def copy(dst):
         if u.get('exposure'):files.add('out/'+u['exposure']+'.png')
         for r in p.rules.values():
             if r['unit']==i:assert p.controls(i)[r['key']]==r['default'],'Use unedited inputs'
+    if load(ROOT/'Chapter-1.source.json').get('conform'):
+        files.update(('out/Chapter-1.mp4', 'out/Chapter-1.mp4.receipt', 'out/Chapter-1.revision'))
     for f in files:
         (dst/f).parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(ROOT/f,dst/f)
@@ -70,7 +72,7 @@ def check(folder):
     # A changed background, soundtrack, reference or unbounded camera move must
     # not silently fall through to a cached cut. Damage only our temporary copy.
     rejects=[]
-    for f in ['kit/assets/grid.blend', p.data['mix'], 'review-inputs/R5.mp4',
+    for f in ['kit/assets/grid.blend', p.data['mix'], 'review-inputs/'+REFERENCE, 'arrow_tips.py',
               'unit4-build/controls.json','review-inputs/picture.framehash']:
         t=folder/f
         if f.endswith('controls.json'):write(t,{**load(t),'camera_pitch':19})
@@ -114,9 +116,9 @@ def trial(folder,k,original):
     assert repeat['sha256']==cut['sha256'] and repeat['rendered']==0 and repeat['previously_verified']
     assert invoke('quick',k)['mode']=='reuse' and not removed.exists()
     invoke('restore')
-    assert all(digest(folder/f)==h for f,h in original.items() if not f.endswith('.source.json'))
+    assert all(digest(folder/f)==h for f,h in original.items())
     back=invoke('review-cut')
-    assert back['identical_R5'] and back['rendered']==0 and digest(folder/'out/Joined-review.mp4')==FILM
+    assert back['identical_baseline'] and back['rendered']==0 and digest(folder/'out/Joined-review.mp4')==FILM
     return dict(case=k,commands=measurements,visible=visible,exact_rollback=True)
 
 def main():
@@ -129,12 +131,12 @@ def main():
         path=Path(tmp)
         copy(path)
         results={'checks':check(path),'edited':[]}
-        for k in CASES if args.edit=='all' else [args.edit] if args.edit else []:
-            with tempfile.TemporaryDirectory() as scratch:
-                folder=Path(scratch)
-                saved=copy(folder)
-                results['edited'].append(trial(folder,k,saved))
-                print(k,'passed',file=sys.stderr,flush=True)
+    for k in CASES if args.edit=='all' else [args.edit] if args.edit else []:
+        with tempfile.TemporaryDirectory() as scratch:
+            folder=Path(scratch)
+            saved=copy(folder)
+            results['edited'].append(trial(folder,k,saved))
+            print(k,'passed',file=sys.stderr,flush=True)
     print(json.dumps(results,indent=2))
 
 if __name__=='__main__':main()

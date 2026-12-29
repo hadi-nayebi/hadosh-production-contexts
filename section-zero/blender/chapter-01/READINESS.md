@@ -1,3 +1,31 @@
+# Chapter 1 · Clean arrowheads
+
+**Private review copy, 29 December 2026.** The change requested after R2 removes the visible two-part markers from arrow tips in the workshop. The first two units already had pointed heads. Their existing renders and both opening encodes were reused. Both map units and both exposures were regenerated from the shared source. All seven supported edit controls remain available. Neither the source generator nor the saved master needs a previous finished scene to create either map.
+
+Use the current README for startup, local edits and verification. The private archive stores current test records under `evidence/current/`. An edit outside the seven controls can require a source change and a new baseline. Measure local speed with `studio.py estimate` on the actual renderer. Historical timings and scores below cover the earlier development checkpoint.
+
+## December 29 checks for the current cut
+
+The direct comparison is against Fresh R2, which supplied the frame marked for correction. The R5 picture differences already reported for Fresh R2 remain outside this edit. Retain the earlier R5 master as the historical reference.
+
+| Check | Observation |
+| --- | --- |
+| Unchanged opening | All 4,104 decoded frames of Units 1–2 matched Fresh R2. |
+| Rebuilt maps | Compared 1,587 original and new Unit 3 pose pairs and 1,337 Unit 4 pairs. The first change in the underlying art is at joined frame 5480. The encoder also changes pixels in some neighboring frames. |
+| Timing and audio | 10,150 frames at 30 fps. All presentation times, compressed audio bytes, audio packet timing and decoded PCM matched Fresh R2. |
+| Saved scenes | Both photographs came from the corrected cameras. Both scene checks passed after a Blender restart. The Unit 3 test detected four deliberate visibility errors. Unit 4 retained 1,374 objects and matched all 4,088,808 sampled values on surviving curves. |
+| Local edit | All seven control plans and rollback forecasts passed. The one-frame label change at 4507 needed one new pose. It was visible in the joined review. Undo restored the original scene, Blender master and movie byte for byte. |
+
+The five-second clip took 38.4 seconds instead of the forecast 48.3. The checked join took another 73.1 seconds, for a combined 111.5 seconds versus an estimate of 158.3. The measured command times exclude the deliberate replay and failure tests. The second clip request took 1.0 second and the undo command took 0.54 seconds. These are single-run observations for the hold control. Retain a 2–3 minute allowance for this edit and review while collecting further local runs.
+
+The two map units took 122 minutes from the main render launch through master verification, 12 minutes above the 90–110 minute estimate. On a similar shared machine, reserve 125–150 minutes for a comparable two-map rebuild, plus transfer and review. Keep long runs on persistent storage and save the checked movie before running additional edit trials. A temporary cache can disappear on a host restart.
+
+## Earlier R2 assessment
+
+The following notes describe the initial R2 checkpoint before the later full render and the arrow correction.
+
+---
+
 # Chapter 1 production readiness
 
 28 December 2026 · Direction workshop · Units 1–4 · Production tools R2

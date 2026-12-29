@@ -9,6 +9,7 @@ Add --reference <an independent R5 picture> for F-curve comparison. Add
 0.1 and print_shift 0.1. --json <new receipt> saves aggregate findings.
 The reference and edited files are optional and are never generation inputs.
 """
+from collections import Counter
 from pathlib import Path
 import argparse
 import hashlib
@@ -21,6 +22,34 @@ LABEL = 'B022 | Label galleon'
 HOLD = (LABEL, 'delta_location', 0)
 SPINDLE = 'Origin grid | Grid • size and history | z spindle'
 OPENING = {(SPINDLE, path, 0) for path in ('hide_render', 'hide_viewport')}
+R5_PICTURE = '9b30d6a7be800ad00246f97f42fb87fa716e07043351a95d666a41b339da308c'
+# Independent inventory from the approved R5 picture. Each marker is a pair of
+# meshes. Nearby brass boat supports and the compass use the same name prefix.
+# Boat, first map mesh, old map reveal, optional (placement root, mesh, reveal, arrow).
+PINS = (
+    ('galleon', 68, 2478, ('galleon.002', 43, 196, 1376)),
+    ('yacht', 70, 2478, ('yacht.002', 46, 662, 1394)),
+    ('runabout', 72, 2478, ('runabout', 49, 875, 1412)),
+    ('canoe', 74, 2478, ('canoe.002', 62, 1681, 1890)),
+    ('kayak', 76, 2478, ('kayak', 65, 1705, 1899)),
+    ('coracle', 78, 2541, None), ('longship', 80, 2545, None),
+    ('trireme', 82, 2546, None), ('carrack', 84, 2548, None),
+    ('hovercraft', 86, 2549, None), ('houseboat', 88, 2546, None),
+    ('speedboat', 90, 2548, None),
+)
+
+
+def pair_names(first):
+    return {f'Porcelain pin.{i:03d}' for i in (first, first+1)}
+
+
+# Inclusive frame ranges where hide_render must change from zero to one.
+CHANGES = {name: (reveal, 4084) for _, first, reveal, _ in PINS for name in pair_names(first)}
+CHANGES.update({name: (early[3], 2489) for *_, early in PINS if early
+                for name in pair_names(early[1])})
+RENDER = {(name, 'hide_render', 0) for name in CHANGES}
+VIEWPORT = {(name, 'hide_viewport', 0) for name in CHANGES}
+GENERATED_CHANNELS = 2404 + len(OPENING | VIEWPORT)
 
 
 def read_scene(path):
@@ -49,7 +78,83 @@ def definition(c):
 
 
 def collect(scene):
-    return {k: definition(c) for k, c in channels(scene)}
+    result = {}
+    for key, curve in channels(scene):
+        assert key not in result, key
+        result[key] = definition(curve)
+    return result
+
+
+def inventory(scene, *, generated):
+    # The earlier GEN conversion removed exactly these eight unused helper empties.
+    tethers = {'Tether.' + side + ' | ' + line for side in 'AB' for line in (
+        'Leader | galleon', 'Leader thread | houseboat', 'Leader thread | carrack',
+        'B035 | Copper line')}
+    removed = [o for o in scene.objects if o.name.startswith('Tether.')]
+    assert {o.name for o in removed} == (set() if generated else tethers)
+    assert all(o.type == 'EMPTY' for o in removed)
+    return Counter((o.name, o.type, o.parent.name if o.parent else None)
+                   for o in scene.objects if o.name not in tethers)
+
+
+def check_tips(scene, *, generated=True):
+    """Check the saved override hierarchy, including the two visibility lanes."""
+    boats = {boat for boat, *_ in PINS}
+    heads = {'Arrowhead | ' + b for b in boats | {'B023 EARLIER', 'B023 RECENT'}}
+    assert {o.name for o in scene.objects if o.name.startswith('Arrowhead')} == heads
+    assert all(scene.objects[n].type == 'MESH' for n in heads)
+    assert {o.name for o in scene.objects if o.name.startswith('Map pin | ')} == {
+        'Map pin | ' + b for b in boats}
+
+    def check_pair(root, first, keys):
+        anchor = scene.objects[root]
+        parts = [c for c in anchor.children if c.type != 'EMPTY']
+        assert anchor.type == 'EMPTY' and len(parts) == 2, root
+        assert {p.name for p in parts} == pair_names(first), root
+        for p in parts:
+            assert p.type == 'MESH' and scene.objects[p.name] == p, p.name
+            anim = p.animation_data
+            assert anim and anim.action and not anim.drivers and not anim.nla_tracks, p.name
+            curves = anim.action.fcurves
+            paths = {'hide_render', 'hide_viewport'} if generated else {'hide_render'}
+            assert {(c.data_path, c.array_index) for c in curves} == {(k, 0) for k in paths}, p.name
+            for c in curves:
+                assert not c.mute and not c.modifiers and not c.sampled_points, p.name
+                assert c.extrapolation == 'CONSTANT'
+                assert all(k.interpolation == 'CONSTANT' for k in c.keyframe_points)
+                assert [tuple(k.co) for k in c.keyframe_points] == keys, (p.name, c.data_path)
+
+    for boat, first, reveal, early in PINS:
+        check_pair('Map pin | ' + boat, first, [(1, 1)] if generated else [(1, 1), (reveal, 0)])
+        if early:
+            suffix, index, start, arrow = early
+            check_pair('B022 | Pin ' + suffix, index,
+                       [(1, 1), (start, 0), (arrow if generated else 2490, 1)])
+    # Check actual properties after evaluation. Blender can restore deleted
+    # override children on reopen even when an in-memory inspection passed.
+    times = {1, 2478, 2489, 2490, 2964, 3011, 4084}
+    for *_, early in PINS:
+        if early:
+            times.update(f + d for f in early[2:] for d in (-1/256, 0, 1/256))
+    for t in sorted(times):
+        scene.frame_set(int(t), subframe=t-int(t))
+        for boat, first, reveal, early in PINS:
+            for name in pair_names(first):
+                o = scene.objects[name]
+                assert o.hide_render == (generated or t < reveal), (name, t)
+                if generated:
+                    assert o.hide_viewport, (name, t)
+            if early:
+                _, index, start, arrow = early
+                head = scene.objects['Arrowhead | ' + boat]
+                assert head.hide_render == (t < arrow), (head.name, t)
+                for name in pair_names(index):
+                    o = scene.objects[name]
+                    assert o.hide_render == (t < start or t >= (arrow if generated else 2490)), (name, t)
+                    if generated:
+                        assert o.hide_render == o.hide_viewport, (name, t)
+    return dict(arrowheads=len(heads), map_meshes=24, placement_meshes=10,
+                property_sample_times=len(times), handovers={b: e[3] for b, _, _, e in PINS if e})
 
 
 def values(scene, keys):
@@ -78,12 +183,19 @@ def check_opening(scene):
 
 
 def compare(path_a, path_b, edited):
-    a = collect(read_scene(path_a))
+    if not edited:
+        assert hashlib.sha256(path_a.read_bytes()).hexdigest() == R5_PICTURE
+    source = read_scene(path_a)
+    a = collect(source)
+    objects = inventory(source, generated=edited)
+    check_tips(source, generated=edited)
     current = read_scene(path_b)
     b = collect(current)
+    assert inventory(current, generated=True) == objects, 'Unexpected object or hierarchy change'
+    check_tips(current)
     assert not (a.keys()-b.keys()), 'Missing channels'
-    assert b.keys()-a.keys() == ({HOLD} if edited else OPENING), 'Unexpected channels'
-    assert len(a) == (2406 if edited else 2404)
+    assert b.keys()-a.keys() == ({HOLD} if edited else OPENING | VIEWPORT), 'Unexpected channels'
+    assert len(a) == (GENERATED_CHANNELS if edited else 2404)
     check_opening(current)
     differing = {k for k in a if a[k] != b[k]}
     new = values(current, differing)
@@ -91,8 +203,14 @@ def compare(path_a, path_b, edited):
         only = values(current, {HOLD})[HOLD]
         assert [i for i, v in enumerate(only, 1) if v] == [403] and abs(only[402]-.1)<1e-6
     old = values(read_scene(path_a), differing)
+    if not edited:
+        assert RENDER <= differing
+        for key in RENDER:
+            first, last = CHANGES[key[0]]
+            assert all(y-x == int(first <= i <= last)
+                       for i, (x, y) in enumerate(zip(old[key], new[key]), 1)), key
     changes = {}
-    for k in sorted(differing):
+    for k in sorted(differing if edited else differing - RENDER):
         frames = [i for i, (x, y) in enumerate(zip(old[k], new[k]), 1) if x != y]
         if frames:
             changes[k] = frames
@@ -100,6 +218,8 @@ def compare(path_a, path_b, edited):
     assert changes == expected, {k: (len(v), v[0], v[-1]) for k, v in changes.items()}
     return dict(common_channels=len(a), different_definitions=len(differing),
                 added_channels=sorted(b.keys()-a.keys()),
+                marker_hidden_intervals={} if edited else CHANGES,
+                marker_frame_changes=0 if edited else sum(hi-lo+1 for lo, hi in CHANGES.values()),
                 different_integer_values=[dict(channel=k, frames=v) for k, v in changes.items()],
                 added_hold_frame=403 if edited else None)
 
@@ -147,10 +267,15 @@ def validate(sc):
     assert all(lib.filepath.startswith('//') for lib in bpy.data.libraries)
     opening = check_opening(sc)
     size_ink = check_size_ink(sc)
+    tips = check_tips(sc)
     photo, = [im for im in bpy.data.images if im.name.startswith('B033 | ')]
     assert photo.packed_file and tuple(photo.size) == (1280, 720)
     assert photo.name == sc['unit3_exposure'] and sc['B033 shutter frame'] == 2964
     assert hashlib.sha256(bytes(photo.packed_file.data)).hexdigest() == sc['B033 exposure sha256']
+    assert sc['B033 exposure sha256'] not in {
+        '29d5d9cc5da4c809475656447c54ed12f90f183939dfe10b2cf02ebf1a0efd36',  # R5
+        '666b6a54a83d2de9c1fa03b134796eaa83cabde37ed3413531ccc419aa742c60',  # previous chapter
+    }, 'B033 still uses a pre-correction photograph'
     assert not any(o.name.startswith(('Tether.', 'Leader thread |', 'Leader | galleon',
                                       'B035 | Copper line')) for o in sc.objects)
     sc.frame_set(55)
@@ -161,7 +286,8 @@ def validate(sc):
     sc.frame_set(4084)
     pins = [o for o in sc.objects if o.name.startswith('Map pin | ') and not o.hide_render]
     assert len(pins) == 12
-    return dict(objects=len(sc.objects), visible_pins=len(pins), opening=opening, size_ink=size_ink,
+    return dict(objects=len(sc.objects), active_map_anchors=len(pins), arrow_tips=tips,
+                opening=opening, size_ink=size_ink,
                 contact_error=error, exposure_sha256=sc['B033 exposure sha256'])
 
 

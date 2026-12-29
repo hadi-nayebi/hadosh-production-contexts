@@ -19,8 +19,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from timeline import Production, digest, load, valid
 
-FILM = '3b863ffd991ef39dfe863a0d825605bc072f6cb4d57d6c60b28cb0b831397647'
-FRAMEHASH = 'c84d5e378bffa00dcab4a9659230855e36c706f724e5cf1e68d3b2d6033849c4'
+from review_cut import FILM, FRAMES as FRAMEHASH, REFERENCE
 # Fixed local targets avoid choosing a passing frame after seeing the output.
 TARGETS = {'sign': 995, 'dolly': 25, 'size': 1933, 'galleon': 195,
            'print': 3011, 'hold': 403, 'question': 1576}
@@ -75,7 +74,7 @@ def luma(data, width=W, height=H):
 
 
 def prepare(path, profile, layer):
-    # Independently reproduce the uncompressed R5 input, before the final x264 pass.
+    # Independently reproduce the uncompressed picture input, before the final x264 pass.
     if profile == 'map':
         vf = 'nlmeans=s=5.5:p=5:r=9,scale=1280:720:flags=lanczos:out_color_matrix=bt709,format=yuv420p'
     elif layer == 'strip':
@@ -96,9 +95,9 @@ def measure(book, key):
     out = book.out / 'Joined-review.mp4'
     receipt = load(out.with_suffix('.json'))
     source = book.root / 'review-inputs'
-    approved = source / 'R5.mp4'
+    approved = source / REFERENCE
     hashes = source / 'picture.framehash'
-    require(digest(approved) == FILM and digest(hashes) == FRAMEHASH, 'Invalid R5 comparison inputs')
+    require(digest(approved) == FILM and digest(hashes) == FRAMEHASH, 'Invalid pinned review inputs')
     require(valid(out) and digest(out) == receipt['sha256'], 'Unverified review output')
     require(book.revision() == receipt['source'], 'Source change after review')
     require(receipt['controls'] == [key], 'Expected a single edit of the selected control')

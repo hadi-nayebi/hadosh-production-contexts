@@ -1,5 +1,13 @@
 # Production method and acceptance
 
+## Arrowheads in the saved scene
+
+A location marker teaches position before an arrow appears. In Unit 3 each of the first five two-piece markers hands over on the first visible key of its own cone. The later twelve pairs come from a linked Blender collection. Removing those local objects lets Blender rebuild them during library synchronization. Keep the overrides and key both render and viewport visibility off for the whole range. Unit 4 owns its geometry locally, so remove just the two meshes per anchor. Retain the empty anchors, their control children, all shafts, cones, hubs and transformed labels.
+
+Run this rule after motion and before each shutter. Register the shared module in the input graph for units 3 and 4 only. A source change must invalidate both photographs. Both saved-scene checks run after reopening, before a scene enters the verified cache. Also check the conformed film and the two printed photographs. An in-memory preview can pass even when reopening restores the library geometry.
+
+For a new visual baseline, regenerate the impacted scenes and true camera exposures with the old guard movie unavailable. Compare the uncompressed poses and continuous decode separately. Pin the verified baseline movie, decoded frame hashes and input hashes together for the quick reviewer. Exercise an unrelated edit, play through the join and restore the original bytes. Use the Chapter 1 README for current commands. The original R5 reference checks below preserve the earlier tests and are expected to detect the intentional change.
+
 ## The editable chain
 
 A chapter owns rate, dimensions, unit order, durations, the continuous audio clock and the approved cadence. At joined frame 4105, for example, scene 3 is on frame 1 and the mix is at sample 6,566,400. Every cue resolves on that timebase. The editable object, affected evaluated frames, scheduled poses, printed image and encoded interval are separate records.

@@ -22,6 +22,7 @@ SPEC = UNIT / 'spec'
 ASSETS = UNIT / 'assets'
 sys.path.insert(0, str(ROOT / 'kit'))
 import build_unit as gen
+import arrow_tips
 import grid_asset as grid
 import print04
 
@@ -313,6 +314,8 @@ class MapLayers:
     def verify(self, scene, directory):
         # Fail on unresolved objects or an imported old picture before exposing the printable map.
         assert len(scene.objects) == len(self.objs) == 1400
+        arrow_tips.install(scene, 4, self.objs)
+        assert len(scene.objects) == len(self.objs) == 1374
         assert not [i for i in bpy.data.images if i.packed_file]
         assert not any(o.is_missing or getattr(o.data, 'is_missing', False) for o in scene.objects)
         assert not [o for o in scene.objects if o.type == 'MESH' and o.name.startswith(

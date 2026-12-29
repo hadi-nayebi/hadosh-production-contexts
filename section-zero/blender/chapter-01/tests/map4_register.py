@@ -11,6 +11,10 @@ import bpy
 from mathutils import Vector
 
 s = bpy.context.scene
+if s.get('Chapter unit') == 4:
+    import runpy
+    from pathlib import Path
+    runpy.run_path(str(Path(__file__).resolve().parents[1] / 'arrow_tips.py'))['validate'](s, 4)
 obj = s.objects
 cam = s.camera
 top = json.loads(s['controls'])['arc_top']
