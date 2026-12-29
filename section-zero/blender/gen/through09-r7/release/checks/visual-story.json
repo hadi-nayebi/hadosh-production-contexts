@@ -1,0 +1,251 @@
+{
+  "scene_sha256": "20a5f39f867c743a66b18b26d9578ad14260807d198dae7fe3e542489889dc9f",
+  "frames": 2394,
+  "entry_max_object_error": 3.883003586507399e-06,
+  "entry_camera_error": 1.9073486328125e-06,
+  "exit_camera_max_error": 0.0,
+  "exit_tip_max_error": 0.0,
+  "carrier_step_error": 1.39020726557858e-06,
+  "max_camera_step": [
+    2.2683077609351274,
+    1482
+  ],
+  "max_rotation_degrees": [
+    0.773286056741929,
+    1308
+  ],
+  "orbit_degrees": -351.9480798259307,
+  "orbit_time_seconds": [
+    24.7,
+    50.7
+  ],
+  "word_vectors": 1360,
+  "languages": 27,
+  "links": 58,
+  "max_simultaneous_links": 13,
+  "pairs": {
+    "Example 1 • Spanish / English": {
+      "before": [
+        802,
+        41.15389090274377,
+        404.3358663263149
+      ],
+      "minimum": [
+        855,
+        23.800836074392816,
+        162.2003111865781
+      ],
+      "after": [
+        863,
+        23.800836074392816,
+        146.31612122318492
+      ],
+      "readable_frames": 62,
+      "remaining_fraction": 0.5783374439767976
+    },
+    "Example 2 • Italian / French": {
+      "before": [
+        883,
+        18.922179921321263,
+        185.33802324760055
+      ],
+      "minimum": [
+        932,
+        9.82117433491395,
+        77.388791138617
+      ],
+      "after": [
+        941,
+        9.82117433491395,
+        73.03931403047929
+      ],
+      "readable_frames": 59,
+      "remaining_fraction": 0.5190297511042891
+    },
+    "Example 3 • Polish / Romanian": {
+      "before": [
+        961,
+        24.786872601131563,
+        226.66592466943504
+      ],
+      "minimum": [
+        1005,
+        13.11232567044897,
+        129.75509345433707
+      ],
+      "after": [
+        1011,
+        13.11232567044897,
+        128.90714014844173
+      ],
+      "readable_frames": 51,
+      "remaining_fraction": 0.5290028266756964
+    },
+    "Example 4 • Slovenian / Czech": {
+      "before": [
+        1031,
+        21.023694272495078,
+        208.5940379211496
+      ],
+      "minimum": [
+        1075,
+        10.979264840996674,
+        121.58981457265448
+      ],
+      "after": [
+        1080,
+        10.979264840996674,
+        120.97417886939758
+      ],
+      "readable_frames": 50,
+      "remaining_fraction": 0.5222329005878215
+    },
+    "Example 5 • Finnish / Croatian": {
+      "before": [
+        1100,
+        34.54872096740194,
+        367.34274676862157
+      ],
+      "minimum": [
+        1158,
+        19.134523239695394,
+        198.9938381142036
+      ],
+      "after": [
+        1167,
+        19.134523239695394,
+        190.4674655636296
+      ],
+      "readable_frames": 68,
+      "remaining_fraction": 0.5538417256531597
+    },
+    "Example 6 • Indonesian / Hungarian": {
+      "before": [
+        1187,
+        20.802410440892835,
+        239.97880765809302
+      ],
+      "minimum": [
+        1247,
+        10.855763840756863,
+        105.11815164691616
+      ],
+      "after": [
+        1261,
+        10.856300149207717,
+        93.35653107593089
+      ],
+      "readable_frames": 75,
+      "remaining_fraction": 0.5218770286286961
+    },
+    "Example 7 • Norwegian / Malay": {
+      "before": [
+        1281,
+        15.077412579560836,
+        147.54003693913052
+      ],
+      "minimum": [
+        1317,
+        7.753164445191691,
+        76.70695874254989
+      ],
+      "after": [
+        1322,
+        7.753164445191691,
+        75.73381891945633
+      ],
+      "readable_frames": 42,
+      "remaining_fraction": 0.5142238036055334
+    },
+    "Example 8 • Dutch / Swedish": {
+      "before": [
+        1342,
+        27.99831071934889,
+        305.02874960556994
+      ],
+      "minimum": [
+        1384,
+        15.004881636684383,
+        175.62424794100542
+      ],
+      "after": [
+        1390,
+        15.004881636684383,
+        174.91416002973074
+      ],
+      "readable_frames": 49,
+      "remaining_fraction": 0.5359209627713327
+    },
+    "Example 9 • French / German": {
+      "before": [
+        1409,
+        33.6252271155306,
+        307.2757987605048
+      ],
+      "minimum": [
+        1464,
+        18.526272721271187,
+        204.62084233389237
+      ],
+      "after": [
+        1474,
+        18.526272721271187,
+        221.7337299214156
+      ],
+      "readable_frames": 66,
+      "remaining_fraction": 0.5509634970677832
+    }
+  },
+  "max_pair_gap_px": [
+    9.650505554713072e-05,
+    1200,
+    "Example 6 • Indonesian / Hungarian"
+  ],
+  "label_minimum_margin_px": [
+    18.7578125,
+    1938,
+    "Title 1"
+  ],
+  "lettering_overlaps": [],
+  "exit_labels": [
+    "boat"
+  ],
+  "visible": 41,
+  "featured_frames": 692,
+  "continuous_range": [
+    793,
+    1484
+  ],
+  "frame_counts": [
+    80,
+    78,
+    70,
+    69,
+    87,
+    94,
+    61,
+    68,
+    85
+  ],
+  "maximum_support_alpha": 0.2345999926328659,
+  "minimum_rule_clearance": [
+    11.8011474609375,
+    1052,
+    "Example 4 • Slovenian / Czech • Slovenian phrase"
+  ],
+  "minimum_shoulder_clearance": [
+    7.161468505859375,
+    943,
+    "Example 2 • Italian / French • French name"
+  ],
+  "full_attachment_maximum": [
+    0.0001220703125,
+    1177,
+    "Example 6 • Indonesian / Hungarian"
+  ],
+  "frames_with_close_ink": [],
+  "max_reading_step": [
+    1.1546479351301102,
+    1307
+  ]
+}
