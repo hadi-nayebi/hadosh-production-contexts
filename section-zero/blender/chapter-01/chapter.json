@@ -23,7 +23,10 @@
       "scene": "out/02.blend",
       "controls": "unit2-build/controls.json",
       "profile": "gen_strip",
-      "operations": "opening"
+      "operations": "opening",
+      "step": 2,
+      "overlay": "B016",
+      "base": "out/02-base.blend"
     },
     {
       "number": 3,

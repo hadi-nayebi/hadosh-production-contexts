@@ -14,12 +14,16 @@ def ff(*args):
     return command('ffmpeg','-nostdin','-n','-v','error','-xerror','-filter_threads','1','-filter_complex_threads','1',*args)
 def info(path):
     return json.loads(command('ffprobe','-v','error','-show_streams','-of','json',path))['streams']
-def confirm(path,n,p):
+def confirm(path,n,p,mapped=False):
     video,*other=info(path)
     if (int(video['nb_frames']),video['avg_frame_rate'],int(video['start_pts']),video['width'],video['height'])!=(n,str(p.fps)+'/1',0,*p.data['dimensions']):
         raise ValueError(f'Incorrect picture stream at {path}')
+    # The independent R5 map encodes declare the BT.709 matrix and limited range.
+    # Their primaries and transfer fields are absent. The opening and joined master
+    # explicitly carry both tags. Check each stream against its own exact profile.
+    extras=(None,None) if mapped else ('bt709','bt709')
     if (video['codec_name']!='h264' or video['pix_fmt']!='yuv420p' or video['color_range']!='tv'
-        or any(video[k]!='bt709' for k in ('color_space','color_primaries','color_transfer'))
+        or video.get('color_space')!='bt709' or (video.get('color_primaries'),video.get('color_transfer'))!=extras
         or video.get('sample_aspect_ratio','1:1')!='1:1' or video['time_base']!='1/15360'):
         raise ValueError(f'Unexpected conversion at {path}')
     step,rem=divmod(15360,p.fps)
@@ -42,8 +46,9 @@ def merge(p,paths,counts,target,mix=None,first=1,full=False):
     """Rewrap the video tracks, preserving AU timing at each local boundary."""
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         folder=Path(tmp)
+        mapped=lambda position:p.units[p.at(position)[0]]['profile']=='map'
         for i,(src,n) in enumerate(zip(paths,counts,strict=True)):
-            confirm(src,n,p)
+            confirm(src,n,p,mapped(first+sum(counts[:i])))
             ff('-i',src,'-map','0:v:0','-c:v','copy','-video_track_timescale','15360','-movie_timescale',p.data['audio_hz'],folder/f'{i}.mp4')
         playlist=folder/'list.ffconcat'
         playlist.write_text('ffconcat version 1.0\n'+''.join(f'file {i}.mp4\nduration {n/p.fps:.9f}\n' for i,n in enumerate(counts)))
@@ -54,7 +59,7 @@ def merge(p,paths,counts,target,mix=None,first=1,full=False):
             audio=['-i',mix,'-map','0:v:0','-map','1:a:0','-c:v','copy','-af',f'atrim=start_sample={a}:end_sample={b},asetpts=PTS-STARTPTS',*encode.AUDIO]
         else:audio=['-map','0:v:0','-c:v','copy','-an']
         ff('-f','concat','-safe','1','-i',playlist,*audio,*MUX,result)
-        confirm(result,sum(counts),p)
+        confirm(result,sum(counts),p,mapped(first))
         if len(paths)>1 or full:
             frames=[h for src in paths for h in vcl(src)]
             if len(frames)!=sum(counts) or frames!=vcl(result):raise ValueError('Coded pictures changed during join')
@@ -137,7 +142,7 @@ def encode_pictures(p,i,clock,a,b,folder,target):
             (seq/f'p_{k:05d}.png').symlink_to(p.pose(i,c,'picture',f))
         ff('-framerate',p.fps//step,'-start_number',1,'-i',seq/'p_%05d.png',
            '-an',*encode.VIDEO,'-threads',2,'-frames:v',n,*MUX,target)
-    confirm(target,n,p)
+    confirm(target,n,p,u['profile']=='map')
 
 def segment(p,i,a,b):
     if any('version '+p.data['toolchain']['ffmpeg'] not in v['version'] for v in codec().values()):
@@ -182,8 +187,18 @@ def review(p,window):
             parts.append(segment(p,i,selected.start,selected.stop-1));counts.append(len(selected))
     preview=p.out/f'Preview-{a:05}-{b:05}.mp4'
     if p.revision()!=type(p)(p.root).revision():raise ValueError('Source changed during preview')
-    merge(p,parts,counts,preview,p.root/p.data['mix'] if p.data.get('mix') else None,a)
-    write(preview.with_suffix('.json'),dict(first=a,last=b,source=p.revision(),sha256=digest(preview)))
+    token=key('preview',digest(__file__),a,b,codec(),[digest(f) for f in parts],
+              p.hash(p.data['mix']) if p.data.get('mix') else None)
+    version=p.cache/'preview'/(token+'.mp4')
+    meta=preview.with_suffix('.json')
+    if preview.exists() and (not meta.is_file() or load(meta).get('sha256')!=digest(preview)):
+        raise RuntimeError('Untracked preview. Save it separately before regenerating.')
+    if valid(version):commit_copy(version,preview)
+    else:
+        merge(p,parts,counts,preview,p.root/p.data['mix'] if p.data.get('mix') else None,a)
+        commit_copy(preview,version)
+        seal(version)
+    write(meta,dict(first=a,last=b,source=p.revision(),sha256=digest(preview),token=token))
     return preview
 
 def publish_local(p):

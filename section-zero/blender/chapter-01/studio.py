@@ -20,7 +20,7 @@ def control_change(p,i,values,label,apply):
     data=dict(action=label,before=old,after=new,work=delta)
     if apply and changed:
         undo=p.out/'undo'/f'{time.time_ns()}.json'
-        write(undo,data)
+        write(undo,{**data,'original_text':(p.root/p.units[i]['controls']).read_bytes().decode('utf-8')})
         write(p.root/p.units[i]['controls'],new)
         data['undo']=undo.name
         mark_stale(p)
@@ -48,7 +48,13 @@ def undo(p):
     data=load(f)
     i=data['work']['unit']
     if p.controls(i)!=data['after']:raise ValueError('Source changed separately. Inspect undo receipt before restoring.')
-    write(p.root/p.units[i]['controls'],data['before'])
+    target=p.root/p.units[i]['controls']
+    if 'original_text' in data:
+        if json.loads(data['original_text'])!=data['before']:raise ValueError('Invalid undo input')
+        tmp=target.with_name('.restore-'+target.name)
+        tmp.write_bytes(data['original_text'].encode('utf-8'))
+        os.replace(tmp,target)
+    else:write(target,data['before'])
     f.replace(f.with_suffix('.restored'))
     mark_stale(p)
     show(dict(restored=i,controls=data['before']))
@@ -67,7 +73,10 @@ def lookup(p,q,u=None):
                     cue=cues[-1] if cues else None,scene=p.units[i]['scene'],
                     poses={k:v[f-1] or None for k,v in p.layers(i,c).items()},
                     controls=[p.lookup(k)[0] for k in controls],review=p.window(n))
-    return [r for r in p.lookup(q) if u is None or r['unit']==u]
+    hits=[r for r in p.lookup(q) if u is None or r['unit']==u]
+    if hits:return hits
+    from locate import dialogue, owners
+    return dialogue(p,q,u) or owners(p,q,u)
 def main():
     par=argparse.ArgumentParser(description=__doc__)
     par.add_argument('--project',type=Path,default=ROOT,help='project containing chapter.json')
@@ -157,7 +166,7 @@ def main():
                     for match in data:
                         if 'id' in match and args.center.casefold()!=match['cue'].casefold():
                             positions.append(p.offset[match['unit']]+match.get('focus',sum(match['check'])//2))
-                        elif 'id' not in match:positions.append(match['joined'])
+                        elif 'id' not in match and 'joined' in match:positions.append(match['joined'])
                     if len(set(positions))!=1:raise ValueError('Use inspect, then choose one control or a numbered frame')
                     center=positions[0]
             units=list(p.units)
