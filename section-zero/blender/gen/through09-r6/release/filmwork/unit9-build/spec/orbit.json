@@ -1,0 +1,191 @@
+{
+  "camera_channels": [
+    "performance seconds",
+    "pixel x",
+    "pixel y",
+    "distance",
+    "pitch (degrees)",
+    "yaw (degrees)"
+  ],
+  "camera": [
+    [
+      25.1,
+      632,
+      365,
+      144,
+      0,
+      -6
+    ],
+    [
+      26.15,
+      625,
+      366,
+      148,
+      -3,
+      -9
+    ],
+    [
+      28.4,
+      646,
+      355,
+      153,
+      -7,
+      -34
+    ],
+    [
+      30.8,
+      652,
+      322,
+      166,
+      5,
+      -70
+    ],
+    [
+      33.2,
+      646,
+      335,
+      161,
+      -4,
+      -106
+    ],
+    [
+      35.64,
+      634,
+      363,
+      146,
+      -12,
+      -147
+    ],
+    [
+      38.7,
+      621,
+      380,
+      139,
+      1,
+      -184
+    ],
+    [
+      41.05,
+      628,
+      360,
+      149,
+      14,
+      -218
+    ],
+    [
+      42.38,
+      640,
+      344,
+      158,
+      11,
+      -238
+    ],
+    [
+      44.25,
+      658,
+      348,
+      147,
+      -3,
+      -276
+    ],
+    [
+      46.64,
+      640,
+      358,
+      141,
+      -9,
+      -325
+    ],
+    [
+      48.73,
+      628,
+      386,
+      144,
+      -4,
+      -355
+    ],
+    [
+      50.12,
+      608,
+      446,
+      95,
+      2,
+      -360.4
+    ]
+  ],
+  "pairs": [
+    [
+      26.39,
+      29.08,
+      "Spanish",
+      "El barco navega.",
+      "English",
+      "The boat sails."
+    ],
+    [
+      29.08,
+      31.66,
+      "Italian",
+      "Il mare è calmo.",
+      "French",
+      "La mer est calme."
+    ],
+    [
+      31.66,
+      34.0,
+      "Polish",
+      "Pada deszcz.",
+      "Romanian",
+      "Plouă."
+    ],
+    [
+      34.0,
+      36.3,
+      "Slovenian",
+      "Dobro jutro.",
+      "Czech",
+      "Dobré ráno."
+    ],
+    [
+      36.3,
+      39.2,
+      "Finnish",
+      "Kiitos.",
+      "Croatian",
+      "Hvala."
+    ],
+    [
+      39.2,
+      42.33,
+      "Indonesian",
+      "Selamat malam.",
+      "Hungarian",
+      "Jó estét."
+    ],
+    [
+      42.33,
+      44.38,
+      "Norwegian",
+      "God morgen.",
+      "Malay",
+      "Selamat pagi."
+    ],
+    [
+      44.38,
+      46.62,
+      "Dutch",
+      "Een rood huis.",
+      "Swedish",
+      "Ett rött hus."
+    ],
+    [
+      46.62,
+      49.45,
+      "French",
+      "Un bateau rouge.",
+      "German",
+      "Ein rotes Boot."
+    ]
+  ],
+  "annotation": "Synthetic teaching geometry. Observable translations give the model many related constraints. The camera path is keyed in speech seconds. Vectors and projected type share one optical camera."
+}
