@@ -1,0 +1,108 @@
+{
+ "ordinal_ink": {
+  "canoe": 0.17372415959835052,
+  "galleon": 0.17892640829086304,
+  "yacht": 0.17365117371082306
+ },
+ "earlier": [
+  [
+   1,
+   0.0
+  ],
+  [
+   1304,
+   0.0
+  ],
+  [
+   1375,
+   0.0
+  ]
+ ],
+ "grid_ink": [
+  0.043,
+  0.21,
+  0.225,
+  1.0
+ ],
+ "grid_floor": 1.9,
+ "plaques": {
+  "longship": [
+   -0.012,
+   0.129,
+   0.161
+  ],
+  "trireme": [
+   -0.017,
+   0.091,
+   0.095
+  ],
+  "carrack": [
+   0.03,
+   0.108,
+   0.094
+  ],
+  "kayak": [
+   -0.036,
+   0.03,
+   0.1
+  ],
+  "canoe": [
+   -0.072,
+   -0.031,
+   0.054
+  ],
+  "coracle": [
+   -0.09,
+   -0.08,
+   0.024
+  ],
+  "galleon": [
+   0.075,
+   0.015,
+   0.041
+  ],
+  "yacht": [
+   0.18,
+   -0.063,
+   0.037
+  ],
+  "hovercraft": [
+   0.269,
+   0.279,
+   0.039
+  ],
+  "speedboat": [
+   -0.247,
+   -0.077,
+   0.045
+  ],
+  "houseboat": [
+   -0.014,
+   -0.063,
+   0.026
+  ],
+  "runabout": [
+   -0.028,
+   -0.084,
+   0.033
+  ]
+ },
+ "grid_delay": 55,
+ "last_dolly_percent": 68.72,
+ "shutter": {
+  "frame": 2964,
+  "samples": 12,
+  "hide": [
+   "01 | enamel",
+   "Ink | 01",
+   "Tag | 01"
+  ],
+  "prefix": "Viewfinder corner",
+  "paper": "Photo | Full frame",
+  "detail": "Word | galleon"
+ },
+ "hold": {
+  "frame": 403,
+  "object": "B022 | Label galleon"
+ }
+}

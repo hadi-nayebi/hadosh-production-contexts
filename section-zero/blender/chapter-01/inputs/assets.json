@@ -1,0 +1,185 @@
+[
+  {
+    "pattern": "worker.py",
+    "consumers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "timeline.py",
+    "consumers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "inputs/controls.json",
+    "consumers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "kit/*.py",
+    "consumers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "kit/fonts/*.ttf",
+    "consumers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "kit/workshop_set.blend",
+    "consumers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "kit/assets/desk_words.blend",
+    "consumers": [
+      1
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "kit/assets/dictionary.blend",
+    "consumers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "kit/assets/grid.blend",
+    "consumers": [
+      3,
+      4
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "opening.py",
+    "consumers": [
+      1,
+      2
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "size_r5.py",
+    "consumers": [
+      2
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "unit1-fix2/**/*.json",
+    "consumers": [
+      1
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "unit1-build/**/*",
+    "consumers": [
+      1
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "unit2-build/**/*",
+    "consumers": [
+      2
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "unit3-build/**/*",
+    "consumers": [
+      3
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "map3.py",
+    "consumers": [
+      3
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "u3/**/*.py",
+    "consumers": [
+      3
+    ],
+    "optional": true
+  },
+  {
+    "pattern": "inputs/cadence/unit-03-R5.json",
+    "consumers": [
+      3
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "unit4-build/**/*",
+    "consumers": [
+      4
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "map4.py",
+    "consumers": [
+      4
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "u4/**/*.py",
+    "consumers": [
+      4
+    ],
+    "optional": true
+  },
+  {
+    "pattern": "inputs/cadence/unit-04-R5.json",
+    "consumers": [
+      4
+    ],
+    "optional": false
+  },
+  {
+    "pattern": "unit3-build/assets/u3_props.blend",
+    "consumers": [
+      4
+    ]
+  }
+]
