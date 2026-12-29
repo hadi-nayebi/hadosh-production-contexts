@@ -1,0 +1,85 @@
+{
+ "name": "04 • A third dimension",
+ "frame_start": 1,
+ "frame_end": 1962,
+ "look": "None",
+ "exposure": 0.0,
+ "gamma": 1.0,
+ "film_transparent": false,
+ "world": {
+  "name": "Atelier",
+  "color": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "markers": [
+  [
+   "B036",
+   1
+  ],
+  [
+   "B037",
+   141
+  ],
+  [
+   "B038",
+   333
+  ],
+  [
+   "B039",
+   518
+  ],
+  [
+   "B040",
+   669
+  ],
+  [
+   "B041",
+   776
+  ],
+  [
+   "B042",
+   899
+  ],
+  [
+   "B043",
+   982
+  ],
+  [
+   "B044",
+   1146
+  ],
+  [
+   "B045",
+   1326
+  ],
+  [
+   "B046",
+   1522
+  ],
+  [
+   "B047",
+   1627
+  ],
+  [
+   "B048",
+   1842
+  ]
+ ],
+ "scene_props": {
+  "unit": 4,
+  "preceding frames": 8188,
+  "Previous local frame": 4084,
+  "B040 shutter frame": 697,
+  "B040 print hold": 749,
+  "B045 demonstration scale": 2.38,
+  "R4 | Returning names": "[600, 624, [\"coracle\", \"canoe\", \"kayak\", \"runabout\", \"longship\", \"carrack\", \"galleon\", \"yacht\", \"hovercraft\", \"trireme\", \"cutter\"]]",
+  "R4 | CRT": "[[\"0\", 7, 46, \"Ink | 0\"], [\"?\", 1563, 1603, \"Ink | ?\"]]",
+  "R4 | Apex": "[[\"0\", 12, 21, 46], [\"?\", 1568, 1576, 1603]]",
+  "R4 | Dictionary": "[[\"B036 | Speed heading\", 58, 87, 97]]",
+  "R5 | Fixed fourth slot": "[1563, 1568, 1576, 1603]",
+  "R5 | Map exit": "[1842, 1861, [\"Word | galleon\", \"Word | yacht\", \"Word | runabout\", \"Word | canoe\", \"Word | kayak\", \"Word | coracle\", \"Word | longship\", \"Word | trireme\", \"Word | carrack\", \"Word | hovercraft\", \"Word | houseboat\", \"Word | speedboat\", \"Word | cutter\"]]"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "camera": "Camera | Wide → Tray",
+ "optics": "Perspective 35 mm",
+ "aperture": 64.0,
+ "lens": 35.0,
+ "grid_size": 0.9430985450744629,
+ "grid_floor": 1.899999976158142,
+ "exit_cards": [
+  "Word | canoe",
+  "Word | carrack",
+  "Word | coracle",
+  "Word | cutter",
+  "Word | galleon",
+  "Word | houseboat",
+  "Word | hovercraft",
+  "Word | kayak",
+  "Word | longship",
+  "Word | runabout",
+  "Word | speedboat",
+  "Word | trireme",
+  "Word | yacht"
+ ],
+ "crt_shell": [
+  "CRT | bevel lip",
+  "CRT | cream housing",
+  "CRT | face gasket",
+  "CRT | glass",
+  "CRT | screen surround",
+  "CRT | shadow recess",
+  "CRT | shell gasket",
+  "CRT | tapered rear hood"
+ ],
+ "seam": {
+  "camera": [
+   [
+    1.0,
+    -6.941966446127878e-10,
+    -1.3114817010162483e-09,
+    0.09999999403953552
+   ],
+   [
+    -6.941966446127878e-10,
+    0.562277615070343,
+    -0.8269485235214233,
+    -5.1416215896606445
+   ],
+   [
+    1.3114817010162483e-09,
+    0.8269485235214233,
+    0.562277615070343,
+    3.2743215560913086
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "tray": [
+   0.10000000149011612,
+   -0.5799999833106995,
+   0.14419999718666077
+  ]
+ }
+}

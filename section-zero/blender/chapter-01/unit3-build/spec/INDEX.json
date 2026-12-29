@@ -1,0 +1,21 @@
+{
+ "order": [
+  "render",
+  "sets",
+  "assets",
+  "dictionary_rig",
+  "layout",
+  "anim",
+  "look",
+  "camera",
+  "sound",
+  "u3-hide-render",
+  "fades",
+  "arrows",
+  "leaders",
+  "boats_map"
+ ],
+ "inputs": {},
+ "edition": "R5",
+ "builder": "kit/build_unit.py"
+}
