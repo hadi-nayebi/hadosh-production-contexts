@@ -1,0 +1,152 @@
+{
+  "calculation": {
+    "subtract": 63.32,
+    "isolate": 64.04,
+    "add": 65.04,
+    "resolve": 66.11,
+    "sentence": 66.73,
+    "hold_until": 67.28
+  },
+  "note": "One shared idea. The first observation fixes the difference of two endpoints. Later observations attach to bearings already in play. The changing range illustrates uncertainty in this teaching model.",
+  "pairs": [
+    {
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "lines": [
+        "The boat sails.",
+        "El barco navega."
+      ],
+      "width": [
+        163,
+        188
+      ],
+      "bend": [
+        0,
+        3.3,
+        1
+      ],
+      "start": 34.30,
+      "lock": 40.7
+    },
+    {
+      "languages": [
+        "English",
+        "French"
+      ],
+      "lines": [
+        "A red boat.",
+        "Un bateau rouge."
+      ],
+      "width": [
+        105,
+        160
+      ],
+      "bend": [
+        0,
+        3,
+        1.4
+      ],
+      "start": 49.08,
+      "lock": 49.08
+    },
+    {
+      "languages": [
+        "French",
+        "German"
+      ],
+      "lines": [
+        "Un bateau rouge.",
+        "Ein rotes Boot."
+      ],
+      "width": [
+        160,
+        139
+      ],
+      "bend": [
+        0,
+        4.6,
+        1.8
+      ],
+      "start": 51.43,
+      "lock": 51.43
+    }
+  ],
+  "trials": [
+    [
+      40.6,
+      0
+    ],
+    [
+      42.55,
+      -4
+    ],
+    [
+      44.65,
+      6.4
+    ],
+    [
+      47.33,
+      -6.55
+    ],
+    [
+      49.08,
+      2.9
+    ],
+    [
+      50.64,
+      -1.8
+    ],
+    [
+      51.44,
+      1.15
+    ],
+    [
+      53.24,
+      -0.79
+    ],
+    [
+      54.76,
+      0.38
+    ],
+    [
+      56.12,
+      0
+    ],
+    [
+      76,
+      0
+    ],
+    [
+      78.9,
+      0.47
+    ],
+    [
+      80.6,
+      -0.22
+    ],
+    [
+      82,
+      0
+    ]
+  ],
+  "sources": [
+    [
+      "Books",
+      35.24
+    ],
+    [
+      "Laws",
+      36.03
+    ],
+    [
+      "Websites",
+      36.8
+    ],
+    [
+      "Subtitles",
+      37.64
+    ]
+  ]
+}
