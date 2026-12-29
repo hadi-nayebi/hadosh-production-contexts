@@ -1,0 +1,31 @@
+{
+  "deps": {
+    "kit/fonts/Lora_700Bold.ttf": "7d74015e950c2fb66519c7295b8155621d22200ae2ca2a4c6b43ce3c490cac87",
+    "sources/Concepts.blend": "77d76ca1a26340f066a7a0d80c66eb587a54ee4d4c0096279fe182ec25a669a3",
+    "sources/Yacht05.blend": "032ece8e35be51b1050370e4f4457143a309c2a5fba4d0dd51fa8b828da529b5",
+    "kit/assets/grid.blend": "d778f7bafb9ce1e640eef2d0203872a97ae6777615951b0ea1abda72e2b8de3c"
+  },
+  "pose": {
+    "sample": 2395,
+    "lensMM": 35.0,
+    "tipCount": 13,
+    "maxTipError": 0.0,
+    "maxOpticalError": 5.960464477539063e-08,
+    "boatGapPixels": 6.823937919616058e-05,
+    "velocityError": 0.0,
+    "fiveFrameTravel": [
+      0.09020172721649383,
+      0.0877765318968512,
+      0.0877765318968512,
+      0.08589763590513257
+    ]
+  },
+  "mix": "4561b1b3d9981438a1440831dbddd9dcf8bf0931a3a6251bfa79abe8f0d64938",
+  "sheets": 16,
+  "cables": 500,
+  "localChange": [
+    "Shade | Quality \u2022 clever",
+    "Text | Quality \u2022 clever"
+  ],
+  "blender": "4.3.2"
+}

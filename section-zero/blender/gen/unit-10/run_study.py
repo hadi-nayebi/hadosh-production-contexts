@@ -1,0 +1,48 @@
+"""Local entry point for standalone Unit 10. Blender 4.3.2, FFmpeg, Python 3.11+."""
+from pathlib import Path
+import os,sys,json,subprocess,hashlib,argparse
+P=Path(__file__).resolve().parent
+wd=P/'filmwork'; blend=wd/'unit10-final/Picture-10-GEN.blend'; audio=wd/'audio/Study.wav'
+def sha(p):
+ with p.open('rb') as h:return hashlib.file_digest(h,'sha256').hexdigest()
+def blender(script,*rest,empty=False):
+ cmd=[os.getenv('BLENDER','blender'),'-b','--factory-startup','--disable-autoexec']
+ if not empty:cmd.append(str(blend))
+ cmd.extend(['--python-exit-code','1','-t',os.getenv('THREADS','8'),'-P',str(script)])
+ if rest:cmd+=['--',*map(str,rest)]
+ subprocess.run(cmd,check=True,cwd=wd)
+def info():return dict(frames=3450,fps=30,samples=5520000)
+def mux(frames,out):
+ t=info();count=t['frames'];fps=t['fps']
+ assert t['samples']==count*1600 and fps==30
+ # Fail early on empty, corrupt or incomplete frame sets.
+ for i in range(1,count+1):
+  p=frames/f'{i:05d}.png'
+  with p.open('rb') as h:
+   raw=h.read(24)
+   assert raw[:8]==b'\x89PNG\r\n\x1a\n' and tuple(int.from_bytes(raw[k:k+4],'big') for k in [16,20])==(1280,720),p
+   h.seek(-8,2);assert h.read(4)==b'IEND',p
+ if out.exists():raise FileExistsError(out)
+ out.parent.mkdir(parents=True,exist_ok=True)
+ cmd=['ffmpeg','-v','error','-xerror','-nostdin','-n','-framerate',str(fps),'-start_number','1','-i',str(frames/'%05d.png'),'-i',str(audio),'-map','0:v:0','-map','1:a:0','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-threads','6','-crf','15','-preset','medium','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-ar','48000','-ac','2','-b:a','320k','-movie_timescale','48000','-movflags','+faststart','-metadata','title=Direction · Unit 10 · Inside the sphere',str(out)]
+ subprocess.run(cmd,check=True)
+ print('Review',out,sha(out))
+def main():
+ parser=argparse.ArgumentParser(description=__doc__)
+ sub=parser.add_subparsers(dest='action',required=True)
+ for name in ['build','audit','export']:sub.add_parser(name)
+ for name in ['render','edit-test','encode']:
+  cmd=sub.add_parser(name);cmd.add_argument('directory',type=Path)
+  if name=='render':cmd.add_argument('poses',nargs='*',default=['1:'])
+  if name=='encode':cmd.add_argument('output',type=Path)
+ a=parser.parse_args();action=a.action
+ if action=='build':
+  blender(wd/'build10study.py',empty=True)
+ elif action=='render':
+  blender(wd/'render10.py',a.directory.resolve(),*a.poses)
+ elif action=='edit-test':blender(P/'edit_test.py',a.directory.resolve())
+ elif action=='audit':blender(wd/'check_study.py','--require-audio')
+ elif action=='export':blender(wd/'check_study.py','--require-audio','--export')
+ elif action=='encode':mux(a.directory.resolve(),a.output.resolve())
+if __name__=='__main__':main()
+

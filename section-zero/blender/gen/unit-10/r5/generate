@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+P=$(realpath -m "$1")
+S=$(realpath "$2")
+test ! -e "$P"
+test -f "$S/mix.wav"
+stage=$(mktemp -d)
+trap 'rm -rf -- "$stage"' EXIT
+mkdir -p "$stage"/filmwork/{r3,kit/assets,kit/fonts,sources}
+for f in kit/assets/grid.blend kit/fonts/Lora_700Bold.ttf sources/Yacht05.blend sources/Concepts.blend;do cp "r4/filmwork/$f" "$stage/filmwork/$f";done
+ln -s "$S" "$stage/sound"
+./dry film "$stage"/filmwork/r3/Direction-10-R5.blend "$S"
+mkdir -p "$P"/filmwork/r3
+cp -R "$stage"/filmwork/{kit,sources} "$P/filmwork/"
+export MALLOC_CONF="narenas:1,tcache:false,dirty_decay_ms:10,muzzy_decay_ms:0" OPENBLAS_NUM_THREADS=1
+flock /tmp/unit10r5.blender.lock blender -b --factory-startup --disable-autoexec "$stage/filmwork/r3/Direction-10-R5.blend" -t 1 --python-exit-code 1 -P relative.py -- "$P/filmwork/r3/Direction-10-R5.blend"

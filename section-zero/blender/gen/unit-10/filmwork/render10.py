@@ -1,0 +1,28 @@
+"""Render individual, range, or cue frames from the saved editable scene."""
+import bpy,os,sys,time,pathlib
+argv=sys.argv[sys.argv.index('--')+1:]
+dst=pathlib.Path(argv[0]);dst.mkdir(parents=True,exist_ok=True)
+s=bpy.context.scene;r=s.render;c=s.cycles
+r.resolution_percentage=int(os.getenv('SIZE','100'))
+r.threads_mode='FIXED';r.threads=int(os.getenv('THREADS','8'))
+c.samples=int(os.getenv('SAMPLES','4'));c.use_denoising=False
+r.use_persistent_data=True;r.use_sequencer=False
+r.use_compositing=bool(int(os.getenv('GLOW','1')))
+r.image_settings.file_format='PNG';r.image_settings.color_mode='RGB';r.image_settings.color_depth='8';r.image_settings.compression=12
+assert r.engine=='CYCLES' and not any(l.is_missing for l in bpy.data.libraries)
+fns=[]
+for item in argv[1:]:
+ if ':' in item:
+  a,b,*h=item.split(':');fns+=list(range(int(a) if a else 1,(int(b) if b else s.frame_end)+1,int(h[0]) if h else 1))
+ elif item.startswith('t'):fns.append(min(s.frame_end,1+round(30*float(item[1:]))))
+ else:fns.append(int(item))
+import subprocess
+cl=time.time()
+c0=c.samples
+for f in fns:
+ s.frame_set(f)
+ c.samples=8 if f<=8 else c0
+ r.filepath=str(dst/('%05d.png'%f))
+ bpy.ops.render.render(write_still=True)
+ print('POSE',f,round(time.time()-cl,3),flush=True)
+

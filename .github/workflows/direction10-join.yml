@@ -1,0 +1,24 @@
+name: Direction 10 join check
+on:
+  push:
+    branches: [codex/direction-unit10]
+    paths:
+      - '.github/workflows/direction10-join.yml'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/review_r3.py'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/test_prior.py'
+permissions:
+  contents: read
+jobs:
+  synthetic-join:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare lossless trim, encoded timing and stale-input checks
+        working-directory: section-zero/blender/gen/unit-10/filmwork/r3
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-numpy
+          /usr/bin/python3 -m unittest -v test_prior

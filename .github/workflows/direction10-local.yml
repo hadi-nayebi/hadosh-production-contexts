@@ -1,0 +1,22 @@
+name: Direction 10 workstation checks
+on:
+  push:
+    branches: [codex/direction-unit10]
+    paths:
+      - '.github/workflows/direction10-local.yml'
+      - 'section-zero/blender/gen/unit-10/filmwork/r3/*local.py'
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify clean copies, partial writes and recovery on disposable data
+        working-directory: section-zero/blender/gen/unit-10/filmwork/r3
+        run: |
+          set -euo pipefail
+          python3 -m unittest -v test_stage_local test_render_local
