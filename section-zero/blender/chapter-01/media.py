@@ -144,7 +144,7 @@ def encode_pictures(p,i,clock,a,b,folder,target):
            '-an',*encode.VIDEO,'-threads',2,'-frames:v',n,*MUX,target)
     confirm(target,n,p,u['profile']=='map')
 
-def segment(p,i,a,b):
+def segment(p,i,a,b,work=None):
     if any('version '+p.data['toolchain']['ffmpeg'] not in v['version'] for v in codec().values()):
         raise ValueError('Unexpected FFmpeg toolchain')
     c=p.controls(i)
@@ -160,6 +160,7 @@ def segment(p,i,a,b):
     with tempfile.TemporaryDirectory(dir=folder) as temp:
         tmp=Path(temp)
         if not valid(base):
+            if work is not None:work.append(f'encode-{i}')
             start=time.monotonic()
             encode_pictures(p,i,profile['picture'],a,b,tmp,tmp/'encoded.mp4')
             os.replace(tmp/'encoded.mp4',base)
@@ -169,6 +170,7 @@ def segment(p,i,a,b):
             version=key(token,paths['strip'],profile['strip'][a-1:b])
             composed=folder/(version+'.mp4')
             if not valid(composed):
+                if work is not None:work.append(f'composite-{i}')
                 start=time.monotonic()
                 composite(p,i,profile['strip'],base,a,b,tmp,tmp/'final.mp4')
                 confirm(tmp/'final.mp4',b-a+1,p)
@@ -178,13 +180,13 @@ def segment(p,i,a,b):
             return composed
         return base
 
-def review(p,window):
+def review(p,window,work=None):
     a,b=window
     parts=[];counts=[]
     for i in p.units:
         selected=p.local(i,a,b)
         if selected:
-            parts.append(segment(p,i,selected.start,selected.stop-1));counts.append(len(selected))
+            parts.append(segment(p,i,selected.start,selected.stop-1,work));counts.append(len(selected))
     preview=p.out/f'Preview-{a:05}-{b:05}.mp4'
     if p.revision()!=type(p)(p.root).revision():raise ValueError('Source changed during preview')
     token=key('preview',digest(__file__),a,b,codec(),[digest(f) for f in parts],
@@ -195,26 +197,28 @@ def review(p,window):
         raise RuntimeError('Untracked preview. Save it separately before regenerating.')
     if valid(version):commit_copy(version,preview)
     else:
+        if work is not None:work.append('mux')
         merge(p,parts,counts,preview,p.root/p.data['mix'] if p.data.get('mix') else None,a)
         commit_copy(preview,version)
         seal(version)
     write(meta,dict(first=a,last=b,source=p.revision(),sha256=digest(preview),token=token))
     return preview
 
-def publish_local(p):
+def publish_local(p,work=None):
     """Write a local joined movie only. No network or publication."""
     out=p.out/'Chapter-1.mp4'
     rev=p.revision()
     if out.is_file() and not valid(out):raise RuntimeError('Unverified movie, save it separately before rebuilding')
     parts=[];counts=[]
     for i,u in p.units.items():
-        picture=segment(p,i,1,u['frames'])
+        picture=segment(p,i,1,u['frames'],work)
         parts.append(picture);counts.append(u['frames'])
     if rev!=type(p)(p.root).revision():raise ValueError('Inputs changed during encode')
     token=key(rev,digest(__file__),digest(ROOT/'kit/encode.py'),codec(),[digest(q) for q in parts])
     if valid(out) and out.with_suffix('.revision').exists() and load(out.with_suffix('.revision'))['token']==token:
         return out
     start=time.monotonic()
+    if work is not None:work.append('mux')
     merge(p,parts,counts,out,p.root/p.data['aac'] if p.data.get('aac') else None,full=True)
     seal(out)
     write(out.with_suffix('.revision'),dict(source=rev,token=token,codec=codec(),units=[digest(q) for q in parts]))

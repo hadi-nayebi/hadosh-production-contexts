@@ -5,8 +5,22 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from timeline import Production, ROOT, load, write, valid, seal, digest
 from studio import lookup
 from engine import scene_id, pending
+from latency import compare
 
 def check():
+    trial = dict(stage='preview', window='(7040, 7189)', renders=0, media_work=[])
+    # A previously encoded file, a fresh mux, a re-encode and legacy observations
+    # must never inform the same forecast. Failed attempts are excluded.
+    rows = [dict(trial, seconds=x) for x in (30, 6, 5, 4, 3, 2, 1)]
+    rows.extend([dict(trial, seconds=20, media_work=['encode-3','mux']),
+                 dict(trial, seconds=7, media_work=['mux']),
+                 dict(trial, seconds=99, status=1),
+                 dict(stage='preview',window=trial['window'],renders=0,seconds=10)])
+    groups = {item['group'][3]: item for item in compare(rows)}
+    assert set(groups)=={'reuse','encode-3,mux','mux','unclassified'}
+    warm=groups['reuse']
+    assert (warm['observations'], warm['previous_estimate_s'], warm['measured_s'],
+            warm['error_percent'], warm['next_estimate_s']) == (7,4,1,-75.0,3)
     p=Production()
     assert p.length==10150 and p.spf*p.length==16240000
     assert p.offset=={1:0,2:1356,3:4104,4:8188}

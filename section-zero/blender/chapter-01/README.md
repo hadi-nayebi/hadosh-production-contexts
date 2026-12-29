@@ -22,6 +22,10 @@ python3 studio.py verify
 
 Run the checksum command on a newly extracted private package. The files change when you work. Verify the supplied scenes on the original renderer or regenerate them on a new build. The master check reopens the files and tests the linked cameras, lengths and sound. The independent film check below has a separate, higher standard.
 
+## Check the opening renderer before a long job
+
+Run `python3 tests/renderer_probe.py` in an unchanged working copy. This renders Unit 2 frame 1 in temporary storage and compares the raw RGB digest to the archived reference. The supplied scene is held fixed so this check can be repeated with `--blender /path/to/blender` on a different installation. Use `--scene /path/to/Picture-02-GEN.blend` to test the original scene from its intact archive. An optional `--reference-png /path/to/p1.png` reports pixel differences after verifying the archival image hash. Exit 2 indicates a mismatch when the JSON result says `"exact": false`. See STATUS.md before committing to a full render. A passing probe checks one pose only.
+
 ## Make an edit in a disposable copy
 
 Find the **control** first. A timestamp uses zero-based minutes, seconds and frames. Plain integer frame numbers and the inclusive ranges below are one-based. `inspect 1576 --unit 4` and `inspect 05:25:13` describe the same moment. Cue IDs include overlapping beats at boundaries. A phrase search uses authored wording. The final unit uses picture markers, so its result locates the visual beat without promising an exact syllable. A source lookup outside the seven scoped controls reports the files that own the named channels. A direct specification edit conservatively rebuilds its consumers.
@@ -50,6 +54,8 @@ The first edit command predicts support without writing. The second commits the 
 | 4 | `edit question 286` | `unit4-build/controls.json` → `arc_top` in 720p pixels | 34 interior poses, joined 9757–9790, B040 retained | `preview question` |
 
 Prefix each example with `python3 studio.py`. Add `--apply` only to the edit you intend to test. To obtain a joined result, run `python3 studio.py build` before restoring. After restoring, run it again. Encoded differences may extend beyond changed poses. Keep the lossless pictures for localization. `times` reports comparable trials in wall seconds, with the prior estimate, measured error and revised estimate separated by operation. The launch and render timers overlap the end-to-end wait.
+
+The estimate uses the median of up to five previous successful runs in the same group. A positive error means the job took longer than estimated. A single observation yields a first planning figure and no error measurement. For previews, compare the same window, rendered count, layers, threads, exposures and movie work. In the movie work field, `encode-3,mux` means a Unit 3 encode followed by assembly, `mux` means assembly alone, and `reuse` means the finished movie was already available. Older logs without this detail stay separate. Recheck on a different host or under a different load.
 
 ## Capture an artist change
 

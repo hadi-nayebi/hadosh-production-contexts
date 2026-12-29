@@ -112,6 +112,10 @@ def proof(project):
     assert all(recovered[f] == original[f] for f in original if f != 16)
     assert run('repeat', 'build')['rendered'] == 0 and decoded() == baseline
     run('check', 'verify')
+    timing = run('times', 'times')['result']
+    categories = {(e['group'][2], e['group'][3]) for e in timing['groups']
+                  if e['group'][0] == 'build'}
+    assert {(8, 'encode-1,mux'), (0, 'reuse'), (3, 'encode-1,mux'), (0, 'mux')} <= categories
     return report
 
 

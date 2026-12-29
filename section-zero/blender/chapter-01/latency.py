@@ -7,10 +7,14 @@ def group(e):
     if stage in ('render-plan','pictures','linked-master','scene-restore','mux','plan'):return
     if stage=='scene':return (stage,e['unit'],e['base'],e['exposure'])
     if stage=='render':return (stage,e['unit'],e['layer'],e.get('threads'),e['count'])
-    if stage=='preview':return (stage,e.get('window'),e['renders'])
-    if stage=='build':return (stage,e['renders'])
+    if stage in ('preview','build'):
+        # A cache hit for every pose can still cost a full movie encode.
+        work=(','.join(e['media_work']) or 'reuse') if 'media_work' in e else 'unclassified'
+        return (stage,e.get('window'),e['renders'],work,e.get('threads'),
+                ','.join(e.get('layers',[])),','.join(e.get('exposures',[])))
     if stage=='encode':return (stage,e['unit'],e['frames'])
-    if stage in ('master','check','verify_master','composite','verify'):return (stage,e.get('unit'))
+    if stage=='verify':return (stage,e.get('reference'))
+    if stage in ('master','check','verify_master','composite'):return (stage,e.get('unit'))
 
 def compare(events):
     """Last 5 runs of the *same* trial. Never add nested wall intervals."""

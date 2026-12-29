@@ -176,12 +176,16 @@ def main():
         if mode=='plan':return show(result)
         if mode in ('preview','build'):
             from media import publish_local,review
-            if mode=='preview':path=review(p,window)
+            work=[]
+            if mode=='preview':path=review(p,window,work)
             else:
-                path=publish_local(p)
+                path=publish_local(p,work)
                 assemble_scenes(p,conform=True)
                 (p.out/'changed.json').unlink(missing_ok=True)
-            log(p,stage=mode,seconds=round(time.monotonic()-start,3),path=path.name,renders=result['to_render'],window=str(window))
+            log(p,stage=mode,seconds=round(time.monotonic()-start,3),path=path.name,
+                renders=result['to_render'],window=str(window),media_work=work,
+                threads=args.threads if result['to_render'] else None,
+                layers=sorted(result['affected']),exposures=result['exposure_jobs'])
 if __name__=='__main__':
     if not __debug__:raise ValueError('Run with assertions enabled')
     main()
