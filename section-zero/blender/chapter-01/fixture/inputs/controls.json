@@ -1,0 +1,8 @@
+{
+  "call": {
+    "unit": 1, "key": "lift", "name": "Height of the amber bounce",
+    "object": "Amber", "cue": "Call", "check": [1, 13], "focus": 7,
+    "influence": {"picture": [[2, 12]]},
+    "min": 0.4, "max": 2.3, "default": 1.15
+  }
+}

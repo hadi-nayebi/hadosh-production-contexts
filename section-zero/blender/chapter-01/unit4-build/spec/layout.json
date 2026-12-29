@@ -1,0 +1,9033 @@
+{
+ "B040 | Photograph": {
+  "location": [
+   -1.442857265472412,
+   -2.492145299911499,
+   2.877256393432617
+  ],
+  "rotation_mode": "QUATERNION",
+  "scale": [
+   1.0000000656873453e-05,
+   1.0000000656873453e-05,
+   1.0000000656873453e-05
+  ],
+  "hide_render": true,
+  "empty_display_size": 0.18000000715255737,
+  "rotation_quaternion": [
+   0.80901700258255,
+   0.5877854824066162,
+   0.0,
+   0.0
+  ],
+  "delta_rotation_quaternion": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "Photo | rim": {
+  "location": [
+   0.0,
+   -0.006428571417927742,
+   -0.009999999776482582
+  ],
+  "hide_render": true,
+  "visible_shadow": false,
+  "parent": "B040 | Photograph"
+ },
+ "Photo | paper": {
+  "location": [
+   0.0,
+   -0.006428571417927742,
+   -0.004999999888241291
+  ],
+  "hide_render": true,
+  "visible_shadow": false,
+  "parent": "B040 | Photograph"
+ },
+ "Photo | Full frame": {
+  "hide_render": true,
+  "visible_shadow": false,
+  "parent": "B040 | Photograph"
+ },
+ "B046 | FOURTH underline": {
+  "location": [
+   0.9739999771118164,
+   -0.10499999672174454,
+   0.03099999949336052
+  ],
+  "scale": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   0.6600000262260437,
+   1.0,
+   1.0
+  ],
+  "parent": "Coordinate register"
+ },
+ "Indicator | FOURTH": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "parent": "B046 | FOURTH underline"
+ },
+ "Filament | cutter • span": {
+  "hide_render": true,
+  "empty_display_size": 0.009999999776482582
+ },
+ "Connection | Patrol • span": {
+  "hide_render": true,
+  "empty_display_size": 0.009999999776482582
+ },
+ "Hub | tray": {
+  "empty_display_size": 0.08500000089406967
+ },
+ "Hub | local": {
+  "location": [
+   3.7927000522613525,
+   2.2242000102996826,
+   1.0269999504089355
+  ],
+  "empty_display_size": 0.017999999225139618
+ },
+ "Amber • CRT phosphor": {
+  "location": [
+   -5.9604644775390625e-06,
+   -4.76837158203125e-07,
+   -4.839897155761719e-05
+  ],
+  "rotation_euler": [
+   0.0002064666769001633,
+   4.078788333572447e-05,
+   6.574849976459518e-05
+  ],
+  "scale": [
+   0.01049999799579382,
+   0.010499999858438969,
+   0.010500000789761543
+  ],
+  "color": [
+   1.0,
+   0.8879231214523315,
+   0.5088813304901123,
+   1.0
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Hub | local"
+ },
+ "04 R2 | Label support": {
+  "location": [
+   0.10000000149011612,
+   -0.5799999833106995,
+   1.3839999437332153
+  ],
+  "empty_display_size": 0.03500000014901161
+ },
+ "04 R2 | Studio shade": {
+  "hide_render": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false
+ },
+ "04 R2 | Table shade": {
+  "hide_render": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false
+ },
+ "04 R2 | galleon plaque": {
+  "location": [
+   -0.041501134634017944,
+   0.10337567329406738,
+   0.003000000026077032
+  ],
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Word | galleon"
+ },
+ "04 R2 | yacht plaque": {
+  "location": [
+   -0.20359958708286285,
+   -0.10337579250335693,
+   0.003000000026077032
+  ],
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Word | yacht"
+ },
+ "04 R2 | runabout plaque": {
+  "location": [
+   0.19638320803642273,
+   -0.10337579250335693,
+   0.003000000026077032
+  ],
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Word | runabout"
+ },
+ "04 R2 | canoe plaque": {
+  "location": [
+   0.2663336992263794,
+   0.10337579250335693,
+   0.003000000026077032
+  ],
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Word | canoe"
+ },
+ "04 R2 | kayak plaque": {
+  "location": [
+   0.0672578364610672,
+   0.1033511757850647,
+   0.003000000026077032
+  ],
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Word | kayak"
+ },
+ "04 R2 | coracle plaque": {
+  "location": [
+   0.24259698390960693,
+   -0.024895861744880676,
+   0.003000000026077032
+  ],
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Word | coracle"
+ },
+ "04 R2 | longship plaque": {
+  "location": [
+   0.0432865247130394,
+   0.10337591171264648,
+   0.003000000026077032
+  ],
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Word | longship"
+ },
+ "04 R2 | trireme plaque": {
+  "location": [
+   -0.1397765725851059,
+   0.10337591171264648,
+   0.003000000026077032
+  ],
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Word | trireme"
+ },
+ "04 R2 | carrack plaque": {
+  "location": [
+   -0.07097149640321732,
+   0.10337549448013306,
+   0.003000000026077032
+  ],
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Word | carrack"
+ },
+ "04 R2 | hovercraft plaque": {
+  "location": [
+   -0.11155547201633453,
+   -0.10337591171264648,
+   0.003000000026077032
+  ],
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Word | hovercraft"
+ },
+ "04 R2 | houseboat plaque": {
+  "location": [
+   -0.03291937708854675,
+   -0.09741103649139404,
+   0.003000000026077032
+  ],
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Word | houseboat"
+ },
+ "04 R2 | speedboat plaque": {
+  "location": [
+   -0.2180149108171463,
+   -0.10337609052658081,
+   0.003000000026077032
+  ],
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Word | speedboat"
+ },
+ "04 R2 | Houseboat label": {
+  "location": [
+   -0.4699999988079071,
+   0.0,
+   0.0020000000949949026
+  ],
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Word | houseboat"
+ },
+ "04 R2 | Houseboat model": {
+  "location": [
+   0.25,
+   0.0,
+   0.012000000104308128
+  ],
+  "empty_display_size": 0.012000000104308128,
+  "parent": "B044 | Home"
+ },
+ "04 R2 | Teaching leader holder": {
+  "empty_display_size": 0.012000000104308128
+ },
+ "CRT | 0 · 7 • face": {
+  "location": [
+   3.113659143447876,
+   0.9582980871200562,
+   0.8542748093605042
+  ],
+  "rotation_mode": "QUATERNION",
+  "scale": [
+   0.04227999970316887,
+   0.04227999970316887,
+   0.04227999970316887
+  ],
+  "hide_render": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "rotation_quaternion": [
+   0.883796751499176,
+   0.4678710103034973,
+   -7.416721126141113e-10,
+   3.7733024034957915e-14
+  ],
+  "delta_rotation_quaternion": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "CRT | 0 · 7 • edge": {
+  "location": [
+   0.0,
+   0.0,
+   -0.00800000037997961
+  ],
+  "hide_render": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "CRT | 0 · 7 • face"
+ },
+ "CRT | ? · 1563 • face": {
+  "location": [
+   3.799555540084839,
+   0.8135625123977661,
+   0.8975521922111511
+  ],
+  "rotation_mode": "QUATERNION",
+  "scale": [
+   0.04829999804496765,
+   0.04829999804496765,
+   0.04829999804496765
+  ],
+  "hide_render": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "rotation_quaternion": [
+   0.80901700258255,
+   0.5877853035926819,
+   0.0,
+   0.0
+  ],
+  "delta_rotation_quaternion": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "CRT | ? · 1563 • edge": {
+  "location": [
+   0.0,
+   0.0,
+   -0.00800000037997961
+  ],
+  "hide_render": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "CRT | ? · 1563 • face"
+ },
+ "R4 | New cell • B036 | Speedboat coordinates": {
+  "parent": "04 R2 | Label support"
+ },
+ "R4 | New cell • Coordinate register": {
+  "parent": "B045 | Three independent values"
+ },
+ "R4 | New cell • Word | galleon": {
+  "parent": "04 R2 | Label support"
+ },
+ "R4 | New cell • Word | yacht": {
+  "parent": "04 R2 | Label support"
+ },
+ "R4 | New cell • Word | hovercraft": {
+  "parent": "04 R2 | Label support"
+ },
+ "Camera | Wide → Tray": {
+  "location": [
+   0.09999999403953552,
+   -5.1416215896606445,
+   3.2743215560913086
+  ],
+  "rotation_euler": [
+   0.9736588597297668,
+   -1.3114817010162483e-09,
+   -6.941966446127878e-10
+  ]
+ },
+ "Dictionary | lift or move this root": {
+  "cue": "Leaves turn on every word in English. The binding closes before the tray arrives."
+ },
+ "B002 | turning leaf 1": {
+  "hide_render": false
+ },
+ "B002 | turning leaf 2": {
+  "hide_render": false
+ },
+ "B002 | turning leaf 3": {
+  "hide_render": false
+ },
+ "B001 | LLM": {
+  "location": [
+   0.0,
+   -0.02800000086426735,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.7507163882255554,
+   0.7507163882255554,
+   0.7507163882255554
+  ],
+  "visible_shadow": false,
+  "parent": "CRT | glass"
+ },
+ "B007 | Google": {
+  "location": [
+   0.0,
+   -0.03099999949336052,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.48231953382492065,
+   0.48231953382492065,
+   0.48231953382492065
+  ],
+  "visible_shadow": false,
+  "parent": "CRT | glass"
+ },
+ "B006 | Two possibilities": {
+  "location": [
+   0.0,
+   -0.03700000047683716,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-05,
+   9.999999747378752e-05,
+   9.999999747378752e-05
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "CRT | glass"
+ },
+ "Echo | opening": {
+  "parent": "B006 | Two possibilities"
+ },
+ "Echo | fork": {
+  "parent": "B006 | Two possibilities"
+ },
+ "Echo | fork.001": {
+  "parent": "B006 | Two possibilities"
+ },
+ "Echo | junction": {
+  "location": [
+   -0.07000000029802322,
+   0.0,
+   0.00928371399641037
+  ],
+  "parent": "B006 | Two possibilities"
+ },
+ "B006 | next step": {
+  "location": [
+   0.5899999737739563,
+   -0.020999999716877937,
+   0.21228371560573578
+  ],
+  "parent": "B006 | Two possibilities"
+ },
+ "B007 | Lamp": {
+  "location": [
+   -0.6000000238418579,
+   0.0,
+   1.8580000400543213
+  ],
+  "scale": [
+   9.999999747378752e-05,
+   9.999999747378752e-05,
+   9.999999747378752e-05
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Workshop | CRT terminal and keyboard"
+ },
+ "Lamp | fitting": {
+  "location": [
+   0.0,
+   0.0,
+   0.019999999552965164
+  ],
+  "parent": "B007 | Lamp"
+ },
+ "Lamp | fitting.001": {
+  "location": [
+   0.0,
+   0.0,
+   0.07699999958276749
+  ],
+  "parent": "B007 | Lamp"
+ },
+ "Lamp | fitting.002": {
+  "location": [
+   0.0,
+   0.0,
+   0.17000000178813934
+  ],
+  "parent": "B007 | Lamp"
+ },
+ "Lamp | fitting.003": {
+  "location": [
+   0.0,
+   0.0,
+   0.28999999165534973
+  ],
+  "parent": "B007 | Lamp"
+ },
+ "Lamp | fitting.004": {
+  "location": [
+   0.0,
+   0.0,
+   0.3799999952316284
+  ],
+  "parent": "B007 | Lamp"
+ },
+ "Lamp | spiral": {
+  "location": [
+   0.0,
+   0.0,
+   0.12200000137090683
+  ],
+  "parent": "B007 | Lamp"
+ },
+ "Lamp | spiral.001": {
+  "location": [
+   0.0,
+   0.0,
+   0.16699999570846558
+  ],
+  "parent": "B007 | Lamp"
+ },
+ "Lamp | spiral.002": {
+  "location": [
+   0.0,
+   0.0,
+   0.21199999749660492
+  ],
+  "parent": "B007 | Lamp"
+ },
+ "Lamp | spiral.003": {
+  "location": [
+   0.0,
+   0.0,
+   0.25699999928474426
+  ],
+  "parent": "B007 | Lamp"
+ },
+ "Lamp | opal glass": {
+  "location": [
+   0.0,
+   0.0,
+   0.6700000166893005
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.1200000047683716
+  ],
+  "parent": "B007 | Lamp"
+ },
+ "Glint": {
+  "location": [
+   -0.10499999672174454,
+   -0.30300000309944153,
+   0.7300000190734863
+  ],
+  "rotation_euler": [
+   0.0,
+   0.3700000047683716,
+   0.0
+  ],
+  "scale": [
+   0.699999988079071,
+   0.550000011920929,
+   1.4800000190734863
+  ],
+  "parent": "B007 | Lamp"
+ },
+ "Ray": {
+  "parent": "B007 | Lamp"
+ },
+ "Ray.001": {
+  "parent": "B007 | Lamp"
+ },
+ "Ray.002": {
+  "parent": "B007 | Lamp"
+ },
+ "Ray.003": {
+  "parent": "B007 | Lamp"
+ },
+ "Ray.004": {
+  "parent": "B007 | Lamp"
+ },
+ "Ray.005": {
+  "parent": "B007 | Lamp"
+ },
+ "B007 | Amber spill": {
+  "location": [
+   -0.6200000047683716,
+   -0.3400000035762787,
+   2.5999999046325684
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Workshop | CRT terminal and keyboard"
+ },
+ "B007 | On the back bench": {
+  "scale": [
+   9.999999747378752e-05,
+   9.999999747378752e-05,
+   9.999999747378752e-05
+  ]
+ },
+ "B007 | LANGUAGE MODELS": {
+  "location": [
+   -0.007561406120657921,
+   0.02726997621357441,
+   0.13239870965480804
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.7675327658653259,
+   0.9616233110427856,
+   0.7675327658653259
+  ]
+ },
+ "B001 | Words": {
+  "location": [
+   -2.6500000953674316,
+   -1.2799999713897705,
+   0.0020000000949949026
+  ],
+  "scale": [
+   9.999999747378752e-05,
+   9.999999747378752e-05,
+   9.999999747378752e-05
+  ],
+  "empty_display_size": 0.18000000715255737
+ },
+ "B001 | Words | profile": {
+  "location": [
+   0.0,
+   0.0,
+   0.28088730573654175
+  ],
+  "rotation_euler": [
+   1.1170107126235962,
+   0.0,
+   0.0
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B001 | Words"
+ },
+ "B001 | Words | sides": {
+  "scale": [
+   0.9534339904785156,
+   0.9534339904785156,
+   0.9534339904785156
+  ],
+  "parent": "B001 | Words | profile"
+ },
+ "B001 | Words | enamel": {
+  "location": [
+   0.0,
+   0.0,
+   0.0638800784945488
+  ],
+  "scale": [
+   0.9534339904785156,
+   0.9534339904785156,
+   0.9534339904785156
+  ],
+  "parent": "B001 | Words | profile"
+ },
+ "B001 | Numbers": {
+  "location": [
+   0.925000011920929,
+   0.49000000953674316,
+   0.0020000000949949026
+  ],
+  "scale": [
+   9.999999747378752e-05,
+   9.999999747378752e-05,
+   9.999999747378752e-05
+  ],
+  "empty_display_size": 0.18000000715255737
+ },
+ "B001 | Numbers | profile": {
+  "location": [
+   0.0,
+   0.0,
+   0.3145177364349365
+  ],
+  "rotation_euler": [
+   1.1170107126235962,
+   0.0,
+   0.0
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B001 | Numbers"
+ },
+ "B001 | Numbers | sides": {
+  "location": [
+   -0.009391923435032368,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.9531635046005249,
+   0.95830237865448,
+   0.9531635046005249
+  ],
+  "parent": "B001 | Numbers | profile"
+ },
+ "B001 | Numbers | brass lip": {
+  "location": [
+   -0.009391923435032368,
+   0.0,
+   0.0602530799806118
+  ],
+  "scale": [
+   0.9531635046005249,
+   0.95830237865448,
+   0.9531635046005249
+  ],
+  "parent": "B001 | Numbers | profile"
+ },
+ "B001 | Numbers | enamel": {
+  "location": [
+   -0.009391923435032368,
+   0.0,
+   0.09817584604024887
+  ],
+  "scale": [
+   0.9531635046005249,
+   0.95830237865448,
+   0.9531635046005249
+  ],
+  "parent": "B001 | Numbers | profile"
+ },
+ "B002 | English": {
+  "location": [
+   1.1799999475479126,
+   -1.25,
+   0.0020000000949949026
+  ],
+  "scale": [
+   9.999999747378752e-05,
+   9.999999747378752e-05,
+   9.999999747378752e-05
+  ],
+  "empty_display_size": 0.18000000715255737
+ },
+ "B002 | English | profile": {
+  "location": [
+   0.0,
+   0.0,
+   0.30548909306526184
+  ],
+  "rotation_euler": [
+   1.1170107126235962,
+   0.0,
+   0.0
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B002 | English"
+ },
+ "B002 | English | sides": {
+  "location": [
+   -1.0735364242009382e-07,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.9005476236343384,
+   1.0078444480895996,
+   0.9005476236343384
+  ],
+  "parent": "B002 | English | profile"
+ },
+ "B002 | English | brass lip": {
+  "location": [
+   -1.0735364242009382e-07,
+   0.0,
+   0.06204380467534065
+  ],
+  "scale": [
+   0.9005476236343384,
+   1.0078444480895996,
+   0.9005476236343384
+  ],
+  "parent": "B002 | English | profile"
+ },
+ "B002 | English | enamel": {
+  "location": [
+   -1.0735364242009382e-07,
+   0.0,
+   0.09275640547275543
+  ],
+  "scale": [
+   0.9005476236343384,
+   1.0078444480895996,
+   0.9005476236343384
+  ],
+  "parent": "B002 | English | profile"
+ },
+ "B003 | First numbers": {
+  "location": [
+   0.925000011920929,
+   0.49000000953674316,
+   0.004000000189989805
+  ],
+  "scale": [
+   9.999999747378752e-05,
+   9.999999747378752e-05,
+   9.999999747378752e-05
+  ],
+  "empty_display_size": 0.18000000715255737
+ },
+ "B003 | First numbers | profile": {
+  "location": [
+   0.0,
+   0.0,
+   0.39265933632850647
+  ],
+  "rotation_euler": [
+   1.1170107126235962,
+   0.0,
+   0.0
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B003 | First numbers"
+ },
+ "B003 | First numbers | sides": {
+  "scale": [
+   0.9753857254981995,
+   0.9753857254981995,
+   0.9753857254981995
+  ],
+  "parent": "B003 | First numbers | profile"
+ },
+ "B003 | First numbers | enamel": {
+  "location": [
+   0.0,
+   0.0,
+   0.06535084545612335
+  ],
+  "scale": [
+   0.9753857254981995,
+   0.9753857254981995,
+   0.9753857254981995
+  ],
+  "parent": "B003 | First numbers | profile"
+ },
+ "B003 | Curl": {
+  "empty_display_size": 0.18000000715255737
+ },
+ "From words to numbers": {
+  "parent": "B003 | Curl"
+ },
+ "Direction | head": {
+  "location": [
+   0.12999999523162842,
+   -0.38999998569488525,
+   0.1459999978542328
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   -0.8203047513961792
+  ],
+  "scale": [
+   9.999999747378752e-05,
+   9.999999747378752e-05,
+   9.999999747378752e-05
+  ],
+  "parent": "B003 | Curl"
+ },
+ "B004 | Prompt card": {
+  "location": [
+   1.4199999570846558,
+   -2.0299999713897705,
+   0.003000000026077032
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   -0.03200000151991844
+  ],
+  "scale": [
+   9.999999747378752e-05,
+   9.999999747378752e-05,
+   9.999999747378752e-05
+  ],
+  "empty_display_size": 0.18000000715255737
+ },
+ "Paper": {
+  "location": [
+   0.0,
+   0.0,
+   0.01600000075995922
+  ],
+  "parent": "B004 | Prompt card"
+ },
+ "Paper | margin": {
+  "location": [
+   -1.5,
+   0.0,
+   0.03500000014901161
+  ],
+  "parent": "B004 | Prompt card"
+ },
+ "B004 | Pencil • tip drives the stroke": {
+  "location": [
+   1.5959999561309814,
+   -0.5899999737739563,
+   0.09000000357627869
+  ],
+  "rotation_euler": [
+   0.0,
+   0.010821041651070118,
+   -0.0872664600610733
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B004 | Prompt card"
+ },
+ "Cedar pencil": {
+  "rotation_euler": [
+   0.0,
+   1.5707963705062866,
+   0.0
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B004 | Pencil • tip drives the stroke"
+ },
+ "Lead": {
+  "parent": "Cedar pencil"
+ },
+ "Birch": {
+  "parent": "Cedar pencil"
+ },
+ "Barrel": {
+  "location": [
+   0.0,
+   0.0,
+   1.0219999551773071
+  ],
+  "parent": "Cedar pencil"
+ },
+ "Brass ferrule": {
+  "location": [
+   0.0,
+   0.0,
+   1.8209999799728394
+  ],
+  "parent": "Cedar pencil"
+ },
+ "Eraser": {
+  "location": [
+   0.0,
+   0.0,
+   1.937999963760376
+  ],
+  "parent": "Cedar pencil"
+ },
+ "B004 | A single idea": {
+  "parent": "B004 | Prompt card"
+ },
+ "B005 | Alternative 1.1": {
+  "parent": "B004 | Prompt card"
+ },
+ "B005 | Alternative 1.2": {
+  "parent": "B004 | Prompt card"
+ },
+ "B005 | Alternative 1.3": {
+  "parent": "B004 | Prompt card"
+ },
+ "B005 | Alternative 1.4": {
+  "parent": "B004 | Prompt card"
+ },
+ "B005 | Alternative 1.5": {
+  "parent": "B004 | Prompt card"
+ },
+ "B005 | Alternative 1.6": {
+  "parent": "B004 | Prompt card"
+ },
+ "B005 | Alternative 2.1": {
+  "parent": "B004 | Prompt card"
+ },
+ "B005 | Alternative 2.2": {
+  "parent": "B004 | Prompt card"
+ },
+ "B005 | Alternative 2.3": {
+  "parent": "B004 | Prompt card"
+ },
+ "B005 | Alternative 2.4": {
+  "parent": "B004 | Prompt card"
+ },
+ "B005 | Alternative 2.5": {
+  "parent": "B004 | Prompt card"
+ },
+ "B005 | Alternative 2.6": {
+  "parent": "B004 | Prompt card"
+ },
+ "B005 | Junction": {
+  "location": [
+   0.1599999964237213,
+   0.13089235126972198,
+   0.08699999749660492
+  ],
+  "parent": "B004 | Prompt card"
+ },
+ "03.02   /   Size and history • origin": {
+  "location": [
+   0.10000000149011612,
+   -0.5799999833106995,
+   0.08399999886751175
+  ],
+  "empty_display_size": 0.18000000715255737
+ },
+ "Grid • size and history": {
+  "location": [
+   0.0,
+   0.0,
+   0.04000000283122063
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.02   /   Size and history • origin"
+ },
+ "Grid • divisions": {
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Grid • size and history"
+ },
+ "Size division": {
+  "location": [
+   -1.4880000352859497,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size division.001": {
+  "location": [
+   -1.3020000457763672,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size division.002": {
+  "location": [
+   -1.1160000562667847,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size division.003": {
+  "location": [
+   -0.9300000071525574,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size division.004": {
+  "location": [
+   -0.7440000176429749,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size division.005": {
+  "location": [
+   -0.5580000281333923,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size division.006": {
+  "location": [
+   -0.3720000088214874,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size division.007": {
+  "location": [
+   -0.1860000044107437,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size division.008": {
+  "location": [
+   0.1860000044107437,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size division.009": {
+  "location": [
+   0.3720000088214874,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size division.010": {
+  "location": [
+   0.5580000281333923,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size division.011": {
+  "location": [
+   0.7440000176429749,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size division.012": {
+  "location": [
+   0.9300000071525574,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size division.013": {
+  "location": [
+   1.1160000562667847,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size division.014": {
+  "location": [
+   1.3020000457763672,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size division.015": {
+  "location": [
+   1.4880000352859497,
+   0.0,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "History division": {
+  "location": [
+   0.0,
+   -0.8450000286102295,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "History division.001": {
+  "location": [
+   0.0,
+   -0.6759999990463257,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "History division.002": {
+  "location": [
+   0.0,
+   -0.5070000290870667,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "History division.003": {
+  "location": [
+   0.0,
+   -0.33799999952316284,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "History division.004": {
+  "location": [
+   0.0,
+   -0.16899999976158142,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "History division.005": {
+  "location": [
+   0.0,
+   0.16899999976158142,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "History division.006": {
+  "location": [
+   0.0,
+   0.33799999952316284,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "History division.007": {
+  "location": [
+   0.0,
+   0.5070000290870667,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "History division.008": {
+  "location": [
+   0.0,
+   0.6759999990463257,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "History division.009": {
+  "location": [
+   0.0,
+   0.8450000286102295,
+   0.0020000000949949026
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Grid • divisions"
+ },
+ "Size axis": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Grid • size and history"
+ },
+ "History axis": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Grid • size and history"
+ },
+ "Major axis": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Size axis"
+ },
+ "Major axis.001": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "History axis"
+ },
+ "Scale notch": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Scale notch.001": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Scale notch.002": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Scale notch.003": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Scale notch.004": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Scale notch.005": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Scale notch.006": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Scale notch.007": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Time notch": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Time notch.001": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Time notch.002": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Time notch.003": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Time notch.004": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Time notch.005": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Time notch.006": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Time notch.007": {
+  "hide_render": true,
+  "hide_viewport": true
+ },
+ "Tag | SIZE": {
+  "location": [
+   1.6820000410079956,
+   0.0,
+   0.012000000104308128
+  ],
+  "delta_location": [
+   0.16100001335144043,
+   0.06499999761581421,
+   0.03500000387430191
+  ],
+  "delta_rotation_euler": [
+   0.6457717418670654,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   0.9805910587310791,
+   0.9805910587310791,
+   0.9805910587310791
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Size axis"
+ },
+ "Ink | SIZE": {
+  "location": [
+   0.0,
+   0.0,
+   0.02500000037252903
+  ],
+  "scale": [
+   0.16440677642822266,
+   0.16440677642822266,
+   0.16440677642822266
+  ],
+  "parent": "Tag | SIZE"
+ },
+ "Ink | smaller": {
+  "location": [
+   -1.5379999876022339,
+   -0.10599999874830246,
+   0.010999999940395355
+  ],
+  "scale": [
+   0.14916753768920898,
+   0.14916753768920898,
+   0.14916753768920898
+  ],
+  "delta_location": [
+   -0.24500000476837158,
+   -0.13499999046325684,
+   0.03500000387430191
+  ],
+  "delta_rotation_euler": [
+   0.6457718014717102,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   1.125744342803955,
+   1.125744342803955,
+   1.125744342803955
+  ],
+  "parent": "Size axis"
+ },
+ "Tag | EARLIER": {
+  "location": [
+   0.0,
+   1.0880000591278076,
+   0.012000000104308128
+  ],
+  "delta_location": [
+   0.0,
+   0.20000004768371582,
+   0.03500000387430191
+  ],
+  "delta_rotation_euler": [
+   0.6457718014717102,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   1.1856287717819214,
+   1.1856287717819214,
+   1.1856287717819214
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "History axis"
+ },
+ "Ink | EARLIER": {
+  "location": [
+   0.0,
+   0.0,
+   0.02500000037252903
+  ],
+  "scale": [
+   0.16271185874938965,
+   0.16271185874938965,
+   0.16271185874938965
+  ],
+  "parent": "Tag | EARLIER"
+ },
+ "Tag | RECENT": {
+  "location": [
+   0.0,
+   -1.0839999914169312,
+   0.012000000104308128
+  ],
+  "delta_location": [
+   0.0,
+   -0.21000003814697266,
+   0.07899998873472214
+  ],
+  "delta_rotation_euler": [
+   0.6457718014717102,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   0.8347198367118835,
+   0.8347198367118835,
+   0.8347198367118835
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "History axis"
+ },
+ "Ink | RECENT": {
+  "location": [
+   0.0,
+   0.0,
+   0.02500000037252903
+  ],
+  "scale": [
+   0.16271185874938965,
+   0.16271185874938965,
+   0.16271185874938965
+  ],
+  "parent": "Tag | RECENT"
+ },
+ "Origin": {
+  "location": [
+   0.0,
+   0.0,
+   0.04600000008940697
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Grid • size and history"
+ },
+ "Porcelain pin.032": {
+  "parent": "Origin"
+ },
+ "Porcelain pin.033": {
+  "location": [
+   0.0,
+   0.0,
+   0.01600000075995922
+  ],
+  "parent": "Origin"
+ },
+ "03.04   /   Direction and comparison • origin": {
+  "location": [
+   0.10000000149011612,
+   -0.5799999833106995,
+   0.08399999886751175
+  ],
+  "empty_display_size": 0.18000000715255737
+ },
+ "B027 | Compass cap": {
+  "location": [
+   0.0,
+   0.0,
+   0.08299999684095383
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Vector | galleon": {
+  "location": [
+   0.0,
+   0.0,
+   0.03999999910593033
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   0.45313143730163574
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Length | galleon": {
+  "scale": [
+   1.3549214601516724,
+   1.0,
+   1.0
+  ],
+  "delta_scale": [
+   0.9468603730201721,
+   1.0,
+   1.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | galleon"
+ },
+ "Shaft | galleon": {
+  "location": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Length | galleon"
+ },
+ "Head | galleon": {
+  "location": [
+   1.349921464920044,
+   0.0,
+   0.0
+  ],
+  "delta_location": [
+   -0.07200002670288086,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | galleon"
+ },
+ "Arrowhead.002": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Head | galleon"
+ },
+ "Vector | yacht": {
+  "location": [
+   0.0,
+   0.0,
+   0.03999999910593033
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   -0.4292324185371399
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Length | yacht": {
+  "scale": [
+   1.3386939764022827,
+   1.0,
+   1.0
+  ],
+  "delta_scale": [
+   0.9462161064147949,
+   1.0,
+   1.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | yacht"
+ },
+ "Shaft | yacht": {
+  "location": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Length | yacht"
+ },
+ "Head | yacht": {
+  "location": [
+   1.3336939811706543,
+   0.0,
+   0.0
+  ],
+  "delta_location": [
+   -0.07200014591217041,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | yacht"
+ },
+ "Arrowhead.003": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_location": [
+   0.07699999958276749,
+   3.365776990449376e-09,
+   -3.365776990449376e-09
+  ],
+  "visible_shadow": false,
+  "parent": "Head | yacht"
+ },
+ "Vector | runabout": {
+  "location": [
+   0.0,
+   0.0,
+   0.03999999910593033
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   -2.653258800506592
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Length | runabout": {
+  "scale": [
+   1.1772369146347046,
+   1.0,
+   1.0
+  ],
+  "delta_scale": [
+   0.9388397336006165,
+   1.0,
+   1.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | runabout"
+ },
+ "Shaft | runabout": {
+  "location": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Length | runabout"
+ },
+ "Head | runabout": {
+  "location": [
+   1.1722369194030762,
+   0.0,
+   0.0
+  ],
+  "delta_location": [
+   -0.07200014591217041,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | runabout"
+ },
+ "Arrowhead.004": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Head | runabout"
+ },
+ "Vector | canoe": {
+  "location": [
+   0.0,
+   0.0,
+   0.03999999910593033
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   2.6005406379699707
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Length | canoe": {
+  "scale": [
+   0.918999969959259,
+   1.0,
+   1.0
+  ],
+  "delta_scale": [
+   0.9216538667678833,
+   1.0,
+   1.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | canoe"
+ },
+ "Shaft | canoe": {
+  "location": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Length | canoe"
+ },
+ "Head | canoe": {
+  "location": [
+   0.9139999747276306,
+   0.0,
+   0.0
+  ],
+  "delta_location": [
+   -0.07200008630752563,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | canoe"
+ },
+ "Arrowhead.005": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_location": [
+   0.07699999958276749,
+   3.365776990449376e-09,
+   -3.365776990449376e-09
+  ],
+  "delta_scale": [
+   0.902999997138977,
+   0.902999997138977,
+   0.902999997138977
+  ],
+  "visible_shadow": false,
+  "parent": "Head | canoe"
+ },
+ "Vector | kayak": {
+  "location": [
+   0.0,
+   0.0,
+   0.03999999910593033
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   2.460914134979248
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Length | kayak": {
+  "scale": [
+   0.918999969959259,
+   1.0,
+   1.0
+  ],
+  "delta_scale": [
+   0.9216539859771729,
+   1.0,
+   1.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | kayak"
+ },
+ "Shaft | kayak": {
+  "location": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Length | kayak"
+ },
+ "Head | kayak": {
+  "location": [
+   0.9139999747276306,
+   0.0,
+   0.0
+  ],
+  "delta_location": [
+   -0.07199996709823608,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | kayak"
+ },
+ "Arrowhead.006": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_location": [
+   0.07699999958276749,
+   3.365776990449376e-09,
+   -3.365776990449376e-09
+  ],
+  "delta_scale": [
+   0.902999997138977,
+   0.902999997138977,
+   0.902999997138977
+  ],
+  "visible_shadow": false,
+  "parent": "Head | kayak"
+ },
+ "Map pin | galleon": {
+  "location": [
+   1.2999999523162842,
+   0.6330000162124634,
+   0.03500000014901161
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Word | galleon": {
+  "location": [
+   1.5089999437332153,
+   0.8220000267028809,
+   0.05900000035762787
+  ],
+  "rotation_euler": [
+   0.4569999873638153,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.9702835083007812,
+   0.9702835083007812,
+   0.9702835083007812
+  ],
+  "delta_location": [
+   0.07500004768371582,
+   0.014999985694885254,
+   0.04100000858306885
+  ],
+  "delta_rotation_euler": [
+   0.5148720741271973,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   0.9687889814376831,
+   0.9687889814376831,
+   0.9687889814376831
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "R4 | New cell • Word | galleon",
+  "parent_inverse": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.2999999523162842
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "Map pin | yacht": {
+  "location": [
+   1.2999999523162842,
+   -0.5950000286102295,
+   0.03500000014901161
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Word | yacht": {
+  "location": [
+   1.5190000534057617,
+   -0.3720000088214874,
+   0.05900000035762787
+  ],
+  "rotation_euler": [
+   0.4569999873638153,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.8818328380584717,
+   0.8818328380584717,
+   0.8818328380584717
+  ],
+  "delta_location": [
+   0.18000006675720215,
+   -0.06299996376037598,
+   0.03700001537799835
+  ],
+  "delta_rotation_euler": [
+   0.5148720741271973,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   1.0659617185592651,
+   1.0659617185592651,
+   1.0659617185592651
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "R4 | New cell • Word | yacht",
+  "parent_inverse": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.2999999523162842
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "Map pin | runabout": {
+  "location": [
+   -1.1200000047683716,
+   -0.5950000286102295,
+   0.03500000014901161
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Word | runabout": {
+  "location": [
+   -1.2778494358062744,
+   -0.843999981880188,
+   0.05900000035762787
+  ],
+  "rotation_euler": [
+   0.4569999873638153,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.8468672633171082,
+   0.8468672633171082,
+   0.8468672633171082
+  ],
+  "delta_location": [
+   -0.02799999713897705,
+   -0.0839998722076416,
+   0.03300000727176666
+  ],
+  "delta_rotation_euler": [
+   0.5148720741271973,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   1.1099731922149658,
+   1.1099731922149658,
+   1.1099731922149658
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04 R2 | Label support",
+  "parent_inverse": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.2999999523162842
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "Map pin | canoe": {
+  "location": [
+   -0.8657389283180237,
+   0.5201884508132935,
+   0.03500000014901161
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Word | canoe": {
+  "location": [
+   -1.305999994277954,
+   0.4860000014305115,
+   0.05900000035762787
+  ],
+  "rotation_euler": [
+   0.4569999873638153,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.9453957676887512,
+   0.9453957676887512,
+   0.9453957676887512
+  ],
+  "delta_location": [
+   -0.07200002670288086,
+   -0.030999988317489624,
+   0.05400000512599945
+  ],
+  "delta_rotation_euler": [
+   0.5148720741271973,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   0.9942925572395325,
+   0.9942925572395325,
+   0.9942925572395325
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04 R2 | Label support",
+  "parent_inverse": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.2999999523162842
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "Map pin | kayak": {
+  "location": [
+   -0.784917414188385,
+   0.6356135606765747,
+   0.03500000014901161
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Word | kayak": {
+  "location": [
+   -1.2498868703842163,
+   0.7846651673316956,
+   0.05900000035762787
+  ],
+  "rotation_euler": [
+   0.4569999873638153,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.9691733121871948,
+   0.96917325258255,
+   0.96917325258255
+  ],
+  "delta_location": [
+   -0.03599989414215088,
+   0.029999971389770508,
+   0.10000000894069672
+  ],
+  "delta_rotation_euler": [
+   0.5148720741271973,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   0.9698987603187561,
+   0.9698987603187561,
+   0.9698987603187561
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04 R2 | Label support",
+  "parent_inverse": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.2999999523162842
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "Vector | coracle": {
+  "location": [
+   0.0,
+   0.0,
+   0.03999999910593033
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   2.9610629081726074
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Length | coracle": {
+  "scale": [
+   0.967197060585022,
+   1.0,
+   1.0
+  ],
+  "delta_scale": [
+   0.9255581498146057,
+   1.0,
+   1.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | coracle"
+ },
+ "Shaft | coracle": {
+  "location": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Length | coracle"
+ },
+ "Head | coracle": {
+  "location": [
+   0.9621970653533936,
+   0.0,
+   0.0
+  ],
+  "delta_location": [
+   -0.07199996709823608,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | coracle"
+ },
+ "Arrowhead.007": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Head | coracle"
+ },
+ "Map pin | coracle": {
+  "location": [
+   -1.0410000085830688,
+   0.1899999976158142,
+   0.03500000014901161
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Word | coracle": {
+  "location": [
+   -1.4869999885559082,
+   0.1850000023841858,
+   0.05900000035762787
+  ],
+  "rotation_euler": [
+   0.4569999873638153,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.9230964779853821,
+   0.9230964779853821,
+   0.9230964779853821
+  ],
+  "delta_location": [
+   -0.09000003337860107,
+   -0.07999998331069946,
+   0.024000003933906555
+  ],
+  "delta_rotation_euler": [
+   0.5148720741271973,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   1.0183117389678955,
+   1.0183117389678955,
+   1.0183117389678955
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04 R2 | Label support",
+  "parent_inverse": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.2999999523162842
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "Vector | longship": {
+  "location": [
+   0.0,
+   0.0,
+   0.03999999910593033
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   2.0339303016662598
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Length | longship": {
+  "scale": [
+   0.7797249555587769,
+   1.0,
+   1.0
+  ],
+  "delta_scale": [
+   0.9076598882675171,
+   1.0,
+   1.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | longship"
+ },
+ "Shaft | longship": {
+  "location": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Length | longship"
+ },
+ "Head | longship": {
+  "location": [
+   0.7747249603271484,
+   0.0,
+   0.0
+  ],
+  "delta_location": [
+   -0.07199990749359131,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | longship"
+ },
+ "Arrowhead.008": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Head | longship"
+ },
+ "Map pin | longship": {
+  "location": [
+   -0.3889999985694885,
+   0.7789999842643738,
+   0.03500000014901161
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Word | longship": {
+  "location": [
+   -0.9062232971191406,
+   1.0859999656677246,
+   0.05900000035762787
+  ],
+  "rotation_euler": [
+   0.4569999873638153,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.9898428320884705,
+   0.9898428320884705,
+   0.9898428320884705
+  ],
+  "delta_location": [
+   -0.011999964714050293,
+   0.12899994850158691,
+   0.16099999845027924
+  ],
+  "delta_rotation_euler": [
+   0.5148720741271973,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   0.9496456980705261,
+   0.9496456980705261,
+   0.9496456980705261
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04 R2 | Label support",
+  "parent_inverse": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.2999999523162842
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "Vector | trireme": {
+  "location": [
+   0.0,
+   0.0,
+   0.03999999910593033
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   1.1780356168746948
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Length | trireme": {
+  "scale": [
+   0.8182326555252075,
+   1.0,
+   1.0
+  ],
+  "delta_scale": [
+   0.9120054244995117,
+   1.0,
+   1.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | trireme"
+ },
+ "Shaft | trireme": {
+  "location": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Length | trireme"
+ },
+ "Head | trireme": {
+  "location": [
+   0.8132326602935791,
+   0.0,
+   0.0
+  ],
+  "delta_location": [
+   -0.07200002670288086,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | trireme"
+ },
+ "Arrowhead.009": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_location": [
+   0.07699999958276749,
+   3.365776990449376e-09,
+   -3.365776990449376e-09
+  ],
+  "visible_shadow": false,
+  "parent": "Head | trireme"
+ },
+ "Map pin | trireme": {
+  "location": [
+   0.3479999899864197,
+   0.8399999737739563,
+   0.03500000014901161
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Word | trireme": {
+  "location": [
+   0.8126122355461121,
+   1.1609225273132324,
+   0.05900000035762787
+  ],
+  "rotation_euler": [
+   0.4569999873638153,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.9953925609588623,
+   0.9953925609588623,
+   0.9953925609588623
+  ],
+  "delta_location": [
+   -0.017000019550323486,
+   0.09099996089935303,
+   0.0950000137090683
+  ],
+  "delta_rotation_euler": [
+   0.5148720741271973,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   0.9443510174751282,
+   0.9443510174751282,
+   0.9443510174751282
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04 R2 | Label support",
+  "parent_inverse": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.2999999523162842
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "Vector | carrack": {
+  "location": [
+   0.0,
+   0.0,
+   0.03999999910593033
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   0.7334803342819214
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Length | carrack": {
+  "scale": [
+   1.026319980621338,
+   1.0,
+   1.0
+  ],
+  "delta_scale": [
+   0.9298464059829712,
+   1.0,
+   1.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | carrack"
+ },
+ "Shaft | carrack": {
+  "location": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Length | carrack"
+ },
+ "Head | carrack": {
+  "location": [
+   1.0213199853897095,
+   0.0,
+   0.0
+  ],
+  "delta_location": [
+   -0.07200002670288086,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | carrack"
+ },
+ "Arrowhead.010": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Head | carrack"
+ },
+ "Map pin | carrack": {
+  "location": [
+   0.8299999833106995,
+   0.7480000257492065,
+   0.03500000014901161
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Word | carrack": {
+  "location": [
+   1.617830514907837,
+   1.1577534675598145,
+   0.05900000035762787
+  ],
+  "rotation_euler": [
+   0.4569999873638153,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.9951562881469727,
+   0.9951562881469727,
+   0.9951562881469727
+  ],
+  "delta_location": [
+   0.029999971389770508,
+   0.10800004005432129,
+   0.09399999678134918
+  ],
+  "delta_rotation_euler": [
+   0.5148720741271973,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   0.9445752501487732,
+   0.9445752501487732,
+   0.9445752501487732
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04 R2 | Label support",
+  "parent_inverse": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.2999999523162842
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "Leader | carrack": {
+  "location": [
+   0.8299999833106995,
+   0.7480000257492065,
+   0.05299999937415123
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Vector | hovercraft": {
+  "location": [
+   0.0,
+   0.0,
+   0.03999999910593033
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   -0.5410520434379578
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Length | hovercraft": {
+  "scale": [
+   1.3389999866485596,
+   1.0,
+   1.0
+  ],
+  "delta_scale": [
+   0.9462284445762634,
+   1.0,
+   1.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | hovercraft"
+ },
+ "Shaft | hovercraft": {
+  "location": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Length | hovercraft"
+ },
+ "Head | hovercraft": {
+  "location": [
+   1.3339999914169312,
+   0.0,
+   0.0
+  ],
+  "delta_location": [
+   -0.07200014591217041,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | hovercraft"
+ },
+ "Arrowhead.011": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_location": [
+   0.07699999958276749,
+   3.365776990449376e-09,
+   -3.365776990449376e-09
+  ],
+  "visible_shadow": false,
+  "parent": "Head | hovercraft"
+ },
+ "Map pin | hovercraft": {
+  "location": [
+   1.2257492542266846,
+   -0.7365044355392456,
+   0.03500000014901161
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Word | hovercraft": {
+  "location": [
+   1.417725920677185,
+   -1.1924777030944824,
+   0.05900000035762787
+  ],
+  "rotation_euler": [
+   0.4569999873638153,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.8210527896881104,
+   0.8210528492927551,
+   0.8210528492927551
+  ],
+  "delta_location": [
+   0.2690000534057617,
+   0.27900004386901855,
+   0.0390000194311142
+  ],
+  "delta_rotation_euler": [
+   0.5148720741271973,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   1.1448715925216675,
+   1.1448715925216675,
+   1.1448715925216675
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "R4 | New cell • Word | hovercraft",
+  "parent_inverse": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.2999999523162842
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "Vector | houseboat": {
+  "location": [
+   0.0,
+   0.0,
+   0.03999999910593033
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   -1.2042771577835083
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Length | houseboat": {
+  "scale": [
+   0.7089999914169312,
+   1.0,
+   1.0
+  ],
+  "delta_scale": [
+   0.9210107326507568,
+   1.0,
+   1.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | houseboat"
+ },
+ "Shaft | houseboat": {
+  "location": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Length | houseboat"
+ },
+ "Head | houseboat": {
+  "location": [
+   0.7039999961853027,
+   0.0,
+   0.0
+  ],
+  "delta_location": [
+   -0.07199996709823608,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | houseboat"
+ },
+ "Arrowhead.012": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_location": [
+   0.07699999958276749,
+   3.365776990449376e-09,
+   -3.365776990449376e-09
+  ],
+  "delta_scale": [
+   0.6119999885559082,
+   0.6119999885559082,
+   0.6119999885559082
+  ],
+  "visible_shadow": false,
+  "parent": "Head | houseboat"
+ },
+ "Map pin | houseboat": {
+  "location": [
+   0.28669434785842896,
+   -0.7468643188476562,
+   0.03500000014901161
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Word | houseboat": {
+  "location": [
+   -0.25600001215934753,
+   -0.8050000071525574,
+   0.05900000035762787
+  ],
+  "rotation_euler": [
+   0.4569999873638153,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.8497580289840698,
+   0.8497580289840698,
+   0.8497580289840698
+  ],
+  "delta_location": [
+   -0.013999998569488525,
+   -0.06299996376037598,
+   0.0260000079870224
+  ],
+  "delta_rotation_euler": [
+   0.5148720741271973,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   1.1061972379684448,
+   1.1061972379684448,
+   1.1061972379684448
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04 R2 | Label support",
+  "parent_inverse": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.2999999523162842
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "Rim | houseboat": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "parent": "Word | houseboat"
+ },
+ "Glaze | houseboat": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "parent": "Word | houseboat"
+ },
+ "Ink | HOUSEBOAT": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.19042502343654633,
+   0.19042502343654633,
+   0.19042502343654633
+  ],
+  "parent": "Word | houseboat"
+ },
+ "Leader | houseboat": {
+  "location": [
+   0.267049640417099,
+   -0.77524334192276,
+   0.05299999937415123
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Vector | speedboat": {
+  "location": [
+   0.0,
+   0.0,
+   0.03999999910593033
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   -1.0646508932113647
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Length | speedboat": {
+  "scale": [
+   0.7089999914169312,
+   1.0,
+   1.0
+  ],
+  "delta_scale": [
+   0.8984487056732178,
+   1.0,
+   1.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | speedboat"
+ },
+ "Shaft | speedboat": {
+  "location": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "Length | speedboat"
+ },
+ "Head | speedboat": {
+  "location": [
+   0.7039999961853027,
+   0.0,
+   0.0
+  ],
+  "delta_location": [
+   -0.07199984788894653,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | speedboat"
+ },
+ "Arrowhead.013": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_location": [
+   0.07699999958276749,
+   3.365776990449376e-09,
+   -3.365776990449376e-09
+  ],
+  "delta_scale": [
+   0.6119999885559082,
+   0.6119999885559082,
+   0.6119999885559082
+  ],
+  "visible_shadow": false,
+  "parent": "Head | speedboat"
+ },
+ "Map pin | speedboat": {
+  "location": [
+   0.3878476917743683,
+   -0.6996957659721375,
+   0.03500000014901161
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Word | speedboat": {
+  "location": [
+   0.9330494403839111,
+   -0.9261611104011536,
+   0.05900000035762787
+  ],
+  "rotation_euler": [
+   0.4569999873638153,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.8407822251319885,
+   0.8407822251319885,
+   0.8407822251319885
+  ],
+  "delta_rotation_euler": [
+   0.5148720741271973,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   1.1180064678192139,
+   1.1180064678192139,
+   1.1180064678192139
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Word | speedboat • lift"
+ },
+ "Rim | speedboat": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "parent": "Word | speedboat"
+ },
+ "Glaze | speedboat": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "parent": "Word | speedboat"
+ },
+ "Ink | SPEEDBOAT": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.1904248595237732,
+   0.1904248595237732,
+   0.1904248595237732
+  ],
+  "parent": "Word | speedboat"
+ },
+ "B035 | Tether": {
+  "location": [
+   0.4169999957084656,
+   -0.8019999861717224,
+   0.05299999937415123
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   2.2113852500915527
+  ],
+  "scale": [
+   0.06783965229988098,
+   1.0,
+   1.0
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "B035 | Speedboat coordinates": {
+  "location": [
+   0.678027331829071,
+   -1.144467830657959,
+   0.035999998450279236
+  ],
+  "rotation_euler": [
+   0.4569999873638153,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   1.1363636255264282,
+   1.1363636255264282,
+   1.1363636255264282
+  ],
+  "delta_location": [
+   0.0040000081062316895,
+   -0.1419999599456787,
+   0.05800000578165054
+  ],
+  "delta_rotation_euler": [
+   0.5148720741271973,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   0.85999995470047,
+   0.85999995470047,
+   0.85999995470047
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "03.04   /   Direction and comparison • origin"
+ },
+ "Ink | [.001": {
+  "location": [
+   -0.20000000298023224,
+   0.007000000216066837,
+   0.023000000044703484
+  ],
+  "scale": [
+   0.14363636076450348,
+   0.14363636076450348,
+   0.14363636076450348
+  ],
+  "parent": "B035 | Speedboat coordinates"
+ },
+ "Ink | ,.001": {
+  "location": [
+   -0.02199999988079071,
+   0.007000000216066837,
+   0.023000000044703484
+  ],
+  "scale": [
+   0.14363636076450348,
+   0.14363636076450348,
+   0.14363636076450348
+  ],
+  "parent": "B035 | Speedboat coordinates"
+ },
+ "Ink | ].001": {
+  "location": [
+   0.20000000298023224,
+   0.007000000216066837,
+   0.023000000044703484
+  ],
+  "scale": [
+   0.14363636076450348,
+   0.14363636076450348,
+   0.14363636076450348
+  ],
+  "parent": "B035 | Speedboat coordinates"
+ },
+ "Coordinates | 6": {
+  "location": [
+   -0.11100000143051147,
+   0.0020000000949949026,
+   0.02500000037252903
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B035 | Speedboat coordinates"
+ },
+ "Ink | 6": {
+  "scale": [
+   0.15454545617103577,
+   0.15454545617103577,
+   0.15454545617103577
+  ],
+  "parent": "Coordinates | 6"
+ },
+ "Coordinates | 2": {
+  "location": [
+   0.10100000351667404,
+   0.0020000000949949026,
+   0.02500000037252903
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B035 | Speedboat coordinates"
+ },
+ "Ink | 2": {
+  "scale": [
+   0.15454545617103577,
+   0.15454545617103577,
+   0.15454545617103577
+  ],
+  "parent": "Coordinates | 2"
+ },
+ "Word | speedboat • lift": {
+  "delta_location": [
+   -0.24699997901916504,
+   -0.07700002193450928,
+   0.04500001668930054
+  ],
+  "hide_render": true,
+  "empty_display_size": 0.012000000104308128,
+  "parent": "04 R2 | Label support",
+  "parent_inverse": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.2999999523162842
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "Tether.A | B035 | Copper line": {
+  "location": [
+   0.0,
+   0.0,
+   0.012000000104308128
+  ],
+  "empty_display_size": 0.019999999552965164,
+  "parent": "Map pin | speedboat"
+ },
+ "Tether.B | B035 | Copper line": {
+  "location": [
+   -0.30799999833106995,
+   0.0820000022649765,
+   0.004000000189989805
+  ],
+  "empty_display_size": 0.019999999552965164,
+  "parent": "Word | speedboat"
+ },
+ "Tether.A | Leader thread | houseboat": {
+  "location": [
+   0.0,
+   0.0,
+   0.012000000104308128
+  ],
+  "empty_display_size": 0.019999999552965164,
+  "parent": "Map pin | houseboat"
+ },
+ "Tether.B | Leader thread | houseboat": {
+  "location": [
+   0.4494408965110779,
+   0.014121667481958866,
+   0.00470722233876586
+  ],
+  "empty_display_size": 0.019999999552965164,
+  "parent": "Word | houseboat"
+ },
+ "04.01    /   Size, history and speed • origin": {
+  "location": [
+   0.10000000149011612,
+   -0.5799999833106995,
+   0.08399999886751175
+  ],
+  "empty_display_size": 0.18000000715255737
+ },
+ "B037 | The speed reference": {
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B037 | Suspended XY": {
+  "location": [
+   0.0,
+   0.0,
+   0.03999999910593033
+  ],
+  "delta_location": [
+   0.0,
+   0.0,
+   0.02019999921321869
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | The speed reference"
+ },
+ "B037 | Parallel to size": {
+  "location": [
+   0.0,
+   -0.2930000126361847,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to size.001": {
+  "location": [
+   0.0,
+   0.2930000126361847,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to size.002": {
+  "location": [
+   0.0,
+   -0.5860000252723694,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to size.003": {
+  "location": [
+   0.0,
+   0.5860000252723694,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to size.004": {
+  "location": [
+   0.0,
+   -0.8790000081062317,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to size.005": {
+  "location": [
+   0.0,
+   0.8790000081062317,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to size.006": {
+  "location": [
+   0.0,
+   -1.1720000505447388,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to size.007": {
+  "location": [
+   0.0,
+   1.1720000505447388,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to size.008": {
+  "location": [
+   0.0,
+   -1.465000033378601,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to size.009": {
+  "location": [
+   0.0,
+   1.465000033378601,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to size.010": {
+  "location": [
+   0.0,
+   -1.7580000162124634,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to size.011": {
+  "location": [
+   0.0,
+   1.7580000162124634,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to size.012": {
+  "location": [
+   0.0,
+   -2.0510001182556152,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to size.013": {
+  "location": [
+   0.0,
+   2.0510001182556152,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history": {
+  "location": [
+   -0.27900001406669617,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.001": {
+  "location": [
+   0.27900001406669617,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.002": {
+  "location": [
+   -0.5580000281333923,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.003": {
+  "location": [
+   0.5580000281333923,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.004": {
+  "location": [
+   -0.8370000123977661,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.005": {
+  "location": [
+   0.8370000123977661,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.006": {
+  "location": [
+   -1.1160000562667847,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.007": {
+  "location": [
+   1.1160000562667847,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.008": {
+  "location": [
+   -1.3949999809265137,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.009": {
+  "location": [
+   1.3949999809265137,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.010": {
+  "location": [
+   -1.6740000247955322,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.011": {
+  "location": [
+   1.6740000247955322,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.012": {
+  "location": [
+   -1.9529999494552612,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.013": {
+  "location": [
+   1.9529999494552612,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.014": {
+  "location": [
+   -2.2320001125335693,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.015": {
+  "location": [
+   2.2320001125335693,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.016": {
+  "location": [
+   -2.510999917984009,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.017": {
+  "location": [
+   2.510999917984009,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.018": {
+  "location": [
+   -2.7899999618530273,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.019": {
+  "location": [
+   2.7899999618530273,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.020": {
+  "location": [
+   -3.069000005722046,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Parallel to history.021": {
+  "location": [
+   3.069000005722046,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Fulcrum": {
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Pivot": {
+  "visible_shadow": false,
+  "parent": "B037 | Fulcrum"
+ },
+ "B037 | Brass stud": {
+  "location": [
+   0.0,
+   -0.04100000113248825,
+   0.006000000052154064
+  ],
+  "visible_shadow": false,
+  "parent": "B037 | Fulcrum"
+ },
+ "B036 | Speed axis": {
+  "location": [
+   0.0,
+   0.0,
+   0.06019999831914902
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | The speed reference"
+ },
+ "Spindle | inlay": {
+  "location": [
+   0.0,
+   0.0,
+   1.190000057220459
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "delta_scale": [
+   1.2799999713897705,
+   1.2799999713897705,
+   1.0
+  ],
+  "hide_render": true,
+  "visible_shadow": false,
+  "parent": "B036 | Speed axis"
+ },
+ "Arrowhead": {
+  "location": [
+   0.0,
+   0.0,
+   2.369999885559082
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "hide_render": true,
+  "visible_shadow": false,
+  "parent": "B036 | Speed axis"
+ },
+ "B036 | Speed heading": {
+  "location": [
+   -2.5044913291931152,
+   0.8983245491981506,
+   0.6460000276565552
+  ],
+  "rotation_euler": [
+   1.2566370964050293,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | The speed reference"
+ },
+ "B036 | Brass keyline": {
+  "visible_shadow": false,
+  "parent": "B036 | Speed heading"
+ },
+ "Tag | SPEED": {
+  "location": [
+   0.0,
+   0.0,
+   0.003000000026077032
+  ],
+  "delta_scale": [
+   0.8195953369140625,
+   0.8195953369140625,
+   0.8195953369140625
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B036 | Speed heading"
+ },
+ "SPEED | enamel": {
+  "location": [
+   0.0,
+   0.0,
+   0.010999999940395355
+  ],
+  "visible_shadow": false,
+  "parent": "Tag | SPEED"
+ },
+ "Ink | SPEED": {
+  "location": [
+   0.0,
+   0.0,
+   0.02500000037252903
+  ],
+  "scale": [
+   0.19661016762256622,
+   0.19661016762256622,
+   0.19661016762256622
+  ],
+  "visible_shadow": false,
+  "parent": "Tag | SPEED"
+ },
+ "B037 | Size": {
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | Suspended XY"
+ },
+ "Principal measure": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "B037 | Size"
+ },
+ "B037 | History": {
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | Suspended XY"
+ },
+ "Principal measure.001": {
+  "rotation_euler": [
+   -1.570796251296997,
+   -3.141592502593994,
+   -0.0
+  ],
+  "visible_shadow": false,
+  "parent": "B037 | History"
+ },
+ "B037 | Radial light": {
+  "location": [
+   0.0,
+   0.0,
+   0.008999999612569809
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Radial light edge": {
+  "location": [
+   0.0,
+   0.0,
+   0.008999999612569809
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | Suspended XY"
+ },
+ "Focus ring": {
+  "visible_shadow": false,
+  "parent": "B037 | Radial light edge"
+ },
+ "B037 | Radial light.001": {
+  "location": [
+   0.0,
+   0.0,
+   0.008999999612569809
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "parent": "B037 | Suspended XY"
+ },
+ "B037 | Radial light edge.001": {
+  "location": [
+   0.0,
+   0.0,
+   0.008999999612569809
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | Suspended XY"
+ },
+ "Focus ring.001": {
+  "visible_shadow": false,
+  "parent": "B037 | Radial light edge.001"
+ },
+ "B047 | Right angle": {
+  "location": [
+   0.0,
+   -0.020999999716877937,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | Suspended XY"
+ },
+ "Right angle": {
+  "visible_shadow": false,
+  "parent": "B047 | Right angle"
+ },
+ "Right angle.001": {
+  "visible_shadow": false,
+  "parent": "B047 | Right angle"
+ },
+ "B047 | Right angle.001": {
+  "location": [
+   0.0,
+   -0.020999999716877937,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | Suspended XY"
+ },
+ "Right angle.002": {
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B047 | Right angle.001"
+ },
+ "Right angle.003": {
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B047 | Right angle.001"
+ },
+ "B047 | Corner extension": {
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | Suspended XY"
+ },
+ "Corner extension": {
+  "location": [
+   0.24950000643730164,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B047 | Corner extension"
+ },
+ "Corner extension.001": {
+  "location": [
+   0.0,
+   0.0,
+   0.24650000035762787
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B047 | Corner extension"
+ },
+ "Corner | History": {
+  "location": [
+   0.0,
+   0.824999988079071,
+   0.0
+  ],
+  "rotation_euler": [
+   -1.570796251296997,
+   -3.141592502593994,
+   -0.0
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B047 | Corner extension"
+ },
+ "Corner | Receding tick": {
+  "location": [
+   0.0,
+   0.5,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B047 | Corner extension"
+ },
+ "Corner | Receding tick.001": {
+  "location": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B047 | Corner extension"
+ },
+ "Corner | Receding tick.002": {
+  "location": [
+   0.0,
+   1.5,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B047 | Corner extension"
+ },
+ "B045 | size": {
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | Suspended XY"
+ },
+ "B045 | Highlight": {
+  "location": [
+   0.7699999809265137,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "B045 | size"
+ },
+ "Arrowhead.001": {
+  "location": [
+   1.5399999618530273,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_location": [
+   0.08699999749660492,
+   3.802890891080324e-09,
+   -3.802890891080324e-09
+  ],
+  "visible_shadow": false,
+  "parent": "B045 | size"
+ },
+ "B045 | history": {
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | Suspended XY"
+ },
+ "B045 | Highlight.001": {
+  "location": [
+   0.0,
+   0.9514999985694885,
+   0.0
+  ],
+  "rotation_euler": [
+   1.570796251296997,
+   -8.742279788975793e-08,
+   -3.1415927410125732
+  ],
+  "visible_shadow": false,
+  "parent": "B045 | history"
+ },
+ "History | Depth cue": {
+  "location": [
+   0.0,
+   0.550000011920929,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "B045 | history"
+ },
+ "History | Depth cue.001": {
+  "location": [
+   0.0,
+   1.100000023841858,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "B045 | history"
+ },
+ "History | Depth cue.002": {
+  "location": [
+   0.0,
+   1.649999976158142,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "B045 | history"
+ },
+ "B045 | speed": {
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | Suspended XY"
+ },
+ "B045 | Highlight.002": {
+  "location": [
+   0.0,
+   0.0,
+   0.43299999833106995
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B045 | speed"
+ },
+ "Arrowhead.014": {
+  "location": [
+   0.0,
+   0.0,
+   0.8659999966621399
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B045 | speed"
+ },
+ "B039 | Vertical projection galleon": {
+  "location": [
+   1.2999999523162842,
+   0.6330000162124634,
+   1.2999999523162842
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Drop galleon": {
+  "location": [
+   0.0,
+   0.0,
+   0.02382124960422516
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection galleon"
+ },
+ "B039 | Drop galleon.001": {
+  "location": [
+   0.0,
+   0.0,
+   0.10457125306129456
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection galleon"
+ },
+ "B039 | Drop galleon.002": {
+  "location": [
+   0.0,
+   0.0,
+   0.18532124161720276
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection galleon"
+ },
+ "B039 | Drop galleon.003": {
+  "location": [
+   0.0,
+   0.0,
+   0.26607125997543335
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection galleon"
+ },
+ "B039 | Fine leader galleon": {
+  "location": [
+   1.2999999523162842,
+   0.6330000162124634,
+   1.6230000257492065
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Vertical projection yacht": {
+  "location": [
+   1.2999999523162842,
+   -0.5950000286102295,
+   1.2999999523162842
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Drop yacht": {
+  "location": [
+   0.0,
+   0.0,
+   0.02625499852001667
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection yacht"
+ },
+ "B039 | Drop yacht.001": {
+  "location": [
+   0.0,
+   0.0,
+   0.11525499820709229
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection yacht"
+ },
+ "B039 | Fine leader yacht": {
+  "location": [
+   1.2999999523162842,
+   -0.5950000286102295,
+   1.4780000448226929
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Vertical projection runabout": {
+  "location": [
+   -1.1200000047683716,
+   -0.5950000286102295,
+   1.2999999523162842
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Drop runabout": {
+  "location": [
+   0.0,
+   0.0,
+   -0.022537998855113983
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection runabout"
+ },
+ "B039 | Drop runabout.001": {
+  "location": [
+   0.0,
+   0.0,
+   -0.0989380031824112
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection runabout"
+ },
+ "B039 | Drop runabout.002": {
+  "location": [
+   0.0,
+   0.0,
+   -0.1753380000591278
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection runabout"
+ },
+ "B039 | Drop runabout.003": {
+  "location": [
+   0.0,
+   0.0,
+   -0.2517380118370056
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection runabout"
+ },
+ "B039 | Drop runabout.004": {
+  "location": [
+   0.0,
+   0.0,
+   -0.32813799381256104
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   -3.1415927410125732,
+   -8.742278367890322e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection runabout"
+ },
+ "B039 | Fine leader runabout": {
+  "location": [
+   -1.1200000047683716,
+   -0.5950000286102295,
+   0.9179999828338623
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Vertical projection canoe": {
+  "location": [
+   -0.8657389879226685,
+   0.5201884508132935,
+   1.2999999523162842
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Drop canoe": {
+  "location": [
+   0.0,
+   0.0,
+   0.025173332542181015
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection canoe"
+ },
+ "B039 | Drop canoe.001": {
+  "location": [
+   0.0,
+   0.0,
+   0.11050666868686676
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection canoe"
+ },
+ "B039 | Drop canoe.002": {
+  "location": [
+   0.0,
+   0.0,
+   0.1958400011062622
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection canoe"
+ },
+ "B039 | Fine leader canoe": {
+  "location": [
+   -0.8657389879226685,
+   0.5201884508132935,
+   1.555999994277954
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Vertical projection kayak": {
+  "location": [
+   -0.784917414188385,
+   0.6356136202812195,
+   1.2999999523162842
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Drop kayak": {
+  "location": [
+   0.0,
+   0.0,
+   0.023599999025464058
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection kayak"
+ },
+ "B039 | Drop kayak.001": {
+  "location": [
+   0.0,
+   0.0,
+   0.10359999537467957
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection kayak"
+ },
+ "B039 | Drop kayak.002": {
+  "location": [
+   0.0,
+   0.0,
+   0.18360000848770142
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection kayak"
+ },
+ "B039 | Drop kayak.003": {
+  "location": [
+   0.0,
+   0.0,
+   0.2635999917984009
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection kayak"
+ },
+ "B039 | Drop kayak.004": {
+  "location": [
+   0.0,
+   0.0,
+   0.34360000491142273
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection kayak"
+ },
+ "B039 | Drop kayak.005": {
+  "location": [
+   0.0,
+   0.0,
+   0.4236000180244446
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection kayak"
+ },
+ "B039 | Drop kayak.006": {
+  "location": [
+   0.0,
+   0.0,
+   0.503600001335144
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection kayak"
+ },
+ "B039 | Fine leader kayak": {
+  "location": [
+   -0.784917414188385,
+   0.6356136202812195,
+   1.8600000143051147
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Fine leader speedboat": {
+  "location": [
+   0.3878476917743683,
+   -0.6996957659721375,
+   2.3239998817443848
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Fine leader houseboat": {
+  "location": [
+   0.28669434785842896,
+   -0.7468643188476562,
+   0.6800000071525574
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Vertical projection coracle": {
+  "location": [
+   -1.0410000085830688,
+   0.1899999976158142,
+   1.2999999523162842
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Drop coracle": {
+  "location": [
+   0.0,
+   0.0,
+   -0.021534999832510948
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection coracle"
+ },
+ "B039 | Drop coracle.001": {
+  "location": [
+   0.0,
+   0.0,
+   -0.09453500062227249
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection coracle"
+ },
+ "B039 | Drop coracle.002": {
+  "location": [
+   0.0,
+   0.0,
+   -0.16753500699996948
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection coracle"
+ },
+ "B039 | Fine leader coracle": {
+  "location": [
+   -1.0410000085830688,
+   0.1899999976158142,
+   1.0809999704360962
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Vertical projection longship": {
+  "location": [
+   -0.3889999985694885,
+   0.7789999842643738,
+   1.2999999523162842
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Drop longship": {
+  "location": [
+   0.0,
+   0.0,
+   0.022651784121990204
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection longship"
+ },
+ "B039 | Drop longship.001": {
+  "location": [
+   0.0,
+   0.0,
+   0.09943749755620956
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection longship"
+ },
+ "B039 | Drop longship.002": {
+  "location": [
+   0.0,
+   0.0,
+   0.17622321844100952
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection longship"
+ },
+ "B039 | Drop longship.003": {
+  "location": [
+   0.0,
+   0.0,
+   0.2530089318752289
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection longship"
+ },
+ "B039 | Drop longship.004": {
+  "location": [
+   0.0,
+   0.0,
+   0.32979464530944824
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection longship"
+ },
+ "B039 | Drop longship.005": {
+  "location": [
+   0.0,
+   0.0,
+   0.4065803587436676
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection longship"
+ },
+ "B039 | Drop longship.006": {
+  "location": [
+   0.0,
+   0.0,
+   0.48336607217788696
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection longship"
+ },
+ "B039 | Drop longship.007": {
+  "location": [
+   0.0,
+   0.0,
+   0.5601518154144287
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection longship"
+ },
+ "B039 | Drop longship.008": {
+  "location": [
+   0.0,
+   0.0,
+   0.6369374990463257
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection longship"
+ },
+ "B039 | Drop longship.009": {
+  "location": [
+   0.0,
+   0.0,
+   0.7137231826782227
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection longship"
+ },
+ "B039 | Drop longship.010": {
+  "location": [
+   0.0,
+   0.0,
+   0.7905089259147644
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection longship"
+ },
+ "B039 | Drop longship.011": {
+  "location": [
+   0.0,
+   0.0,
+   0.8672946691513062
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection longship"
+ },
+ "B039 | Drop longship.012": {
+  "location": [
+   0.0,
+   0.0,
+   0.9440803527832031
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection longship"
+ },
+ "B039 | Drop longship.013": {
+  "location": [
+   0.0,
+   0.0,
+   1.0208661556243896
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection longship"
+ },
+ "B039 | Fine leader longship": {
+  "location": [
+   -0.3889999985694885,
+   0.7789999842643738,
+   2.375
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Vertical projection trireme": {
+  "location": [
+   0.3479999899864197,
+   0.8399999737739563,
+   1.2999999523162842
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Drop trireme": {
+  "location": [
+   0.0,
+   0.0,
+   -0.0221249982714653
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection trireme"
+ },
+ "B039 | Drop trireme.001": {
+  "location": [
+   0.0,
+   0.0,
+   -0.09712499380111694
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection trireme"
+ },
+ "B039 | Drop trireme.002": {
+  "location": [
+   0.0,
+   0.0,
+   -0.17212499678134918
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection trireme"
+ },
+ "B039 | Drop trireme.003": {
+  "location": [
+   0.0,
+   0.0,
+   -0.24712499976158142
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection trireme"
+ },
+ "B039 | Drop trireme.004": {
+  "location": [
+   0.0,
+   0.0,
+   -0.32212501764297485
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection trireme"
+ },
+ "B039 | Fine leader trireme": {
+  "location": [
+   0.3479999899864197,
+   0.8399999737739563,
+   0.925000011920929
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Vertical projection carrack": {
+  "location": [
+   0.8299999833106995,
+   0.7480000257492065,
+   1.2999999523162842
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Drop carrack": {
+  "location": [
+   0.0,
+   0.0,
+   0.022597000002861023
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection carrack"
+ },
+ "B039 | Drop carrack.001": {
+  "location": [
+   0.0,
+   0.0,
+   0.09919700026512146
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection carrack"
+ },
+ "B039 | Drop carrack.002": {
+  "location": [
+   0.0,
+   0.0,
+   0.1757970005273819
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection carrack"
+ },
+ "B039 | Drop carrack.003": {
+  "location": [
+   0.0,
+   0.0,
+   0.25239700078964233
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection carrack"
+ },
+ "B039 | Drop carrack.004": {
+  "location": [
+   0.0,
+   0.0,
+   0.32899701595306396
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection carrack"
+ },
+ "B039 | Drop carrack.005": {
+  "location": [
+   0.0,
+   0.0,
+   0.4055970013141632
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection carrack"
+ },
+ "B039 | Drop carrack.006": {
+  "location": [
+   0.0,
+   0.0,
+   0.48219698667526245
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection carrack"
+ },
+ "B039 | Drop carrack.007": {
+  "location": [
+   0.0,
+   0.0,
+   0.5587970018386841
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection carrack"
+ },
+ "B039 | Drop carrack.008": {
+  "location": [
+   0.0,
+   0.0,
+   0.6353969573974609
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection carrack"
+ },
+ "B039 | Drop carrack.009": {
+  "location": [
+   0.0,
+   0.0,
+   0.7119970321655273
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection carrack"
+ },
+ "B039 | Fine leader carrack": {
+  "location": [
+   0.8299999833106995,
+   0.7480000257492065,
+   2.065999984741211
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Vertical projection hovercraft": {
+  "location": [
+   1.2257492542266846,
+   -0.7365044355392456,
+   1.2999999523162842
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Drop hovercraft": {
+  "location": [
+   0.0,
+   0.0,
+   -0.017994999885559082
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection hovercraft"
+ },
+ "B039 | Drop hovercraft.001": {
+  "location": [
+   0.0,
+   0.0,
+   -0.0789950042963028
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection hovercraft"
+ },
+ "B039 | Fine leader hovercraft": {
+  "location": [
+   1.2257492542266846,
+   -0.7365044355392456,
+   1.1779999732971191
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "Vector | cutter": {
+  "location": [
+   0.0,
+   0.0,
+   0.03999999910593033
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   -1.0562771558761597
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "Length | cutter": {
+  "scale": [
+   0.7089999914169312,
+   1.0,
+   1.0
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | cutter"
+ },
+ "Shaft | cutter": {
+  "location": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "parent": "Length | cutter"
+ },
+ "Head | cutter": {
+  "location": [
+   0.7039999961853027,
+   0.0,
+   0.0
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Vector | cutter"
+ },
+ "Arrowhead.015": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_location": [
+   0.07699999958276749,
+   3.365776990449376e-09,
+   -3.365776990449376e-09
+  ],
+  "parent": "Head | cutter"
+ },
+ "Map pin | cutter": {
+  "location": [
+   0.3936930298805237,
+   -0.6964235901832581,
+   0.03500000014901161
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "Porcelain pin": {
+  "parent": "Map pin | cutter"
+ },
+ "Porcelain pin.001": {
+  "location": [
+   0.0,
+   0.0,
+   0.009999999776482582
+  ],
+  "parent": "Map pin | cutter"
+ },
+ "Word | cutter": {
+  "location": [
+   0.6966720223426819,
+   -1.7022712230682373,
+   1.010109305381775
+  ],
+  "rotation_euler": [
+   1.4311699867248535,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04 R2 | Label support",
+  "parent_inverse": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.2999999523162842
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "B039 | Vertical projection cutter": {
+  "location": [
+   0.3936930298805237,
+   -0.6964235901832581,
+   1.2999999523162842
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B039 | Drop cutter": {
+  "location": [
+   0.0,
+   0.0,
+   -0.024864286184310913
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection cutter"
+ },
+ "B039 | Drop cutter.001": {
+  "location": [
+   0.0,
+   0.0,
+   -0.1091499924659729
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection cutter"
+ },
+ "B039 | Drop cutter.002": {
+  "location": [
+   0.0,
+   0.0,
+   -0.19343571364879608
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection cutter"
+ },
+ "B039 | Drop cutter.003": {
+  "location": [
+   0.0,
+   0.0,
+   -0.2777214050292969
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection cutter"
+ },
+ "B039 | Drop cutter.004": {
+  "location": [
+   0.0,
+   0.0,
+   -0.36200714111328125
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection cutter"
+ },
+ "B039 | Drop cutter.005": {
+  "location": [
+   0.0,
+   0.0,
+   -0.4462928771972656
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection cutter"
+ },
+ "B039 | Drop cutter.006": {
+  "location": [
+   0.0,
+   0.0,
+   -0.53057861328125
+  ],
+  "rotation_euler": [
+   8.742277657347586e-08,
+   3.1415927410125732,
+   -8.742277657347586e-08
+  ],
+  "visible_shadow": false,
+  "parent": "B039 | Vertical projection cutter"
+ },
+ "B039 | Fine leader cutter": {
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Filament | cutter • span"
+ },
+ "B036 | Speed study": {
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B036 | Speedboat coordinates": {
+  "location": [
+   0.6919999718666077,
+   -1.1119999885559082,
+   0.035999998450279236
+  ],
+  "rotation_euler": [
+   0.46195635199546814,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "delta_location": [
+   -0.009972631931304932,
+   -0.1744678020477295,
+   0.05800001323223114
+  ],
+  "delta_rotation_euler": [
+   0.5099157094955444,
+   0.0,
+   0.0
+  ],
+  "delta_scale": [
+   0.9772726893424988,
+   0.9772726893424988,
+   0.9772726893424988
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "R4 | New cell • B036 | Speedboat coordinates",
+  "parent_inverse": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.2999999523162842
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "Coordinates | ink.001": {
+  "location": [
+   0.0,
+   0.0,
+   0.010999999940395355
+  ],
+  "visible_shadow": false,
+  "parent": "B036 | Speedboat coordinates"
+ },
+ "Ink | [": {
+  "location": [
+   -0.20000000298023224,
+   0.007000000216066837,
+   0.023000000044703484
+  ],
+  "scale": [
+   0.14363636076450348,
+   0.14363636076450348,
+   0.14363636076450348
+  ],
+  "visible_shadow": false,
+  "parent": "B036 | Speedboat coordinates"
+ },
+ "Ink | ,": {
+  "location": [
+   -0.02199999988079071,
+   0.007000000216066837,
+   0.023000000044703484
+  ],
+  "scale": [
+   0.14363636076450348,
+   0.14363636076450348,
+   0.14363636076450348
+  ],
+  "visible_shadow": false,
+  "parent": "B036 | Speedboat coordinates"
+ },
+ "Ink | ]": {
+  "location": [
+   0.20000000298023224,
+   0.007000000216066837,
+   0.023000000044703484
+  ],
+  "scale": [
+   0.14363636076450348,
+   0.14363636076450348,
+   0.14363636076450348
+  ],
+  "visible_shadow": false,
+  "parent": "B036 | Speedboat coordinates"
+ },
+ "Ink | 6.001": {
+  "location": [
+   -0.11100000143051147,
+   0.0020000000949949026,
+   0.02500000037252903
+  ],
+  "scale": [
+   0.15454545617103577,
+   0.15454545617103577,
+   0.15454545617103577
+  ],
+  "visible_shadow": false,
+  "parent": "B036 | Speedboat coordinates"
+ },
+ "Ink | 2.001": {
+  "location": [
+   0.10100000351667404,
+   0.0020000000949949026,
+   0.02500000037252903
+  ],
+  "scale": [
+   0.15454545617103577,
+   0.15454545617103577,
+   0.15454545617103577
+  ],
+  "visible_shadow": false,
+  "parent": "B036 | Speedboat coordinates"
+ },
+ "Third slot | ,": {
+  "location": [
+   0.19599999487400055,
+   0.006000000052154064,
+   0.026000000536441803
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B036 | Speedboat coordinates"
+ },
+ "Ink | ,.002": {
+  "scale": [
+   0.1581818163394928,
+   0.1581818163394928,
+   0.1581818163394928
+  ],
+  "visible_shadow": false,
+  "parent": "Third slot | ,"
+ },
+ "Third slot | 0": {
+  "location": [
+   0.3179999887943268,
+   0.006000000052154064,
+   0.026000000536441803
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B036 | Speedboat coordinates"
+ },
+ "Ink | 0": {
+  "scale": [
+   0.1581818163394928,
+   0.1581818163394928,
+   0.1581818163394928
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "Third slot | 0"
+ },
+ "Third slot | 3": {
+  "location": [
+   0.3179999887943268,
+   0.006000000052154064,
+   0.026000000536441803
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B036 | Speedboat coordinates"
+ },
+ "Ink | 3": {
+  "scale": [
+   0.1581818163394928,
+   0.1581818163394928,
+   0.1581818163394928
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "Third slot | 3"
+ },
+ "Third slot | 4": {
+  "location": [
+   0.3179999887943268,
+   0.006000000052154064,
+   0.026000000536441803
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B036 | Speedboat coordinates"
+ },
+ "Ink | 4": {
+  "scale": [
+   0.1581818163394928,
+   0.1581818163394928,
+   0.1581818163394928
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "Third slot | 4"
+ },
+ "B037 | Lift speedboat": {
+  "location": [
+   0.7480000257492065,
+   -0.6996957659721375,
+   1.2999999523162842
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B036 | Speed study"
+ },
+ "Model | speedboat": {
+  "location": [
+   0.0,
+   0.0,
+   0.04699999839067459
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   0.47999998927116394
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | Lift speedboat"
+ },
+ "Fleet | Speedboat": {
+  "location": [
+   0.0,
+   0.0,
+   0.036970946937799454
+  ],
+  "rotation_euler": [
+   -0.3400000035762787,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.5019999742507935,
+   0.5019999742507935,
+   0.5019999742507935
+  ],
+  "visible_shadow": false,
+  "parent": "Model | speedboat"
+ },
+ "B037 | Lift houseboat": {
+  "location": [
+   0.7480000257492065,
+   -0.7468643188476562,
+   1.2999999523162842
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B036 | Speed study"
+ },
+ "Model | houseboat": {
+  "location": [
+   0.0,
+   0.0,
+   0.04699999839067459
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   -0.4300000071525574
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B037 | Lift houseboat"
+ },
+ "Fleet | Houseboat": {
+  "location": [
+   0.0,
+   0.0,
+   0.033653564751148224
+  ],
+  "rotation_euler": [
+   -0.3100000023841858,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.49000000953674316,
+   0.49000000953674316,
+   0.49000000953674316
+  ],
+  "visible_shadow": false,
+  "parent": "Model | houseboat"
+ },
+ "B038 | Size and history stay fixed": {
+  "location": [
+   0.3878476917743683,
+   -0.6996957659721375,
+   0.013000000268220901
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B036 | Speed study"
+ },
+ "Focus ring.002": {
+  "visible_shadow": false,
+  "parent": "B038 | Size and history stay fixed"
+ },
+ "Focus ring.003": {
+  "visible_shadow": false,
+  "parent": "B038 | Size and history stay fixed"
+ },
+ "Porcelain pin.002": {
+  "location": [
+   0.0,
+   0.0,
+   0.004999999888241291
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Size and history stay fixed"
+ },
+ "B038 | Plumb line": {
+  "location": [
+   0.36270806193351746,
+   -0.7291698455810547,
+   0.024000000208616257
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B036 | Speed study"
+ },
+ "Drop | warm core": {
+  "location": [
+   0.0,
+   0.0,
+   0.011500000022351742
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.011500000022351742
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.001": {
+  "location": [
+   0.0,
+   0.0,
+   0.05911904573440552
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.001": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.05911904573440552
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.002": {
+  "location": [
+   0.0,
+   0.0,
+   0.10673809796571732
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.002": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.10673809796571732
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.003": {
+  "location": [
+   0.0,
+   0.0,
+   0.15435713529586792
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.003": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.15435713529586792
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.004": {
+  "location": [
+   0.0,
+   0.0,
+   0.20197619497776031
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.004": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.20197619497776031
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.005": {
+  "location": [
+   0.0,
+   0.0,
+   0.24959522485733032
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.005": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.24959522485733032
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.006": {
+  "location": [
+   0.0,
+   0.0,
+   0.2972142994403839
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.006": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.2972142994403839
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.007": {
+  "location": [
+   0.0,
+   0.0,
+   0.3448333442211151
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.007": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.3448333442211151
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.008": {
+  "location": [
+   0.0,
+   0.0,
+   0.3924523890018463
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.008": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.3924523890018463
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.009": {
+  "location": [
+   0.0,
+   0.0,
+   0.4400714337825775
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.009": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.4400714337825775
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.010": {
+  "location": [
+   0.0,
+   0.0,
+   0.4876904785633087
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.010": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.4876904785633087
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.011": {
+  "location": [
+   0.0,
+   0.0,
+   0.5353095531463623
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.011": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.5353095531463623
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.012": {
+  "location": [
+   0.0,
+   0.0,
+   0.5829285979270935
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.012": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.5829285979270935
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.013": {
+  "location": [
+   0.0,
+   0.0,
+   0.6305476427078247
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.013": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.6305476427078247
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.014": {
+  "location": [
+   0.0,
+   0.0,
+   0.6781666874885559
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.014": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.6781666874885559
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.015": {
+  "location": [
+   0.0,
+   0.0,
+   0.7257857322692871
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.015": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.7257857322692871
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.016": {
+  "location": [
+   0.0,
+   0.0,
+   0.7734047770500183
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.016": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.7734047770500183
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.017": {
+  "location": [
+   0.0,
+   0.0,
+   0.8210238218307495
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.017": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.8210238218307495
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.018": {
+  "location": [
+   0.0,
+   0.0,
+   0.8686428666114807
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.018": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.8686428666114807
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.019": {
+  "location": [
+   0.0,
+   0.0,
+   0.9162619113922119
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.019": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.9162619113922119
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm core.020": {
+  "location": [
+   0.0,
+   0.0,
+   0.9638809561729431
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "Drop | warm edge.020": {
+  "location": [
+   0.0,
+   0.00800000037997961,
+   0.9638809561729431
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "visible_shadow": false,
+  "parent": "B038 | Plumb line"
+ },
+ "04 | Purpose study": {
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04.01    /   Size, history and speed • origin"
+ },
+ "B043 | Patrol course": {
+  "location": [
+   0.3156256675720215,
+   -0.6964235901832581,
+   1.0099999904632568
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   -0.1899999976158142
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "delta_location": [
+   0.9950000047683716,
+   -0.16393613815307617,
+   -0.5787990093231201
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04 | Purpose study"
+ },
+ "Fleet | Cutter": {
+  "scale": [
+   0.46000000834465027,
+   0.46000000834465027,
+   0.46000000834465027
+  ],
+  "visible_shadow": false,
+  "parent": "B043 | Patrol course"
+ },
+ "Patrol | Wake": {
+  "location": [
+   -0.18000000715255737,
+   0.0,
+   0.009999999776482582
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B043 | Patrol course"
+ },
+ "Foam": {
+  "visible_shadow": false,
+  "parent": "Patrol | Wake"
+ },
+ "Bow wash": {
+  "visible_shadow": false,
+  "parent": "Patrol | Wake"
+ },
+ "Foam.001": {
+  "visible_shadow": false,
+  "parent": "Patrol | Wake"
+ },
+ "Bow wash.001": {
+  "visible_shadow": false,
+  "parent": "Patrol | Wake"
+ },
+ "B044 | Home": {
+  "location": [
+   -0.8684219717979431,
+   -1.6598645448684692,
+   0.6266593933105469
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "delta_location": [
+   0.0,
+   -0.09170722961425781,
+   0.29846203327178955
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04 | Purpose study"
+ },
+ "Fleet | Houseboat.001": {
+  "rotation_euler": [
+   0.0,
+   0.0,
+   -0.18000000715255737
+  ],
+  "scale": [
+   0.46299999952316284,
+   0.46299999952316284,
+   0.46299999952316284
+  ],
+  "visible_shadow": false,
+  "parent": "B044 | Home"
+ },
+ "Home | Cabin window": {
+  "location": [
+   -0.29499998688697815,
+   -0.164000004529953,
+   0.2549999952316284
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Fleet | Houseboat.001"
+ },
+ "Home | Lamp": {
+  "location": [
+   -0.03099999949336052,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "parent": "Home | Cabin window"
+ },
+ "Home | Reflector": {
+  "location": [
+   -0.03099999949336052,
+   -0.004999999888241291,
+   0.024000000208616257
+  ],
+  "visible_shadow": false,
+  "parent": "Home | Cabin window"
+ },
+ "Home | Lamp.001": {
+  "location": [
+   0.03099999949336052,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "parent": "Home | Cabin window"
+ },
+ "Home | Reflector.001": {
+  "location": [
+   0.03099999949336052,
+   -0.004999999888241291,
+   0.024000000208616257
+  ],
+  "visible_shadow": false,
+  "parent": "Home | Cabin window"
+ },
+ "Home | Cabin window.001": {
+  "location": [
+   0.13199999928474426,
+   -0.164000004529953,
+   0.2549999952316284
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Fleet | Houseboat.001"
+ },
+ "Home | Lamp.002": {
+  "location": [
+   -0.03099999949336052,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "parent": "Home | Cabin window.001"
+ },
+ "Home | Reflector.002": {
+  "location": [
+   -0.03099999949336052,
+   -0.004999999888241291,
+   0.024000000208616257
+  ],
+  "visible_shadow": false,
+  "parent": "Home | Cabin window.001"
+ },
+ "Home | Lamp.003": {
+  "location": [
+   0.03099999949336052,
+   0.0,
+   0.0
+  ],
+  "visible_shadow": false,
+  "parent": "Home | Cabin window.001"
+ },
+ "Home | Reflector.003": {
+  "location": [
+   0.03099999949336052,
+   -0.004999999888241291,
+   0.024000000208616257
+  ],
+  "visible_shadow": false,
+  "parent": "Home | Cabin window.001"
+ },
+ "Function | Home": {
+  "location": [
+   -0.01054458599537611,
+   -1.6414157152175903,
+   0.7579298615455627
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04 R2 | Label support",
+  "parent_inverse": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.2999999523162842
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "Function | Patrol": {
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Connection | Patrol • span"
+ },
+ "B045 | Three independent values": {
+  "location": [
+   0.0,
+   -2.3620028495788574,
+   1.085131049156189
+  ],
+  "rotation_euler": [
+   1.2566370964050293,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.6528662443161011,
+   0.6528662443161011,
+   0.6528662443161011
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04 | Purpose study"
+ },
+ "Coordinate register": {
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "R4 | New cell • Coordinate register"
+ },
+ "Coordinate ink": {
+  "location": [
+   0.0,
+   0.0,
+   0.006000000052154064
+  ],
+  "scale": [
+   1.1799999475479126,
+   1.0,
+   1.0
+  ],
+  "visible_shadow": false,
+  "parent": "Coordinate register"
+ },
+ "B046 | Make room": {
+  "location": [
+   -0.12200000137090683,
+   0.0,
+   0.023000000044703484
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Coordinate register"
+ },
+ "Ink | ,.003": {
+  "location": [
+   -0.4690000116825104,
+   0.0,
+   0.004999999888241291
+  ],
+  "scale": [
+   0.2545454502105713,
+   0.2545454502105713,
+   0.2545454502105713
+  ],
+  "visible_shadow": false,
+  "parent": "B046 | Make room"
+ },
+ "Ink | ,.004": {
+  "location": [
+   0.34700000286102295,
+   0.0,
+   0.004999999888241291
+  ],
+  "scale": [
+   0.2545454502105713,
+   0.2545454502105713,
+   0.2545454502105713
+  ],
+  "visible_shadow": false,
+  "parent": "B046 | Make room"
+ },
+ "Ink | SIZE.001": {
+  "location": [
+   -0.7049999833106995,
+   0.0,
+   0.006000000052154064
+  ],
+  "scale": [
+   0.23898304998874664,
+   0.23898304998874664,
+   0.23898304998874664
+  ],
+  "visible_shadow": false,
+  "parent": "B046 | Make room"
+ },
+ "B045 | SIZE": {
+  "location": [
+   -0.7049999833106995,
+   -0.10499999672174454,
+   0.00800000037997961
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B046 | Make room"
+ },
+ "Indicator | SIZE": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "B045 | SIZE"
+ },
+ "Ink | HISTORY": {
+  "location": [
+   -0.057999998331069946,
+   0.0,
+   0.006000000052154064
+  ],
+  "scale": [
+   0.23898304998874664,
+   0.23898304998874664,
+   0.23898304998874664
+  ],
+  "visible_shadow": false,
+  "parent": "B046 | Make room"
+ },
+ "B045 | HISTORY": {
+  "location": [
+   -0.057999998331069946,
+   -0.10499999672174454,
+   0.00800000037997961
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B046 | Make room"
+ },
+ "Indicator | HISTORY": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "B045 | HISTORY"
+ },
+ "Ink | SPEED.001": {
+  "location": [
+   0.6539999842643738,
+   0.0,
+   0.006000000052154064
+  ],
+  "scale": [
+   0.23898304998874664,
+   0.23898304998874664,
+   0.23898304998874664
+  ],
+  "visible_shadow": false,
+  "parent": "B046 | Make room"
+ },
+ "B045 | SPEED": {
+  "location": [
+   0.6539999842643738,
+   -0.10499999672174454,
+   0.00800000037997961
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B046 | Make room"
+ },
+ "Indicator | SPEED": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "visible_shadow": false,
+  "parent": "B045 | SPEED"
+ },
+ "Register jaw": {
+  "location": [
+   -1.2009999752044678,
+   0.0,
+   0.02500000037252903
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Coordinate register"
+ },
+ "Bracket": {
+  "visible_shadow": false,
+  "parent": "Register jaw"
+ },
+ "Register jaw.001": {
+  "location": [
+   1.2009999752044678,
+   0.0,
+   0.02500000037252903
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Coordinate register"
+ },
+ "Bracket.001": {
+  "visible_shadow": false,
+  "parent": "Register jaw.001"
+ },
+ "B046 | A fourth value": {
+  "location": [
+   0.9100000262260437,
+   0.0,
+   0.026000000536441803
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Coordinate register"
+ },
+ "Ink | ,.005": {
+  "location": [
+   -0.10600002855062485,
+   0.0,
+   0.004999999888241291
+  ],
+  "scale": [
+   0.2545454502105713,
+   0.2545454502105713,
+   0.2545454502105713
+  ],
+  "delta_scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "parent": "B046 | A fourth value"
+ },
+ "Ink | ?": {
+  "location": [
+   0.06400000303983688,
+   0.0,
+   0.004999999888241291
+  ],
+  "scale": [
+   0.2881355881690979,
+   0.2881355881690979,
+   0.2881355881690979
+  ],
+  "hide_render": true,
+  "visible_shadow": false,
+  "parent": "B046 | A fourth value"
+ },
+ "B045 | Shared corner": {
+  "location": [
+   -0.5724219679832458,
+   -1.6598645448684692,
+   0.6346594095230103
+  ],
+  "rotation_euler": [
+   0.0,
+   0.0,
+   0.6632251143455505
+  ],
+  "scale": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "delta_location": [
+   0.11999999731779099,
+   -0.09031820297241211,
+   0.3183404505252838
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "04 | Purpose study"
+ },
+ "Corner | Copper rivet": {
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "delta_scale": [
+   1.3700000047683716,
+   1.3700000047683716,
+   1.3700000047683716
+  ],
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B045 | Shared corner"
+ },
+ "B045 | Size": {
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "delta_scale": [
+   0.7799999713897705,
+   1.0,
+   1.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B045 | Shared corner"
+ },
+ "Size | Rail": {
+  "location": [
+   0.2529999911785126,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_scale": [
+   1.4299999475479126,
+   1.4299999475479126,
+   1.0
+  ],
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B045 | Size"
+ },
+ "Size | Arrow": {
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B045 | Size"
+ },
+ "B045 | History": {
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "delta_scale": [
+   1.0,
+   0.6850000023841858,
+   1.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B045 | Shared corner"
+ },
+ "History | Rail": {
+  "location": [
+   0.0,
+   0.36550000309944153,
+   0.0
+  ],
+  "rotation_euler": [
+   -1.570796251296997,
+   -3.141592502593994,
+   -0.0
+  ],
+  "delta_location": [
+   0.0,
+   -0.03660000115633011,
+   0.0
+  ],
+  "delta_scale": [
+   1.4299999475479126,
+   1.4299999475479126,
+   0.8999999761581421
+  ],
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B045 | History"
+ },
+ "History | Depth notch": {
+  "location": [
+   0.0,
+   0.1688610017299652,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B045 | History"
+ },
+ "History | Depth notch.001": {
+  "location": [
+   0.0,
+   0.3377220034599304,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B045 | History"
+ },
+ "History | Depth notch.002": {
+  "location": [
+   0.0,
+   0.5065829753875732,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B045 | History"
+ },
+ "History | Arrow": {
+  "delta_location": [
+   0.0,
+   -0.4191000163555145,
+   0.0
+  ],
+  "delta_scale": [
+   0.5600000023841858,
+   1.5499999523162842,
+   0.5600000023841858
+  ],
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B045 | History"
+ },
+ "B045 | Speed": {
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "delta_scale": [
+   1.0,
+   1.0,
+   1.3899999856948853
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B045 | Shared corner"
+ },
+ "Speed | Rail": {
+  "location": [
+   0.0,
+   0.0,
+   0.11150000244379044
+  ],
+  "rotation_euler": [
+   0.0,
+   -0.0,
+   -3.141592502593994
+  ],
+  "delta_scale": [
+   1.4299999475479126,
+   1.4299999475479126,
+   1.0
+  ],
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B045 | Speed"
+ },
+ "Speed | Starting mark": {
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B045 | Speed"
+ },
+ "Speed | Arrow": {
+  "delta_scale": [
+   0.949999988079071,
+   0.949999988079071,
+   1.0
+  ],
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B045 | Speed"
+ },
+ "B046 | Right angle witness": {
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B045 | Shared corner"
+ },
+ "Corner": {
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B046 | Right angle witness"
+ },
+ "Corner.001": {
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "B046 | Right angle witness"
+ },
+ "B047 | Trial direction": {
+  "rotation_euler": [
+   0.0,
+   -0.5061454772949219,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "delta_scale": [
+   0.828000009059906,
+   1.0,
+   1.0
+  ],
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B045 | Shared corner"
+ },
+ "Trial | Segment": {
+  "location": [
+   0.04050000011920929,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_scale": [
+   1.4600000381469727,
+   1.4600000381469727,
+   1.0
+  ],
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B047 | Trial direction"
+ },
+ "Trial | Segment.001": {
+  "location": [
+   0.11050000041723251,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_scale": [
+   1.4600000381469727,
+   1.4600000381469727,
+   1.0
+  ],
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B047 | Trial direction"
+ },
+ "Trial | Segment.002": {
+  "location": [
+   0.18050000071525574,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_scale": [
+   1.4600000381469727,
+   1.4600000381469727,
+   1.0
+  ],
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B047 | Trial direction"
+ },
+ "Trial | Segment.003": {
+  "location": [
+   0.25050002336502075,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_scale": [
+   1.4600000381469727,
+   1.4600000381469727,
+   1.0
+  ],
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B047 | Trial direction"
+ },
+ "Trial | Segment.004": {
+  "location": [
+   0.3205000162124634,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_scale": [
+   1.4600000381469727,
+   1.4600000381469727,
+   1.0
+  ],
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B047 | Trial direction"
+ },
+ "Trial | Segment.005": {
+  "location": [
+   0.390500009059906,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_scale": [
+   1.4600000381469727,
+   1.4600000381469727,
+   1.0
+  ],
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B047 | Trial direction"
+ },
+ "Trial | Segment.006": {
+  "location": [
+   0.46050000190734863,
+   0.0,
+   0.0
+  ],
+  "rotation_euler": [
+   1.5707963705062866,
+   -0.0,
+   1.5707963705062866
+  ],
+  "delta_scale": [
+   1.4600000381469727,
+   1.4600000381469727,
+   1.0
+  ],
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B047 | Trial direction"
+ },
+ "Trial | Point": {
+  "delta_scale": [
+   1.0,
+   0.5,
+   0.5
+  ],
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B047 | Trial direction"
+ },
+ "B040": {
+  "location": [
+   0.10000000149011612,
+   -1.8924579620361328,
+   1.81044340133667
+  ],
+  "rotation_euler": [
+   1.2566375732421875,
+   -0.0,
+   0.0
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "empty_display_size": 0.18000000715255737
+ },
+ "Viewfinder corner": {
+  "hide_render": true,
+  "visible_shadow": false,
+  "parent": "B040"
+ },
+ "Viewfinder corner.001": {
+  "hide_render": true,
+  "visible_shadow": false,
+  "parent": "B040"
+ },
+ "Viewfinder corner.002": {
+  "hide_render": true,
+  "visible_shadow": false,
+  "parent": "B040"
+ },
+ "Viewfinder corner.003": {
+  "hide_render": true,
+  "visible_shadow": false,
+  "parent": "B040"
+ },
+ "Tag | 02": {
+  "location": [
+   -1.8830000162124634,
+   1.1670000553131104,
+   0.006000000052154064
+  ],
+  "hide_render": true,
+  "visible_shadow": false,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "B040"
+ },
+ "02 | enamel": {
+  "location": [
+   0.0,
+   0.0,
+   0.010999999940395355
+  ],
+  "hide_render": true,
+  "visible_shadow": false,
+  "parent": "Tag | 02"
+ },
+ "Ink | 02": {
+  "location": [
+   0.0,
+   0.0,
+   0.02500000037252903
+  ],
+  "scale": [
+   0.17454545199871063,
+   0.17454545199871063,
+   0.17454545199871063
+  ],
+  "hide_render": true,
+  "visible_shadow": false,
+  "parent": "Tag | 02"
+ },
+ "Flash": {
+  "location": [
+   0.0,
+   0.0,
+   -4.599999904632568
+  ],
+  "scale": [
+   9.999999747378752e-06,
+   9.999999747378752e-06,
+   9.999999747378752e-06
+  ],
+  "hide_render": true,
+  "empty_display_size": 0.18000000715255737,
+  "parent": "Camera | Wide → Tray"
+ },
+ "Shutter blade": {
+  "hide_render": true
+ },
+ "Shutter blade.001": {
+  "hide_render": true
+ },
+ "Filament | cutter • A": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Map pin | cutter"
+ },
+ "Filament | cutter • B": {
+  "location": [
+   -0.32100000977516174,
+   -0.03700000047683716,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Word | cutter"
+ },
+ "Connection | Patrol • A": {
+  "location": [
+   0.3075000047683716,
+   0.0,
+   0.0
+  ],
+  "hide_render": true,
+  "empty_display_size": 0.012000000104308128,
+  "parent": "Word | cutter"
+ },
+ "Connection | Patrol • B": {
+  "location": [
+   0.0,
+   0.0,
+   0.029999999329447746
+  ],
+  "hide_render": true,
+  "empty_display_size": 0.012000000104308128,
+  "parent": "B043 | Patrol course"
+ },
+ "B048 | Phosphor projection": {
+  "location": [
+   0.0,
+   -0.017999999225139618,
+   0.0
+  ],
+  "scale": [
+   0.8666207194328308,
+   0.8666207194328308,
+   0.8666207194328308
+  ],
+  "empty_display_size": 0.18000000715255737,
+  "parent": "CRT | glass"
+ },
+ "B048 | Phosphor": {
+  "location": [
+   0.0,
+   -0.003000000026077032,
+   0.0
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false,
+  "parent": "CRT | glass"
+ },
+ "B048 | Interior": {
+  "location": [
+   3.799708366394043,
+   2.272213935852051,
+   0.9917076826095581
+  ],
+  "rotation_euler": [
+   -0.6288368105888367,
+   1.3235404772160564e-08,
+   -0.144942507147789
+  ],
+  "scale": [
+   2.6000001430511475,
+   1.0,
+   2.6000001430511475
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_shadow": false
+ },
+ "Rim | galleon": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "parent": "Word | galleon"
+ },
+ "Glaze | galleon": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "parent": "Word | galleon"
+ },
+ "Ink | GALLEON.001": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.19042490422725677,
+   0.19042490422725677,
+   0.19042490422725677
+  ],
+  "parent": "Word | galleon"
+ },
+ "Rim | yacht": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "parent": "Word | yacht"
+ },
+ "Glaze | yacht": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "parent": "Word | yacht"
+ },
+ "Ink | YACHT.001": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.19042502343654633,
+   0.19042502343654633,
+   0.19042502343654633
+  ],
+  "parent": "Word | yacht"
+ },
+ "Rim | runabout": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "parent": "Word | runabout"
+ },
+ "Glaze | runabout": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "parent": "Word | runabout"
+ },
+ "Ink | RUNABOUT.001": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.19042523205280304,
+   0.19042523205280304,
+   0.19042523205280304
+  ],
+  "parent": "Word | runabout"
+ },
+ "Rim | canoe": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "parent": "Word | canoe"
+ },
+ "Glaze | canoe": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "parent": "Word | canoe"
+ },
+ "Ink | CANOE.001": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.19042448699474335,
+   0.19042448699474335,
+   0.19042448699474335
+  ],
+  "parent": "Word | canoe"
+ },
+ "Rim | kayak": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "parent": "Word | kayak"
+ },
+ "Glaze | kayak": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "parent": "Word | kayak"
+ },
+ "Ink | KAYAK.001": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.1904248148202896,
+   0.1904248148202896,
+   0.1904248148202896
+  ],
+  "parent": "Word | kayak"
+ },
+ "Rim | coracle": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "parent": "Word | coracle"
+ },
+ "Glaze | coracle": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "parent": "Word | coracle"
+ },
+ "Ink | CORACLE": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.1904248148202896,
+   0.1904248148202896,
+   0.1904248148202896
+  ],
+  "parent": "Word | coracle"
+ },
+ "Rim | longship": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "parent": "Word | longship"
+ },
+ "Glaze | longship": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "parent": "Word | longship"
+ },
+ "Ink | LONGSHIP": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.19042448699474335,
+   0.19042448699474335,
+   0.19042448699474335
+  ],
+  "parent": "Word | longship"
+ },
+ "Rim | trireme": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "parent": "Word | trireme"
+ },
+ "Glaze | trireme": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "parent": "Word | trireme"
+ },
+ "Ink | TRIREME": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.1904248148202896,
+   0.1904248148202896,
+   0.1904248148202896
+  ],
+  "parent": "Word | trireme"
+ },
+ "Rim | carrack": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "parent": "Word | carrack"
+ },
+ "Glaze | carrack": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "parent": "Word | carrack"
+ },
+ "Ink | CARRACK": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.1904248148202896,
+   0.1904248148202896,
+   0.1904248148202896
+  ],
+  "parent": "Word | carrack"
+ },
+ "Rim | hovercraft": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "parent": "Word | hovercraft"
+ },
+ "Glaze | hovercraft": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "parent": "Word | hovercraft"
+ },
+ "Ink | HOVERCRAFT": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.19042523205280304,
+   0.19042523205280304,
+   0.19042523205280304
+  ],
+  "parent": "Word | hovercraft"
+ },
+ "Rim | cutter": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "parent": "Word | cutter"
+ },
+ "Glaze | cutter": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "hide_render": true,
+  "parent": "Word | cutter"
+ },
+ "Ink | CUTTER": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.19042502343654633,
+   0.19042502343654633,
+   0.19042502343654633
+  ],
+  "hide_render": true,
+  "parent": "Word | cutter"
+ },
+ "Tether.A | Leader thread | carrack": {
+  "location": [
+   0.0,
+   0.0,
+   0.012000000104308128
+  ],
+  "empty_display_size": 0.019999999552965164,
+  "parent": "Map pin | carrack"
+ },
+ "Tether.B | Leader thread | carrack": {
+  "location": [
+   -0.36488038301467896,
+   -0.05627256631851196,
+   0.0040194690227508545
+  ],
+  "empty_display_size": 0.019999999552965164,
+  "parent": "Word | carrack"
+ },
+ "Clear plate | Rim | galleon": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | galleon"
+ },
+ "Clear plate | Glaze | galleon": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | galleon"
+ },
+ "Clear plate | Ink | GALLEON.001": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.19042490422725677,
+   0.19042490422725677,
+   0.19042490422725677
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | galleon"
+ },
+ "Clear plate | Rim | yacht": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | yacht"
+ },
+ "Clear plate | Glaze | yacht": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | yacht"
+ },
+ "Clear plate | Ink | YACHT.001": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.19042502343654633,
+   0.19042502343654633,
+   0.19042502343654633
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | yacht"
+ },
+ "Clear plate | Rim | runabout": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | runabout"
+ },
+ "Clear plate | Glaze | runabout": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | runabout"
+ },
+ "Clear plate | Ink | RUNABOUT.001": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.19042523205280304,
+   0.19042523205280304,
+   0.19042523205280304
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | runabout"
+ },
+ "Clear plate | Rim | canoe": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | canoe"
+ },
+ "Clear plate | Glaze | canoe": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | canoe"
+ },
+ "Clear plate | Ink | CANOE.001": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.19042448699474335,
+   0.19042448699474335,
+   0.19042448699474335
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | canoe"
+ },
+ "Clear plate | Rim | kayak": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | kayak"
+ },
+ "Clear plate | Glaze | kayak": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | kayak"
+ },
+ "Clear plate | Ink | KAYAK.001": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.1904248148202896,
+   0.1904248148202896,
+   0.1904248148202896
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | kayak"
+ },
+ "Clear plate | Rim | coracle": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | coracle"
+ },
+ "Clear plate | Glaze | coracle": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | coracle"
+ },
+ "Clear plate | Ink | CORACLE": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.1904248148202896,
+   0.1904248148202896,
+   0.1904248148202896
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | coracle"
+ },
+ "Clear plate | Rim | longship": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | longship"
+ },
+ "Clear plate | Glaze | longship": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | longship"
+ },
+ "Clear plate | Ink | LONGSHIP": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.19042448699474335,
+   0.19042448699474335,
+   0.19042448699474335
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | longship"
+ },
+ "Clear plate | Rim | trireme": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | trireme"
+ },
+ "Clear plate | Glaze | trireme": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | trireme"
+ },
+ "Clear plate | Ink | TRIREME": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.1904248148202896,
+   0.1904248148202896,
+   0.1904248148202896
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | trireme"
+ },
+ "Clear plate | Rim | carrack": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | carrack"
+ },
+ "Clear plate | Glaze | carrack": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | carrack"
+ },
+ "Clear plate | Ink | CARRACK": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.1904248148202896,
+   0.1904248148202896,
+   0.1904248148202896
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | carrack"
+ },
+ "Clear plate | Rim | hovercraft": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | hovercraft"
+ },
+ "Clear plate | Glaze | hovercraft": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | hovercraft"
+ },
+ "Clear plate | Ink | HOVERCRAFT": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.19042523205280304,
+   0.19042523205280304,
+   0.19042523205280304
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | hovercraft"
+ },
+ "Clear plate | Rim | cutter": {
+  "location": [
+   0.0,
+   0.0,
+   0.004000000189989805
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | cutter"
+ },
+ "Clear plate | Glaze | cutter": {
+  "location": [
+   0.0,
+   0.0,
+   0.014000000432133675
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | cutter"
+ },
+ "Clear plate | Ink | CUTTER": {
+  "location": [
+   0.0,
+   0.003000000026077032,
+   0.02199999988079071
+  ],
+  "scale": [
+   0.19042502343654633,
+   0.19042502343654633,
+   0.19042502343654633
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Word | cutter"
+ },
+ "Origin grid | Size, history and speed": {
+  "scale": [
+   0.9430985450744629,
+   0.9430985450744629,
+   0.9430985450744629
+  ],
+  "visible_shadow": false,
+  "parent": "Hub | tray"
+ },
+ "Origin grid | Size, history and speed | z spindle": {
+  "scale": [
+   0.9430985450744629,
+   0.9430985450744629,
+   0.9430985450744629
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "parent": "Hub | tray"
+ },
+ "04 R3 | Movement reference": {
+  "location": [
+   -0.7684219479560852,
+   -2.3315718173980713,
+   1.0031213760375977
+  ]
+ },
+ "04 R3 | Depth divisions": {
+  "scale": [
+   1.0,
+   0.0010000000474974513,
+   1.0
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "04 R3 | Movement reference"
+ },
+ "04 R3 | XY position": {
+  "location": [
+   0.08865833282470703,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.0010000000474974513,
+   0.0010000000474974513,
+   1.0
+  ],
+  "parent": "04 R3 | Movement reference"
+ },
+ "04 R3 | Hull footprint": {
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "04 R3 | XY position"
+ },
+ "04 R3 | Footprint rim": {
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "04 R3 | XY position"
+ },
+ "04 R3 | Vertical separation": {
+  "scale": [
+   1.0,
+   1.0,
+   0.0010000000474974513
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "04 R3 | Movement reference"
+ },
+ "04 R3 | Speed square with size": {
+  "scale": [
+   0.0010000000474974513,
+   0.0010000000474974513,
+   0.0010000000474974513
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "B045 | Shared corner"
+ },
+ "04 R3 | History right angle": {
+  "rotation_euler": [
+   0.0,
+   -1.5707963705062866,
+   0.0
+  ],
+  "parent": "B045 | Shared corner"
+ },
+ "04 R3 | History square with candidate": {
+  "scale": [
+   0.0010000000474974513,
+   0.0010000000474974513,
+   0.0010000000474974513
+  ],
+  "hide_render": true,
+  "hide_viewport": true,
+  "visible_diffuse": false,
+  "visible_glossy": false,
+  "visible_transmission": false,
+  "visible_volume_scatter": false,
+  "visible_shadow": false,
+  "parent": "04 R3 | History right angle"
+ }
+}

@@ -1,0 +1,1884 @@
+{
+ "from_library": {
+  "Atelier • Waxed cherry": "workshop",
+  "Atelier • Walnut": "workshop",
+  "Atelier • Sienna": "workshop",
+  "Atelier • Oat glaze": "workshop",
+  "Atelier • Mortises": "workshop",
+  "Atelier • Lake glaze": "workshop",
+  "Atelier • Mint glaze": "workshop",
+  "Atelier • Burnt ochre": "workshop",
+  "Atelier • Jade glaze": "workshop",
+  "Atelier • Deep celadon": "workshop",
+  "Atelier • Deep walnut": "workshop",
+  "Atelier • Linen and oak": "workshop",
+  "Atelier • Peacock blue": "workshop",
+  "Daybreak · edge": "workshop",
+  "Unlit": "workshop",
+  "Pot | blue glaze": "workshop",
+  "Atelier • Old brass": "workshop",
+  "CRT | Warm graphite": "workshop",
+  "Atelier • Painted moulding": "workshop",
+  "Bench | planed cherry": "workshop",
+  "Edge | fruit wood": "workshop",
+  "Sign | deep green enamel": "workshop",
+  "Sign | satin brass": "workshop",
+  "Sign | shaded binding": "workshop",
+  "CRT | Function keys": "workshop",
+  "Atelier • Green shadow": "workshop",
+  "Atelier • Sunward": "workshop",
+  "Atelier • Underleaf": "workshop",
+  "Atelier • Meadow": "workshop",
+  "CRT | Status amber": "workshop",
+  "CRT | Braided lead": "workshop",
+  "CRT | Almond keys": "workshop",
+  "CRT | Enter": "workshop",
+  "Bronze": "workshop",
+  "Inlay | honey": "workshop",
+  "Daybreak · haze": "workshop",
+  "Daybreak · leaves": "workshop",
+  "Daybreak · foliage": "workshop",
+  "Daybreak · sky": "workshop",
+  "Bench seams": "workshop",
+  "Brass": "workshop",
+  "CRT | Aperture": "workshop",
+  "CRT | Adjustment dial": "workshop",
+  "Porcelain": "workshop",
+  "Jade": "workshop",
+  "Satin gold": "workshop",
+  "Slip": "workshop",
+  "Binding | wine shadows": "dictionary",
+  "Binding | oxblood": "dictionary",
+  "Binding | foil": "dictionary",
+  "Dictionary | gutter": "dictionary",
+  "Dictionary | ivory paper": "dictionary",
+  "Dictionary | warm paper": "dictionary",
+  "Dictionary | rubric": "dictionary",
+  "Dictionary | printed entry": "dictionary",
+  "Dictionary | printed line": "dictionary",
+  "Dictionary | page edge 0": "dictionary",
+  "Dictionary | page edge 1": "dictionary",
+  "Dictionary | page edge 3": "dictionary",
+  "Dictionary | page edge 2": "dictionary",
+  "Dictionary | endpaper": "dictionary",
+  "Binding | ribbon": "dictionary",
+  "Inlay | #132B39": "plane",
+  "Inlay | #00595B": "plane",
+  "Inlay | #E69F37": "plane",
+  "Fleet • #107377": "plane",
+  "Fleet • #7D3823": "plane"
+ },
+ "local": [
+  "04 R2 | Studio shade",
+  "04 R2 | Table shade",
+  "04 R3 | Boat contact",
+  "04 R3 | Boat contact rim",
+  "04 R3 | Candidate",
+  "04 R3 | History",
+  "04 R3 | Perpendicular",
+  "04 R3 | Plane ruling",
+  "04 R3 | Size",
+  "04 R3 | Speed",
+  "04 R4 | SPEED rim • brass",
+  "Arrow | malachite",
+  "B001 | LLM | phosphor",
+  "B001 | Numbers | brass lip",
+  "B001 | Numbers | enamel",
+  "B001 | Numbers | sides",
+  "B002 | English | brass lip",
+  "B002 | English | enamel",
+  "B002 | English | sides",
+  "B007 | Google | phosphor",
+  "B007 | Numeral glint",
+  "B038 | Ground mark",
+  "B038 | Warm light",
+  "B040 | Photograph",
+  "B047 | Square corner 171",
+  "B047 | Square corner 1713",
+  "B047 | Square outline 171",
+  "B047 | Square outline 1713",
+  "B048 | Amber point",
+  "B048 | CRT interior and amber afterglow",
+  "B048 | Glow in deep teal",
+  "Bulb | antique brass",
+  "Bulb | opaline amber",
+  "Bulb | thread",
+  "CRT | Bezel chamfer",
+  "CRT | Case seams",
+  "CRT | Deep teal",
+  "CRT | Ivory ABS",
+  "CRT | Phosphor",
+  "CRT | Putty",
+  "Corner light",
+  "Corner | Receding leg",
+  "Cue | FOURTH",
+  "Cue | HISTORY",
+  "Cue | SIZE",
+  "Cue | SPEED",
+  "Echo | ember",
+  "Ember",
+  "Eraser | rose",
+  "Fleet • #152D44",
+  "Fleet • #20556A",
+  "Fleet • #4A2830",
+  "Fleet • #A5342E",
+  "Fleet • #CC5133",
+  "Fleet • #CC8142",
+  "Fleet • #E6A74D",
+  "Fleet • #F7CD6A",
+  "Fleet • #FFF0C4",
+  "Fleet • #FFF9E6",
+  "Fork | glass",
+  "Glaze | egg yolk",
+  "Glaze | petrol",
+  "Glaze | seafoam",
+  "Home | Amber glass",
+  "Ink | graphite",
+  "Inlay | #00595B flat",
+  "Inlay | #132B39 flat",
+  "Inlay | #327C80",
+  "Inlay | #5B2A86",
+  "Inlay | #80552F",
+  "Inlay | #B23E23",
+  "Inlay | #C8B596",
+  "Inlay | #EDA854",
+  "Inlay | #FFAD40",
+  "Inlay | #FFF0CA",
+  "Inlay | #FFF5DA",
+  "Inlay | #FFFDB1",
+  "Inlay | walnut",
+  "Junction | amber",
+  "Map | canoe | edge",
+  "Map | canoe | ink",
+  "Map | canoe | line",
+  "Map | canoe | tablet",
+  "Map | carrack | edge",
+  "Map | carrack | ink",
+  "Map | carrack | line",
+  "Map | carrack | tablet",
+  "Map | coracle | edge",
+  "Map | coracle | ink",
+  "Map | coracle | line",
+  "Map | coracle | tablet",
+  "Map | cutter | edge",
+  "Map | cutter | ink",
+  "Map | cutter | line",
+  "Map | cutter | line | glow C6",
+  "Map | cutter | tablet",
+  "Map | galleon | edge",
+  "Map | galleon | ink",
+  "Map | galleon | line",
+  "Map | galleon | tablet",
+  "Map | houseboat | edge",
+  "Map | houseboat | ink",
+  "Map | houseboat | line",
+  "Map | houseboat | line | glow C6",
+  "Map | houseboat | tablet",
+  "Map | hovercraft | edge",
+  "Map | hovercraft | ink",
+  "Map | hovercraft | line",
+  "Map | hovercraft | tablet",
+  "Map | kayak | edge",
+  "Map | kayak | ink",
+  "Map | kayak | line",
+  "Map | kayak | tablet",
+  "Map | longship | edge",
+  "Map | longship | ink",
+  "Map | longship | line",
+  "Map | longship | tablet",
+  "Map | runabout | edge",
+  "Map | runabout | ink",
+  "Map | runabout | line",
+  "Map | runabout | tablet",
+  "Map | speedboat | edge",
+  "Map | speedboat | ink",
+  "Map | speedboat | line",
+  "Map | speedboat | tablet",
+  "Map | trireme | edge",
+  "Map | trireme | ink",
+  "Map | trireme | line",
+  "Map | trireme | tablet",
+  "Map | yacht | edge",
+  "Map | yacht | ink",
+  "Map | yacht | line",
+  "Map | yacht | tablet",
+  "Next | warm white",
+  "Paper white 2",
+  "Pot | stoneware",
+  "R3 | CRT amber",
+  "R3 | CRT ink edge",
+  "Raw pencil",
+  "Red rule",
+  "Sign | brushed lettering",
+  "Speed grid | Grid",
+  "Speed grid | Grid.001",
+  "Speed grid | Grid.002",
+  "Speed grid | Grid.003",
+  "Speed grid | Grid.004",
+  "Speed grid | Grid.005",
+  "Speed grid | Grid.006",
+  "Speed grid | Grid.007",
+  "Speed grid | Grid.008",
+  "Speed grid | Grid.009",
+  "Speed grid | Grid.010",
+  "Speed grid | Grid.011",
+  "Speed grid | Grid.012",
+  "Speed grid | Grid.013",
+  "Speed grid | Grid.014",
+  "Speed grid | Grid.015",
+  "Speed grid | Grid.016",
+  "Speed grid | Grid.017",
+  "Speed grid | History axis",
+  "Speed grid | Passing light 153",
+  "Speed grid | Passing light 452",
+  "Speed grid | Principal axes",
+  "Speed grid | Spindle",
+  "Speed grid | history",
+  "Speed grid | size",
+  "Speed grid | speed",
+  "Stock | linen",
+  "Teal ink to suspended grid"
+ ],
+ "object_coordinates": {
+  "B048 | Glow in deep teal": {
+   "Texture Coordinate": "B048 | Phosphor projection"
+  },
+  "CRT | Bezel chamfer": {
+   "Texture Coordinate": "Language | glow on bezel",
+   "Texture Coordinate.001": "B007 | Amber spill"
+  },
+  "CRT | Case seams": {
+   "Texture Coordinate": "Language | glow on bezel",
+   "Texture Coordinate.001": "B007 | Amber spill"
+  },
+  "CRT | Deep teal": {
+   "Texture Coordinate": "Language | glow on bezel",
+   "Texture Coordinate.001": "B007 | Amber spill"
+  },
+  "CRT | Ivory ABS": {
+   "Texture Coordinate": "Language | glow on bezel",
+   "Texture Coordinate.001": "B007 | Amber spill"
+  },
+  "CRT | Putty": {
+   "Texture Coordinate": "Language | glow on bezel",
+   "Texture Coordinate.001": "B007 | Amber spill"
+  }
+ },
+ "slots": {
+  "Photo | rim": {
+   "0": "Inlay | #80552F"
+  },
+  "Photo | paper": {
+   "0": "Inlay | #FFF5DA"
+  },
+  "Photo | Full frame": {
+   "0": "B040 | Photograph"
+  },
+  "Indicator | FOURTH": {
+   "0": "Cue | FOURTH"
+  },
+  "Amber • CRT phosphor": {
+   "0": "B048 | Amber point"
+  },
+  "04 R2 | Studio shade": {
+   "0": "04 R2 | Studio shade"
+  },
+  "04 R2 | Table shade": {
+   "0": "04 R2 | Table shade"
+  },
+  "CRT | 0 · 7 • face": {
+   "0": "R3 | CRT amber"
+  },
+  "CRT | 0 · 7 • edge": {
+   "0": "R3 | CRT ink edge"
+  },
+  "CRT | ? · 1563 • face": {
+   "0": "R3 | CRT amber"
+  },
+  "CRT | ? · 1563 • edge": {
+   "0": "R3 | CRT ink edge"
+  },
+  "Glazed foot": {
+   "0": "Pot | stoneware"
+  },
+  "Rim | slip": {
+   "0": "Pot | stoneware"
+  },
+  "Ink dish": {
+   "0": "Pot | stoneware"
+  },
+  "CRT | plinth": {
+   "0": "CRT | Putty"
+  },
+  "CRT | plinth trim": {
+   "0": "CRT | Case seams"
+  },
+  "CRT | turntable": {
+   "0": "CRT | Putty"
+  },
+  "CRT | tapered rear hood": {
+   "0": "CRT | Putty"
+  },
+  "CRT | shell gasket": {
+   "0": "CRT | Case seams"
+  },
+  "CRT | cream housing": {
+   "0": "CRT | Ivory ABS"
+  },
+  "CRT | shadow recess": {
+   "0": "CRT | Bezel chamfer"
+  },
+  "CRT | bevel lip": {
+   "0": "CRT | Putty"
+  },
+  "CRT | screen surround": {
+   "0": "CRT | Deep teal"
+  },
+  "CRT | glass": {
+   "0": "CRT | Phosphor"
+  },
+  "CRT | strip": {
+   "0": "CRT | Bezel chamfer"
+  },
+  "CRT | dial 1 trim 0": {
+   "0": "CRT | Case seams"
+  },
+  "CRT | dial 1 trim 3": {
+   "0": "CRT | Ivory ABS"
+  },
+  "CRT | dial 2 trim 0": {
+   "0": "CRT | Case seams"
+  },
+  "CRT | dial 2 trim 3": {
+   "0": "CRT | Ivory ABS"
+  },
+  "CRT | air intake": {
+   "0": "CRT | Case seams"
+  },
+  "CRT | air intake.001": {
+   "0": "CRT | Case seams"
+  },
+  "CRT | air intake.002": {
+   "0": "CRT | Case seams"
+  },
+  "CRT | air intake.003": {
+   "0": "CRT | Case seams"
+  },
+  "CRT | air intake.004": {
+   "0": "CRT | Case seams"
+  },
+  "CRT | air intake.005": {
+   "0": "CRT | Case seams"
+  },
+  "CRT | air intake.006": {
+   "0": "CRT | Case seams"
+  },
+  "CRT | air intake.007": {
+   "0": "CRT | Case seams"
+  },
+  "CRT | air intake.008": {
+   "0": "CRT | Case seams"
+  },
+  "CRT | air intake.009": {
+   "0": "CRT | Case seams"
+  },
+  "Keyboard | outer casing": {
+   "0": "CRT | Ivory ABS"
+  },
+  "Macro key | F03": {
+   "0": "CRT | Putty"
+  },
+  "Macro key | F04": {
+   "0": "CRT | Putty"
+  },
+  "Macro key | F05": {
+   "0": "CRT | Putty"
+  },
+  "Macro key | F06": {
+   "0": "CRT | Putty"
+  },
+  "Macro key | F07": {
+   "0": "CRT | Putty"
+  },
+  "Macro key | F08": {
+   "0": "CRT | Putty"
+  },
+  "Keypad | 7": {
+   "0": "CRT | Putty"
+  },
+  "Keypad | 8": {
+   "0": "CRT | Putty"
+  },
+  "Keypad | 9": {
+   "0": "CRT | Putty"
+  },
+  "Keypad | 4": {
+   "0": "CRT | Putty"
+  },
+  "Keypad | 5": {
+   "0": "CRT | Putty"
+  },
+  "Keypad | 6": {
+   "0": "CRT | Putty"
+  },
+  "Keypad | 1": {
+   "0": "CRT | Putty"
+  },
+  "Keypad | 2": {
+   "0": "CRT | Putty"
+  },
+  "Keypad | 3": {
+   "0": "CRT | Putty"
+  },
+  "Keypad | 0": {
+   "0": "CRT | Putty"
+  },
+  "B001 | LLM": {
+   "0": "B001 | LLM | phosphor"
+  },
+  "B007 | Google": {
+   "0": "B007 | Google | phosphor"
+  },
+  "Echo | opening": {
+   "0": "Fork | glass"
+  },
+  "Echo | fork": {
+   "0": "Fork | glass"
+  },
+  "Echo | fork.001": {
+   "0": "Fork | glass"
+  },
+  "Echo | junction": {
+   "0": "Echo | ember"
+  },
+  "B006 | next step": {
+   "0": "Next | warm white"
+  },
+  "Lamp | fitting": {
+   "0": "Bulb | thread"
+  },
+  "Lamp | fitting.001": {
+   "0": "Bulb | antique brass"
+  },
+  "Lamp | fitting.002": {
+   "0": "Bulb | thread"
+  },
+  "Lamp | fitting.003": {
+   "0": "Bulb | antique brass"
+  },
+  "Lamp | fitting.004": {
+   "0": "Bulb | opaline amber"
+  },
+  "Lamp | spiral": {
+   "0": "Bulb | antique brass"
+  },
+  "Lamp | spiral.001": {
+   "0": "Bulb | antique brass"
+  },
+  "Lamp | spiral.002": {
+   "0": "Bulb | antique brass"
+  },
+  "Lamp | spiral.003": {
+   "0": "Bulb | antique brass"
+  },
+  "Lamp | opal glass": {
+   "0": "Bulb | opaline amber"
+  },
+  "Glint": {
+   "0": "Ember"
+  },
+  "Ray": {
+   "0": "Bulb | opaline amber"
+  },
+  "Ray.001": {
+   "0": "Bulb | opaline amber"
+  },
+  "Ray.002": {
+   "0": "Bulb | opaline amber"
+  },
+  "Ray.003": {
+   "0": "Bulb | opaline amber"
+  },
+  "Ray.004": {
+   "0": "Bulb | opaline amber"
+  },
+  "Ray.005": {
+   "0": "Bulb | opaline amber"
+  },
+  "B007 | LANGUAGE MODELS": {
+   "0": "Sign | brushed lettering"
+  },
+  "B001 | Words | sides": {
+   "0": "Glaze | petrol"
+  },
+  "B001 | Words | enamel": {
+   "0": "Glaze | seafoam"
+  },
+  "B001 | Numbers | sides": {
+   "0": "B001 | Numbers | sides"
+  },
+  "B001 | Numbers | brass lip": {
+   "0": "B001 | Numbers | brass lip"
+  },
+  "B001 | Numbers | enamel": {
+   "0": "B001 | Numbers | enamel"
+  },
+  "B002 | English | sides": {
+   "0": "B002 | English | sides"
+  },
+  "B002 | English | brass lip": {
+   "0": "B002 | English | brass lip"
+  },
+  "B002 | English | enamel": {
+   "0": "B002 | English | enamel"
+  },
+  "B003 | First numbers | sides": {
+   "0": "Inlay | walnut"
+  },
+  "B003 | First numbers | enamel": {
+   "0": "B007 | Numeral glint"
+  },
+  "From words to numbers": {
+   "0": "Arrow | malachite"
+  },
+  "Direction | head": {
+   "0": "Arrow | malachite"
+  },
+  "Paper": {
+   "0": "Stock | linen"
+  },
+  "Paper | margin": {
+   "0": "Red rule"
+  },
+  "Lead": {
+   "0": "Ink | graphite"
+  },
+  "Birch": {
+   "0": "Raw pencil"
+  },
+  "Barrel": {
+   "0": "Glaze | petrol"
+  },
+  "Brass ferrule": {
+   "0": "Glaze | egg yolk"
+  },
+  "Eraser": {
+   "0": "Eraser | rose"
+  },
+  "B004 | A single idea": {
+   "0": "Ink | graphite"
+  },
+  "B005 | Alternative 1.1": {
+   "0": "Ink | graphite"
+  },
+  "B005 | Alternative 1.2": {
+   "0": "Ink | graphite"
+  },
+  "B005 | Alternative 1.3": {
+   "0": "Ink | graphite"
+  },
+  "B005 | Alternative 1.4": {
+   "0": "Ink | graphite"
+  },
+  "B005 | Alternative 1.5": {
+   "0": "Ink | graphite"
+  },
+  "B005 | Alternative 1.6": {
+   "0": "Ink | graphite"
+  },
+  "B005 | Alternative 2.1": {
+   "0": "Ink | graphite"
+  },
+  "B005 | Alternative 2.2": {
+   "0": "Ink | graphite"
+  },
+  "B005 | Alternative 2.3": {
+   "0": "Ink | graphite"
+  },
+  "B005 | Alternative 2.4": {
+   "0": "Ink | graphite"
+  },
+  "B005 | Alternative 2.5": {
+   "0": "Ink | graphite"
+  },
+  "B005 | Alternative 2.6": {
+   "0": "Ink | graphite"
+  },
+  "B005 | Junction": {
+   "0": "Junction | amber"
+  },
+  "Size division": {
+   "0": "Inlay | #C8B596"
+  },
+  "Size division.001": {
+   "0": "Inlay | #C8B596"
+  },
+  "Size division.002": {
+   "0": "Inlay | #C8B596"
+  },
+  "Size division.003": {
+   "0": "Inlay | #C8B596"
+  },
+  "Size division.004": {
+   "0": "Inlay | #C8B596"
+  },
+  "Size division.005": {
+   "0": "Inlay | #C8B596"
+  },
+  "Size division.006": {
+   "0": "Inlay | #C8B596"
+  },
+  "Size division.007": {
+   "0": "Inlay | #C8B596"
+  },
+  "Size division.008": {
+   "0": "Inlay | #C8B596"
+  },
+  "Size division.009": {
+   "0": "Inlay | #C8B596"
+  },
+  "Size division.010": {
+   "0": "Inlay | #C8B596"
+  },
+  "Size division.011": {
+   "0": "Inlay | #C8B596"
+  },
+  "Size division.012": {
+   "0": "Inlay | #C8B596"
+  },
+  "Size division.013": {
+   "0": "Inlay | #C8B596"
+  },
+  "Size division.014": {
+   "0": "Inlay | #C8B596"
+  },
+  "Size division.015": {
+   "0": "Inlay | #C8B596"
+  },
+  "History division": {
+   "0": "Inlay | #C8B596"
+  },
+  "History division.001": {
+   "0": "Inlay | #C8B596"
+  },
+  "History division.002": {
+   "0": "Inlay | #C8B596"
+  },
+  "History division.003": {
+   "0": "Inlay | #C8B596"
+  },
+  "History division.004": {
+   "0": "Inlay | #C8B596"
+  },
+  "History division.005": {
+   "0": "Inlay | #C8B596"
+  },
+  "History division.006": {
+   "0": "Inlay | #C8B596"
+  },
+  "History division.007": {
+   "0": "Inlay | #C8B596"
+  },
+  "History division.008": {
+   "0": "Inlay | #C8B596"
+  },
+  "History division.009": {
+   "0": "Inlay | #C8B596"
+  },
+  "Major axis": {
+   "0": "Inlay | #00595B"
+  },
+  "Major axis.001": {
+   "0": "Inlay | #132B39"
+  },
+  "SIZE | enamel": {
+   "0": "Inlay | #00595B flat"
+  },
+  "Ink | SIZE": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Ink | smaller": {
+   "0": "Inlay | #00595B"
+  },
+  "EARLIER | enamel": {
+   "0": "Inlay | #132B39 flat"
+  },
+  "Ink | EARLIER": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "RECENT | enamel": {
+   "0": "Inlay | #132B39 flat"
+  },
+  "Ink | RECENT": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Porcelain pin.032": {
+   "0": "Inlay | #132B39"
+  },
+  "Porcelain pin.033": {
+   "0": "Inlay | #E69F37"
+  },
+  "Porcelain pin.061": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Shaft | galleon": {
+   "0": "Map | galleon | line"
+  },
+  "Arrowhead.002": {
+   "0": "Map | galleon | line"
+  },
+  "Shaft | yacht": {
+   "0": "Map | yacht | line"
+  },
+  "Arrowhead.003": {
+   "0": "Map | yacht | line"
+  },
+  "Shaft | runabout": {
+   "0": "Map | runabout | line"
+  },
+  "Arrowhead.004": {
+   "0": "Map | runabout | line"
+  },
+  "Shaft | canoe": {
+   "0": "Map | canoe | line"
+  },
+  "Arrowhead.005": {
+   "0": "Map | canoe | line"
+  },
+  "Shaft | kayak": {
+   "0": "Map | kayak | line"
+  },
+  "Arrowhead.006": {
+   "0": "Map | kayak | line"
+  },
+  "Porcelain pin.068": {
+   "0": "Map | galleon | line"
+  },
+  "Porcelain pin.069": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Porcelain pin.070": {
+   "0": "Map | yacht | line"
+  },
+  "Porcelain pin.071": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Porcelain pin.072": {
+   "0": "Map | runabout | line"
+  },
+  "Porcelain pin.073": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Porcelain pin.074": {
+   "0": "Map | canoe | line"
+  },
+  "Porcelain pin.075": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Porcelain pin.076": {
+   "0": "Map | kayak | line"
+  },
+  "Porcelain pin.077": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Shaft | coracle": {
+   "0": "Map | coracle | line"
+  },
+  "Arrowhead.007": {
+   "0": "Map | coracle | line"
+  },
+  "Porcelain pin.078": {
+   "0": "Map | coracle | line"
+  },
+  "Porcelain pin.079": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Shaft | longship": {
+   "0": "Map | longship | line"
+  },
+  "Arrowhead.008": {
+   "0": "Map | longship | line"
+  },
+  "Porcelain pin.080": {
+   "0": "Map | longship | line"
+  },
+  "Porcelain pin.081": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Shaft | trireme": {
+   "0": "Map | trireme | line"
+  },
+  "Arrowhead.009": {
+   "0": "Map | trireme | line"
+  },
+  "Porcelain pin.082": {
+   "0": "Map | trireme | line"
+  },
+  "Porcelain pin.083": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Shaft | carrack": {
+   "0": "Map | carrack | line"
+  },
+  "Arrowhead.010": {
+   "0": "Map | carrack | line"
+  },
+  "Porcelain pin.084": {
+   "0": "Map | carrack | line"
+  },
+  "Porcelain pin.085": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Shaft | hovercraft": {
+   "0": "Map | hovercraft | line"
+  },
+  "Arrowhead.011": {
+   "0": "Map | hovercraft | line"
+  },
+  "Porcelain pin.086": {
+   "0": "Map | hovercraft | line"
+  },
+  "Porcelain pin.087": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Shaft | houseboat": {
+   "0": "Map | houseboat | line | glow C6"
+  },
+  "Arrowhead.012": {
+   "0": "Map | houseboat | line | glow C6"
+  },
+  "Porcelain pin.088": {
+   "0": "Map | houseboat | line"
+  },
+  "Porcelain pin.089": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Rim | houseboat": {
+   "0": "Map | houseboat | edge"
+  },
+  "Glaze | houseboat": {
+   "0": "Map | houseboat | tablet"
+  },
+  "Ink | HOUSEBOAT": {
+   "0": "Map | houseboat | ink"
+  },
+  "Shaft | speedboat": {
+   "0": "Map | speedboat | line"
+  },
+  "Arrowhead.013": {
+   "0": "Map | speedboat | line"
+  },
+  "Porcelain pin.090": {
+   "0": "Map | speedboat | line"
+  },
+  "Porcelain pin.091": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Rim | speedboat": {
+   "0": "Map | speedboat | edge"
+  },
+  "Glaze | speedboat": {
+   "0": "Map | speedboat | tablet"
+  },
+  "Ink | SPEEDBOAT": {
+   "0": "Map | speedboat | ink"
+  },
+  "Ink | [.001": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Ink | ,.001": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Ink | ].001": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Ink | 6": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Ink | 2": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "B037 | Parallel to size": {
+   "0": "Speed grid | Grid"
+  },
+  "B037 | Parallel to size.001": {
+   "0": "Speed grid | Grid"
+  },
+  "B037 | Parallel to size.002": {
+   "0": "Speed grid | Grid.001"
+  },
+  "B037 | Parallel to size.003": {
+   "0": "Speed grid | Grid.001"
+  },
+  "B037 | Parallel to size.004": {
+   "0": "Speed grid | Grid.002"
+  },
+  "B037 | Parallel to size.005": {
+   "0": "Speed grid | Grid.002"
+  },
+  "B037 | Parallel to size.006": {
+   "0": "Speed grid | Grid.003"
+  },
+  "B037 | Parallel to size.007": {
+   "0": "Speed grid | Grid.003"
+  },
+  "B037 | Parallel to size.008": {
+   "0": "Speed grid | Grid.004"
+  },
+  "B037 | Parallel to size.009": {
+   "0": "Speed grid | Grid.004"
+  },
+  "B037 | Parallel to size.010": {
+   "0": "Speed grid | Grid.005"
+  },
+  "B037 | Parallel to size.011": {
+   "0": "Speed grid | Grid.005"
+  },
+  "B037 | Parallel to size.012": {
+   "0": "Speed grid | Grid.006"
+  },
+  "B037 | Parallel to size.013": {
+   "0": "Speed grid | Grid.006"
+  },
+  "B037 | Parallel to history": {
+   "0": "Speed grid | Grid.007"
+  },
+  "B037 | Parallel to history.001": {
+   "0": "Speed grid | Grid.007"
+  },
+  "B037 | Parallel to history.002": {
+   "0": "Speed grid | Grid.008"
+  },
+  "B037 | Parallel to history.003": {
+   "0": "Speed grid | Grid.008"
+  },
+  "B037 | Parallel to history.004": {
+   "0": "Speed grid | Grid.009"
+  },
+  "B037 | Parallel to history.005": {
+   "0": "Speed grid | Grid.009"
+  },
+  "B037 | Parallel to history.006": {
+   "0": "Speed grid | Grid.010"
+  },
+  "B037 | Parallel to history.007": {
+   "0": "Speed grid | Grid.010"
+  },
+  "B037 | Parallel to history.008": {
+   "0": "Speed grid | Grid.011"
+  },
+  "B037 | Parallel to history.009": {
+   "0": "Speed grid | Grid.011"
+  },
+  "B037 | Parallel to history.010": {
+   "0": "Speed grid | Grid.012"
+  },
+  "B037 | Parallel to history.011": {
+   "0": "Speed grid | Grid.012"
+  },
+  "B037 | Parallel to history.012": {
+   "0": "Speed grid | Grid.013"
+  },
+  "B037 | Parallel to history.013": {
+   "0": "Speed grid | Grid.013"
+  },
+  "B037 | Parallel to history.014": {
+   "0": "Speed grid | Grid.014"
+  },
+  "B037 | Parallel to history.015": {
+   "0": "Speed grid | Grid.014"
+  },
+  "B037 | Parallel to history.016": {
+   "0": "Speed grid | Grid.015"
+  },
+  "B037 | Parallel to history.017": {
+   "0": "Speed grid | Grid.015"
+  },
+  "B037 | Parallel to history.018": {
+   "0": "Speed grid | Grid.016"
+  },
+  "B037 | Parallel to history.019": {
+   "0": "Speed grid | Grid.016"
+  },
+  "B037 | Parallel to history.020": {
+   "0": "Speed grid | Grid.017"
+  },
+  "B037 | Parallel to history.021": {
+   "0": "Speed grid | Grid.017"
+  },
+  "B037 | Pivot": {
+   "0": "Inlay | #132B39"
+  },
+  "B037 | Brass stud": {
+   "0": "Inlay | #EDA854"
+  },
+  "Spindle | inlay": {
+   "0": "Speed grid | Spindle"
+  },
+  "Arrowhead": {
+   "0": "Speed grid | Spindle"
+  },
+  "B036 | Brass keyline": {
+   "0": "04 R4 | SPEED rim • brass"
+  },
+  "SPEED | enamel": {
+   "0": "Inlay | #5B2A86"
+  },
+  "Ink | SPEED": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Principal measure": {
+   "0": "Speed grid | Principal axes"
+  },
+  "Principal measure.001": {
+   "0": "Speed grid | History axis"
+  },
+  "B037 | Radial light": {
+   "0": "Speed grid | Passing light 153"
+  },
+  "Focus ring": {
+   "0": "Speed grid | Passing light 153"
+  },
+  "B037 | Radial light.001": {
+   "0": "Speed grid | Passing light 452"
+  },
+  "Focus ring.001": {
+   "0": "Speed grid | Passing light 452"
+  },
+  "Right angle": {
+   "0": "B047 | Square outline 171"
+  },
+  "Right angle.001": {
+   "0": "B047 | Square corner 171"
+  },
+  "Right angle.002": {
+   "0": "B047 | Square outline 1713"
+  },
+  "Right angle.003": {
+   "0": "B047 | Square corner 1713"
+  },
+  "Corner extension": {
+   "0": "Corner light"
+  },
+  "Corner extension.001": {
+   "0": "Corner light"
+  },
+  "Corner | History": {
+   "0": "Corner | Receding leg"
+  },
+  "Corner | Receding tick": {
+   "0": "Corner | Receding leg"
+  },
+  "Corner | Receding tick.001": {
+   "0": "Corner | Receding leg"
+  },
+  "Corner | Receding tick.002": {
+   "0": "Corner | Receding leg"
+  },
+  "B045 | Highlight": {
+   "0": "Speed grid | size"
+  },
+  "Arrowhead.001": {
+   "0": "Speed grid | size"
+  },
+  "B045 | Highlight.001": {
+   "0": "Speed grid | history"
+  },
+  "History | Depth cue": {
+   "0": "Speed grid | history"
+  },
+  "History | Depth cue.001": {
+   "0": "Speed grid | history"
+  },
+  "History | Depth cue.002": {
+   "0": "Speed grid | history"
+  },
+  "B045 | Highlight.002": {
+   "0": "Speed grid | speed"
+  },
+  "Arrowhead.014": {
+   "0": "Speed grid | speed"
+  },
+  "B039 | Drop galleon": {
+   "0": "Map | galleon | line"
+  },
+  "B039 | Drop galleon.001": {
+   "0": "Map | galleon | line"
+  },
+  "B039 | Drop galleon.002": {
+   "0": "Map | galleon | line"
+  },
+  "B039 | Drop galleon.003": {
+   "0": "Map | galleon | line"
+  },
+  "B039 | Drop yacht": {
+   "0": "Map | yacht | line"
+  },
+  "B039 | Drop yacht.001": {
+   "0": "Map | yacht | line"
+  },
+  "B039 | Drop runabout": {
+   "0": "Map | runabout | line"
+  },
+  "B039 | Drop runabout.001": {
+   "0": "Map | runabout | line"
+  },
+  "B039 | Drop runabout.002": {
+   "0": "Map | runabout | line"
+  },
+  "B039 | Drop runabout.003": {
+   "0": "Map | runabout | line"
+  },
+  "B039 | Drop runabout.004": {
+   "0": "Map | runabout | line"
+  },
+  "B039 | Drop canoe": {
+   "0": "Map | canoe | line"
+  },
+  "B039 | Drop canoe.001": {
+   "0": "Map | canoe | line"
+  },
+  "B039 | Drop canoe.002": {
+   "0": "Map | canoe | line"
+  },
+  "B039 | Drop kayak": {
+   "0": "Map | kayak | line"
+  },
+  "B039 | Drop kayak.001": {
+   "0": "Map | kayak | line"
+  },
+  "B039 | Drop kayak.002": {
+   "0": "Map | kayak | line"
+  },
+  "B039 | Drop kayak.003": {
+   "0": "Map | kayak | line"
+  },
+  "B039 | Drop kayak.004": {
+   "0": "Map | kayak | line"
+  },
+  "B039 | Drop kayak.005": {
+   "0": "Map | kayak | line"
+  },
+  "B039 | Drop kayak.006": {
+   "0": "Map | kayak | line"
+  },
+  "B039 | Drop coracle": {
+   "0": "Map | coracle | line"
+  },
+  "B039 | Drop coracle.001": {
+   "0": "Map | coracle | line"
+  },
+  "B039 | Drop coracle.002": {
+   "0": "Map | coracle | line"
+  },
+  "B039 | Drop longship": {
+   "0": "Map | longship | line"
+  },
+  "B039 | Drop longship.001": {
+   "0": "Map | longship | line"
+  },
+  "B039 | Drop longship.002": {
+   "0": "Map | longship | line"
+  },
+  "B039 | Drop longship.003": {
+   "0": "Map | longship | line"
+  },
+  "B039 | Drop longship.004": {
+   "0": "Map | longship | line"
+  },
+  "B039 | Drop longship.005": {
+   "0": "Map | longship | line"
+  },
+  "B039 | Drop longship.006": {
+   "0": "Map | longship | line"
+  },
+  "B039 | Drop longship.007": {
+   "0": "Map | longship | line"
+  },
+  "B039 | Drop longship.008": {
+   "0": "Map | longship | line"
+  },
+  "B039 | Drop longship.009": {
+   "0": "Map | longship | line"
+  },
+  "B039 | Drop longship.010": {
+   "0": "Map | longship | line"
+  },
+  "B039 | Drop longship.011": {
+   "0": "Map | longship | line"
+  },
+  "B039 | Drop longship.012": {
+   "0": "Map | longship | line"
+  },
+  "B039 | Drop longship.013": {
+   "0": "Map | longship | line"
+  },
+  "B039 | Drop trireme": {
+   "0": "Map | trireme | line"
+  },
+  "B039 | Drop trireme.001": {
+   "0": "Map | trireme | line"
+  },
+  "B039 | Drop trireme.002": {
+   "0": "Map | trireme | line"
+  },
+  "B039 | Drop trireme.003": {
+   "0": "Map | trireme | line"
+  },
+  "B039 | Drop trireme.004": {
+   "0": "Map | trireme | line"
+  },
+  "B039 | Drop carrack": {
+   "0": "Map | carrack | line"
+  },
+  "B039 | Drop carrack.001": {
+   "0": "Map | carrack | line"
+  },
+  "B039 | Drop carrack.002": {
+   "0": "Map | carrack | line"
+  },
+  "B039 | Drop carrack.003": {
+   "0": "Map | carrack | line"
+  },
+  "B039 | Drop carrack.004": {
+   "0": "Map | carrack | line"
+  },
+  "B039 | Drop carrack.005": {
+   "0": "Map | carrack | line"
+  },
+  "B039 | Drop carrack.006": {
+   "0": "Map | carrack | line"
+  },
+  "B039 | Drop carrack.007": {
+   "0": "Map | carrack | line"
+  },
+  "B039 | Drop carrack.008": {
+   "0": "Map | carrack | line"
+  },
+  "B039 | Drop carrack.009": {
+   "0": "Map | carrack | line"
+  },
+  "B039 | Drop hovercraft": {
+   "0": "Map | hovercraft | line"
+  },
+  "B039 | Drop hovercraft.001": {
+   "0": "Map | hovercraft | line"
+  },
+  "Shaft | cutter": {
+   "0": "Map | cutter | line | glow C6"
+  },
+  "Arrowhead.015": {
+   "0": "Map | cutter | line | glow C6"
+  },
+  "Porcelain pin": {
+   "0": "Map | cutter | line"
+  },
+  "Porcelain pin.001": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "B039 | Drop cutter": {
+   "0": "Map | cutter | line"
+  },
+  "B039 | Drop cutter.001": {
+   "0": "Map | cutter | line"
+  },
+  "B039 | Drop cutter.002": {
+   "0": "Map | cutter | line"
+  },
+  "B039 | Drop cutter.003": {
+   "0": "Map | cutter | line"
+  },
+  "B039 | Drop cutter.004": {
+   "0": "Map | cutter | line"
+  },
+  "B039 | Drop cutter.005": {
+   "0": "Map | cutter | line"
+  },
+  "B039 | Drop cutter.006": {
+   "0": "Map | cutter | line"
+  },
+  "Coordinates | ink.001": {
+   "0": "Inlay | #132B39"
+  },
+  "Ink | [": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Ink | ,": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Ink | ]": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Ink | 6.001": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Ink | 2.001": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Ink | ,.002": {
+   "0": "Inlay | #E69F37"
+  },
+  "Ink | 0": {
+   "0": "Inlay | #E69F37"
+  },
+  "Ink | 3": {
+   "0": "Inlay | #E69F37"
+  },
+  "Ink | 4": {
+   "0": "Inlay | #E69F37"
+  },
+  "Fleet | Speedboat": {
+   "0": "Fleet • #CC5133",
+   "1": "Fleet • #FFF9E6",
+   "2": "Fleet • #FFF0C4",
+   "3": "Fleet • #152D44",
+   "4": "Fleet • #CC8142",
+   "5": "Fleet • #20556A"
+  },
+  "Fleet | Houseboat": {
+   "1": "Fleet • #E6A74D",
+   "2": "Fleet • #FFF0C4",
+   "4": "Fleet • #CC5133",
+   "5": "Fleet • #20556A",
+   "6": "Fleet • #F7CD6A",
+   "7": "Fleet • #4A2830"
+  },
+  "Focus ring.002": {
+   "0": "B038 | Ground mark"
+  },
+  "Focus ring.003": {
+   "0": "B038 | Warm light"
+  },
+  "Porcelain pin.002": {
+   "0": "Inlay | #B23E23"
+  },
+  "Drop | warm core": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.001": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.001": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.002": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.002": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.003": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.003": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.004": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.004": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.005": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.005": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.006": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.006": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.007": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.007": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.008": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.008": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.009": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.009": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.010": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.010": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.011": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.011": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.012": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.012": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.013": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.013": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.014": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.014": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.015": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.015": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.016": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.016": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.017": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.017": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.018": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.018": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.019": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.019": {
+   "0": "B038 | Ground mark"
+  },
+  "Drop | warm core.020": {
+   "0": "B038 | Warm light"
+  },
+  "Drop | warm edge.020": {
+   "0": "B038 | Ground mark"
+  },
+  "Fleet | Cutter": {
+   "0": "Fleet • #FFF0C4",
+   "1": "Fleet • #A5342E",
+   "2": "Fleet • #FFF9E6",
+   "3": "Fleet • #20556A",
+   "4": "Fleet • #152D44",
+   "5": "Fleet • #E6A74D"
+  },
+  "Foam": {
+   "0": "Inlay | #327C80"
+  },
+  "Bow wash": {
+   "0": "Inlay | #00595B"
+  },
+  "Foam.001": {
+   "0": "Inlay | #327C80"
+  },
+  "Bow wash.001": {
+   "0": "Inlay | #00595B"
+  },
+  "Fleet | Houseboat.001": {
+   "0": "Fleet • #107377",
+   "1": "Fleet • #E6A74D",
+   "2": "Fleet • #FFF0C4",
+   "3": "Fleet • #7D3823",
+   "4": "Fleet • #CC5133",
+   "5": "Fleet • #20556A",
+   "6": "Fleet • #F7CD6A",
+   "7": "Fleet • #4A2830"
+  },
+  "Home | Lamp": {
+   "0": "Home | Amber glass"
+  },
+  "Home | Reflector": {
+   "0": "Inlay | #FFFDB1"
+  },
+  "Home | Lamp.001": {
+   "0": "Home | Amber glass"
+  },
+  "Home | Reflector.001": {
+   "0": "Inlay | #FFFDB1"
+  },
+  "Home | Lamp.002": {
+   "0": "Home | Amber glass"
+  },
+  "Home | Reflector.002": {
+   "0": "Inlay | #FFFDB1"
+  },
+  "Home | Lamp.003": {
+   "0": "Home | Amber glass"
+  },
+  "Home | Reflector.003": {
+   "0": "Inlay | #FFFDB1"
+  },
+  "Coordinate ink": {
+   "0": "Inlay | #132B39"
+  },
+  "Ink | ,.003": {
+   "0": "Inlay | #E69F37"
+  },
+  "Ink | ,.004": {
+   "0": "Inlay | #E69F37"
+  },
+  "Ink | SIZE.001": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Indicator | SIZE": {
+   "0": "Cue | SIZE"
+  },
+  "Ink | HISTORY": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Indicator | HISTORY": {
+   "0": "Cue | HISTORY"
+  },
+  "Ink | SPEED.001": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Indicator | SPEED": {
+   "0": "Cue | SPEED"
+  },
+  "Bracket": {
+   "0": "Inlay | #E69F37"
+  },
+  "Bracket.001": {
+   "0": "Inlay | #E69F37"
+  },
+  "Ink | ,.005": {
+   "0": "Inlay | #E69F37"
+  },
+  "Ink | ?": {
+   "0": "Inlay | #FFAD40"
+  },
+  "Corner | Copper rivet": {
+   "0": "04 R3 | Perpendicular"
+  },
+  "Size | Rail": {
+   "0": "04 R3 | Size"
+  },
+  "Size | Arrow": {
+   "0": "04 R3 | Size"
+  },
+  "History | Rail": {
+   "0": "04 R3 | History"
+  },
+  "History | Depth notch": {
+   "0": "04 R3 | History"
+  },
+  "History | Depth notch.001": {
+   "0": "04 R3 | History"
+  },
+  "History | Depth notch.002": {
+   "0": "04 R3 | History"
+  },
+  "History | Arrow": {
+   "0": "04 R3 | History"
+  },
+  "Speed | Rail": {
+   "0": "04 R3 | Speed"
+  },
+  "Speed | Starting mark": {
+   "0": "04 R3 | Speed"
+  },
+  "Speed | Arrow": {
+   "0": "04 R3 | Speed"
+  },
+  "Corner": {
+   "0": "Inlay | #00595B"
+  },
+  "Corner.001": {
+   "0": "Inlay | #00595B"
+  },
+  "Trial | Segment": {
+   "0": "04 R3 | Candidate"
+  },
+  "Trial | Segment.001": {
+   "0": "04 R3 | Candidate"
+  },
+  "Trial | Segment.002": {
+   "0": "04 R3 | Candidate"
+  },
+  "Trial | Segment.003": {
+   "0": "04 R3 | Candidate"
+  },
+  "Trial | Segment.004": {
+   "0": "04 R3 | Candidate"
+  },
+  "Trial | Segment.005": {
+   "0": "04 R3 | Candidate"
+  },
+  "Trial | Segment.006": {
+   "0": "04 R3 | Candidate"
+  },
+  "Trial | Point": {
+   "0": "04 R3 | Candidate"
+  },
+  "Viewfinder corner": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Viewfinder corner.001": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Viewfinder corner.002": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Viewfinder corner.003": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "02 | enamel": {
+   "0": "Inlay | #132B39"
+  },
+  "Ink | 02": {
+   "0": "Inlay | #FFF0CA"
+  },
+  "Shutter blade": {
+   "0": "Paper white 2"
+  },
+  "Shutter blade.001": {
+   "0": "Paper white 2"
+  },
+  "B048 | Phosphor": {
+   "0": "B048 | Glow in deep teal"
+  },
+  "B048 | Interior": {
+   "0": "B048 | CRT interior and amber afterglow"
+  },
+  "Rim | galleon": {
+   "0": "Map | galleon | edge"
+  },
+  "Glaze | galleon": {
+   "0": "Map | galleon | tablet"
+  },
+  "Ink | GALLEON.001": {
+   "0": "Map | galleon | ink"
+  },
+  "Rim | yacht": {
+   "0": "Map | yacht | edge"
+  },
+  "Glaze | yacht": {
+   "0": "Map | yacht | tablet"
+  },
+  "Ink | YACHT.001": {
+   "0": "Map | yacht | ink"
+  },
+  "Rim | runabout": {
+   "0": "Map | runabout | edge"
+  },
+  "Glaze | runabout": {
+   "0": "Map | runabout | tablet"
+  },
+  "Ink | RUNABOUT.001": {
+   "0": "Map | runabout | ink"
+  },
+  "Rim | canoe": {
+   "0": "Map | canoe | edge"
+  },
+  "Glaze | canoe": {
+   "0": "Map | canoe | tablet"
+  },
+  "Ink | CANOE.001": {
+   "0": "Map | canoe | ink"
+  },
+  "Rim | kayak": {
+   "0": "Map | kayak | edge"
+  },
+  "Glaze | kayak": {
+   "0": "Map | kayak | tablet"
+  },
+  "Ink | KAYAK.001": {
+   "0": "Map | kayak | ink"
+  },
+  "Rim | coracle": {
+   "0": "Map | coracle | edge"
+  },
+  "Glaze | coracle": {
+   "0": "Map | coracle | tablet"
+  },
+  "Ink | CORACLE": {
+   "0": "Map | coracle | ink"
+  },
+  "Rim | longship": {
+   "0": "Map | longship | edge"
+  },
+  "Glaze | longship": {
+   "0": "Map | longship | tablet"
+  },
+  "Ink | LONGSHIP": {
+   "0": "Map | longship | ink"
+  },
+  "Rim | trireme": {
+   "0": "Map | trireme | edge"
+  },
+  "Glaze | trireme": {
+   "0": "Map | trireme | tablet"
+  },
+  "Ink | TRIREME": {
+   "0": "Map | trireme | ink"
+  },
+  "Rim | carrack": {
+   "0": "Map | carrack | edge"
+  },
+  "Glaze | carrack": {
+   "0": "Map | carrack | tablet"
+  },
+  "Ink | CARRACK": {
+   "0": "Map | carrack | ink"
+  },
+  "Rim | hovercraft": {
+   "0": "Map | hovercraft | edge"
+  },
+  "Glaze | hovercraft": {
+   "0": "Map | hovercraft | tablet"
+  },
+  "Ink | HOVERCRAFT": {
+   "0": "Map | hovercraft | ink"
+  },
+  "Rim | cutter": {
+   "0": "Map | cutter | edge"
+  },
+  "Glaze | cutter": {
+   "0": "Map | cutter | tablet"
+  },
+  "Ink | CUTTER": {
+   "0": "Map | cutter | ink"
+  },
+  "Clear plate | Rim | galleon": {
+   "0": "Map | galleon | edge"
+  },
+  "Clear plate | Glaze | galleon": {
+   "0": "Map | galleon | tablet"
+  },
+  "Clear plate | Ink | GALLEON.001": {
+   "0": "Map | galleon | ink"
+  },
+  "Clear plate | Rim | yacht": {
+   "0": "Map | yacht | edge"
+  },
+  "Clear plate | Glaze | yacht": {
+   "0": "Map | yacht | tablet"
+  },
+  "Clear plate | Ink | YACHT.001": {
+   "0": "Map | yacht | ink"
+  },
+  "Clear plate | Rim | runabout": {
+   "0": "Map | runabout | edge"
+  },
+  "Clear plate | Glaze | runabout": {
+   "0": "Map | runabout | tablet"
+  },
+  "Clear plate | Ink | RUNABOUT.001": {
+   "0": "Map | runabout | ink"
+  },
+  "Clear plate | Rim | canoe": {
+   "0": "Map | canoe | edge"
+  },
+  "Clear plate | Glaze | canoe": {
+   "0": "Map | canoe | tablet"
+  },
+  "Clear plate | Ink | CANOE.001": {
+   "0": "Map | canoe | ink"
+  },
+  "Clear plate | Rim | kayak": {
+   "0": "Map | kayak | edge"
+  },
+  "Clear plate | Glaze | kayak": {
+   "0": "Map | kayak | tablet"
+  },
+  "Clear plate | Ink | KAYAK.001": {
+   "0": "Map | kayak | ink"
+  },
+  "Clear plate | Rim | coracle": {
+   "0": "Map | coracle | edge"
+  },
+  "Clear plate | Glaze | coracle": {
+   "0": "Map | coracle | tablet"
+  },
+  "Clear plate | Ink | CORACLE": {
+   "0": "Map | coracle | ink"
+  },
+  "Clear plate | Rim | longship": {
+   "0": "Map | longship | edge"
+  },
+  "Clear plate | Glaze | longship": {
+   "0": "Map | longship | tablet"
+  },
+  "Clear plate | Ink | LONGSHIP": {
+   "0": "Map | longship | ink"
+  },
+  "Clear plate | Rim | trireme": {
+   "0": "Map | trireme | edge"
+  },
+  "Clear plate | Glaze | trireme": {
+   "0": "Map | trireme | tablet"
+  },
+  "Clear plate | Ink | TRIREME": {
+   "0": "Map | trireme | ink"
+  },
+  "Clear plate | Rim | carrack": {
+   "0": "Map | carrack | edge"
+  },
+  "Clear plate | Glaze | carrack": {
+   "0": "Map | carrack | tablet"
+  },
+  "Clear plate | Ink | CARRACK": {
+   "0": "Map | carrack | ink"
+  },
+  "Clear plate | Rim | hovercraft": {
+   "0": "Map | hovercraft | edge"
+  },
+  "Clear plate | Glaze | hovercraft": {
+   "0": "Map | hovercraft | tablet"
+  },
+  "Clear plate | Ink | HOVERCRAFT": {
+   "0": "Map | hovercraft | ink"
+  },
+  "Clear plate | Rim | cutter": {
+   "0": "Map | cutter | edge"
+  },
+  "Clear plate | Glaze | cutter": {
+   "0": "Map | cutter | tablet"
+  },
+  "Clear plate | Ink | CUTTER": {
+   "0": "Map | cutter | ink"
+  },
+  "04 R3 | Depth divisions": {
+   "0": "04 R3 | Plane ruling"
+  },
+  "04 R3 | Hull footprint": {
+   "0": "04 R3 | Boat contact"
+  },
+  "04 R3 | Footprint rim": {
+   "0": "04 R3 | Boat contact rim"
+  },
+  "04 R3 | Vertical separation": {
+   "0": "04 R3 | Speed"
+  },
+  "04 R3 | Speed square with size": {
+   "0": "04 R3 | Perpendicular"
+  },
+  "04 R3 | History square with candidate": {
+   "0": "04 R3 | Perpendicular"
+  }
+ }
+}

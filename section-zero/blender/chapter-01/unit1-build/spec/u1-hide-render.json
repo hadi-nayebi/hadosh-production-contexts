@@ -1,0 +1,2721 @@
+{
+ "job": "REV-U1-SCALEHIDE",
+ "method": "Absent = not rendered: Object > Visibility > Show in Renders (hide_render) keyed with CONSTANT interpolation on every renderable object of the hierarchy for the frames FIX1 held it at scale 1e-4 (visibility is not inherited through parenting, so each object gets its own channel). Scale keys stay for the visible grow/shrink motion. Blender 4.3 manual Object Properties > Visibility; bpy.types.Object.hide_render (animatable).",
+ "builder_call": "kit.sparse_keys.apply_spec_channels(obj, entry)  # hide_render fcurve, CONSTANT keys",
+ "note": "hide_render only (not hide_viewport): viewport depsgraph and kit/eval_state dumps keep every object, so evaluated-equality proofs vs FIX1 still compare all objects; gate reader honours keyed hide_render.",
+ "objects": {
+  "B001 | Numbers | brass lip": {
+   "root": "B001 | Numbers",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        98.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        210.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     97
+    ],
+    [
+     210,
+     1356
+    ]
+   ]
+  },
+  "B001 | Numbers | enamel": {
+   "root": "B001 | Numbers",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        98.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        210.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     97
+    ],
+    [
+     210,
+     1356
+    ]
+   ]
+  },
+  "B001 | Numbers | sides": {
+   "root": "B001 | Numbers",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        98.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        210.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     97
+    ],
+    [
+     210,
+     1356
+    ]
+   ]
+  },
+  "B001 | Words | enamel": {
+   "root": "B001 | Words",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        79.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1125.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     78
+    ],
+    [
+     1125,
+     1356
+    ]
+   ]
+  },
+  "B001 | Words | sides": {
+   "root": "B001 | Words",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        79.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1125.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     78
+    ],
+    [
+     1125,
+     1356
+    ]
+   ]
+  },
+  "B002 | English | brass lip": {
+   "root": "B002 | English",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        248.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        358.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     247
+    ],
+    [
+     358,
+     1356
+    ]
+   ]
+  },
+  "B002 | English | enamel": {
+   "root": "B002 | English",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        248.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        358.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     247
+    ],
+    [
+     358,
+     1356
+    ]
+   ]
+  },
+  "B002 | English | sides": {
+   "root": "B002 | English",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        248.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        358.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     247
+    ],
+    [
+     358,
+     1356
+    ]
+   ]
+  },
+  "B002 | turning leaf 1": {
+   "root": "B002 | turning leaf 1",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        212.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        232.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     211
+    ],
+    [
+     232,
+     1356
+    ]
+   ]
+  },
+  "B002 | turning leaf 2": {
+   "root": "B002 | turning leaf 2",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        220.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        241.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     219
+    ],
+    [
+     241,
+     1356
+    ]
+   ]
+  },
+  "B002 | turning leaf 3": {
+   "root": "B002 | turning leaf 3",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        229.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        249.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     228
+    ],
+    [
+     249,
+     1356
+    ]
+   ]
+  },
+  "B003 | First numbers | enamel": {
+   "root": "B003 | First numbers",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        359.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1125.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     358
+    ],
+    [
+     1125,
+     1356
+    ]
+   ]
+  },
+  "B003 | First numbers | sides": {
+   "root": "B003 | First numbers",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        359.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1125.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     358
+    ],
+    [
+     1125,
+     1356
+    ]
+   ]
+  },
+  "B004 | A single idea": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        511.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     510
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "Barrel": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        522.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     521
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "Birch": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        522.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     521
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "Brass ferrule": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        522.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     521
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "Eraser": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        522.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     521
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "Lead": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        522.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     521
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "B005 | Alternative 1.1": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        511.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     510
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "B005 | Alternative 1.2": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        511.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     510
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "B005 | Alternative 1.3": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        511.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     510
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "B005 | Alternative 1.4": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        511.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     510
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "B005 | Alternative 1.5": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        511.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     510
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "B005 | Alternative 1.6": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        511.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     510
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "B005 | Alternative 2.1": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        511.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     510
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "B005 | Alternative 2.2": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        511.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     510
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "B005 | Alternative 2.3": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        511.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     510
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "B005 | Alternative 2.4": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        511.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     510
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "B005 | Alternative 2.5": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        511.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     510
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "B005 | Alternative 2.6": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        511.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     510
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "B005 | Junction": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        638.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     637
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "Paper": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        511.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     510
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "Paper | margin": {
+   "root": "B004 | Prompt card",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        511.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1113.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     510
+    ],
+    [
+     1113,
+     1356
+    ]
+   ]
+  },
+  "B006 | next step": {
+   "root": "B006 | Two possibilities",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        784.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1051.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     783
+    ],
+    [
+     1051,
+     1356
+    ]
+   ]
+  },
+  "Echo | fork": {
+   "root": "B006 | Two possibilities",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        744.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1051.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     743
+    ],
+    [
+     1051,
+     1356
+    ]
+   ]
+  },
+  "Echo | fork.001": {
+   "root": "B006 | Two possibilities",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        744.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1051.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     743
+    ],
+    [
+     1051,
+     1356
+    ]
+   ]
+  },
+  "Echo | junction": {
+   "root": "B006 | Two possibilities",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        755.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1051.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     754
+    ],
+    [
+     1051,
+     1356
+    ]
+   ]
+  },
+  "Echo | opening": {
+   "root": "B006 | Two possibilities",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        744.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1051.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     743
+    ],
+    [
+     1051,
+     1356
+    ]
+   ]
+  },
+  "Glint": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Lamp | fitting": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Lamp | fitting.001": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Lamp | fitting.002": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Lamp | fitting.003": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Lamp | fitting.004": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Lamp | opal glass": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Lamp | spiral": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Lamp | spiral.001": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Lamp | spiral.002": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Lamp | spiral.003": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Ray": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Ray.001": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Ray.002": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Ray.003": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Ray.004": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Ray.005": {
+   "root": "B007 | Lamp",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        946.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        1104.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     945
+    ],
+    [
+     1104,
+     1356
+    ]
+   ]
+  },
+  "Models | base": {
+   "root": "B007 | On the back bench",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        986.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     985
+    ]
+   ]
+  },
+  "Models | base.001": {
+   "root": "B007 | On the back bench",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        986.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     985
+    ]
+   ]
+  },
+  "B007 | LANGUAGE MODELS": {
+   "root": "B007 | On the back bench",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        986.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     985
+    ]
+   ]
+  },
+  "Models | body": {
+   "root": "B007 | On the back bench",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        986.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     985
+    ]
+   ]
+  },
+  "Models | brass pin": {
+   "root": "B007 | On the back bench",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        986.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     985
+    ]
+   ]
+  },
+  "Models | brass pin.001": {
+   "root": "B007 | On the back bench",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        986.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     985
+    ]
+   ]
+  },
+  "Models | fine keyline": {
+   "root": "B007 | On the back bench",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        986.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     985
+    ]
+   ]
+  },
+  "Models | inset": {
+   "root": "B007 | On the back bench",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        986.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     985
+    ]
+   ]
+  },
+  "Direction | head": {
+   "root": "Direction | head",
+   "channels": [
+    {
+     "path": "hide_render",
+     "index": 0,
+     "extrapolation": "CONSTANT",
+     "keys": [
+      {
+       "co": [
+        1.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        372.0,
+        0.0
+       ],
+       "ipo": "CONSTANT"
+      },
+      {
+       "co": [
+        451.0,
+        1.0
+       ],
+       "ipo": "CONSTANT"
+      }
+     ]
+    }
+   ],
+   "hidden_runs": [
+    [
+     1,
+     371
+    ],
+    [
+     451,
+     1356
+    ]
+   ]
+  }
+ },
+ "builder_mapping": {
+  "linked_instances": "Where the asset split makes a hierarchy a linked collection instanced by a local empty (sets.json rigid_movers bench_sign/tray, desk_words.json WORDS/NUMBERS/ENGLISH/1,2,3), key ONE hide_render channel on the instancer empty with the root's hidden_runs (a render-hidden instancer renders no instances) instead of per-member keys; assert all members share those runs.",
+  "dictionary_leaves": "turning leaf 1/2/3 live in the dictionary rig asset: drive hide_render from the DICT | controls leaf_n property (hidden when leaf_n <= 0 or >= 1) so the control stays the single source; equals runs [1,211]/[232,..], [1,219]/[241,..], [1,228]/[249,..].",
+  "replaced_objects": "B005 | Alternative 1.1-2.6 (12 dash objects) are replaced by the 2 ink-dash strokes (u1-dash-strokes.json); give each stroke the Prompt card root runs [1,510],[1113,1356]. Drop entries for objects that no longer exist; never key hide_render on a missing object.",
+  "sign": "B007 | On the back bench runs come from U1-ARC-SIGN (hidden only f1-985; never hidden after, per U1-SIGN-KEEP)."
+ }
+}

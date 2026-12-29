@@ -1,0 +1,407 @@
+{
+  "basis": "Observed Chapter 1 R2 development trials on a shared CPU. Durations are seconds. Work already in the cache is separate from fresh generation. These are reference measurements, not guaranteed deadlines.",
+  "rows": {
+    "sign": {
+      "poses": 20,
+      "joined_frames": [
+        [
+          986,
+          1005
+        ]
+      ],
+      "encode_intervals": [
+        [
+          751,
+          1250
+        ]
+      ],
+      "images_s": 231.352,
+      "clip_s": 7.507,
+      "repeat_s": 1.237,
+      "verified_join_s": 133.751,
+      "undo_to_R5_s": 4.588,
+      "unchanged": 9650,
+      "threads": 2,
+      "quick_poses": 20,
+      "extra_photo": false,
+      "notes": "",
+      "direct_quick_trials": [
+        {
+          "profile": [
+            [
+              1,
+              "picture",
+              20,
+              2,
+              "generate",
+              false
+            ]
+          ],
+          "seconds": 311.408,
+          "repeat_s": 2.771,
+          "remaining_profile": [],
+          "remaining_s": 193.537,
+          "restore_s": 5.849
+        }
+      ]
+    },
+    "dolly": {
+      "poses": 3,
+      "joined_frames": [
+        [
+          1379,
+          1384
+        ]
+      ],
+      "encode_intervals": [
+        [
+          1357,
+          1606
+        ]
+      ],
+      "images_s": 148.643,
+      "clip_s": 20.576,
+      "repeat_s": 2.082,
+      "verified_join_s": 115.824,
+      "undo_to_R5_s": 4.859,
+      "unchanged": 9900,
+      "threads": 2,
+      "quick_poses": 3,
+      "extra_photo": false,
+      "notes": "",
+      "direct_quick_trials": [
+        {
+          "profile": [
+            [
+              2,
+              "picture",
+              3,
+              2,
+              "generate",
+              false
+            ]
+          ],
+          "seconds": 159.118,
+          "repeat_s": 0.957,
+          "remaining_profile": [],
+          "remaining_s": 121.304,
+          "restore_s": 1.822
+        }
+      ]
+    },
+    "size": {
+      "poses": 72,
+      "joined_frames": [
+        [
+          2932,
+          3811
+        ]
+      ],
+      "encode_intervals": [
+        [
+          2857,
+          3856
+        ]
+      ],
+      "images_s": 194.052,
+      "clip_s": 8.736,
+      "repeat_s": 2.651,
+      "verified_join_s": 197.769,
+      "undo_to_R5_s": 5.209,
+      "unchanged": 9224,
+      "threads": 3,
+      "quick_poses": 22,
+      "extra_photo": false,
+      "notes": "First short uses 22 strip poses. The recorded picture job prepared all 72, including the remainder of the full-length change.",
+      "direct_quick_trials": [
+        {
+          "profile": [
+            [
+              2,
+              "strip",
+              22,
+              6,
+              "generate",
+              false
+            ]
+          ],
+          "seconds": 84.058,
+          "repeat_s": 1.05,
+          "remaining_profile": [
+            [
+              2,
+              "strip",
+              50,
+              6,
+              "ready",
+              false
+            ]
+          ],
+          "remaining_s": 188.479,
+          "restore_s": 1.702
+        }
+      ]
+    },
+    "galleon": {
+      "poses": 38,
+      "joined_frames": [
+        [
+          4285,
+          4322
+        ]
+      ],
+      "encode_intervals": [
+        [
+          4105,
+          4354
+        ]
+      ],
+      "images_s": 460.494,
+      "clip_s": 31.756,
+      "repeat_s": 1.968,
+      "verified_join_s": 121.158,
+      "undo_to_R5_s": 1.381,
+      "unchanged": 9900,
+      "threads": 3,
+      "quick_poses": 38,
+      "extra_photo": false,
+      "notes": "Three completed poses survived two interrupted processes. The successful job created 35. The full picture-stage wait with both restarts was 460.5 seconds.",
+      "direct_quick_trials": [
+        {
+          "profile": [
+            [
+              3,
+              "picture",
+              38,
+              6,
+              "generate",
+              false
+            ]
+          ],
+          "seconds": 188.46,
+          "repeat_s": 1.452,
+          "remaining_profile": [],
+          "remaining_s": 105.804,
+          "restore_s": 1.827
+        },
+        {
+          "profile": [
+            [
+              3,
+              "picture",
+              38,
+              6,
+              "generate",
+              false
+            ]
+          ],
+          "seconds": 611.466,
+          "repeat_s": 5.334,
+          "remaining_profile": [],
+          "remaining_s": 233.872,
+          "restore_s": 4.43
+        }
+      ]
+    },
+    "hold": {
+      "poses": 1,
+      "joined_frames": [
+        [
+          4507,
+          4507
+        ]
+      ],
+      "encode_intervals": [
+        [
+          4355,
+          4604
+        ]
+      ],
+      "images_s": 76.658,
+      "clip_s": 8.536,
+      "repeat_s": 0.959,
+      "verified_join_s": 116.574,
+      "undo_to_R5_s": 3.895,
+      "unchanged": 9900,
+      "threads": 3,
+      "quick_poses": 1,
+      "extra_photo": false,
+      "notes": "A separate continuous edit-to-five-second trial took 55.148 s.",
+      "direct_quick_trials": [
+        {
+          "profile": [
+            [
+              3,
+              "picture",
+              1,
+              6,
+              "generate",
+              false
+            ]
+          ],
+          "seconds": 55.148,
+          "repeat_s": 1.183,
+          "remaining_profile": [],
+          "remaining_s": 90.937,
+          "restore_s": 1.739
+        },
+        {
+          "profile": [
+            [
+              3,
+              "picture",
+              1,
+              6,
+              "generate",
+              false
+            ]
+          ],
+          "seconds": 63.068,
+          "repeat_s": 1.325,
+          "remaining_profile": [],
+          "remaining_s": 117.057,
+          "restore_s": 2.911
+        },
+        {
+          "profile": [
+            [
+              3,
+              "picture",
+              1,
+              6,
+              "generate",
+              false
+            ]
+          ],
+          "seconds": 40.927,
+          "repeat_s": 0.972,
+          "remaining_profile": [],
+          "remaining_s": 94.153,
+          "restore_s": 1.822
+        },
+        {
+          "profile": [
+            [
+              3,
+              "picture",
+              1,
+              6,
+              "generate",
+              false
+            ]
+          ],
+          "seconds": 41.429,
+          "repeat_s": 1.229,
+          "remaining_profile": [],
+          "remaining_s": 128.999,
+          "restore_s": 3.375
+        }
+      ]
+    },
+    "print": {
+      "poses": 14,
+      "joined_frames": [
+        [
+          7085,
+          7154
+        ]
+      ],
+      "encode_intervals": [
+        [
+          7080,
+          7329
+        ]
+      ],
+      "images_s": 140.673,
+      "clip_s": 33.812,
+      "repeat_s": 0.746,
+      "verified_join_s": 112.341,
+      "undo_to_R5_s": 1.309,
+      "unchanged": 9900,
+      "threads": 3,
+      "quick_poses": 14,
+      "extra_photo": true,
+      "notes": "The successful job includes a fresh B033. A separate 28.9 s interrupted attempt and queue delay are excluded.",
+      "direct_quick_trials": [
+        {
+          "profile": [
+            [
+              3,
+              "picture",
+              14,
+              6,
+              "generate",
+              true
+            ]
+          ],
+          "seconds": 180.401,
+          "repeat_s": 2.085,
+          "remaining_profile": [],
+          "remaining_s": 125.547,
+          "restore_s": 3.614
+        },
+        {
+          "profile": [
+            [
+              3,
+              "picture",
+              14,
+              6,
+              "ready",
+              false
+            ]
+          ],
+          "seconds": 131.386,
+          "repeat_s": 1.157,
+          "remaining_profile": [],
+          "remaining_s": 111.518,
+          "restore_s": 2.517
+        }
+      ]
+    },
+    "question": {
+      "poses": 34,
+      "joined_frames": [
+        [
+          9757,
+          9790
+        ]
+      ],
+      "encode_intervals": [
+        [
+          9639,
+          9888
+        ]
+      ],
+      "images_s": 135.173,
+      "clip_s": 20.171,
+      "repeat_s": 1.354,
+      "verified_join_s": 96.499,
+      "undo_to_R5_s": 1.597,
+      "unchanged": 9900,
+      "threads": 4,
+      "quick_poses": 34,
+      "extra_photo": false,
+      "notes": "Direct source-preview edit through playback was 218.779 s. The first 150-pose window took 1253.802 s including restarts.",
+      "direct_quick_trials": [
+        {
+          "profile": [
+            [
+              4,
+              "picture",
+              34,
+              6,
+              "generate",
+              false
+            ]
+          ],
+          "seconds": 213.763,
+          "repeat_s": 2.131,
+          "remaining_profile": [],
+          "remaining_s": 127.114,
+          "restore_s": 1.605
+        }
+      ]
+    }
+  }
+}

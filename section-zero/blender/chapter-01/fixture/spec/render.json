@@ -1,0 +1,8 @@
+{
+  "name": "Call and response",
+  "frame_start": 1, "frame_end": 24, "resolution": [480, 270],
+  "look": "None", "exposure": 0, "gamma": 1, "film_transparent": false,
+  "markers": [["Call", 1], ["Response", 13]],
+  "world": {"name": "Dusk", "color": [0.06, 0.08, 0.13]},
+  "scene_props": {}
+}

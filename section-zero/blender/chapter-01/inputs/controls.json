@@ -1,0 +1,161 @@
+{
+  "sign": {
+    "unit": 1,
+    "key": "sign_lift",
+    "name": "Language Models sign arc",
+    "object": "B007 | On the back bench",
+    "cue": "B007",
+    "check": [
+      985,
+      1006
+    ],
+    "influence": {
+      "picture": [
+        [
+          986,
+          1005
+        ]
+      ]
+    },
+    "min": -2,
+    "max": 2,
+    "default": 0.0
+  },
+  "dolly": {
+    "unit": 2,
+    "key": "dolly",
+    "name": "Camera push, normalized knot at 25",
+    "object": "Camera rig | controller",
+    "cue": "B009",
+    "check": [
+      21,
+      29
+    ],
+    "influence": {
+      "picture": [
+        [
+          22,
+          28
+        ]
+      ]
+    },
+    "min": 0,
+    "max": 1,
+    "default": 0.511865464477589
+  },
+  "size": {
+    "unit": 2,
+    "key": "size",
+    "name": "SIZE lettering magnification",
+    "object": "Ink | SIZE",
+    "cue": "B016",
+    "check": [
+      1576,
+      2455
+    ],
+    "influence": {
+      "strip": [
+        [
+          1576,
+          2455
+        ]
+      ]
+    },
+    "min": 1.00001,
+    "max": 2.27999,
+    "default": 1.6,
+    "focus": 1933
+  },
+  "galleon": {
+    "unit": 3,
+    "key": "flight_top",
+    "name": "Galleon label flight",
+    "object": "B022 | Label galleon",
+    "cue": "B022",
+    "check": [
+      180,
+      219
+    ],
+    "influence": {
+      "picture": [
+        [
+          181,
+          218
+        ]
+      ]
+    },
+    "min": 40,
+    "max": 70,
+    "default": 52.0,
+    "focus": 195
+  },
+  "print": {
+    "unit": 3,
+    "key": "print_shift",
+    "name": "Map detail at the shutter",
+    "object": "B033 | Photograph",
+    "cue": "B033",
+    "check": [
+      2964,
+      3050
+    ],
+    "influence": {
+      "photo": [
+        [
+          2964,
+          2964
+        ]
+      ]
+    },
+    "min": -2,
+    "max": 2,
+    "default": 0.0,
+    "focus": 3011
+  },
+  "hold": {
+    "unit": 3,
+    "key": "hold_shift",
+    "name": "One-frame accent inside a hold",
+    "object": "B022 | Label galleon",
+    "cue": "B022",
+    "check": [
+      401,
+      405
+    ],
+    "influence": {
+      "picture": [
+        [
+          403,
+          403
+        ]
+      ]
+    },
+    "min": -2,
+    "max": 2,
+    "default": 0.0,
+    "split_at": 403
+  },
+  "question": {
+    "unit": 4,
+    "key": "arc_top",
+    "name": "Question mark crest, y in 720p pixels",
+    "object": "CRT | ? · 1563 • face",
+    "cue": "B046",
+    "check": [
+      1568,
+      1603
+    ],
+    "influence": {
+      "picture": [
+        [
+          1569,
+          1602
+        ]
+      ]
+    },
+    "min": 1,
+    "max": 719,
+    "default": 294.0,
+    "focus": 1576
+  }
+}

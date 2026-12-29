@@ -1,0 +1,587 @@
+{
+ "job": "U3-HUB-HEIGHT-2",
+ "gap": "G1",
+ "dump": "unit3-build/dump (accepted 19:27 EST; v6.json sha256_before/after = Picture-03-Ravi-v6.blend a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a)",
+ "status": "code-done; fill for U3-SPEC-FILL to copy into spec/ (this job never edits spec/)",
+ "hub": {
+  "name": "Hub | tray",
+  "point": [
+   0.1,
+   -0.58,
+   0.1442
+  ],
+  "hub_z": 0.1442,
+  "rule": "tray floor z + max rest head base radius over every arrow in the grid plane during the grid life (12 boats + 2 history rods; plane membership, not tail position)",
+  "floor_z": 0.083,
+  "max_rest_head_r": 0.0612,
+  "arrows_at_hub": [
+   "canoe",
+   "carrack",
+   "coracle",
+   "galleon",
+   "houseboat",
+   "hovercraft",
+   "kayak",
+   "longship",
+   "runabout",
+   "speedboat",
+   "trireme",
+   "yacht"
+  ],
+  "arrows_in_plane": [
+   "canoe",
+   "carrack",
+   "coracle",
+   "galleon",
+   "houseboat",
+   "hovercraft",
+   "kayak",
+   "longship",
+   "runabout",
+   "speedboat",
+   "trireme",
+   "yacht",
+   "B023 EARLIER",
+   "B023 RECENT"
+  ],
+  "grid_frames_drawn_v6": {
+   "Grid \u2022 size and history": [
+    1,
+    4084,
+    4084
+   ],
+   "Grid \u2022 divisions": [
+    98,
+    4084,
+    3987
+   ]
+  },
+  "life": "fixed for the hub life (grid f98-4084); never re-lifted per frame"
+ },
+ "rows": {
+  "sets.json.tray.top_z": {
+   "value": 0.083,
+   "source": "dump/v6.mw.f32 B008 | Tray \u2022 fluted stoneware world z 0.001 (all 4084 frames, identity rot/scale) + geom-v6.json surfaces[B008 | Tray \u2022 fluted stoneware] inner floor cap n-gon local z 0.082 (|x|<=1.975 |y|<=1.315 about tray origin [0.10000000149011612, -0.5799999833106995])",
+   "note": "same floor under the history axis and under the boats: one flat cap; every boat head footprint within |x|<=1.345 |y|<=0.884"
+  },
+  "sets.json.grid.instance.origin": {
+   "value": [
+    0.1,
+    -0.58,
+    0.1442
+   ],
+   "source": "= hub point (one hub: grid master instance origin == hub, G9)",
+   "v6": {
+    "z": [
+     0.086
+    ],
+    "note": "v6 grid at 0.086: 0.0582 u below the new hub (the G1 defect)"
+   }
+  },
+  "arrows.json.map_arrows.defaults.seat": {
+   "value": {
+    "surface": "tray",
+    "surface_z": 0.083,
+    "hub_z": 0.1442,
+    "clearance": "per arrow: hub_height.clearance_for (hub - floor - own rest r)"
+   },
+   "source": "derived: floor + max rest r; consumer arrow_seat.plan_arrow / check_arrow seat equality"
+  },
+  "arrows.json.map_arrows.items[*] (12 boat arrows)": [
+   {
+    "arrow": "canoe",
+    "spec_row": "arrows.json map_arrows.items[id ~ canoe]",
+    "shaft": "Shaft | canoe",
+    "tail": [
+     0.1,
+     -0.58,
+     0.1442
+    ],
+    "axis_z": 0.1442,
+    "rod_z": 0.1442,
+    "surface_z": 0.083,
+    "clearance_if_unshrunk": 0.0,
+    "rest_head_unshrunk": [
+     0.153,
+     0.1224
+    ],
+    "clearance_rule": "clearance = hub_z - surface_z - expected_head(shaft_d, length, overlap)[1]/2 (hub_height.clearance_for); a static overlap shrink raises clearance by r*(1-factor)",
+    "v6": {
+     "tail_z": [
+      0.124
+     ],
+     "head_r": 0.051234,
+     "head_len": 0.127258,
+     "head_r_over_v6_standard": 0.8264,
+     "frames": [
+      1890,
+      4084
+     ]
+    },
+    "source": "dump/v6.mw.f32 + v6.pres.u8 (Shaft | canoe, Arrowhead.005 every drawn frame), geom-v6.json meshes"
+   },
+   {
+    "arrow": "carrack",
+    "spec_row": "arrows.json map_arrows.items[id ~ carrack]",
+    "shaft": "Shaft | carrack",
+    "tail": [
+     0.1,
+     -0.58,
+     0.1442
+    ],
+    "axis_z": 0.1442,
+    "rod_z": 0.1442,
+    "surface_z": 0.083,
+    "clearance_if_unshrunk": 0.0,
+    "rest_head_unshrunk": [
+     0.153,
+     0.1224
+    ],
+    "clearance_rule": "clearance = hub_z - surface_z - expected_head(shaft_d, length, overlap)[1]/2 (hub_height.clearance_for); a static overlap shrink raises clearance by r*(1-factor)",
+    "v6": {
+     "tail_z": [
+      0.124
+     ],
+     "head_r": 0.062,
+     "head_len": 0.154,
+     "head_r_over_v6_standard": 1.0,
+     "frames": [
+      2530,
+      4084
+     ]
+    },
+    "source": "dump/v6.mw.f32 + v6.pres.u8 (Shaft | carrack, Arrowhead.010 every drawn frame), geom-v6.json meshes"
+   },
+   {
+    "arrow": "coracle",
+    "spec_row": "arrows.json map_arrows.items[id ~ coracle]",
+    "shaft": "Shaft | coracle",
+    "tail": [
+     0.1,
+     -0.58,
+     0.1442
+    ],
+    "axis_z": 0.1442,
+    "rod_z": 0.1442,
+    "surface_z": 0.083,
+    "clearance_if_unshrunk": 0.0,
+    "rest_head_unshrunk": [
+     0.153,
+     0.1224
+    ],
+    "clearance_rule": "clearance = hub_z - surface_z - expected_head(shaft_d, length, overlap)[1]/2 (hub_height.clearance_for); a static overlap shrink raises clearance by r*(1-factor)",
+    "v6": {
+     "tail_z": [
+      0.124
+     ],
+     "head_r": 0.062,
+     "head_len": 0.154,
+     "head_r_over_v6_standard": 1.0,
+     "frames": [
+      2500,
+      4084
+     ]
+    },
+    "source": "dump/v6.mw.f32 + v6.pres.u8 (Shaft | coracle, Arrowhead.007 every drawn frame), geom-v6.json meshes"
+   },
+   {
+    "arrow": "galleon",
+    "spec_row": "arrows.json map_arrows.items[id ~ galleon]",
+    "shaft": "Shaft | galleon",
+    "tail": [
+     0.1,
+     -0.58,
+     0.1442
+    ],
+    "axis_z": 0.1442,
+    "rod_z": 0.1442,
+    "surface_z": 0.083,
+    "clearance_if_unshrunk": 0.0,
+    "rest_head_unshrunk": [
+     0.153,
+     0.1224
+    ],
+    "clearance_rule": "clearance = hub_z - surface_z - expected_head(shaft_d, length, overlap)[1]/2 (hub_height.clearance_for); a static overlap shrink raises clearance by r*(1-factor)",
+    "v6": {
+     "tail_z": [
+      0.124
+     ],
+     "head_r": 0.062,
+     "head_len": 0.154,
+     "head_r_over_v6_standard": 1.0,
+     "frames": [
+      1376,
+      4084
+     ]
+    },
+    "source": "dump/v6.mw.f32 + v6.pres.u8 (Shaft | galleon, Arrowhead.002 every drawn frame), geom-v6.json meshes"
+   },
+   {
+    "arrow": "houseboat",
+    "spec_row": "arrows.json map_arrows.items[id ~ houseboat]",
+    "shaft": "Shaft | houseboat",
+    "tail": [
+     0.1,
+     -0.58,
+     0.1442
+    ],
+    "axis_z": 0.1442,
+    "rod_z": 0.1442,
+    "surface_z": 0.083,
+    "clearance_if_unshrunk": 0.0,
+    "rest_head_unshrunk": [
+     0.153,
+     0.1224
+    ],
+    "clearance_rule": "clearance = hub_z - surface_z - expected_head(shaft_d, length, overlap)[1]/2 (hub_height.clearance_for); a static overlap shrink raises clearance by r*(1-factor)",
+    "v6": {
+     "tail_z": [
+      0.124
+     ],
+     "head_r": 0.038873,
+     "head_len": 0.096556,
+     "head_r_over_v6_standard": 0.627,
+     "frames": [
+      2550,
+      4084
+     ]
+    },
+    "source": "dump/v6.mw.f32 + v6.pres.u8 (Shaft | houseboat, Arrowhead.012 every drawn frame), geom-v6.json meshes"
+   },
+   {
+    "arrow": "hovercraft",
+    "spec_row": "arrows.json map_arrows.items[id ~ hovercraft]",
+    "shaft": "Shaft | hovercraft",
+    "tail": [
+     0.1,
+     -0.58,
+     0.1442
+    ],
+    "axis_z": 0.1442,
+    "rod_z": 0.1442,
+    "surface_z": 0.083,
+    "clearance_if_unshrunk": 0.0,
+    "rest_head_unshrunk": [
+     0.153,
+     0.1224
+    ],
+    "clearance_rule": "clearance = hub_z - surface_z - expected_head(shaft_d, length, overlap)[1]/2 (hub_height.clearance_for); a static overlap shrink raises clearance by r*(1-factor)",
+    "v6": {
+     "tail_z": [
+      0.124
+     ],
+     "head_r": 0.06144,
+     "head_len": 0.15261,
+     "head_r_over_v6_standard": 0.991,
+     "frames": [
+      2540,
+      4084
+     ]
+    },
+    "source": "dump/v6.mw.f32 + v6.pres.u8 (Shaft | hovercraft, Arrowhead.011 every drawn frame), geom-v6.json meshes"
+   },
+   {
+    "arrow": "kayak",
+    "spec_row": "arrows.json map_arrows.items[id ~ kayak]",
+    "shaft": "Shaft | kayak",
+    "tail": [
+     0.1,
+     -0.58,
+     0.1442
+    ],
+    "axis_z": 0.1442,
+    "rod_z": 0.1442,
+    "surface_z": 0.083,
+    "clearance_if_unshrunk": 0.0,
+    "rest_head_unshrunk": [
+     0.153,
+     0.1224
+    ],
+    "clearance_rule": "clearance = hub_z - surface_z - expected_head(shaft_d, length, overlap)[1]/2 (hub_height.clearance_for); a static overlap shrink raises clearance by r*(1-factor)",
+    "v6": {
+     "tail_z": [
+      0.124
+     ],
+     "head_r": 0.051234,
+     "head_len": 0.127258,
+     "head_r_over_v6_standard": 0.8264,
+     "frames": [
+      1899,
+      4084
+     ]
+    },
+    "source": "dump/v6.mw.f32 + v6.pres.u8 (Shaft | kayak, Arrowhead.006 every drawn frame), geom-v6.json meshes"
+   },
+   {
+    "arrow": "longship",
+    "spec_row": "arrows.json map_arrows.items[id ~ longship]",
+    "shaft": "Shaft | longship",
+    "tail": [
+     0.1,
+     -0.58,
+     0.1442
+    ],
+    "axis_z": 0.1442,
+    "rod_z": 0.1442,
+    "surface_z": 0.083,
+    "clearance_if_unshrunk": 0.0,
+    "rest_head_unshrunk": [
+     0.153,
+     0.1224
+    ],
+    "clearance_rule": "clearance = hub_z - surface_z - expected_head(shaft_d, length, overlap)[1]/2 (hub_height.clearance_for); a static overlap shrink raises clearance by r*(1-factor)",
+    "v6": {
+     "tail_z": [
+      0.124
+     ],
+     "head_r": 0.062,
+     "head_len": 0.154,
+     "head_r_over_v6_standard": 1.0,
+     "frames": [
+      2510,
+      4084
+     ]
+    },
+    "source": "dump/v6.mw.f32 + v6.pres.u8 (Shaft | longship, Arrowhead.008 every drawn frame), geom-v6.json meshes"
+   },
+   {
+    "arrow": "runabout",
+    "spec_row": "arrows.json map_arrows.items[id ~ runabout]",
+    "shaft": "Shaft | runabout",
+    "tail": [
+     0.1,
+     -0.58,
+     0.1442
+    ],
+    "axis_z": 0.1442,
+    "rod_z": 0.1442,
+    "surface_z": 0.083,
+    "clearance_if_unshrunk": 0.0,
+    "rest_head_unshrunk": [
+     0.153,
+     0.1224
+    ],
+    "clearance_rule": "clearance = hub_z - surface_z - expected_head(shaft_d, length, overlap)[1]/2 (hub_height.clearance_for); a static overlap shrink raises clearance by r*(1-factor)",
+    "v6": {
+     "tail_z": [
+      0.124
+     ],
+     "head_r": 0.062,
+     "head_len": 0.154,
+     "head_r_over_v6_standard": 1.0,
+     "frames": [
+      1412,
+      4084
+     ]
+    },
+    "source": "dump/v6.mw.f32 + v6.pres.u8 (Shaft | runabout, Arrowhead.004 every drawn frame), geom-v6.json meshes"
+   },
+   {
+    "arrow": "speedboat",
+    "spec_row": "arrows.json map_arrows.items[id ~ speedboat]",
+    "shaft": "Shaft | speedboat",
+    "tail": [
+     0.1,
+     -0.58,
+     0.1442
+    ],
+    "axis_z": 0.1442,
+    "rod_z": 0.1442,
+    "surface_z": 0.083,
+    "clearance_if_unshrunk": 0.0,
+    "rest_head_unshrunk": [
+     0.153,
+     0.1224
+    ],
+    "clearance_rule": "clearance = hub_z - surface_z - expected_head(shaft_d, length, overlap)[1]/2 (hub_height.clearance_for); a static overlap shrink raises clearance by r*(1-factor)",
+    "v6": {
+     "tail_z": [
+      0.124
+     ],
+     "head_r": 0.038873,
+     "head_len": 0.096556,
+     "head_r_over_v6_standard": 0.627,
+     "frames": [
+      2560,
+      4084
+     ]
+    },
+    "source": "dump/v6.mw.f32 + v6.pres.u8 (Shaft | speedboat, Arrowhead.013 every drawn frame), geom-v6.json meshes"
+   },
+   {
+    "arrow": "trireme",
+    "spec_row": "arrows.json map_arrows.items[id ~ trireme]",
+    "shaft": "Shaft | trireme",
+    "tail": [
+     0.1,
+     -0.58,
+     0.1442
+    ],
+    "axis_z": 0.1442,
+    "rod_z": 0.1442,
+    "surface_z": 0.083,
+    "clearance_if_unshrunk": 0.0,
+    "rest_head_unshrunk": [
+     0.153,
+     0.1224
+    ],
+    "clearance_rule": "clearance = hub_z - surface_z - expected_head(shaft_d, length, overlap)[1]/2 (hub_height.clearance_for); a static overlap shrink raises clearance by r*(1-factor)",
+    "v6": {
+     "tail_z": [
+      0.124
+     ],
+     "head_r": 0.062,
+     "head_len": 0.154,
+     "head_r_over_v6_standard": 1.0,
+     "frames": [
+      2520,
+      4084
+     ]
+    },
+    "source": "dump/v6.mw.f32 + v6.pres.u8 (Shaft | trireme, Arrowhead.009 every drawn frame), geom-v6.json meshes"
+   },
+   {
+    "arrow": "yacht",
+    "spec_row": "arrows.json map_arrows.items[id ~ yacht]",
+    "shaft": "Shaft | yacht",
+    "tail": [
+     0.1,
+     -0.58,
+     0.1442
+    ],
+    "axis_z": 0.1442,
+    "rod_z": 0.1442,
+    "surface_z": 0.083,
+    "clearance_if_unshrunk": 0.0,
+    "rest_head_unshrunk": [
+     0.153,
+     0.1224
+    ],
+    "clearance_rule": "clearance = hub_z - surface_z - expected_head(shaft_d, length, overlap)[1]/2 (hub_height.clearance_for); a static overlap shrink raises clearance by r*(1-factor)",
+    "v6": {
+     "tail_z": [
+      0.124
+     ],
+     "head_r": 0.06144,
+     "head_len": 0.15261,
+     "head_r_over_v6_standard": 0.991,
+     "frames": [
+      1394,
+      4084
+     ]
+    },
+    "source": "dump/v6.mw.f32 + v6.pres.u8 (Shaft | yacht, Arrowhead.003 every drawn frame), geom-v6.json meshes"
+   }
+  ],
+  "arrows.json.history_axis[*]": {
+   "B023 EARLIER": {
+    "starts_at_boat_hub": false,
+    "parent": "03.03   /   Place the boats \u2022 origin",
+    "start_world": [
+     0.1,
+     -0.497,
+     0.1442
+    ],
+    "start_off_hub_xy": 0.083,
+    "axis_z": 0.1442,
+    "rod_z": 0.1442,
+    "frames": [
+     451,
+     555
+    ],
+    "frames_with_boat_arrows": 0,
+    "shaft_d": 0.018,
+    "shaft_d_decision": "Ravi 20:24 Dec 25: history rod thickness 0.018 (same as boat shafts). EARLIER/RECENT and the boat arrows are the same kind of thing (3D arrows lying in one grid plane, same origin); the axis is already told apart by its reserved axis colour, so a thicker rod adds no information and would force every boat head to float 0.034 above the tray floor.",
+    "length_start_to_tip": 0.852,
+    "rest_head": [
+     0.153,
+     0.1224
+    ],
+    "surface_z": 0.083,
+    "clearance": 0.0,
+    "intended_difference_vs_v6": "history rod thickness 0.018 declared vs v6 mesh 0.028000; axis z 0.1442 (grid plane) vs v6 0.107; head is the kit standard head, not v6 [0.268, 0.240]",
+    "v6": {
+     "start_world": [
+      0.1,
+      -0.497,
+      0.107
+     ],
+     "rod_mesh_d_measured": 0.02800000086426735,
+     "head": [
+      0.268,
+      0.24
+     ],
+     "own_seat_axis_z_if_kept": 0.1782,
+     "note": "keeping v6 thickness 0.028 would set hub 0.1782 and float every boat head 0.034 above the floor; rejected by the decision above"
+    },
+    "source": "dump/v6.mw.f32 (B023 | Read history world start every drawn frame), dump-v6.json parent/child locs, geom-v6.json History cue/Arrowhead bbox"
+   },
+   "B023 RECENT": {
+    "starts_at_boat_hub": false,
+    "parent": "03.03   /   Place the boats \u2022 origin",
+    "start_world": [
+     0.1,
+     -0.663,
+     0.1442
+    ],
+    "start_off_hub_xy": 0.083,
+    "axis_z": 0.1442,
+    "rod_z": 0.1442,
+    "frames": [
+     573,
+     641
+    ],
+    "frames_with_boat_arrows": 0,
+    "shaft_d": 0.018,
+    "shaft_d_decision": "Ravi 20:24 Dec 25: history rod thickness 0.018 (same as boat shafts). EARLIER/RECENT and the boat arrows are the same kind of thing (3D arrows lying in one grid plane, same origin); the axis is already told apart by its reserved axis colour, so a thicker rod adds no information and would force every boat head to float 0.034 above the tray floor.",
+    "length_start_to_tip": 0.852,
+    "rest_head": [
+     0.153,
+     0.1224
+    ],
+    "surface_z": 0.083,
+    "clearance": 0.0,
+    "intended_difference_vs_v6": "history rod thickness 0.018 declared vs v6 mesh 0.028000; axis z 0.1442 (grid plane) vs v6 0.107; head is the kit standard head, not v6 [0.268, 0.240]",
+    "v6": {
+     "start_world": [
+      0.1,
+      -0.663,
+      0.107
+     ],
+     "rod_mesh_d_measured": 0.02800000086426735,
+     "head": [
+      0.268,
+      0.24
+     ],
+     "own_seat_axis_z_if_kept": 0.1782,
+     "note": "keeping v6 thickness 0.028 would set hub 0.1782 and float every boat head 0.034 above the floor; rejected by the decision above"
+    },
+    "source": "dump/v6.mw.f32 (B023 | Read history.001 world start every drawn frame), dump-v6.json parent/child locs, geom-v6.json History cue/Arrowhead bbox"
+   }
+  }
+ },
+ "answer_history_rods": "Yes, they ride the hub height. EARLIER/RECENT start 0.083 u off the hub along +/-Y (start XY kept, outside the 0.057 origin pin) but lie in the grid plane: same origin as the boats (03.03   /   Place the boats \u2022 origin), on the grid Y line, drawn 174 frames while the grid is on at one height (f98-4084). Their axis z = hub 0.1442 like every boat arrow; declared shaft_d 0.018 (Ravi decision; v6 mesh 0.028 is an intended difference). Round 1 left them at their own seat, 0.034 off the plane -- the shortcut REV-U3-HUB-HEIGHT caught.",
+ "g9": {
+  "hub_u": 0.0001,
+  "hub_px": 1.0,
+  "source": "origin-grid/stability/motion_audit.py FLIM (unchanged)"
+ },
+ "consumers": {
+  "kit/build_unit.py": "reads no arrows.json / sets.json.grid / hub field today (grep: no arrow/grid/seat/clearance/surface); GEN arrow + grid placement is not yet wired in the builder",
+  "kit/arrow_seat.py plan_arrow SPEC_KEYS": [
+   "clearance",
+   "head",
+   "id",
+   "length",
+   "overlap",
+   "shaft_d",
+   "sizing",
+   "surface_z"
+  ],
+  "kit/arrow_seat.py check_arrow seat": "axis_z - head_base_d/2 == surface_z + clearance (+/- TOL_SEAT 1e-4); dip > 1e-4 fails",
+  "kit/arrow_pair.py": "BOUND shaft_d, length, overlap; SEAT_BOUND surface_z, clearance (default 0.0); TODO_DUMP refused",
+  "kit/grid_asset.py from_spec/place": "occurrence origin must equal its Hub point (ff.TOL_POS); Hub object translation only, scale 1",
+  "origin-grid/stability/motion_audit.py G9": "grid origin vs assigned shaft tails (tail = shaft end farther from head), <= 1e-4 u and <= 1 px; u3 spec grid name 'Grid \u2022 divisions', shaft regex '^Shaft \\| ' (boat arrows only) -- history rods are NOT matched, and the seat gate alone cannot catch a floated history axis (clearance makes it self-consistent, test KB16); U3-GATE-SPEC must wire hub-equality (hub_height.check_seats) over all 14 plane arrows"
+ },
+ "dump_sha_dump_v6_json": "07dfc496b348c4a52d5ff91fc6da799321adf50ddee311cafb882ea81e328570"
+}
