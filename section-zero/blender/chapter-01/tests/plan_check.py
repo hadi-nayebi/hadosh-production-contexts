@@ -48,6 +48,11 @@ def check():
         assert p.frame(f'{m}:{rest//30}:{rest%30}')==f
     assert lookup(p,'05:25:13')['local']==1576 and lookup(p,'1576',4)['joined']==9764
     assert lookup(p,'B016')[0]['value']==1.60
+    for query,when,expected in [('dolly',1381,['out/02.blend','out/02-base.blend']),
+                                ('size',3289,['out/02.blend']),
+                                ('print',7115,['out/03.blend','out/B033.png'])]:
+        assert lookup(p,query)[0]['dependencies']==expected
+        assert lookup(p,str(when))['controls'][0]['dependencies']==expected
     assert any(x['cue']=='B016' and x['local']==1450 for x in p.cues)
     with (ROOT/'inputs/Flight-index.csv').open(encoding='utf-8-sig') as f:
         rows=list(csv.DictReader(f))
@@ -112,6 +117,20 @@ def check():
         b.parent.mkdir(exist_ok=True,parents=True)
         a.write_bytes(b'valid');seal(a);assert valid(a)
         assert len(pending(p,[1],(1,2))[1][(1,'picture')])==1
+        # A partially completed worker must report only sealed results even
+        # if a process returns success despite one missing picture.
+        from unittest.mock import patch
+        from engine import blender
+        import io, contextlib
+        q=Production(root)
+        for code in (-9,0):
+            with patch('engine.subprocess.run') as run,contextlib.redirect_stdout(io.StringIO()):
+                run.return_value.returncode=code
+                try:blender(q,'render',1,tasks=[(1,str(a)),(2,str(b))],layer='picture',threads=2)
+                except RuntimeError as e:assert 'Verified 1 of 2' in str(e)
+                else:raise AssertionError('Partial batch accepted')
+            row=json.loads((q.out/'times.jsonl').read_text().splitlines()[-1])
+            assert row['status']!=0 and row['count']==1 and row['frames']==[[1,1]] and row['remaining']==1
         a.write_bytes(b'stale');assert not valid(a)
         b.write_bytes(b'');assert not valid(b)
         assert len(pending(p,[1],(1,2))[1][(1,'picture')])==2

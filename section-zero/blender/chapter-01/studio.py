@@ -119,6 +119,17 @@ def undo(p):
             break
     show(dict(restored=i,controls=data['before'],cached=relinked,
               next_step='python3 studio.py scenes' if master.name not in relinked else 'python3 studio.py verify'))
+def control_info(p,record):
+    if 'impact' not in record:return record
+    unit=record['unit']
+    source=p.units[unit]
+    paths=[source['scene']]
+    affected=record['impact']['layers']
+    if 'picture' in affected and 'base' in source:paths.append(source['base'])
+    if record['impact']['exposure']:
+        paths.append((p.out/(source['exposure']+'.png')).relative_to(p.root).as_posix())
+    return dict(record,dependencies=paths)
+
 def lookup(p,q,u=None):
     if u is not None and q.replace(':','').isdigit():
         n=p.frame(q)
@@ -133,8 +144,8 @@ def lookup(p,q,u=None):
         return dict(unit=i,joined=n,local=f,sample=(n-1)*p.spf,
                     cue=cues[-1] if cues else None,scene=p.units[i]['scene'],
                     poses={k:v[f-1] or None for k,v in p.layers(i,c).items()},
-                    controls=[p.lookup(k)[0] for k in controls],review=p.window(n))
-    hits=[r for r in p.lookup(q) if u is None or r['unit']==u]
+                    controls=[control_info(p,p.lookup(k)[0]) for k in controls],review=p.window(n))
+    hits=[control_info(p,r) for r in p.lookup(q) if u is None or r['unit']==u]
     if hits:return hits
     from locate import dialogue, owners
     return dialogue(p,q,u) or owners(p,q,u)

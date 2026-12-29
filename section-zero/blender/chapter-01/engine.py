@@ -31,12 +31,21 @@ def blender(p,mode,unit=0,source=None,**params):
     elapsed=round(time.monotonic()-start,3)
     event=dict(stage=mode,unit=unit,seconds=elapsed,status=proc.returncode,log=report.name)
     if mode=='render':
-        frames=[x[0] for x in params['tasks']]
-        event.update(count=len(frames),frames=runs(frames),layer=params['layer'],threads=params['threads'])
+        # A killed process may leave many good sealed pictures. Do not
+        # report the requested batch size as successfully generated work.
+        tasks=params['tasks']
+        frames=[frame for frame,path in tasks if valid(path)]
+        event.update(requested=len(tasks),remaining=len(tasks)-len(frames),
+                     count=len(frames),frames=runs(frames),layer=params['layer'],threads=params['threads'])
+        if len(frames)!=len(tasks) and not event['status']:event['status']=1
     if mode=='scene':event.update(exposure=params.get('photo_job',False),base=params['base'])
     log(p,**event)
-    if proc.returncode:
-        raise RuntimeError(report.read_text(errors='replace')[-1600:])
+    if event['status']:
+        note=''
+        if mode=='render':
+            note=(f"Verified {event['count']} of {event['requested']} poses in this batch. "
+                  f"{event['remaining']} still needed. Rerun the same command to resume. ")
+        raise RuntimeError(note+f"Check {report.name} (status {event['status']}). "+report.read_text(errors='replace')[-1600:])
     job.unlink()
     return elapsed
 
@@ -180,6 +189,6 @@ def execute(p,units,window=None,plan=False,threads=6,selection=None):
             # The inherited GEN preset limits full opening pictures to two threads.
             actual=min(2,threads) if layer=='picture' and p.units[i]['profile'].startswith('gen') else threads
             blender(p,'render',i,source=scene,signature=scene_id(p,i,base),tasks=block,layer=layer,threads=actual)
-            if not all(valid(x) for f,x in block):raise RuntimeError('Incomplete batch')
+            if scene_id(Production(p.root),i,base)!=scene_id(p,i,base):raise RuntimeError('Source changed mid-render')
     log(p,stage='pictures',seconds=round(time.monotonic()-start,3),rendered=n,hits=total-n)
     return result
