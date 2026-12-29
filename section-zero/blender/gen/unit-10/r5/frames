@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+cache="$1";shift
+mkdir -p "$cache/pics"
+for f in "$@";do
+ fast/film "$cache" - "$f" | ffmpeg -f rawvideo -pixel_format rgb24 -video_size 1280x720 -v error -threads 1 -i - -q:v 1 -frames:v 1 -y "$cache/pics/$f.jpg"
+done

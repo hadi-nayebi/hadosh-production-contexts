@@ -1,0 +1,4 @@
+#!/bin/bash
+set -euo pipefail
+D=$1;FILE=$2;C=$3;W=$4;shift 4
+fast/film "$D" - "$@" |ffmpeg -v error -nostdin -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -s 1280x720 -i - -vf "scale=$W:-2,tile=$C"x"$((($#+C-1)/C))" -frames:v 1 -q:v 2 -y "$D/$FILE.jpg"

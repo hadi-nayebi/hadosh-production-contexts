@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+export OPENBLAS_NUM_THREADS=1 MALLOC_CONF="narenas:1,tcache:false,dirty_decay_ms:10,muzzy_decay_ms:0"
+flock /tmp/unit10r5.blender.lock blender -b --factory-startup --disable-autoexec "$1"/filmwork/r3/Direction-10-R5.blend -t 1 --python-exit-code 1 -P fast/bake.py -- "$2"

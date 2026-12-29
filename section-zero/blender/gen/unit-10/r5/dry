@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+export MALLOC_CONF="narenas:1,tcache:false,dirty_decay_ms:10,muzzy_decay_ms:0" OPENBLAS_NUM_THREADS=1
+flock /tmp/unit10r5.blender.lock blender -b --factory-startup --disable-autoexec "${IN_SCENE:-r4/filmwork/r3/Direction-10-R4.blend}" -t 1 --python-exit-code 1 -P generator.py -- "$@"
