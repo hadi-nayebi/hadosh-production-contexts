@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+from ingest09 import CAPTIONS
 import wave
 
 import numpy as np
@@ -48,7 +50,8 @@ class IngestTests(unittest.TestCase):
             markers=[[key, 1+i*15] for i, key in enumerate(IDS)])))
 
     def run_stage(self):
-        return stage(self.lock, self.take, self.marks, self.out, self.spec)
+        with patch.dict(CAPTIONS, {key: ((2,),) for key in CAPTIONS}):
+            return stage(self.lock, self.take, self.marks, self.out, self.spec)
 
     def test_round_trip_and_clock(self):
         doc = self.run_stage()
@@ -66,14 +69,14 @@ class IngestTests(unittest.TestCase):
                          [[c["id"], round(c["start"]*30)+1] for c in doc["cues"]])
         cues = {c["id"]: c for c in doc["cues"]}
         self.assertIsNone(cues[REST]["text"])
-        self.assertAlmostEqual(cues[REST]["end"] - cues[REST]["start"], 5)
+        self.assertAlmostEqual(cues[REST]["end"] - cues[REST]["start"], 33/30)
         first, second = cues["B086.4"]["words"]
         self.assertAlmostEqual(second["start"] - first["end"], 1.35)
         self.assertEqual((self.out/"Unit-09.srt").read_text().count("This boat."), 11)
         with wave.open(str(audio/"Dialogue.wav"), "rb") as f:
             self.assertEqual(f.getparams()[:4], (2, 3, SR, doc["samples"]))
             f.setpos(sample(cues[REST]["start"]))
-            self.assertFalse(any(f.readframes(5*SR)))
+            self.assertFalse(any(f.readframes(33*SPF)))
         # Compare all retained samples to the original 16-bit input after bit extension.
         rendered = bytearray()
         for cue in doc["cues"]:
@@ -84,6 +87,10 @@ class IngestTests(unittest.TestCase):
         self.assertEqual(bytes(rendered), expected.tobytes())
         with self.assertRaises(FileExistsError):
             self.run_stage()
+
+    def test_reject_unmatched_captions(self):
+        with self.assertRaisesRegex(ValueError, "Update caption grouping"):
+            stage(self.lock, self.take, self.marks, self.out, self.spec)
 
     def test_cue_groups_and_null_rest(self):
         lock = read(self.lock)

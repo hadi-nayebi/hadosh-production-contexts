@@ -54,7 +54,7 @@ def create():
    kf(tail,'location',f,q+offset*.95)
   exposed(tail,fade(4.88+lag,5.31+lag,9.48+lag,9.94+lag,.87-.061*i))
  # Grow the receiving shaft from the actual common origin.
- env=[(6.81,0),(7.33,1),(83.03,1),(84.65,0)]
+ env=[(6.81,0),(7.33,1),(81.38,1),(83.56,0)]
  parts=beam('Spanish • mean',FIELD,map0,zero,sp,tones['Spanish'],.082,0,0,env,10)
  for f in range(frame(6.8),frame(10.1)+1):
   t=(f-1)/30;d=max(.00001,ramp(t,6.84,9.98))
@@ -85,7 +85,7 @@ def create():
    exposed(halo,fade(13.95,15.26,16.23,17.4,(.092,.044,.018)[j]))
  field(bases,ends)
  # Return through the same physical tip. Preserve the prior final camera velocity.
- label('Home','boat',ends['English'],(-144,52),56,fade(87.2,88.38,93,94))
+ label('Home','boat',ends['English'],(-144,52),56,fade(85.87,87.5,93,94))
 
 
 def field(bases,ends):
@@ -93,46 +93,41 @@ def field(bases,ends):
  atlas09.shared(bases)
  # Families are a property of the bearings. No anonymous filler rays.
  for i,(k,p) in enumerate(tips.items()):
-  c=tones[k];side=-1 if k in ('Spanish','French','Japanese','Portuguese') else 1
-  start={'English':16.97,'Spanish':16.97,'French':17.15,'German':17.15,'Dutch':18.28,'Portuguese':18.28,'Japanese':19.43,'Persian':19.52}[k]
+  c=tones[k]
+  start=[15.60,16.15,17.75,17.93,19.16,19.52,17.1,17.27,18.37,18.65,18.57,18.88,19.77][i]
   strong=i<6
   center=bases[k]
   center['family']=next(f for f,v in spec['families'].items() if k in v)
-  last=82.10 if k in ('Persian','Japanese') else 82.28
+  last=80.36+.27*(i%5)
   if i>=2:
-   opening=[(start,0),(start+1.31,1),(31.4,1)]
-   middle=[(34,.29),(47.91,.29),(48.95 if i==2 else 51.39,.32),(49.64 if i==2 else 52.12,.97),(56.9,.96),(58.38,0)] if i<4 else [(33.55,0)]
-   out=[(74.45,0),(76.7,.95 if strong else .77),(last,.95 if strong else .77),(last+1.21,0)]
-   # Reveal existing bearings at depth together. No rotating curtain of rays.
-   arr=beam('Bearing | '+k,FIELD,map0,zero,p,c,.114 if i in (4,5) else .094,0,0,opening+middle+out,10.3)
+   opening=[(start,0),(start+1.35,1),(31.4,1)]
+   middle=[(33.8,.2),(47.91,.2),(48.95 if i==2 else 51.39,.32),(49.64 if i==2 else 52.12,.97),(56.9,.96),(58.38,0)] if i<4 else [(33.28,0)]
+   out=[(74.5,0),(76.86,.90 if strong else .70),(last,.9 if strong else .70),(last+1.64,0)]
+   arr=beam('Bearing | '+k,FIELD,map0,zero,p,c,.098 if i in (4,5) else .084,0,0,opening+middle+out,10.3)
    for o in arr:gain(o,[(start,.4),(start+1.12,1.15 if strong else .91),(24,1.18 if strong else .91),(30,1.14),(35,1.36),(56.9,1.22),(78,1.16)])
   atlas09.cluster(k,i,center,start)
-  # The text is part of its own endpoint, including during training.
-  dx,dy={'English':(123,-14),'Spanish':(-173,12),'French':(-152,27),'German':(158,32),
-      'Japanese':(-149,-34),'Persian':(149,-36),'Portuguese':(-175,-35),'Dutch':(132,-34)}[k]
-  intro=max(start+.19,20.31 if i in (4,5) else (19.05 if i==6 else 0))
-  nameenv=fade(intro,intro+.72,31.69,33.14,1 if strong else .94)
-  nameenv+=fade(75.03,76.81,81.89 if k!='English' else 86.91,82.68 if k!='English' else 88.1,.97 if strong else .87)
-  name=label('Language | '+k,k,center,(dx,dy),45 if strong else 40,nameenv,tint(c,.33),FIELD)
+  dx,dy=spec['name_offsets'][k]
+  nameenv=fade(*spec['name_windows'][k])
+  if strong:
+   gone={'English':86.65,'French':81.27,'German':81.86,'Spanish':81.72,'Japanese':80.5,'Turkish':80.73}[k]
+   nameenv+=fade(75.41,76.72,gone-1.12,gone,.96)
+  name=label('Language | '+k,k,center,(dx,dy),45 if strong else 42,nameenv,tint(c,.33),FIELD)
   if k=='English':
-   for objtype in ('Text','Shade'):
-    o=bpy.data.objects[objtype+' | Language | English']
-    a=o.location.copy()
-    # Return the lettering to its approved English-space position
-    # before handing the same arrow and camera to the next unit.
-    keys(o,'location',[(82.44,a),(85.25,a+V((.04,-.58,0)))])
-    keys(o,'delta_location',[(82.44,V((41/45,26/45,0))),(84.82,zero)])
+   for kind in ('Text','Shade'):
+    tag=bpy.data.objects[kind+' | Language | English']
+    a=tag.location.copy()
+    keys(tag,'location',[(79.97,a),(83.65,a+V((-.75,-.53,0))),(85.40,a+V((-.94,-.56,0)))])
   if not strong:continue
   t=spec['language'][k][3]
   lead,settle,release,gone=spec['local_words'][k]
   env=fade(t-lead,t+settle,release,gone)
   idea('Step | '+k,center,env,t-.29,t+.13,.088)
   word=spec['language'][k][1]
-  xy=[(146,57),(-151,56),(-129,75),(148,73),(-140,-79),(149,-79)][i]
+  xy=[(247,72),(-262,69),(-171,111),(175,111),(-178,-87),(183,-91)][i]
   label('Local | '+k,word,ends[k],xy,54,env,pale,FIELD)
   for j in range(2):
    halo=dot('One idea | '+k+str(j),FIELD,ends[k],zero,c,.58+j*.48)
    exposed(halo,fade(t-.38,t+.11,t+.32,t+.87,.13-j*.068))
  # The landmark belongs to the common coordinate grid.
- titleenv=fade(29.18,29.92,31.96,33.06)+fade(75.57,76.69,81.69,82.52)
+ titleenv=fade(29.15,29.84,31.34,32.26)+fade(75.57,76.69,79.9,80.88)
  label('Language space','Language space',hub,(0,327),63,titleenv,pale,FIELD)

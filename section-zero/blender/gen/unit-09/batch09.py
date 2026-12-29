@@ -48,7 +48,7 @@ def run(a,b):
  assert int(n)==b-a+1
  render_stamp09.publish(tmp,dest,a,b)
  for f in range(a,b+1):
-  if not (f%90==1 or f in [210,211,212,301,863,1361,1659,1938,2010,2201,2420,2699,2700]):
+  if not (f%90==1 or f in [210,211,212,301,555,623,730,873,914,1283,1320,1326,1376,1659,1938,2010,2201,2296,2393,2394]):
    png(f).unlink()
    png(f).with_suffix('.pose.json').unlink()
 if __name__=='__main__':

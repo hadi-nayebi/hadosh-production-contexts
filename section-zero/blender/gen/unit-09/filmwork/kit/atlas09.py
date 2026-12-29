@@ -9,7 +9,7 @@ R=cfg['radius']
 # emission color and dim toward the measured sky, avoiding stacked alpha
 # bounces through a dozen tapered rims on each camera ray.
 def silk_ink():
- m=bpy.data.materials.new('R4 • Hairline • Emission');m.use_nodes=True;t=m.node_tree
+ m=bpy.data.materials.new('R5 • Hairline • Emission');m.use_nodes=True;t=m.node_tree
  t.nodes.clear();new=t.nodes.new;link=t.links.new
  ob=new('ShaderNodeObjectInfo');blend=new('ShaderNodeMixRGB')
  blend.inputs[1].default_value=(.003,.017,.028,1)
@@ -20,8 +20,8 @@ silk=silk_ink()
 def build():
  # Latitude and longitude share the origin of every word. Use the same
  # camera to reveal the back side through the unoccupied neighborhoods.
- env=[(16.53,0),(19.4,.67),(22.3,.65),(32.52,.63),(35.27,.27),(55.61,.27),(57.95,0),
-      (74.62,0),(76.32,.62),(81.68,.62),(84.14,0)]
+ env=[(16.23,0),(19.64,.67),(22.3,.65),(32.52,.63),(35.27,.27),(55.61,.27),(57.95,0),
+      (74.62,0),(76.32,.62),(80.51,.62),(83.18,0)]
  # A few meridians on the back shell are visible between the cones.
  tilt=rot('Z',-.183)@rot('X',.257)
  for i in range(8):
@@ -74,67 +74,109 @@ def mesh_packet(name,rows,part):
  mesh.from_pydata(vs,[],fs);mesh.materials.append(silk);mesh.update()
  return mesh
 
-def cluster(k,index,center,begin):
- # The word tips stay near a sphere, with uneven distances and irregular
- # subgroups. Each bank's reveal is independent of the language mean.
+def coastline(index,region):
+ # A deterministic local chart. Each tip belongs to one lobe, with
+ # offset coves, a narrow neck, a peninsula and an outlying island.
+ # Reject near duplicates in two dimensions before varying depth.
  rng=random.Random(cfg['seed']+107*index)
+ hand=(-1)**index
+ angle=region['tilt']
+ c,s=cos(angle),sin(angle)
+ w=region['width']
+ u=rng.uniform(-.12,.12)
+ lobes=[(-.43,.13,.47,.32),(0,-.025,.34,.19),(.37,-.16,.31,.34),
+        (.66,-.39,.27,.17),(-.68,.46+u,.24,.22),(-.08,.38,.16,.30),
+        (.87,.22+u,.145,.125),(-.37,-.52,.143,.095)]
+ out=[];coords=[]
+ for j in range(region['words']):
+  best=-1.
+  for attempt in range(55):
+   i=rng.choices(range(len(lobes)),[27,13,23,11,9,8,5,4])[0]
+   x,y,a,b=lobes[i]
+   r=rng.random()**.48;phi=rng.uniform(0,2*pi)
+   x+=r*a*cos(phi); y+=r*b*sin(phi)+.068*sin(7*x+.63*index)
+   if (.95*x)**2+y*y>1.12 or ((x+.22-u)/.21)**2+((y-.38)/.116)**2<1:continue
+   if index==0 and x*x+y*y<.031:continue
+   d=min(((x-X)**2+(y-Y)**2 for X,Y in coords),default=4.)
+   if d>best:best=d;candidate=x,y,i
+   if d>1.0/region['words']:break
+  x,y,i=candidate;coords.append((x,y))
+  y*=hand
+  d=V((w*(c*x-s*y),w*(s*x+c*y),1)).normalized()
+  length=R*(1+.028*sin(1.4*i+index)+rng.uniform(-.047,.047))
+  scale=(1.24 if index in (4,5,12) else 1.)*rng.uniform(.81,1.11)
+  out.append((d,length,.044*scale,.86*scale))
+ return out
+
+def cluster(k,index,center,begin):
  g='05c • '+k
  aim=anchor('Cone | '+k,zero,g)
  aim['axis_target']=k
  aim.rotation_quaternion=Z.rotation_difference(tips[k].normalized())
  lock=aim.constraints.new('DAMPED_TRACK');lock.target=center;lock.track_axis='TRACK_Z'
- c=tones[k];opening=begin+.13
+ c=tones[k];points=coastline(index,cfg['regions'][k])
  for b in range(cfg['banks']):
-  rows=[]
-  for j in range(cfg['per_bank']):
-   m=(j*cfg['banks']+b)
-   phi=m*pi*(3-sqrt(5))+index*1.07+rng.uniform(-.15,.15)
-   spread=cfg['spread'][index]*(.19+.83*sqrt((m+.2)/(cfg['banks']*cfg['per_bank'])))
-   spread*=.89+.17*cos(3*phi+.61*index)+.08*sin(5*phi)
-   d=V((spread*cos(phi),spread*sin(phi),1)).normalized()
-   length=R*rng.uniform(.91,1.074)
-   w=rng.uniform(.033,.051)*(1.19 if index in (4,5) else 1.)
-   rows.append((d,length,w,rng.uniform(.68,1.16)))
-  # Hold a core, cycle the smaller groups with overlapping fades. There
-  # is no random visibility evaluation, and every returning sample is the same word.
-  start=opening+.16*b
-  events=[(start,0),(start+.83,1.)]
-  if b:
-   for center_t in (start+2.4+.52*b,start+7.35+.46*b):
-    if center_t+1.56<32.2:
-     events.extend([(center_t-.49,1.),(center_t+.07,0.),(center_t+.85,0.),(center_t+1.5,1.)])
-  events.append((32.25,1.))
+  rows=points[b::cfg['banks']]
+  start=begin+.16*b
+  events=[(start,0),(start+1.05,1.)]
+  if b>1:
+   for t in (20.91+1.61*(b-2)+.13*(index%4),27.81+.55*(b-2)+.17*(index%3)):
+    if t-.49>start+1.05:
+     events.extend([(t-.49,1.),(t+.23,0.),(t+.74,0.),(t+1.48,1.)])
+  events.append((31.6,1.))
   if index<4:
-   events += [(34.94,.47 if index<2 else .25),(47.66,.47 if index<2 else .25),
-              (50.61,.51),(55.66,.51),(57.67,0.)]
-  else:events.extend([(33.91,0.)])
-  events.extend([(74.58+b*.12,0),(76.73+.09*b,.93)])
-  if b in [1,2,3]:
-   at=77.55+.95*b
-   events.extend([(at-.62,.93),(at,0),(at+.5,0),(at+1.06,.86)])
-  events.extend([(82.1,1.),(83.37 if k!='English' else 84.25,0)])
+   events += [(33.96,.14 if index<2 else .108),(37.16,.14),(40.63,.25),(47.7,.25),
+              (49.02,.135),(55.66,.135),(57.67,0.)]
+  else:events.extend([(33.06,0.)])
+  events.extend([(74.46+b*.12,0),(76.61+.11*b,.92)])
+  if b in (2,3,4):
+   at=76.48+.61*b
+   events.extend([(at-.34,.92),(at+.21,0),(at+.52,0),(at+1.06,.93)])
+  # The peripheral words disappear in stages. The original thirteen
+  # are independent native objects and never leave the scene.
+  release=84.05-.44*b if index==0 else 80.54+.23*(index%5)-.092*b
+  events.extend([(release,.97),(release+(2.27 if index==0 else 1.74),0.)])
+  # Recess the neighboring banks when a different group is speaking.
+  # Retain their irregular silhouettes instead of flashing whole bearings off.
+  if index>=8:
+   for t in (19.91,21.48,24.92,26.57,31.46,76.82,80.):
+    j=next((n for n,(u,_) in enumerate(events) if u>t),len(events))
+    if j==0 or j==len(events) or events[j-1][0]==t:continue
+    x,a=events[j-1];y,beta=events[j]
+    events.insert(j,(t,interp(a,beta,(t-x)/(y-x))))
+   def emphasis(t):
+    if t<=19.91:return .36
+    if t<=21.48:return interp(.36,.92,(t-19.91)/1.57)
+    if t<=24.92:return .98
+    if t<=26.57:return interp(.98,.37,(t-24.92)/1.65)
+    return .41 if t<60 else .46
+   events=[(t,a*emphasis(t)) for t,a in events]
   for part in ('shaft','head'):
    name='Words | %s | %d | %s'%(k,b,part)
    layer=obj(name,mesh_packet(name,rows,part),g,aim)
    layer['words']=len(rows)
    layer['directions']=json.dumps([list(d) for d,r,w,h in rows])
-   layer.color=boost(c,(.40+.057*b) if part=='shaft' else (1.15+.1*b))
-   factor=(.36 if not b else .26) if part=='shaft' else .96
+   layer['word_ids']=json.dumps([k+'-'+str(j) for j in range(b,len(points),cfg['banks'])])
+   layer.color=boost(c,(.34+.046*b) if part=='shaft' else (1.05+.072*b))
+   factor=(.32 if not b else .238) if part=='shaft' else .96
    exposed(layer,[(t,a*factor) for t,a in events])
 
 def shared(bases):
  for i,(a,b,word) in enumerate(cfg['shared']):
-  # One illustrative ray, shared spelling and meaning. Place the word
-  # precisely between its two families of word tips rather than on either mean.
   p=(tips[a].normalized()+tips[b].normalized()).normalized()*(R*1.03)
   end=anchor('Shared word | '+word,p,NEAR)
   end['languages']=a+' / '+b
-  env=fade(19.43+i*.44,20.28+i*.44,23.01,23.68)+fade(75.24,76.63,77.74,78.36)
-  arr=arrow('Between | '+word,NEAR,map0,zero,p,pale,.073,1.21,.317)
+  start=18.54+.34*i
+  env=fade(start,start+.7,21.91,22.54)+fade(75.45,76.63,77.74,78.52)
+  arr=arrow('Between | '+word,NEAR,map0,zero,p,pale,.078,1.26,.355)
   allparts(arr,env)
-  for k in (a,b):
+  for j,k in enumerate((a,b)):
    q=norm(tips[k])*R
-   points=[norm(q.lerp(p,j/12))*interp(R,p.length,j/12) for j in range(13)]
-   o=arc('Common spelling | '+k,NEAR,map0,points,tint(tones[k],.29),.063)
+   points=[norm(q.lerp(p,m/16))*interp(R,p.length,m/16) for m in range(17)]
+   t=start+.84*j
+   o=arc('Common spelling | '+k,NEAR,map0,points,tint(tones[k],.39),.077,t,t+.77)
    exposed(o,env)
-  label('Between | '+word,word,end,(-97 if i==0 else 94,0),51,env,pale,NEAR)
+   pulse=dot('Acknowledge | '+k,NEAR,map0,q,tint(tones[k],.62),.249)
+   for z,pos in enumerate(points):key(pulse,'location',t+.05*z,pos)
+   exposed(pulse,fade(t,t+.15,t+.75,t+1.22,.96))
+  label('Between | '+word,word,end,(-222 if i==0 else 213,0),51,env,pale,NEAR)

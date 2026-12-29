@@ -25,7 +25,7 @@ def test_words():
     counts=[13,12,7,5,0,21,4,22,40,33,15,32]
     anchors={
         'B083':{12:'boat'},
-        'B086':{17:'bateau',18:'Boot',19:'fune',20:'ghayegh'},
+        'B086':{17:'bateau',18:'Boot',19:'fune',20:'tekne'},
         'B086.2':{11:'books',12:'laws',13:'websites',14:'subtitles'},
         'B086.3':{14:'one',21:'millions',23:'training',26:'solving',35:'tightens'},
         'B086.4':{4:'language',7:'chatbots',15:'calculators',17:'numbers',
@@ -52,12 +52,20 @@ def performance(lock,rate,pause,variation):
             start=max(start,previous+66/30)
         if key=='B085.1':
             require(not cue['text'],'The language discovery must remain silent')
-            previous=start+5.
+            previous=start+33/30
         else:
             t=start
             for word in cue['text'].split():
                 if key=='B086.4' and word.lower()=='now':
                     t+=pause
+                # Include the narrator's separation of the four spoken examples.
+                # Stress the surrounding sentence up to 210 wpm independently.
+                # Preserve the sentence break before the return and the measured
+                # minimum time needed for ten words and the turn toward English.
+                if key=='B086.6' and len(words)==22:
+                    t=max(t+.78, words[12]['start']+4.08)
+                if key=='B086' and len(words)>17:
+                    t+=.21
                 n+=1
                 a=round(t*48000)/48000
                 t+=60/rate*(1+variation*math.sin(n*13.129+pause))
@@ -65,7 +73,7 @@ def performance(lock,rate,pause,variation):
                 words.append(dict(word=word,start=a,end=previous))
         markers.append([key,frame(start)])
         cues.append(dict(cue,words=words,start=start,end=previous))
-    end=max(base['frame_end'],math.ceil(30*(previous+.76)))
+    end=math.ceil(30*(previous+1.38))
     timings=dict(performance='measured',fps=30,frames=end,samples=end*1600,cues=cues)
     files=dict(approved=lock,render=dict(base,frame_end=end,markers=markers),timing=timings)
     return files,n

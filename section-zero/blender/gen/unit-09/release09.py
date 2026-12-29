@@ -32,6 +32,7 @@ cumulative_audio.py
 edit_test.py
 filmwork/audio/bridge09.py
 filmwork/audio/ingest09.py
+filmwork/audio/pickup09.py
 filmwork/audio/listen09.py
 filmwork/audio/mix09.py
 filmwork/audio/remix.py

@@ -52,7 +52,7 @@ def points():
         return p[f]
     word('B083','boat',4.03)
     languages=read('map')['language']
-    for language in ('French','German','Japanese','Persian'):
+    for language in ('French','German','Japanese','Turkish'):
         _,key,_,time=languages[language]
         word('B086',key.lower(),time)
     examples=read('examples')
@@ -83,7 +83,7 @@ def points():
     word('B086.5','google',69.12)
     word('B086.5','translation',72.76)
     word('B086.6','relationship',78.9)
-    word('B086.6','back',83.81)
+    word('B086.6','back',85.65)
     rows=sorted(p.items())
     for (x,y),(u,v) in zip(rows,rows[1:]):
         if not (x<u and y<v and isfinite(v)):

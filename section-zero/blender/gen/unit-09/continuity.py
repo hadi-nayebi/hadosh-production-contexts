@@ -80,7 +80,7 @@ heads=[o for o in s.objects if o.name.startswith('Words | ') and o.name.endswith
 for cone in cones:
  k=cone['axis_target']
  assert cone.constraints[0].type=='DAMPED_TRACK' and cone.constraints[0].target==s.objects['Mean | '+k]
- assert sum(o['words'] for o in heads if o.parent==cone)==45,k
+ assert sum(o['words'] for o in heads if o.parent==cone)==layout['atlas']['regions'][k]['words'],k
 for a,b,w in layout['atlas']['shared']:
  t=pos('Shared word | '+w)-O
  assert (t.normalized()-(directions[a]+directions[b]).normalized()).length<.00002
@@ -253,7 +253,7 @@ for fi in range(1,s.frame_end+1):
  elif output(391)<=fi<=output(1665):expected=point('Spanish')+offset
  elif output(1797)<=fi<=output(2018):expected=pos('Calculate • result')
  elif output(2021)<=fi<=output(2198):expected=pos('Reapply • result')
- elif output(2221)<=fi<=output(2457):expected=point('French')+offset
+ elif output(2221)<=fi<=output(2408):expected=point('French')+offset
  elif fi>=output(2599):expected=point('English')+offset
  if expected is not None:
   distance=diffvec(actual,expected)
@@ -320,9 +320,9 @@ for f in range(1,2702):
   if 148<=f<=301:
    assert (world('Carry · head')@V((0,0,1))-b).length<2e-5
    boat.append(project(b))
- if 661<=f<=951:
-  assert names.issubset(shown()),(f,names-shown())
- if 896<=f<=951:assert 'Language space' in shown(),f
+ if 661<=f<=942:
+  assert {'English','Spanish'}<=shown(),(f,shown())
+ if 896<=f<=932:assert 'Language space' in shown(),f
  if 1023<=f<=1705:
   assert set(story)<=shown(),(f,shown())
  if 1236<=f<=1705:
@@ -388,7 +388,7 @@ def emit():
    ob=s.objects['Concept | '+k+' · '+part]
    ray[part]={'world':rows(ob.matrix_world),'rgba':list(ob.color),'mesh':ob.data.name}
   rays[k]=ray
- return {'schema':'direction.language-exit.v1','state':'R4 candidate • '+s['read_type'],'from_beat':'B086.6','to_beat':'B087','frames':s.frame_end,'fps':30,
+ return {'schema':'direction.language-exit.v1','state':'R5 candidate • '+s['read_type'],'from_beat':'B086.6','to_beat':'B087','frames':s.frame_end,'fps':30,
  'camera':{'last_three':last[:3],'next_sample':last[-1],'sensor_width':36,'sensor_height':24,'sensor_fit':'HORIZONTAL','next_velocity':list(V(last[-1]['position'])-V(last[-2]['position']))},
  'world_origin':list(O),'english_mean':list(E),'boat_step_world':list(offset),'active':rays,
  'languages':{k:list(pos('Mean | '+k)) for k in layout['language']},

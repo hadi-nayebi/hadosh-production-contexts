@@ -47,14 +47,14 @@
       "65DBEC",
       27.57
     ],
-    "Persian": [
+    "Turkish": [
       [
-        12.2,
+        9.5,
         -23.9,
-        -18.5
+        -19.5
       ],
-      "ghayegh",
-      "D09CFF",
+      "tekne",
+      "CA91FC",
       28.25
     ],
     "Portuguese": [
@@ -76,24 +76,79 @@
       "boot",
       "FFE67C",
       21
+    ],
+    "Italian": [
+      [
+        -25.8,
+        14.8,
+        12.9
+      ],
+      null,
+      "FE9D77",
+      21.8
+    ],
+    "Catalan": [
+      [
+        -30.9,
+        3.3,
+        9.0
+      ],
+      null,
+      "F5755C",
+      22.1
+    ],
+    "Swedish": [
+      [
+        25.4,
+        14.6,
+        13.9
+      ],
+      null,
+      "F3D999",
+      22.25
+    ],
+    "Danish": [
+      [
+        30.2,
+        3.8,
+        10.7
+      ],
+      null,
+      "BDD79C",
+      22.52
+    ],
+    "Azerbaijani": [
+      [
+        22.4,
+        -17.4,
+        -16.7
+      ],
+      null,
+      "AB8BFF",
+      23.24
     ]
   },
   "families": {
     "Romance": [
       "Spanish",
       "French",
-      "Portuguese"
+      "Portuguese",
+      "Italian",
+      "Catalan"
     ],
-    "West Germanic": [
+    "Germanic": [
       "English",
       "German",
-      "Dutch"
+      "Dutch",
+      "Swedish",
+      "Danish"
     ],
     "Japonic": [
       "Japanese"
     ],
-    "Iranian": [
-      "Persian"
+    "Turkic": [
+      "Turkish",
+      "Azerbaijani"
     ]
   },
   "cue": {
@@ -113,66 +168,43 @@
     "English": [
       0.33,
       0.11,
-      25.64,
-      26.12
+      25.89,
+      26.45
     ],
     "Spanish": [
       0.33,
       0.11,
-      25.64,
-      26.12
+      25.89,
+      26.45
     ],
     "French": [
-      0.34,
-      0.12,
-      29.07,
-      29.67
+      0.35,
+      0.09,
+      29.14,
+      29.78
     ],
     "German": [
-      0.34,
-      0.12,
-      29.07,
-      29.67
+      0.35,
+      0.09,
+      29.14,
+      29.78
     ],
     "Japanese": [
       0.33,
       0.11,
-      29.82,
-      30.36
+      30.34,
+      31.0
     ],
-    "Persian": [
+    "Turkish": [
       0.33,
       0.11,
-      29.82,
-      30.36
+      30.34,
+      31.0
     ]
   },
   "atlas": {
     "radius": 32.6,
     "seed": 228031,
-    "points": 11520,
-    "palette": [
-      "#ffe6a0",
-      "#bde5ff",
-      "#62edda",
-      "#ef98ce",
-      "#f7ebcb",
-      "#bda9fa"
-    ],
-    "stride": 53,
-    "source": "08-R7 sphere08.tipdirs",
-    "banks": 5,
-    "per_bank": 9,
-    "spread": [
-      0.147,
-      0.148,
-      0.145,
-      0.154,
-      0.18,
-      0.174,
-      0.139,
-      0.145
-    ],
     "shared": [
       [
         "Spanish",
@@ -185,6 +217,208 @@
         "water"
       ]
     ],
-    "scope": "Schematic word neighborhoods. English and Spanish retain the transfer bearings. Shared words use the same spelling and the same sense here, without implying that every context matches."
+    "scope": "Schematic word neighborhoods. English and Spanish retain the transfer bearings. Shared words use the same spelling and the same sense here, without implying that every context matches.",
+    "banks": 6,
+    "regions": {
+      "English": {
+        "words": 88,
+        "width": 0.225,
+        "tilt": 0.31
+      },
+      "Spanish": {
+        "words": 74,
+        "width": 0.213,
+        "tilt": 2.45
+      },
+      "French": {
+        "words": 61,
+        "width": 0.185,
+        "tilt": 0.6
+      },
+      "German": {
+        "words": 60,
+        "width": 0.187,
+        "tilt": 2.36
+      },
+      "Japanese": {
+        "words": 64,
+        "width": 0.211,
+        "tilt": -0.55
+      },
+      "Turkish": {
+        "words": 56,
+        "width": 0.19,
+        "tilt": 2.7
+      },
+      "Portuguese": {
+        "words": 51,
+        "width": 0.183,
+        "tilt": 2.4
+      },
+      "Dutch": {
+        "words": 47,
+        "width": 0.174,
+        "tilt": 0.24
+      },
+      "Italian": {
+        "words": 42,
+        "width": 0.146,
+        "tilt": 2.08
+      },
+      "Catalan": {
+        "words": 36,
+        "width": 0.134,
+        "tilt": 0.85
+      },
+      "Swedish": {
+        "words": 41,
+        "width": 0.149,
+        "tilt": 0.8
+      },
+      "Danish": {
+        "words": 37,
+        "width": 0.139,
+        "tilt": 2.25
+      },
+      "Azerbaijani": {
+        "words": 43,
+        "width": 0.172,
+        "tilt": -0.77
+      }
+    }
+  },
+  "name_windows": {
+    "English": [
+      17.8,
+      18.6,
+      31.5,
+      32.74
+    ],
+    "Spanish": [
+      17.9,
+      18.72,
+      31.5,
+      32.74
+    ],
+    "Dutch": [
+      18.65,
+      19.2,
+      21.69,
+      22.04
+    ],
+    "Portuguese": [
+      18.45,
+      19.06,
+      21.49,
+      21.89
+    ],
+    "Italian": [
+      20.65,
+      21.31,
+      24.01,
+      24.73
+    ],
+    "Swedish": [
+      20.98,
+      21.64,
+      24.17,
+      24.88
+    ],
+    "Catalan": [
+      21.9,
+      22.73,
+      25.2,
+      25.92
+    ],
+    "Danish": [
+      22.05,
+      22.86,
+      25.2,
+      25.92
+    ],
+    "Azerbaijani": [
+      21.78,
+      22.66,
+      25.72,
+      26.3
+    ],
+    "French": [
+      24.79,
+      25.58,
+      31.78,
+      32.82
+    ],
+    "German": [
+      24.97,
+      25.8,
+      31.78,
+      32.82
+    ],
+    "Japanese": [
+      25.64,
+      26.5,
+      31.76,
+      32.63
+    ],
+    "Turkish": [
+      25.87,
+      26.74,
+      31.76,
+      32.63
+    ]
+  },
+  "name_offsets": {
+    "English": [
+      247,
+      4
+    ],
+    "Spanish": [
+      -262,
+      0
+    ],
+    "Portuguese": [
+      -199,
+      -42
+    ],
+    "Dutch": [
+      157,
+      -48
+    ],
+    "French": [
+      -171,
+      48
+    ],
+    "German": [
+      175,
+      51
+    ],
+    "Japanese": [
+      -178,
+      -22
+    ],
+    "Turkish": [
+      183,
+      -30
+    ],
+    "Swedish": [
+      141,
+      72
+    ],
+    "Italian": [
+      -140,
+      71
+    ],
+    "Danish": [
+      147,
+      -105
+    ],
+    "Catalan": [
+      -157,
+      -102
+    ],
+    "Azerbaijani": [
+      193,
+      -61
+    ]
   }
 }

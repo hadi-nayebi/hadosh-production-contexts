@@ -161,29 +161,55 @@ def split_points(x, aligned):
     return cuts + [len(x)]
 
 
+# Each number ends a line at that one-based word index. Consecutive
+# tuples are separate captions. The word clock is the sole text source.
+CAPTIONS = {
+    "B083": ((7,13),),
+    "B083.1": ((5,), (8,12)),
+    "B084": ((3,7),),
+    "B085": ((5,),),
+    "B086": ((8,), (17,), (21,)),
+    "B086.1": ((4,),),
+    "B086.2": ((5,), (11,), (15,), (18,22)),
+    "B086.3": ((6,11), (16,21), (23,), (27,33), (36,40)),
+    "B086.4": ((4,8), (13,16), (20,), (24,27), (30,), (33,)),
+    "B086.5": ((6,), (10,15)),
+    "B086.6": ((6,11), (15,22), (25,32)),
+}
+
 def captions(cues):
+    """Break at phrases and borrow a short reading hold from nearby rests."""
     def clock(t):
         sec, ms = divmod(round(t * 1000), 1000)
         minute, sec = divmod(sec, 60)
         h, m = divmod(minute, 60)
         return f"{h:02}:{m:02}:{sec:02},{ms:03}"
 
-    entries = []
+    rows = []
     for cue in cues:
         words = cue["words"]
+        if not words:
+            continue
+        k = cue["id"]
+        groups = CAPTIONS[k]
+        require(groups[-1][-1] == len(words), "Update caption grouping at " + k)
         i = 0
-        while i < len(words):
-            j = i + 1
-            while j < len(words):
-                if words[j-1]["word"].endswith((".", "?", "!")):
-                    break
-                if len(" ".join(w["word"] for w in words[i:j+1])) > 66:
-                    break
-                j += 1
-            line = " ".join(w["word"] for w in words[i:j])
-            entries.append(f"{len(entries)+1}\n{clock(words[i]['start'])} --> "
-                           f"{clock(words[j-1]['end'])}\n{line}\n")
-            i = j
+        for group in groups:
+            lines = []
+            start = words[i]["start"]
+            for end in group:
+                line = " ".join(w["word"] for w in words[i:end])
+                require(0 < len(line) <= 42, "Review caption line in " + k + ": " + line)
+                lines.append(line)
+                i = end
+            rows.append((start, words[i-1]["end"], "\n".join(lines)))
+
+    entries = []
+    for n, (a, b, line) in enumerate(rows):
+        # Preserve speech bounds and fit any added reading time inside the gap.
+        limit = rows[n+1][0] - .04 if n+1 < len(rows) else b + .90
+        end = max(b, min(limit, b+.90, max(b+.14, a+1.08, a+len(line)/19.)))
+        entries.append(f"{n+1}\n{clock(a)} --> {clock(end)}\n{line}\n")
     return "\n".join(entries)
 
 
@@ -210,7 +236,8 @@ def layout(render, lines, aligned, cuts, x, audio, frames):
         onset, release = spans[0][1], spans[-1][2]
         if key == "B086":
             rest_at = max(cursor, targets[REST])
-            cursor = rest_at + sample(5)
+            # R5 holds 33 clean frames between the two native takes.
+            cursor = rest_at + 33 * SPF
             cues.append(dict(id=REST, text=None, words=[], start=rest_at/SR, end=cursor/SR))
         earliest = targets[key] if target is None else target
         if key == "B086.5":
@@ -334,7 +361,7 @@ def main():
         parser.add_argument(name, type=Path)
     parser.add_argument("output", nargs="?", type=Path)
     parser.add_argument("--template", action="store_true", help="Write a blank, take-specific marks file")
-    parser.add_argument("--render", type=Path, default=HERE.parent/SPEC/"staging.json")
+    parser.add_argument("--render", type=Path, default=HERE.parent/SPEC/"render.json")
     parser.add_argument("--frames", type=int, help="Minimum frame count, extended to retain full speech")
     parser.add_argument("--gain-db", type=float, default=0, help="Single linear gain applied before quantizing")
     args = parser.parse_args()

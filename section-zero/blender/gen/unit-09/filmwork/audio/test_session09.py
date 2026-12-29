@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+from ingest09 import CAPTIONS
 
 import numpy as np
 from split_session09 import split, PICKUP, template
@@ -55,7 +57,8 @@ class Session(unittest.TestCase):
             self.assertLess(pickup["words_10ms"][7][1],pickup["split_tick"])
             self.assertLess(pickup["split_tick"],pickup["words_10ms"][8][0])
             staged=p/'staged'
-            stage(lock,out/'Unit09.wav',out/'Unit09.json',staged,S/'staging.json')
+            with patch.dict(CAPTIONS, {key: ((1,),) for key in CAPTIONS}):
+                stage(lock,out/'Unit09.wav',out/'Unit09.json',staged,S/'staging.json')
             def check():
                 return check_take(staged/'filmwork',lock,out,staged/'private')
             self.assertEqual(check()['performance'],'measured')

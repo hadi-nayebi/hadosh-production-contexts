@@ -22,8 +22,8 @@ def inherited():
    d=row['arrow'][role]
    o=item('Concept | '+k+' · '+role,'Shared '+role,g,a,zero,d['rgba'])
    m=Matrix(d['world']);m.translation-=V(row['tip']);o.matrix_basis=R0.transposed().to_4x4()@m
-   gain(o,[(0,1),(1.5,1),(3.7,.56 if k=='boat' else .70),(6.1,.38 if k=='boat' else .52),(10,.62 if k=='boat' else .71),(13.9,.75),(15.35,1.80),(16.42,1.36),(18.43,.12),(84,.12),(86.7,.70 if k=='boat' else 1.91),(89.97,1.14 if k=='boat' else 2.6)])
-   exposed(o,[(0,1),(16.43,1),(18.3,0),(84,0),(86.68,1),(91,1)])
+   gain(o,[(0,1),(1.5,1),(3.7,.56 if k=='boat' else .70),(6.1,.38 if k=='boat' else .52),(10,.62 if k=='boat' else .71),(13.9,.75),(15.35,1.80),(16.42,1.36),(19.1,1.44),(30,1.24),(34,.45),(55.85,.45),(59.62,.28),(72,.28),(76.33,1.42),(81.36,1.95),(84.45,2.32),(86.7,.84 if k=='boat' else 2.32),(89.97,1.14 if k=='boat' else 2.6)])
+   exposed(o,[(0,1),(16.43,1),(19.14,.95),(32,.93),(34,.21),(56.85,.21),(59.22,.07),(73,.07),(75.8,.77),(80.14,.95),(82.6,1),(86.68,1),(91,1)])
  a=anchor('Arithmetic mean of 13',en,g)
  for role in ('shaft','head'):
   d=E['languages']['English'][role]

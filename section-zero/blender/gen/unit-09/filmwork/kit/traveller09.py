@@ -23,17 +23,17 @@ def bind():
     follow(objs['Calculate • base'],59.1,60.4)
     follow(objs['Return to the model'],66.64,67.22)
     follow(objs['Mean | French'],73.25,73.98)
-    follow(hub,81.88,83.61)
-    follow(objs['Mean | English'],83.61,86.57)
+    follow(hub,80.34,82.49)
+    follow(objs['Mean | English'],82.49,85.38)
 
     # A smaller pin remains attached when the drawing is too small to read.
-    anchor_env=fade(16.14,17.32,58.87,59.89,.88)+fade(71.92,72.30,86.93,87.9,.9)
+    anchor_env=fade(16.14,17.32,58.87,59.89,.88)+fade(71.92,72.30,85.2,86.8,.9)
     pin=dot('Boat • idea pin','03 • Carry one idea',tip,zero,pale,.225)
     exposed(pin,anchor_env)
     # Carry the same hull back through the hub under the paper. The pin
     # takes over before the drawing could obscure the French label.
     hull_env=(fade(3.72,4.17,16.46,17.48)+fade(59.07,60.11,71.94,72.31)
-              +fade(86.45,87.97,93,94))
+              +fade(84.73,86.0,93,94))
     hull=vessel('traveller',tip,117,46,hull_env,'03 • Carry one idea')
     size(hull,[(3.6,72),(4.27,129),(5.2,124),(7.02,98),(9.7,117),
                (10.16,138),(10.79,118),(16.5,118),(59,119),(68,119),
@@ -46,7 +46,7 @@ def bind():
     for part,mult in [('shaft',1.),('head',2.8)]:
         ob=objs['Carry · '+part]
         exposed(ob,fade(2.45,2.98,16.78,17.88)+fade(55.06,56.13,74.25,75.07)
-                +fade(82.03,82.94,86.52,87.26))
+                +fade(80.25,81.33,85.93,87.11))
         for t,w in [(55,.09),(61,.09),(63.77,.129),(65.18,.129),(66.3,.096),(86,.068)]:
             for j in [0,1]:
                 ob.scale[j]=w*mult
