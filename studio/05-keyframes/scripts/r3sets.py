@@ -10,7 +10,7 @@ import numpy as np
 import bpy
 import r3lib as R
 import bgeo3 as bgeo
-import bpeople2 as bp2
+import bpeople3 as bp2  # R3-P3
 import blib
 from blib import BP
 import geo as G
@@ -54,7 +54,12 @@ def room(tag, xc, floor, wall='#8E6E62', lamp=(-1.15, 1.75), shelf=True, picture
     """one room behind an open casement: walls with the lamp's pool, desk, shelf with books, picture, plant, desk lamp"""
     mode = 'paint'          # interiors: the lamp is the key, painted (no sun shadow indoors)
     rl = dict(LOOK_ROOM)
-    LP = np.array((xc + lamp[0], IN_Y + lamp[1], floor + 1.20))
+    # R3-T2: the room behind the opening's text is held dark (shot plan 2.3 rule 3: luminance 0.12 or less behind the
+    # text zone): the wall's albedo at 0.58 of round 2's, so cream text reads at 4.5:1 or more against its ring and she,
+    # lit a step brighter than the room (R3-P4), is the frame's focal figure; the lamp's pool still warms the wall
+    wall = '#%02X%02X%02X' % tuple(int(int(wall[i:i + 2], 16) * 0.58) for i in (1, 3, 5))
+    # no desk lamp (the family's room F): the pendant over the table is the pool's centre (room_F re-sets LP)
+    LP = np.array((xc + lamp[0], IN_Y + lamp[1], floor + 1.20)) if lamp is not None else np.array((xc, IN_Y + 1.6, floor + 2.3))
     y0, y1 = IN_Y, IN_Y + 4.6
     x0, x1 = xc - 2.2, xc + 2.2
     acc = bgeo.Acc()
@@ -115,12 +120,18 @@ def chair(tag, x, y, floor, yaw=0.0, c='#6A4E3C'):
 
 
 def figure(key, pose, expr, origin, yaw, rl, LP, tag=None, **kw):
-    """a bible figure lit by the room's lamp (the room look), its face warmed by the lamp's pool"""
+    """a bible figure lit by the room's lamp (the room look), its face warmed by the lamp's pool. R3-P4 (Revision 8.4:
+    she is the focal point of her frames): 'her' (and the mother, the same design) takes the screen's and lamp's light
+    a step stronger than the room (key 1.40 against 1.05, fill 0.42 against 0.25, a warm rim), so her face and jumper are
+    the brightest, most saturated figure in the frame, not the walls or the lamp shade"""
+    if key in ('her', 'mother'):
+        rl = dict(rl, key_k=1.40, fill_k=0.42, rim='#FFE2B8', rim_k=0.85)
     return R.person(key, pose, expr, origin, yaw, look=rl, tag=tag, **kw)
 
 
 # ------------------------------------------------------------------ the rooms, dressed per frame group
-SIT_CARD = dict(bp2.POSES['sit_tablet'], prop='paper', head=(-8, 6, 0), hands=((-0.30, -1.15, 3.55), (0.32, -1.25, 3.75)))
+# R3-P5: the postcard held up to the window light beside his face, not over it (3.55-3.75 hid his face in KF14)
+SIT_CARD = dict(bp2.POSES['sit_tablet'], prop='paper', head=(-14, 10, 0), hands=((-0.55, -1.20, 3.10), (-0.05, -1.30, 3.25)))
 SIT_READ = dict(bp2.POSES['typing'], head=(0, -16, 0))
 
 
@@ -179,5 +190,7 @@ def room_F():
     figure('father', 'sit_phone', 'smile', (XA - 0.45, IN_Y + 1.85, F_FAM), 0.0, rl, LP, tag='father',
            hands=((-0.42, -1.0, 2.95), (0.42, -1.0, 2.95)), prop='dish', head=(-20, -8, 0))
     figure('son', 'sit_phone', 'curious', (XA + 0.6, IN_Y + 1.85, F_FAM + 0.12), 0.0, rl, LP, tag='son')
-    figure('mother2', 'dish', 'smile', (XA + 1.35, IN_Y + 1.0, F_FAM), 55.0, rl, LP, tag='mother', head=(-35, -6, 0))
+    # R3-P3/P4 (Revision 8.4): the mother is her (one design, CAST 'mother' = 'her'), standing at the table's west end
+    # where the camera sees her (at XA + 1.35 she stood behind the east jamb from every room-key angle), the dish passing
+    figure('mother', 'dish', 'smile', (XA - 1.10, IN_Y + 1.25, F_FAM), 40.0, rl, LP, tag='mother', head=(20, -6, 0))   # 3/4 to the lens, toward the table
     return rl, LP

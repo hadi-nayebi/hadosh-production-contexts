@@ -1,0 +1,134 @@
+{
+ "pos": [
+  -1354.4,
+  -7.1,
+  8.55
+ ],
+ "height": 8.55,
+ "pitch": -2.9,
+ "bearing": 296.8,
+ "lens": 35.0,
+ "hfov": 54.4,
+ "vfov": 32.3,
+ "t": 100.0,
+ "line": "30",
+ "file": "KF26_1400.png",
+ "res": [
+  1920,
+  1080
+ ],
+ "spp": 16,
+ "render_s": 82.7,
+ "total_s": 113.9,
+ "act": 3,
+ "texts": [
+  {
+   "name": "f_t100",
+   "em_px": 85.4,
+   "bbox": [
+    264,
+    172,
+    929,
+    254
+   ],
+   "safe": true,
+   "must": false
+  },
+  {
+   "name": "f_t200",
+   "em_px": 84.8,
+   "bbox": [
+    266,
+    289,
+    1077,
+    369
+   ],
+   "safe": true,
+   "must": false
+  },
+  {
+   "name": "f_t300",
+   "em_px": 84.3,
+   "bbox": [
+    268,
+    421,
+    1096,
+    490
+   ],
+   "safe": true,
+   "must": false
+  },
+  {
+   "name": "f_bw00",
+   "em_px": 83.4,
+   "bbox": [
+    272,
+    595,
+    408,
+    664
+   ],
+   "safe": true,
+   "must": true
+  },
+  {
+   "name": "f_bw01",
+   "em_px": 80.2,
+   "bbox": [
+    436,
+    605,
+    617,
+    671
+   ],
+   "safe": true,
+   "must": false
+  },
+  {
+   "name": "f_bw02",
+   "em_px": 76.2,
+   "bbox": [
+    654,
+    590,
+    800,
+    639
+   ],
+   "safe": true,
+   "must": false
+  },
+  {
+   "name": "f_bw03",
+   "em_px": 72.8,
+   "bbox": [
+    828,
+    591,
+    908,
+    631
+   ],
+   "safe": true,
+   "must": false
+  },
+  {
+   "name": "f_bw04",
+   "em_px": 70.8,
+   "bbox": [
+    935,
+    583,
+    1001,
+    625
+   ],
+   "safe": true,
+   "must": false
+  },
+  {
+   "name": "f_bw05",
+   "em_px": 69.1,
+   "bbox": [
+    1028,
+    591,
+    1099,
+    639
+   ],
+   "safe": true,
+   "must": false
+  }
+ ]
+}

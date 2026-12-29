@@ -1,0 +1,38 @@
+{
+ "pos": [
+  6.5,
+  43.74,
+  22.4
+ ],
+ "height": 22.4,
+ "pitch": -6.3,
+ "bearing": 333.2,
+ "lens": 85.0,
+ "hfov": 23.9,
+ "vfov": 13.6,
+ "t": 44.7,
+ "line": "14",
+ "file": "KF11_0447.png",
+ "res": [
+  1920,
+  1080
+ ],
+ "spp": 16,
+ "render_s": 63.4,
+ "total_s": 88.6,
+ "act": 2,
+ "texts": [
+  {
+   "name": "f_answer",
+   "em_px": 70.8,
+   "bbox": [
+    477,
+    70,
+    804,
+    224
+   ],
+   "safe": true,
+   "must": true
+  }
+ ]
+}

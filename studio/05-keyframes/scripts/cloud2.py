@@ -1,5 +1,6 @@
 """[05-keyframes copy of 04-style/bible/scripts/cloud2.py, round 3: _head_attrs reshapes every KD-tree query to (n, k), so
-a distance band holding a single big head (k = 1 returns 1-D arrays) no longer fails (KF07); every other line is the bible's.]
+a distance band holding a single big head (k = 1 returns 1-D arrays) no longer fails (KF07); mat_cloud2 takes base_opaque
+(R3-C2: a downward-facing base is opaque for the hero cloud); every other line is the bible's.]
 Quadrillion style bible v2: the token cloud, one design (cloud TD pass, Dec 28).
 
 Build (chosen by test, see style-bible.md section 5 and appendix G):
@@ -465,6 +466,10 @@ def mat_cloud2(name, look=blib.LOOK_DUSK, c=None, glow=0.0, scale=1.0, opaque=Fa
     else:
         e = c['edge']
         alpha = b.smooth(0.0, b.add(e*0.4, b.mul(e*0.6, bf)), facing)
+        if c.get('base_opaque'):
+            # [05-keyframes R3-C2] the base seen nearly edge-on (the hero cloud from the sea or the street) is opaque:
+            # the soft silhouette alpha let the warm sky through the whole underside, a lighter slab under the cloud
+            alpha = b.math('MAXIMUM', alpha, b.smooth(-0.25, -0.65, nz))
     b.out_emission(col, alpha=alpha)
     return m
 

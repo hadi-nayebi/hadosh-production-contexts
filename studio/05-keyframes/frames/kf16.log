@@ -1,9 +1,0 @@
-00:00.664  cycles           | WARNING CUEW initialization failed: Error opening the library
-TIME layout world 16.9 s
-DECK {'band': (0.0, 1600.0), 'cells': 15, 'heads': 527, 'voxel': 4.0, 'verts': 165442, 'holes': 0, 's': 2.3}
-DECK {'band': (1600.0, 4200.0), 'cells': 15, 'heads': 1648, 'voxel': 9.0, 'verts': 243798, 'holes': 0, 's': 4.0}
-DECK {'band': (4200.0, 11000.0), 'cells': 15, 'heads': 833, 'voxel': 20.0, 'verts': 95696, 'holes': 0, 's': 1.6}
-TIME deck 10.7 s
-00:48.736  render           | Saved: '/home/claude/q4/wt/studio/05-keyframes/thumbs/KF16_0592.png'
-TIME render 20.3 s
-KF16 done 48.1 s  []

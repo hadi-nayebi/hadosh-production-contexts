@@ -7,29 +7,29 @@
  "height": 22.6,
  "pitch": -7.4,
  "bearing": 327.9,
- "lens": 70.0,
- "hfov": 28.8,
- "vfov": 16.5,
+ "lens": 74.0,
+ "hfov": 27.3,
+ "vfov": 15.6,
  "t": 0.8,
  "line": "1",
  "file": "KF01_0008.png",
  "res": [
-  960,
-  540
+  1920,
+  1080
  ],
  "spp": 16,
- "render_s": 35.4,
- "total_s": 63.1,
+ "render_s": 94.1,
+ "total_s": 120.0,
  "act": 1,
  "texts": [
   {
    "name": "f_query",
-   "em_px": 71.1,
+   "em_px": 70.8,
    "bbox": [
-    373,
-    205,
-    576,
-    318
+    496,
+    127,
+    794,
+    286
    ],
    "safe": true,
    "must": true

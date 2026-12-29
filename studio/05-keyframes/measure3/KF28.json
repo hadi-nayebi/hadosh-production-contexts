@@ -1,0 +1,98 @@
+{
+ "pos": [
+  -1353.1,
+  -6.8,
+  8.55
+ ],
+ "height": 8.55,
+ "pitch": -1.3,
+ "bearing": 298.7,
+ "lens": 45.0,
+ "hfov": 43.6,
+ "vfov": 25.4,
+ "t": 109.0,
+ "line": "32",
+ "file": "KF28_1490.png",
+ "res": [
+  1920,
+  1080
+ ],
+ "spp": 16,
+ "render_s": 93.1,
+ "total_s": 127.7,
+ "act": 3,
+ "texts": [
+  {
+   "name": "f_sw00",
+   "em_px": 63.3,
+   "bbox": [
+    612,
+    607,
+    705,
+    658
+   ],
+   "safe": true,
+   "must": true
+  },
+  {
+   "name": "f_sw01",
+   "em_px": 61.7,
+   "bbox": [
+    725,
+    617,
+    853,
+    666
+   ],
+   "safe": true,
+   "must": false
+  },
+  {
+   "name": "f_sw02",
+   "em_px": 59.7,
+   "bbox": [
+    880,
+    607,
+    987,
+    644
+   ],
+   "safe": true,
+   "must": false
+  },
+  {
+   "name": "f_sw03",
+   "em_px": 58.0,
+   "bbox": [
+    1008,
+    609,
+    1068,
+    639
+   ],
+   "safe": true,
+   "must": false
+  },
+  {
+   "name": "f_sw04",
+   "em_px": 56.9,
+   "bbox": [
+    1088,
+    603,
+    1139,
+    636
+   ],
+   "safe": true,
+   "must": false
+  },
+  {
+   "name": "f_sw05",
+   "em_px": 56.0,
+   "bbox": [
+    1159,
+    610,
+    1215,
+    649
+   ],
+   "safe": true,
+   "must": false
+  }
+ ]
+}

@@ -56,8 +56,11 @@ def main():
     act = R.act_for(k['t'])
     t0 = time.time()
     sc, look = R.setup(act, res=(res_x, res_x * 9 // 16), spp=spp, **RF.setup_kw(fid))
+    if act <= 3:
+        G.set_hero()                                    # Revision 8.4: one hero cloud in Acts 1-3 (keyframes.md R3-C1)
     W.build_all()
     S.build_all()
+    S.CUMULUS_HOOK = RF.cumulus3
     R.timed('layout world', t0)
     f = dict(F.FRAMES[fid - 1])
     F.reset()
@@ -76,7 +79,13 @@ def main():
     bpy.data.objects['sky'].hide_render = True          # the act's sky is the world background (acts.sky)
     RF.after(fid, f, cam)                               # round-3 sets, people, cloud, texts
     deck_on = not bpy.data.objects['deck_under'].hide_render
-    if deck_on and RF.bible_deck(fid):
+    if deck_on and act <= 3:
+        for n in LAYOUT_DECK:
+            bpy.data.objects[n].hide_render = True
+        t1 = time.time()
+        R.hero(**RF.hero_kw(fid))
+        R.timed('hero cloud', t1)
+    elif deck_on and RF.bible_deck(fid):
         for n in LAYOUT_DECK:
             bpy.data.objects[n].hide_render = True
         t1 = time.time()

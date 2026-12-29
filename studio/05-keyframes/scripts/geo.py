@@ -66,7 +66,28 @@ def deck_margin(x, y):
     return min(x - deck_west(y), y - deck_south(x), DECK_NORTH - y, break_margin(x, y))
 
 
+# Revision 8.4 (keyframes.md R3-C1): Acts 1-3 show ONE hero cloud (hero3.py); the spreading deck is Act 4 only.
+# r3run sets CLOUD = 'hero' for Acts 1-3 before the world is built; the strip and the column of rows then span the
+# hero cloud's east face (measured from its baked mesh, bake/hero_cloud.npz) instead of the 40 km bank.
+CLOUD = 'deck'
+STRIP_Y = (-2450.0, 9000.0)     # the public-text strip along the face's foot (y range)
+COL_Y = (-380.0, 1600.0)        # the column of ten and two-thirds rows (y range)
+YF6 = 640.0                     # KF06: the strip's fill front
+
+
+def set_hero():
+    global CLOUD, STRIP_Y, COL_Y, YF6, FACE_X
+    CLOUD = 'hero'
+    FACE_X = -640.0             # the hero's east face line (R3-C3): its eastmost lobes reach -646 to -650 over z 300-1100
+    STRIP_Y = (100.0, 760.0)     # R3-C4: between the face's two buttresses (y 100 and 760), at the foot
+    COL_Y = (100.0, 760.0)      # R3-C4: between the buttresses, the rows' ends inside them
+    YF6 = 540.0
+
+
 def deck_inside(x, y):
+    if CLOUD == 'hero':
+        import hero3
+        return hero3.inside(x, y)
     if x > FACE_X + 1:
         return False
     return deck_margin(x, y) > 0

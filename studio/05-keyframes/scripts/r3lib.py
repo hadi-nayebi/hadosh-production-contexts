@@ -24,7 +24,7 @@ STUDIO = '/home/claude/q4/wt/studio'
 sys.path.insert(0, STUDIO + '/04-style/bible/scripts')
 sys.path.insert(0, HERE)
 import blib, cloud2, acts  # noqa: E402
-import bpeople2 as bp2  # noqa: E402
+import bpeople3 as bp2  # noqa: E402  (R3-P3: the 05-keyframes copy with her fixed bob)
 import bgeo3  # noqa: E402
 from blib import BP  # noqa: E402
 from sflib import new_material  # noqa: E402
@@ -265,6 +265,69 @@ def deck(cam, bands=None, pools=(), cells=None, name='deck', keep=None, px_rad=N
                           holes=int(ob['boundary_edges']), s=round(time.time() - t0, 1)))
         print('DECK', stats[-1], flush=True)
     return obs, stats
+
+
+def hero(name='hero_cloud', glow=0.0, mat_c=None):
+    """Revision 8.4: the one hero cloud (hero3.py, baked once) with the act's cloud material"""
+    import hero3, json
+    ob = hero3.load(name)
+    # R3-C2: at city scale nearly all of the base seen from the sea or the street lies near its edge, where the
+    # bible's 'base_thin' (light let through thin edges) made the whole underside a band LIGHTER than the side's foot:
+    # a slab under the cloud. For the hero the base is no lighter than the foot shade (base_b), the thin-edge lift is
+    # a small step over the core (base -> base_b), and the bellies toward the afterglow keep half their warmth.
+    # The glow pools at about half strength (from below at 20 deg they drew long orange smears) and the painted cleft
+    # at 0.02 (from under the base the third-generation heads are 30-50 px and their clefts drew rings, 'eyes').
+    c = dict(cloud2.CLOUD2); c.update(acts.CLOUD_ACT.get(int(os.environ.get('ACT', '1')), {}))
+    over = dict(base_opaque=1, pool_k=0.38, cleft_k=0.02, base_b=_mixhex(c['base'], c['base_b'], 0.5), base_thin=_mixhex(c['base'], c['base_b'], 0.8),
+                belly=_mixhex(c['base'], c['belly'], 0.45))
+    over.update(mat_c or {})
+    os.environ['CLOUD_C'] = json.dumps(over)
+    try:
+        ob.data.materials.append(cloud2.mat_cloud2(name, STATE['look'], glow=glow))
+    finally:
+        del os.environ['CLOUD_C']
+    return ob
+
+
+def _mixhex(a, b, t):
+    pa = [int(a[i:i + 2], 16) for i in (1, 3, 5)]; pb = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+    return '#%02X%02X%02X' % tuple(int(round(x + (y - x) * t)) for x, y in zip(pa, pb))
+
+
+def cloud_far(name, cx, cy, base, W, layout='bank', angle=0.0):
+    """a distant cumulus of the hero's design (one generation of heads: from tens of km the finer ones are sub-pixel)"""
+    ms0 = cloud2.cell_masses(0.0, 0.0, base, W, layout)
+    ca, sa = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    ms = [(cx + x * ca - y * sa, cy + x * sa + y * ca, z, r) for (x, y, z, r) in ms0]
+    H = cloud2.grow(ms, base, gens=cloud2.GENS[:1])
+    ob = cloud2.cloud_mesh(name, H, base, voxel=W / 70.0)
+    ob.data.materials.append(cloud2.mat_cloud2(name, STATE['look']))
+    return ob
+
+
+def plume(name, stacks, top, drift=(-0.80, -0.60), length=55.0):
+    """R3-W2: the station's steam: a short soft wisp at each stack's mouth (heads of the cloud design), paler and greyer
+    than the token cloud. A long plume was tried twice (a row of balls, then a white tube): from the sea it always
+    crossed the hero cloud in frame and read as a second stream into it, so the steam stays a wisp at the stack top"""
+    import json
+    ms = []
+    for (sx, sy) in stacks:
+        n = 7
+        for k in range(n):
+            t = k / (n - 1.0)
+            x = sx + drift[0] * length * t ** 1.2
+            y = sy + drift[1] * length * t ** 1.2
+            z = top + 26.0 * t ** 0.7 + 2.0
+            ms.append((x, y, z, 4.5 + 9.0 * t ** 0.8))
+    H = cloud2.grow(ms, top - 60.0, gens=cloud2.GENS[:1], up_bias=0.5)
+    ob = cloud2.cloud_mesh(name, H, top - 60.0, voxel=1.6, squash=1.0, lobe_sag=0.0, height=140.0)
+    os.environ['CLOUD_C'] = json.dumps(dict(top='#F2ECEC', lit='#E4DADB', mid='#C6BEC6', shade='#A8A0AE', base='#8E8698',
+                                             base_b='#9A92A2', base_thin='#A69EAE', rim='#FFF4EC', edge=0.45, pool_k=0.0))
+    try:
+        ob.data.materials.append(cloud2.mat_cloud2(name, STATE['look']))
+    finally:
+        del os.environ['CLOUD_C']
+    return ob
 
 
 def cloud_at(name, cx, cy, base, W, layout='bank', glow=0.0, pools=(), angle=0.0, mat_c=None):

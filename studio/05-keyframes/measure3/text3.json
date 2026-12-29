@@ -1,0 +1,280 @@
+{
+ "1": [
+  {
+   "kf": 1,
+   "text": "f_query",
+   "em": 70.8,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": true,
+   "core": 0.902,
+   "ring": 0.025,
+   "ratio": 12.69,
+   "ring_med": 0.009,
+   "band_med": 0.009
+  }
+ ],
+ "2": [
+  {
+   "kf": 2,
+   "text": "f_hero",
+   "em": 64.5,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": true,
+   "core": 0.902,
+   "ring": 0.111,
+   "ratio": 5.91,
+   "ring_med": 0.106,
+   "band_med": 0.108
+  }
+ ],
+ "3": [
+  {
+   "kf": 3,
+   "text": "f_tok0",
+   "em": 70.1,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": false,
+   "core": 0.03,
+   "ring": 0.453,
+   "ratio": 6.29,
+   "ring_med": 0.455,
+   "band_med": 0.455
+  },
+  {
+   "kf": 3,
+   "text": "f_tok1",
+   "em": 68.3,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": false,
+   "core": 0.03,
+   "ring": 0.453,
+   "ratio": 6.29,
+   "ring_med": 0.455,
+   "band_med": 0.455
+  },
+  {
+   "kf": 3,
+   "text": "f_tok2",
+   "em": 67.1,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": false,
+   "core": 0.03,
+   "ring": 0.453,
+   "ratio": 6.29,
+   "ring_med": 0.455,
+   "band_med": 0.455
+  },
+  {
+   "kf": 3,
+   "text": "f_tok3",
+   "em": 65.8,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": false,
+   "core": 0.03,
+   "ring": 0.453,
+   "ratio": 6.29,
+   "ring_med": 0.453,
+   "band_med": 0.453
+  },
+  {
+   "kf": 3,
+   "text": "f_tok4",
+   "em": 64.7,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": false,
+   "core": 0.03,
+   "ring": 0.453,
+   "ratio": 6.29,
+   "ring_med": 0.453,
+   "band_med": 0.453
+  },
+  {
+   "kf": 3,
+   "text": "f_tok5",
+   "em": 63.5,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": false,
+   "core": 0.03,
+   "ring": 0.453,
+   "ratio": 6.29,
+   "ring_med": 0.453,
+   "band_med": 0.453
+  }
+ ],
+ "11": [
+  {
+   "kf": 11,
+   "text": "f_answer",
+   "em": 70.8,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": true,
+   "core": 0.902,
+   "ring": 0.009,
+   "ratio": 16.01,
+   "ring_med": 0.009,
+   "band_med": 0.009
+  }
+ ],
+ "12": [
+  {
+   "kf": 12,
+   "text": "f_voice",
+   "em": 70.7,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": true,
+   "core": 0.902,
+   "ring": 0.021,
+   "ratio": 13.48,
+   "ring_med": 0.009,
+   "band_med": 0.009
+  }
+ ],
+ "13": [
+  {
+   "kf": 13,
+   "text": "f_summary",
+   "em": 65.7,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": true,
+   "core": 0.902,
+   "ring": 0.023,
+   "ratio": 12.98,
+   "ring_med": 0.009,
+   "band_med": 0.009
+  }
+ ],
+ "14": [
+  {
+   "kf": 14,
+   "text": "f_en",
+   "em": 70.8,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": true,
+   "core": 0.902,
+   "ring": 0.021,
+   "ratio": 13.49,
+   "ring_med": 0.008,
+   "band_med": 0.008
+  }
+ ],
+ "24": [
+  {
+   "kf": 24,
+   "text": "f_title",
+   "em": 70.9,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": true,
+   "core": 0.902,
+   "ring": 0.087,
+   "ratio": 6.95,
+   "ring_med": 0.049,
+   "band_med": 0.049
+  }
+ ],
+ "26": [
+  {
+   "kf": 26,
+   "text": "f_bw00",
+   "em": 83.4,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": false,
+   "core": 0.03,
+   "ring": 0.863,
+   "ratio": 11.42,
+   "ring_med": 0.871,
+   "band_med": 0.871
+  }
+ ],
+ "28": [
+  {
+   "kf": 28,
+   "text": "f_sw00",
+   "em": 63.3,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": false,
+   "core": 0.03,
+   "ring": 0.863,
+   "ratio": 11.42,
+   "ring_med": 0.871,
+   "band_med": 0.871
+  }
+ ],
+ "34": [
+  {
+   "kf": 34,
+   "text": "f_bus",
+   "em": 70.5,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": true,
+   "core": 0.902,
+   "ring": 0.023,
+   "ratio": 12.96,
+   "ring_med": 0.008,
+   "band_med": 0.008
+  }
+ ],
+ "35": [
+  {
+   "kf": 35,
+   "text": "f_word",
+   "em": 80.6,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": true,
+   "core": 0.902,
+   "ring": 0.024,
+   "ratio": 12.85,
+   "ring_med": 0.009,
+   "band_med": 0.009
+  }
+ ],
+ "36": [
+  {
+   "kf": 36,
+   "text": "f_river",
+   "em": 94.4,
+   "safe": true,
+   "halo": false,
+   "ok": true,
+   "light": true,
+   "core": 0.902,
+   "ring": 0.127,
+   "ratio": 5.38,
+   "ring_med": 0.1,
+   "band_med": 0.107
+  }
+ ]
+}

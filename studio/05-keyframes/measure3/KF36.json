@@ -1,0 +1,38 @@
+{
+ "pos": [
+  14.0,
+  5.0,
+  4.0
+ ],
+ "height": 4.0,
+ "pitch": 3.0,
+ "bearing": 336.0,
+ "lens": 28.0,
+ "hfov": 65.5,
+ "vfov": 39.8,
+ "t": 141.6,
+ "line": "40",
+ "file": "KF36_2216.png",
+ "res": [
+  1920,
+  1080
+ ],
+ "spp": 16,
+ "render_s": 65.3,
+ "total_s": 110.9,
+ "act": 4,
+ "texts": [
+  {
+   "name": "f_river",
+   "em_px": 94.4,
+   "bbox": [
+    1055,
+    719,
+    1271,
+    793
+   ],
+   "safe": true,
+   "must": true
+  }
+ ]
+}

@@ -13,6 +13,11 @@
 - R3-2 (second session, after a cut) path3 made at least as strict as round 2: it had added a 1 km region grid whose slow far points can lower a p95; each step now takes the larger p95 with and without it (`--loose` gives the old). Strict re-measure: 34/35, KF05->KF06 yaw 8.0; KF06 turned 296 -> 298 (S8). Table in `path3-r3-strict.txt` (R3.2).
 - R3-3 Render driver `scripts/r3run.py` (one Blender process per frame; `--probe` names what is under the image) + `scripts/r3frames.py` (round-3 per-frame overrides). Fixes found on KF04: the haze distance now per frame from the stage scale (`haze_D` = the layout's H; 900 m washed the city out at 2 km); the bible deck's cells crossed the east face and hung 1 km over the sea (r3lib.deck_cells now ends the bank at x = FACE_X); the film's key cheated to azimuth 208 (R3-L1). KF04 total 34 s (world 15, deck 10, render 8) at 960x540, 16 spp.
 
+- R3-4 (third session, after a second cut) Production decisions (Revision 8.4, shot plan): ONE hero cloud over the city in Acts 1-3 (a single cumulus body, base over the city, its east face the wall of line 8; never a layered ceiling); the spreading deck only in Act 4 as its grown state. Her design fixed once (bob, reads as a woman) and the focal point of her frames. State found: 17 thumbs rendered with the old 40 km deck (KF01, 03-09, 16-22, 31, 32), KF11 cut mid-render, 18 not yet rendered; section R3 not yet written. Plan: hero cloud baked once (scripts/hero3.py -> bake/hero_cloud.blend), every Act 1-3 frame re-rendered with it; then people fix (scripts/bpeople3.py), then the remaining frames, sheet, R3 text.
+- R3-5 Hero cloud built and baked (R3-C1 to C5: stated masses, base fixed in three steps, moved 700 m west / 500 m north after it read as a lid from her street, two buttresses for the rows); KF05's 2024 cloud scaled by mesh volume; strip, column, KF06 page streams, KF10 and KF17 threads re-sited to it; path3 measures its mesh and her facade by area. Her design fixed (bpeople3: bob, neck, lashes, trousers, skirt, shoulders) and lit as the focal figure; rooms on 85 mm, walls darker. True-em text sizing (sflib.em_factor) and text3.py contrast check. Headland, steam wisps, round region lights, thin grid, town clouds, seed clouds in the cloud design, KF29 glow, KF34 room fix, two team poses. Staging S10-S14; path3: 35/35. Section R3 written (R3.1-R3.6).
+- R3-7 Final fixes after the pass: KF01-03 text (inside the opening; over the dark base; capsules in front of their faces), KF13 centre -5.0 and the fan, KF14 postcard, KF34 the whole family with the mother as her, KF36 word over the water; text3: 18 of 18 pass; path3: 35/35; sheet rebuilt; R3.7-R3.8 written.
+- R3-6 Final pass at 1920x1080, 16 spp, all 36 frames in one batch (`RES=1920 scripts/r3batch.sh 1 ... 36`, log frames/batch.log); round-3 trial thumbs moved to frames/old_thumbs/ (gitignored).
+
 ### Round 2 (Dec 28, after review-keyframes-v1: 27/100, 0 of 36 at 7)
 - v1 kept whole in `v1/` (thumbs, sheet, measure-v1.json, scripts-v1/). Round 2 works in place in `scripts/`, `thumbs/`.
 - Round-2 geography (decided before rebuilding; reasons in section 1b):
@@ -31,6 +36,166 @@
 Files: `thumbs/KFnn_<mss.s>.png` (1920x1080 Workbench), `keyframes-sheet.jpg` (film order, line and shot under each), `measure.json` (every frame's camera and every text's measured em and title-safe), `keyframes.blend`, `scripts/` (rebuild: `MESA_SHADER_CACHE_DISABLE=true python3.13 scripts/run.py [ids] [--save]`, then `python3 scripts/sheet.py`; `python3 scripts/path_check.py` prints the leg table).
 
 Coordinates: metres, x east, y north, z up, origin at the river mouth on the coast line. "Bearing" is the compass direction the camera faces (0 north, 90 east, 270 west). Film clock = WAV + 1.600 s. Lens on a 36 mm-wide sensor.
+
+---
+
+## R3. Round 3 (after the client's 10/100 on the visuals; Revision 8.4)
+
+Round 3 rebuilds every key frame with the style bible's kit (Cycles, the bible's painted light: emission colour model plus
+a Toon key for cast shadows, 16 spp, no denoiser, rendered at 1920x1080) and applies the production lead's Revision 8.4.
+Scripts: `r3run.py` (driver), `r3lib.py` (kit), `r3frames.py` (per-frame overrides), `r3sets.py` (her block, rooms),
+`hero3.py` (the hero cloud), `bpeople3.py` and `cloud2.py` (05-keyframes copies of the bible's scripts, changes stated in
+their headers), `keys3.py` (cameras), `path3.py` (path measure), `text3.py` (text check), `sheet.py` (contact sheet).
+Rebuild: `MESA_SHADER_CACHE_DISABLE=true python3.13 scripts/hero3.py --bake`, then
+`RES=1920 scripts/r3batch.sh 1 2 ... 36`, `python3 scripts/text3.py`, `python3 scripts/sheet.py`, `python3 scripts/path3.py`.
+
+### R3.1 Staging decisions (story director; keys3.py rows)
+
+| Row | Frames | Decision | Why |
+|---|---|---|---|
+| S1 | KF01, KF02 | Her window from 12.5 m (was 4.7 m); the key at 0.8 s in the pre-roll | The 4.7 m start made the pull-back the film's fastest passage |
+| S2 | KF11-KF14 | Two rooms, two people each, one 4.5 m move between them over 3.0 s | Four room keys in 7 s had four compositions to cross; two rooms are two set-ups |
+| S3 | KF19-KF22 | The climb tops out at 8 km (was 25 km), the dive passes 1.1 km over the coast | The 25 km apex needed a 22 km dive in 3.8 s |
+| S4 | KF23, KF24 | The 2017 window from 10 m, then 4 m outside the open window | The title lifts into the opening at a readable size without entering the room |
+| S5-S7 | KF33-KF36 | Up the river from south-east of her block; the family one floor below; KF36 low over the water 50 m off her block (was 106 m) | Shorter legs for the closing crane |
+| S8 | KF06 | Bearing 298 (296 in the first pass) | The 7.1 s turn from KF05 peaked at 8.0 deg/s under the strict measure |
+| S10 | KF02 | Bearing 305, pitch +7, 24 mm (was 312, -1, 26) | The hero cloud stands up the river: its base edge and lit body in the top half, her window and the canyon below |
+| S11 | KF07 | 35 mm (was 24) | The whole hero cloud at about 45 % of frame width so the strip at its foot reads as a tenth of the face |
+| S12 | KF17 | 24 mm, pitch +9 (was 28, +4) | Station left, hero cloud right, both whole; the empty sea cut from 35 % to about 30 % |
+| S13 | KF01, KF11-KF14, KF34, KF35 | Room keys on 85 mm (KF01 74, KF14 78) | The person who acts at 35-45 % of frame height; 85 mm put KF01->KF02 at 749 px/s and KF14->KF15 at 716, so those two ends ease the lens |
+| S14 | KF21 | Pitch -9 (was -18) | The land to the horizon with each town's thread and cloud fills the frame; the built city seen from straight above (its street plates) stays out |
+
+### R3.2 Path (path3.py; table in path3-r3-strict.txt)
+
+The measure is at least as strict as round 2's path_check.py: the peak image speed is the 95th percentile of the screen
+speed of the world points inside the frame, along a C1 path and a C1 timing through the keys. Each step takes the larger
+p95 with and without the 1 km region grid (the grid's slow far points can only lower a p95). Round 3 makes it stricter:
+- the hero cloud's own mesh points (40,000, from the bake) replace the old deck for every leg up to KF30;
+- her block's south facade is sampled by area (0.5 m grid), not by vertex: a flat facade has few vertices, so at 85 mm
+  the room keys' nearest surface had dropped out (near B read 414 m for KF34 instead of 14).
+
+**Result: 35 of 35 legs pass.** Image speed under 700 px/s on every leg (highest: KF01->KF02 679, KF33->KF34 about 610,
+KF10->KF11 650). Yaw under 8 deg/s on every leg (highest: KF05->KF06 8.0 rounded, 7.96 unrounded; KF01->KF02 7.5).
+No leg needs the 10 deg/s orbit allowance.
+
+### R3.3 The hero cloud (Revision 8.4; hero3.py)
+
+- **R3-C1 Design.** One cumulus by stated masses, grown with the bible's rules (three generations of heads on each parent's
+  exposed cap, SDF union, squash 0.8 about the 300 m base): a five-mass east face in two tiers, six body masses over the
+  mid city and old town, two crown masses west of centre, two four-mass buttresses on the face. Measured on the mesh: x
+  -3,296 to -581 m, y -1,057 to 1,986 m, base 300 m (pouches to 244 m), face top about 1,100 m, crown 1,724 m; base
+  footprint 4.67 km2; 734,000 vertices, closed (0 boundary edges); baked once in 11 s to `bake/hero_cloud.blend`
+  (44 MB, gitignored) and appended by every Act 1-3 frame (one mesh: one design).
+- **R3-C2 Base.** At city scale the bible's base read as a slab under the cloud from the sea. Three causes, three fixes:
+  the pouch sag pulled the foot band down as a vertical skirt shaded as a downward face (sag 0.08 r under a roll band
+  of 0.18 r, so sag < band everywhere); the thin-edge lift made the whole underside lighter than the side's foot (base no
+  lighter than the foot shade); the soft silhouette alpha let the warm sky through the base seen edge-on (a downward
+  base is opaque: `cloud2.mat_cloud2(base_opaque)`). Glow pools at half strength (from below they drew long orange
+  smears), the painted cleft at 0.02 (from under the base the third-generation heads drew rings).
+- **R3-C3 Place.** First at the quay (face x 54): from her window and street the base was a lid overhead (KF02, KF10).
+  Moved 700 m west and 500 m north: the face rises over the mid city's edge about 650 m west of her block, the cloud
+  stands up the river ahead of every Act 1 camera (bearings 305-320), and from the thesis camera the station (bearing
+  301) and the cloud's face (321) stand side by side. Threads to blocks outside the base arc in from its east edge (her
+  skylights, KF10; the port office, KF17), one source and one destination each, never crossing.
+- **R3-C4 Buttresses.** The strip (lines 6-8) and the column of ten and two-thirds rows (lines 9-11) run between two
+  buttresses on the face (y 100 and 760): every row comes out of one and goes into the other, none ends in open sky.
+- **R3-C5 One design everywhere.** May 2024 (KF05) is one small cumulus of the same design where the hero will stand:
+  volume ratio from the meshes: hero 3.684 km3, the 2024 cloud 0.0111 km3 (384 m wide), ratio 333 (line 5: more than 300). The newborn seed (KF30, KF31), each town's cloud (KF21) and the steam
+  wisps (KF17, KF18) are drawn with the same cloud rules (the layout's sphere clusters are gone). Act 4 keeps the
+  spreading deck of big lobes (r3lib.deck) as the hero's grown state.
+
+### R3.4 People (bpeople3.py)
+
+- **R3-P3 Her design fixed once** (Revision 8.4): a jaw-length bob with side curtains over the ears and a turned-under end,
+  a full back, a side-swept fringe crossing the cap; a slimmer neck, lashes, a rose lip line. The same mesh in every
+  frame (CAST 'her'; 'mother' = her). Checked on a turnaround (`frames/her_test.png`): reads as a woman at every angle.
+  Trousers taper with a knee; skirts A-line with a calf; the sleeve's root sits under the shoulder slope (a deltoid
+  mass was tried first and read as shoulder pads; dropped).
+- **R3-P4 She is the focal point**: in her rooms she takes the screen's and lamp's light a step stronger than the room
+  (key 1.40 against 1.05, fill 0.42, a warm rim), and the rooms' walls are held at 0.58 of round 2's albedo.
+- **R3-P5 Poses**: the 2017 team's seated reader holds the paper at chest height (it was over his face) and the chin hand
+  is at the chin (it was on the crown).
+
+### R3.5 Text (text3.py; measure3/text3.json)
+
+- **R3-T1 True em.** Blender sizes a font so that its head-table yMax - yMin spans the size (sflib.em_factor: Lora 1.433,
+  Liberation Serif Bold 1.311). Round 2 set the Blender size to the wanted em, so every must-read text was 30 % smaller
+  than logged (a logged 70 px was a 49 px true em). S.txt now sizes a must-read text by em x em_factor and logs the true
+  em; KF03's capsules re-sized (true em 6.6 m, 66 px) and padded.
+- **R3-T2 Contrast** is measured on the 1920x1080 render as the reviewers do: glyphs by an Otsu split inside the text's box
+  (light or dark text found per text), core eroded 2 px, ring 2-6 px out, the ring's 95th percentile toward the text,
+  WCAG ratio; halo check ring median against the 6-14 px band. Behind cream text the rooms are held dark (R3-T2 in
+  r3sets.room); no halo, plate or glow is drawn behind any text.
+
+### R3.6 World fixes
+
+- **R3-W1** The headland: a rocky point with a cliff rim in three rock values, a grass dome with gorse bands along the
+  contour and a pale path to the light (was a 28 x 6 facet plate).
+- **R3-W2** The station's steam: a short wisp at each stack (two long plumes were tried and crossed the hero cloud in
+  every sea view, reading as a second stream into it).
+- **R3-W3** Region lights as round soft dabs, not square tiles; our city's lights in their own meshes, shown only where
+  the built city is hidden (KF20); the industrial grid drawn 4.5 px wide where it is (was a 260-600 m band: white roads
+  near the lens).
+- **R3-W4** KF21: each town's own cloud in the cloud design; no second thread and cloud over our city (its cloud is the hero).
+- KF29's board glow in 28 eased steps from the wall's own value (six stepped frames before).
+- A lamp-less room (the family's, KF34) no longer fails to build.
+
+### R3.7 Per-frame changes and self-scores (builder's own, at 1920 px and 480 px; not a review)
+
+Text: 18 must-read texts on 13 frames, all at a true em of 63 px or more, inside title-safe, 5.4:1 to 16:1 against
+their ring, no halo (`measure3/text3.json`). Scores /10 (round 2's own in brackets).
+
+| KF | Change this round | Self-score |
+|---|---|---|
+| 01 | Her bob and lit figure, room darker, text inside the opening (12.7:1), 74 mm | 5 (5): she is about 28 % of frame height, not 35 % |
+| 02 | Re-aimed to the hero cloud (S10); text over its dark base (5.9:1) | 4 (5): the base still fills the top third as a dark mass |
+| 03 | Capsules at a true 63-70 px, centred, padded (6.3:1) | 5 (5) |
+| 04 | The hero cloud from the sea; new headland | 6 (6) |
+| 05 | The 2024 cloud, 1/333 of the hero by volume | 6 (5) |
+| 06 | Strip and page streams at the hero's face foot | 5 (5) |
+| 07 | 35 mm, whole cloud, strip at its foot | 4 (6): "a tenth" reads weakly; the face is a cumulus flank, not a wall |
+| 08 | The column between the buttresses | 6 (6) |
+| 09 | Rows come out of one buttress, go into the other | 6 (5) |
+| 10 | Three arcs from the base onto her skylights | 4 (5): the cloud is a dark band at the top edge |
+| 11-12 | 85 mm, her lit, texts inside the opening (16:1, 13.5:1) | 5 (5) |
+| 13 | 85 mm from -5.0, the fan clear of his face and the summary | 5 (5) |
+| 14 | Postcard beside his face, text inside the opening | 5 (5) |
+| 15 | Unchanged staging; kit look | 4 (4): the speech rings still read as icons |
+| 16 | The one cloud raining on the roofs under it | 4 (5): the rain stops where the base ends; the near city has none |
+| 17 | Station left, hero cloud right, one token arc to the port office (S12) | 6 (5): the film's best parallel so far; the sea foreground is still flat |
+| 18 | Steam wisp; hero cloud over the coast | 5 (5) |
+| 19 | Unchanged camera | 3 (4): the city reads as a tile on a dark plain |
+| 20 | Round light dabs, grid 4.5 px | 3 (4): near town lights read as white flowers; no terrain |
+| 21 | Town clouds in the cloud design, pitch -9, no thread over our city | 4 (4) |
+| 22-23 | Kit look | 4 (5): the unlit old-town windows are flat grey plates |
+| 24 | Kit look; title 6.9:1 | 5 (6) |
+| 25-28 | Team poses fixed (paper at chest, chin hand) | 5 (5) |
+| 29 | Glow in 28 eased steps | 4 (4): one team member sits on no chair |
+| 30 | Seed in the cloud design | 4 (5): the seed is cut by the top edge |
+| 31 | Seed in the cloud design: one thread to the lane, a branching flow | 6 (3) |
+| 32-33 | Act 4 deck of big lobes | 5 (4) |
+| 34 | The whole family in frame; the mother is her (bob), 3/4 to the lens (12.6:1) | 5 (4) |
+| 35 | "river" over the dark curtain (12.9:1) | 5 (4) |
+| 36 | "river" low over the water (5.4:1) | 4 (6): the facade fills the frame; the word sits low |
+
+Mean self-score about 4.8 (round 2's about 5.0 on its own scale, but this round is judged against a finished-film bar:
+the kit look is applied everywhere, so faults that the grey box hid now show).
+
+### R3.8 Honest doubts
+
+- **The bar is not met.** No frame reads as a finished, appealing film frame at the reference's level. The cloud, her and
+  the rooms are closer; the city (boxes, flat ground plates, flat window quads), the region frames (19-21) and the night
+  old town (22-23) still read as procedural layout. They need modelled districts, ground materials and a painted
+  region before any of them can.
+- **The face as "the wall".** A cumulus has no flat wall: the column of rows stands in a bay between two buttresses,
+  and the crown rises 600 m above the rows' top line, so "ten and two-thirds rows = the month" reads only for the
+  face, not the whole cloud (KF07, KF08).
+- **Low base.** The base stays at 300 m for the scale story; from her street (KF02, KF10, KF16) it is still a dark mass
+  near the top edge, now at an angle with its edge and sky, but not a cloud in the sky above the city.
+- **Rooms**: she is the brightest figure in her rooms but not 35-45 % of frame height in KF01 (28 %); the facade still
+  takes about half of each room frame.
+- **Render**: Cycles at 16 spp shows grain in the darkest night frames at full size; the Toon key's shadows are hard.
+- **Not rebuilt**: `keyframes.blend` and `measure.json` are round 2's; round 3's record is `measure3/` and the scripts.
 
 ---
 

@@ -1,0 +1,38 @@
+{
+ "pos": [
+  1.25,
+  44.17,
+  21.6
+ ],
+ "height": 21.6,
+ "pitch": -3.3,
+ "bearing": 333.3,
+ "lens": 85.0,
+ "hfov": 23.9,
+ "vfov": 13.6,
+ "t": 48.9,
+ "line": "16",
+ "file": "KF13_0489.png",
+ "res": [
+  1920,
+  1080
+ ],
+ "spp": 16,
+ "render_s": 80.9,
+ "total_s": 111.6,
+ "act": 2,
+ "texts": [
+  {
+   "name": "f_summary",
+   "em_px": 65.7,
+   "bbox": [
+    394,
+    96,
+    808,
+    257
+   ],
+   "safe": true,
+   "must": true
+  }
+ ]
+}

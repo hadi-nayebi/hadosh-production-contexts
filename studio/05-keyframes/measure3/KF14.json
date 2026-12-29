@@ -1,0 +1,50 @@
+{
+ "pos": [
+  0.43,
+  44.4,
+  21.8
+ ],
+ "height": 21.8,
+ "pitch": -4.3,
+ "bearing": 335.2,
+ "lens": 78.0,
+ "hfov": 26.0,
+ "vfov": 14.8,
+ "t": 50.8,
+ "line": "17",
+ "file": "KF14_0508.png",
+ "res": [
+  1920,
+  1080
+ ],
+ "spp": 16,
+ "render_s": 92.6,
+ "total_s": 122.2,
+ "act": 2,
+ "texts": [
+  {
+   "name": "f_en",
+   "em_px": 70.8,
+   "bbox": [
+    566,
+    68,
+    912,
+    239
+   ],
+   "safe": true,
+   "must": true
+  },
+  {
+   "name": "f_es",
+   "em_px": 34.1,
+   "bbox": [
+    584,
+    358,
+    748,
+    387
+   ],
+   "safe": true,
+   "must": false
+  }
+ ]
+}

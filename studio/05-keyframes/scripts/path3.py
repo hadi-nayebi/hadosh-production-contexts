@@ -25,6 +25,11 @@ gx = np.linspace(-120000, 120000, 241)
 GX, GY = np.meshgrid(gx, gx)
 REGION = np.stack([GX.ravel(), GY.ravel(), np.zeros(GX.size)], 1)
 NO_DECK = set(range(22, 32))
+HERO = np.load(os.path.join(HERE, '..', 'bake', 'hero_cloud.npz'))['pts']
+# her block's south facade sampled by area (0.5 m), not by vertex: a flat facade has few vertices, so the room keys'
+# nearest surface (the facade 12-13 m off) went unmeasured once the 85 mm lens cropped the layout rooms' points out
+_fx, _fz = np.meshgrid(np.arange(-26.0, 29.0, 0.5), np.arange(0.0, 24.4, 0.5))
+FACADE = np.stack([_fx.ravel(), np.full(_fx.size, 55.0), _fz.ravel()], 1)
 OFFICE = set(range(23, 30)); ROOMS = {1, 11, 12, 13, 14, 34, 35}
 FPX = 1920 / 36.0
 STRICT = '--loose' not in sys.argv
@@ -33,9 +38,12 @@ STRICT = '--loose' not in sys.argv
 def points_for(ids, region=True):
     g = [PTS['city']] + ([REGION] if region else [])
     if not (set(ids) <= NO_DECK):
-        g.append(PTS['deck'])
+        # Revision 8.4: Acts 1-3 (keys up to KF30) see the hero cloud (its baked mesh's points), Act 4 the deck
+        g.append(HERO if max(ids) <= 30 else PTS['deck'])
     if set(ids) & ROOMS:
         g.append(PTS['rooms'])
+    if set(ids) & (ROOMS | {2, 10, 15, 33, 36}):
+        g.append(FACADE)
     if set(ids) & OFFICE:
         g.append(PTS['office'])
     return np.concatenate(g)

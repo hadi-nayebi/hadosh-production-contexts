@@ -288,11 +288,28 @@ TXT = []
 
 
 def txt(name, body, em, pos, right, up=(0, 0, 1), font='lora', col='#FCF3E0', align='CENTER', valign='CENTER', lsp=1.0, must=False):
-    ob = K.text_mesh(name, body, font=font, size=em, col=col, align=align, valign=valign, lsp=lsp)
+    # R3-T1: a must-read text's em is its TRUE em (sflib.em_factor): Blender's font size spans the font's head-table
+    # yMax - yMin, so the Blender size is em x that span (Lora 1.433, Liberation Serif Bold 1.311); round 2 set the
+    # Blender size to the em and so measured every must-read text 30 % too large (70 px "em" = 49 px true em)
+    k = em_k(font) if must else 1.0
+    ob = K.text_mesh(name, body, font=font, size=em * k, col=col, align=align, valign=valign, lsp=lsp)
+    ob['em'] = em
     K.place(ob, pos, right, up)
     ob['must'] = must
     TXT.append(ob.name)
     return ob
+
+
+_EMK = {}
+
+
+def em_k(font):
+    """(yMax - yMin) / unitsPerEm of the font: sflib.em_factor (04-style/scripts/sflib.py), on this kit's font table"""
+    if font not in _EMK:
+        from fontTools.ttLib import TTFont
+        hd = TTFont(K.FONTS[font])['head']
+        _EMK[font] = (hd.yMax - hd.yMin) / hd.unitsPerEm
+    return _EMK[font]
 
 
 def clear(prefix):
@@ -346,9 +363,9 @@ def build_strip():
             y += w + 0.9 * em
             k += 1
         return obs
-    STRIP['row0'] = row('strip', G.BASE + 2.0, -2450.0, 9000.0, x=x0s)
+    STRIP['row0'] = row('strip', G.BASE + 2.0, G.STRIP_Y[0], G.STRIP_Y[1], x=x0s)
     # the column (G17): the strip and nine identical copies, then a two-thirds copy: 10.67 rows = the wall's 800 m
-    ya, yb = -380.0, 1600.0
+    ya, yb = G.COL_Y
     for r in range(1, 10):
         STRIP['row%d' % r] = row('rows%02d' % r, G.BASE + 2.0 + r * G.ROW, ya, yb, x=x1s)
     g = Geo()
@@ -406,7 +423,7 @@ def rain(cam_pos, lens, roofs, k_beads=1, region=None, front=None, honey=1.0, sk
         dx, dy = cp[0] - x, cp[1] - y
         L = math.hypot(dx, dy) or 1
         rx, ry = -dy / L * w / 2, dx / L * w / 2
-        g.face([(x - rx, y - ry, z + 0.3), (x + rx, y + ry, z + 0.3), (x + rx, y + ry, G.BASE - 6), (x - rx, y - ry, G.BASE - 6)], tcol, lit=False)
+        g.face([(x - rx, y - ry, z + 0.3), (x + rx, y + ry, z + 0.3), (x + rx, y + ry, G.BASE + (12 if G.CLOUD == 'hero' else -6)), (x - rx, y - ry, G.BASE + (12 if G.CLOUD == 'hero' else -6))], tcol, lit=False)
         for b in range(k_beads if d < bead_reach else 0):
             bz = z + (G.BASE - z) * h01(n, b, 5)
             bw = max(0.5, 2.2 / px_per_m(d))
@@ -443,7 +460,12 @@ def rising_words(cam_pos, sources, k_per=1, size_law=1 / 40.0, zmax=G.BASE - 20,
 
 
 # ------------------------------------------------------------------ seed cloud, plume, sound rings
+CUMULUS_HOOK = None      # R3-C5: r3run sets this so every small cloud is drawn in the hero's design (r3frames.cumulus3)
+
+
 def cumulus(name, c, w, h, seed, col_top='#E6D6D0', col_base='#7A6670', flat=True, n=26):
+    if CUMULUS_HOOK is not None:
+        return CUMULUS_HOOK(name, c, w, h, seed)
     g = Geo()
     cx, cy, cz = c
     for k in range(n):

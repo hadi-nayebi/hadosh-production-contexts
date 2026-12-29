@@ -1,0 +1,62 @@
+{
+ "pos": [
+  -1351.6,
+  -6.0,
+  8.55
+ ],
+ "height": 8.55,
+ "pitch": -1.0,
+ "bearing": 300.0,
+ "lens": 30.0,
+ "hfov": 61.9,
+ "vfov": 37.3,
+ "t": 95.2,
+ "line": "29",
+ "file": "KF25_1352.png",
+ "res": [
+  1920,
+  1080
+ ],
+ "spp": 16,
+ "render_s": 111.8,
+ "total_s": 140.3,
+ "act": 3,
+ "texts": [
+  {
+   "name": "f_t100",
+   "em_px": 46.9,
+   "bbox": [
+    -216,
+    361,
+    231,
+    402
+   ],
+   "safe": false,
+   "must": false
+  },
+  {
+   "name": "f_t200",
+   "em_px": 46.8,
+   "bbox": [
+    -215,
+    425,
+    337,
+    467
+   ],
+   "safe": false,
+   "must": false
+  },
+  {
+   "name": "f_t300",
+   "em_px": 46.7,
+   "bbox": [
+    -214,
+    498,
+    351,
+    537
+   ],
+   "safe": false,
+   "must": false
+  }
+ ]
+}

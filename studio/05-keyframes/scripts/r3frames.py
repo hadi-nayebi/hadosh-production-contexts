@@ -26,6 +26,10 @@ def bible_deck(fid):
     return True
 
 
+def hero_kw(fid):
+    return {}
+
+
 def deck_kw(fid, f):
     return {}
 
@@ -44,6 +48,12 @@ def after(fid, f, cam):
         her_block(BLOCK_ROOMS[fid])
     if 23 <= fid <= 29:
         office_team(fid)
+    if fid == 21:
+        town_clouds(f)
+    ob = bpy.data.objects.get('f_plume')
+    if ob is not None and not ob.hide_render:
+        bpy.data.objects.remove(ob)
+        R.plume('f_plume3', G.PLANT['stacks'], G.PLANT['stack_h'])
 
 
 # ------------------------------------------------------------------ her block, the rooms and their people (R3-S2, S6)
@@ -61,6 +71,30 @@ def otext(name, body, x, z, f, px=72.0, y=None, must=True, font='lora', col='#FC
     import r3sets as RS
     p = (x, (RS.FACE - 0.06) if y is None else y, z)
     return S.txt(name, body, em_for(p, f['cam'], f['lens'], px), p, (1, 0, 0), (0, 0, 1), font=font, col=col, must=must, lsp=lsp)
+
+
+def cumulus3(name, c, w, h, seed):
+    """R3-C5: the layout's sphere-cluster cumulus (the newborn seed of lines 34-35) drawn as the cloud design itself:
+    the bible's 'seed' cell (flat-based, wider than tall, three heads) at 1.3 x the layout's width; town clouds are
+    drawn by town_clouds, the swallow cell is gone with the hero cloud"""
+    if name.startswith('f_tc') or name == 'f_swallow':
+        return None
+    return R.cloud_at(name, c[0], c[1], c[2], 1.3 * w, layout='seed' if w < 400 else 'bank', glow=0.25)
+
+
+def town_clouds(f):
+    """R3-W4 (line 25b): each town's own small cloud is a cumulus of the hero's design (the layout's sphere clusters,
+    f_tc*, removed); same towns, same tops as frames.kf21's honey threads"""
+    for ob in [o for o in bpy.data.objects if o.name.startswith('f_tc')]:
+        bpy.data.objects.remove(ob)
+    Re = 6371000.0
+    cam = f['cam']
+    for n, (tx, ty, s_) in enumerate(W._town_centres()):
+        if s_ < 0.75 or G.is_sea(tx, ty) or math.hypot(tx - cam[0], ty - cam[1]) > 90000 or math.hypot(tx + 1200.0, ty) < 4000.0:
+            continue
+        z0 = -((tx + 3000) ** 2 + (ty - 2000) ** 2) / (2 * Re) + 5
+        top = z0 + 2600 + 1800 * s_
+        R.cloud_far('f_tc3_%03d' % n, tx, ty, top - 40.0, 1500.0 * s_, layout=('bank', 'tower')[n % 2], angle=(n * 37) % 180)
 
 
 def her_block(rooms):
@@ -87,7 +121,7 @@ def r_kf01(f):
     """line 1, 'Did you know?': her at the laptop; her search waits in the opening beside her head (it rises in KF02)"""
     import r3sets as RS
     her_block([('A', 'alone')])
-    otext('f_query', 'hamburger\nnear me?', RS.XA - 0.95, RS.F_HER + 2.15, f, px=70)
+    otext('f_query', 'hamburger\nnear me?', RS.XA - 0.15, RS.F_HER + 2.30, f, px=70)   # R3-T2: inside the opening, over the dark back wall
 
 
 def r_kf11(f):
@@ -95,7 +129,7 @@ def r_kf11(f):
     import r3sets as RS
     her_block([('A', 'pair')])
     rain_near(f)
-    otext('f_answer', 'Quay Diner\n400 m', RS.XA + 0.70, RS.F_HER + 2.20, f, px=70)
+    otext('f_answer', 'Quay Diner\n400 m', RS.XA - 0.20, RS.F_HER + 2.35, f, px=70)   # R3-T2: off the picture, inside the opening
 
 
 def r_kf12(f):
@@ -104,7 +138,7 @@ def r_kf12(f):
     her_block([('A', 'pair')])
     rain_near(f)
     hp = (RS.XA - 1.05 - 0.16, RS.IN_Y + 0.62, RS.F_HER + 1.50)
-    tp = (RS.XA - 1.10, RS.FACE - 0.06, RS.F_HER + 2.30)
+    tp = (RS.XA - 0.75, RS.FACE - 0.06, RS.F_HER + 2.30)   # R3-T2: the whole block inside the opening
     otext('f_voice', 'Running\nlate.', tp[0], tp[2], f, px=70)
     S.sound_rings('f_rings', hp, (tp[0] + 0.1, tp[1], tp[2] - 0.35), n=3, r0=0.07, dr=0.06)
 
@@ -120,7 +154,9 @@ def r_kf13(f):
     xc = RS.XB + 0.55
     for k in range(11):
         t = k / 10.0
-        c = np.array((xc + 0.20 + 0.55 * t, RS.IN_Y + 0.95 - 1.55 * t, RS.F_HER + 0.95 + 2.35 * t ** 1.15))
+        # R3: the fan rises from the laptop's left edge almost straight up past his shoulder to end beside the summary
+        # (never across his face or the summary's glyphs)
+        c = np.array((xc - 0.15 - 0.20 * t, RS.IN_Y + 0.95 - 1.55 * t, RS.F_HER + 0.95 + 2.35 * t ** 1.15))
         a = (k - 5) * 0.16 + 0.12 * math.sin(k * 1.9)
         rr = np.array((math.cos(a), 0.15 * math.sin(k), math.sin(a))); uu = np.array((-math.sin(a), -0.35, math.cos(a)))
         uu = uu / np.linalg.norm(uu)
@@ -129,7 +165,7 @@ def r_kf13(f):
             o = c + uu * (0.09 - ln * 0.04) - np.array((0, 0.002, 0))
             g.face([o - rr * 0.07, o + rr * 0.07, o + rr * 0.07 + uu * 0.008, o - rr * 0.07 + uu * 0.008], lin('#A8A096'), lit=False)
     K.to_mesh('f_pages', g, haze=False)
-    otext('f_summary', "12-month lease,\n60 days' notice", RS.XB - 0.35, RS.F_HER + 2.30, f, px=66)
+    otext('f_summary', "12-month lease,\n60 days' notice", RS.XB - 0.75, RS.F_HER + 2.16, f, px=65)   # R3: inside title-safe, left of the fan
 
 
 def r_kf14(f):
@@ -138,7 +174,7 @@ def r_kf14(f):
     her_block([('B', None)])
     rain_near(f)
     ax = RS.XB - 1.25
-    otext('f_en', 'I arrive\non Tuesday.', ax + 0.05, RS.F_HER + 2.25, f, px=70)
+    otext('f_en', 'I arrive\non Tuesday.', RS.XB - 0.60, RS.F_HER + 2.30, f, px=70)   # R3-T2: inside the opening
     otext('f_es', 'Llegó el martes.', ax - 0.10, RS.F_HER + 1.62, f, px=34, y=RS.IN_Y + 0.62, font='hand', col='#F3E6C8', must=False)
 
 
@@ -147,33 +183,40 @@ def r_kf34(f):
     import r3sets as RS
     her_block([('F', None)])
     rain_near(f)
-    otext('f_bus', 'Bus 12\nat 7:40.', RS.XA + 1.25, RS.F_FAM + 2.25, f, px=70)
+    otext('f_bus', 'Bus 12\nat 7:40.', RS.XA - 0.55, RS.F_FAM + 2.42, f, px=70)   # R3-T2: inside the opening
 
 
 def r_kf35(f):
     """line 39: her, closer: one word typed on her phone, 'river'"""
     import r3sets as RS
     her_block([('A', 'end')])
-    otext('f_word', 'river', RS.XA + 0.75, RS.F_HER + 2.05, f, px=90)
+    otext('f_word', 'river', RS.XA - 0.55, RS.F_HER + 2.15, f, px=80)    # R3: over the dark curtain, clear of the picture
 
 
 FN.update({1: r_kf01, 11: r_kf11, 12: r_kf12, 13: r_kf13, 14: r_kf14, 34: r_kf34, 35: r_kf35})
 
 
 def r_kf05(f):
-    """line 5 (R3-S9): May 2024's month is one cumulus cell of the same design where the bank's face will stand, three
-    tower heights over the coast's roofs; over the line it swells into the 40 km bank (the volume ratio is stated in
-    keyframes.md R3: the cell's mesh volume against the bank's)"""
+    """line 5 (R3-S9, Revision 8.4): May 2024's month is one small cumulus of the hero's design, standing where the hero
+    cloud will stand (over the city's centre), its volume 1/330 of the hero's (both measured on their meshes; the
+    numbers print as VOLUME and go into keyframes.md R3); over the line it swells into the hero cloud"""
+    import hero3
     F.film_2024()
     F.hide('f_film')
     bpy.data.objects['ferry'].location = (900.0, -1500.0, 0.0)
     for n in ('deck_under', 'deck_top', 'deck_face', 'deck_bayface', 'deck_break'):
         bpy.data.objects[n].hide_render = True
-    ob = R.cloud_at('m2024', -260.0, -1650.0, G.BASE, 820.0, layout='bank', angle=28.0)
-    STATE_05['vol'] = v = mesh_volume(ob)
-    cells = R.deck_cells()
-    vb = sum(v * (c[2] / 820.0) ** 3 for c in cells) * 0.85      # 15 % taken off for the cells' overlap (they overlap 10 % along a row)
-    print('VOLUME bank %d cells %.1f km3, ratio %.0f' % (len(cells), vb / 1e9, vb / v), flush=True)
+    h = hero3.load('hero_tmp')
+    vh = mesh_volume(h)
+    bpy.data.objects.remove(h)
+    t = R.cloud_at('m_test', 0.0, 0.0, G.BASE, 820.0, layout='bank')
+    vt = mesh_volume(t)
+    bpy.data.objects.remove(t)
+    W = 820.0 * (vh / 330.0 / vt) ** (1.0 / 3.0)
+    ob = R.cloud_at('m2024', -1150.0, -100.0, G.BASE, W, layout='bank', angle=28.0)
+    v = mesh_volume(ob)
+    STATE_05['vol'] = v
+    print('VOLUME hero %.3f km3, 2024 cell W %.0f m %.4f km3, ratio %.0f' % (vh / 1e9, W, v / 1e9, vh / v), flush=True)
 
 
 STATE_05 = {}
@@ -192,9 +235,11 @@ FN.update({5: r_kf05})
 
 # ------------------------------------------------------------------ the 2017 team as the bible's people (R3-P2)
 TEAM_KEY = {'A': 'res2', 'B': 'res1', 'Cc': 'res3'}
-import bpeople2 as _bp2  # noqa: E402
-SIT_PAPER = dict(_bp2.POSES['sit_tablet'], prop='paper', head=(-6, -18, 0), hands=((-0.30, -1.15, 3.55), (0.32, -1.25, 3.75)))
-SIT_CHIN = dict(_bp2.POSES['sit_tablet'], prop=None, head=(0, -24, 0), hands=((-0.30, -0.95, 2.75), (0.10, -0.70, 4.10)))
+import bpeople3 as _bp2  # noqa: E402
+# R3-P5: the paper at chest height (3.55-3.75 lifted it over his face, read as 'paper on his head'); the chin hand at
+# the chin (4.10 was on the crown: a facepalm)
+SIT_PAPER = dict(_bp2.POSES['sit_tablet'], prop='paper', head=(-6, -22, 0), hands=((-0.30, -1.10, 3.00), (0.32, -1.18, 3.12)))
+SIT_CHIN = dict(_bp2.POSES['sit_tablet'], prop=None, head=(0, -14, 0), hands=((-0.30, -0.95, 2.75), (0.08, -0.62, 3.50)))
 SIT_REST = dict(_bp2.POSES['sit_tablet'], prop=None, head=(0, 6, 0))
 
 

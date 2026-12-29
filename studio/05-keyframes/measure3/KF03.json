@@ -14,85 +14,85 @@
  "line": "3",
  "file": "KF03_0083.png",
  "res": [
-  960,
-  540
+  1920,
+  1080
  ],
  "spp": 16,
- "render_s": 7.5,
- "total_s": 34.2,
+ "render_s": 21.3,
+ "total_s": 47.5,
  "act": 1,
  "texts": [
   {
    "name": "f_tok0",
-   "em_px": 67.4,
+   "em_px": 70.1,
    "bbox": [
-    140,
-    766,
-    242,
-    803
+    310,
+    167,
+    469,
+    231
    ],
    "safe": true,
    "must": true
   },
   {
    "name": "f_tok1",
-   "em_px": 66.0,
+   "em_px": 68.3,
    "bbox": [
-    336,
-    749,
-    417,
-    786
+    589,
+    165,
+    713,
+    226
    ],
    "safe": true,
-   "must": false
+   "must": true
   },
   {
    "name": "f_tok2",
-   "em_px": 65.1,
+   "em_px": 67.1,
    "bbox": [
-    519,
-    768,
-    592,
-    809
+    847,
+    202,
+    955,
+    267
    ],
    "safe": true,
-   "must": false
+   "must": true
   },
   {
    "name": "f_tok3",
-   "em_px": 64.1,
+   "em_px": 65.8,
    "bbox": [
-    740,
-    798,
-    835,
-    823
+    1139,
+    250,
+    1283,
+    294
    ],
    "safe": true,
-   "must": false
+   "must": true
   },
   {
    "name": "f_tok4",
-   "em_px": 63.3,
+   "em_px": 64.7,
    "bbox": [
-    925,
-    804,
-    985,
-    828
+    1391,
+    269,
+    1483,
+    309
    ],
    "safe": true,
-   "must": false
+   "must": true
   },
   {
    "name": "f_tok5",
-   "em_px": 62.2,
+   "em_px": 63.5,
    "bbox": [
-    1090,
-    777,
-    1108,
-    809
+    1595,
+    248,
+    1624,
+    296
    ],
    "safe": true,
-   "must": false
+   "must": true
   }
  ]
 }

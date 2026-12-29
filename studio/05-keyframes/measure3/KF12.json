@@ -1,0 +1,38 @@
+{
+ "pos": [
+  5.5,
+  43.52,
+  22.2
+ ],
+ "height": 22.2,
+ "pitch": -5.5,
+ "bearing": 335.0,
+ "lens": 85.0,
+ "hfov": 23.9,
+ "vfov": 13.6,
+ "t": 46.0,
+ "line": "15",
+ "file": "KF12_0460.png",
+ "res": [
+  1920,
+  1080
+ ],
+ "spp": 16,
+ "render_s": 78.0,
+ "total_s": 103.2,
+ "act": 2,
+ "texts": [
+  {
+   "name": "f_voice",
+   "em_px": 70.7,
+   "bbox": [
+    547,
+    81,
+    795,
+    233
+   ],
+   "safe": true,
+   "must": true
+  }
+ ]
+}

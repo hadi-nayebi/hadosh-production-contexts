@@ -447,19 +447,39 @@ def build_harbour():
         g.face([(c + nx, d + ny, 0), (a + nx, b + ny, 0), (a + nx, b + ny, 3), (c + nx, d + ny, 3)], lin('#6A6264'))
     # the rocky point south of the harbour and its light
     hx, hy, rx, ry, hh = G.HEADLAND
-    na, nr = 28, 6
+    # R3 (keyframes.md R3-W1): the headland redrawn as a rocky point, not a 28 x 6 facet plate: a cliff rim that
+    # rises steeply from the water (rock in strata of three values), a grass top on a gentle dome with gorse in bands
+    # that follow the contour (a rule, not noise), and a pale path from the neck to the light
+    na, nr = 120, 18
+
+    def hpt(a, rr):
+        wob = 1 + 0.12 * math.sin(3 * a + 1) + 0.07 * math.sin(7 * a) + 0.025 * math.sin(17 * a + 0.4)
+        x = hx + rx * rr * wob * math.cos(a) - (220 if math.cos(a) < -0.3 else 0) * rr
+        y = hy + ry * rr * wob * math.sin(a)
+        cliff = min(1.0, (1.0 - rr) / 0.10)                 # the rim: 0 at the water, 1 after 10 % of the radius
+        cliff = cliff * cliff * (3 - 2 * cliff)
+        dome = 1 - rr ** 1.8
+        z = hh * (0.62 * cliff + 0.38 * dome) * (0.86 + 0.14 * math.sin(5 * a))
+        return (x, y, z)
+    rock = [lin('#5C534E'), lin('#6B6058'), lin('#625A55')]
     for i in range(na):
         for k in range(nr):
-            pts = []
-            for (ii, kk) in ((i, k), (i + 1, k), (i + 1, k + 1), (i, k + 1)):
-                a = 2 * math.pi * ii / na
-                rr = 1 - kk / nr
-                wob = 1 + 0.12 * math.sin(3 * a + 1) + 0.07 * math.sin(7 * a)
-                pts.append((hx + rx * rr * wob * math.cos(a) - (220 if math.cos(a) < -0.3 else 0) * rr, hy + ry * rr * wob * math.sin(a),
-                            hh * (1 - rr ** 1.6) * (0.8 + 0.2 * math.sin(5 * a)) if kk > 0 else 0.0))
-            g.face(pts[::-1], mix(lin('#4E4A44'), lin('#5E6A4E'), kk / nr))
+            r0, r1 = 1 - k / nr, 1 - (k + 1) / nr
+            a0, a1 = 2 * math.pi * i / na, 2 * math.pi * (i + 1) / na
+            pts = [hpt(a0, r0), hpt(a1, r0), hpt(a1, r1), hpt(a0, r1)]
+            if k < 2:
+                col = rock[(i // 3 + k) % 3]
+            else:
+                am = (a0 + a1) / 2
+                band = 0.5 + 0.5 * math.sin(k * 1.3 + 2.2 * math.sin(3 * am))
+                col = mix(lin('#66714C'), lin('#78704A'), 0.55 if band > 0.78 else 0.0)
+                col = mix(col, lin('#525C42'), 0.25 * (k % 2))
+                path = abs(math.sin(am - 0.12)) < 0.05 and k > 3
+                if path:
+                    col = lin('#8E866E')
+            g.face(pts[::-1], col)
     hlx, hly = G.HEAD_LIGHT
-    hz0 = hh * 0.55
+    hz0 = hh * 0.68              # R3-W1: on the new dome (0.55 sat under the cliff profile)
     g.rod((hlx, hly, hz0), (hlx, hly, hz0 + 24), 3.6, 2.6, lin('#DCD4D0'), n=12)
     g.rod((hlx, hly, hz0 + 9), (hlx, hly, hz0 + 12), 3.25, 3.1, lin('#8A3A34'), n=12, caps=False)
     g.rod((hlx, hly, hz0 + 24), (hlx, hly, hz0 + 27), 2.0, 2.0, lin('#FFF0C8'), n=10)
@@ -1039,9 +1059,24 @@ def build_lights():
             if G.is_sea(x, y) or h01(i, j, 23) < 0.25:
                 continue
             T.append((x, y, 0.25 + 0.7 * h01(i, j, 24) ** 2))
+    # R3-W3: each light is a round soft dab (a 10-sided core and a ring at half strength, 1.7 x wider, fading into the
+    # night land), not a square tile: from 1-3 km up the squares read as pixel blocks. Lights within 3.8 km of our city
+    # go into their own meshes (lights_elec_c, lights_tok_c): frames that show the built city hide them (KF19, KF21),
+    # frames that hide it show them (KF20)
+    gec, gtc = Geo(), Geo()
+    ring_n = 10
+
     def light(g, x, y, q, col, dz=2.0):
+        if math.hypot(x + 1200.0, y) < 3800.0:
+            g = gec if g is ge else gtc
         z = -((x + 3000) ** 2 + (y - 2000) ** 2) / (2 * Re) + dz
-        g.face([(x - q, y - q, z), (x + q, y - q, z), (x + q, y + q, z), (x - q, y + q, z)], col, lit=False)
+        rim = mix(col, C['land_night'], 0.62)
+        for k in range(ring_n):
+            a0, a1 = 2 * math.pi * k / ring_n, 2 * math.pi * (k + 1) / ring_n
+            p0 = (x + q * math.cos(a0), y + q * math.sin(a0), z); p1 = (x + q * math.cos(a1), y + q * math.sin(a1), z)
+            g.face([(x, y, z), p0, p1], col, lit=False)
+            P0 = (x + 1.7 * q * math.cos(a0), y + 1.7 * q * math.sin(a0), z - 0.2); P1 = (x + 1.7 * q * math.cos(a1), y + 1.7 * q * math.sin(a1), z - 0.2)
+            g.face([p0, P0, P1, p1], rim, lit=False)
     for n, (tx, ty, s) in enumerate(T):
         R = 1100 * s
         cnt = int(90 * s * s + 25)
@@ -1071,6 +1106,10 @@ def build_lights():
                     light(ge, x, y, 45, mix(C['electric'], C['land_night'], 0.35), 1.5)
     K.to_mesh('lights_elec', ge, haze=False)
     K.to_mesh('lights_tok', gt, haze=False)
+    for nm, gg in (('lights_elec_c', gec), ('lights_tok_c', gtc)):
+        if gg.cnt:
+            K.to_mesh(nm, gg, haze=False)
+            bpy.data.objects[nm].hide_render = True
 
 
 def build_all():

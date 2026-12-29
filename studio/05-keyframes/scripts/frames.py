@@ -13,7 +13,7 @@ import sets as S
 from kfw import lin, mix, Geo, h01
 
 OPTIONAL = ['office_glow', 'people_open', 'people_end', 'team_read', 'team_draw', 'team_born', 'plant_windows', 'lights_elec',
-            'lights_tok']
+            'lights_tok', 'lights_elec_c', 'lights_tok_c']
 
 
 def reset():
@@ -75,6 +75,8 @@ def under_z(x, y):
     """height of the deck's underside above (x, y) (ray cast)"""
     dg = bpy.context.evaluated_depsgraph_get()
     ob = bpy.data.objects['deck_under']
+    if G.CLOUD == 'hero':
+        return G.BASE + 12.0          # the hero cloud's base is flat at 300 m with pouches below: a thread ending here enters it
     hit, loc, n, i, o, m = bpy.context.scene.ray_cast(dg, (x, y, 200.0), (0, 0, 1))
     return loc.z if hit else G.BASE
 
@@ -151,7 +153,7 @@ def kf01(f):
 def kf02(f):
     show('people_open')
     # the hero line has left her window and rises toward the cloud's lip; words rise from windows on both banks
-    hp = (9.0, 46.0, 44.0)
+    hp = (5.7, 41.3, 48.6) if G.CLOUD == 'hero' else (9.0, 46.0, 44.0)   # R3-T2: over the hero's dark base (ring p95 0.11), not its sunlit edge
     S.txt('f_hero', 'hamburger near me?', 2.6, hp, *K.facing(hp, f['cam']), must=True)
     # its trail back to her window: a few soft beads
     g = Geo()
@@ -173,18 +175,19 @@ def kf03(f):
     S.show_rows(0, strip_alpha=0)
     g = Geo()
     toks = ['ham', 'bur', 'ger', 'near', 'me', '?']
-    em = 6.0
+    em = 7.2                    # R3-T1: true em (63-70 px along the row at 1080p from KF03's camera); was 6.0 Blender size = 41 px true
+    kk = S.em_k('lora')
     c0 = np.array((46.0, 24.0, min(under_z(46.0 + d, 24.0) for d in (-25, -12, 0, 12, 25)) - 6.0 * 0.8))
     r, u = K.facing(tuple(c0), f['cam'])
     r = np.array(r)
-    widths = [len(t) * 0.6 * em + 0.5 * em for t in toks]
+    widths = [len(t) * 0.6 * em * kk + 0.5 * em for t in toks]
     gaps = [0.35 * em + (0.6 * em if k in (2, 4) else 0.0) for k in range(len(toks))]
-    x = -0.5 * (sum(widths) + sum(gaps[:-1]))
+    x = -0.5 * (sum(widths) + sum(gaps[:-1])) + (34.0 if G.CLOUD == 'hero' else 0.0)   # R3: row centred in frame (it ran off the left edge)
     for k, t in enumerate(toks):
         w = widths[k]
         cc = c0 + r * (x + w / 2) + np.array([0, 0, 1.0]) * (0.3 * em * math.sin(k * 1.3))
-        token_capsule(g, tuple(cc - np.cross(r, [0, 0, 1]) * 0.2), w, em * 1.35, r, lin('#E8A94A'))
-        S.txt('f_tok%d' % k, t, em, tuple(cc + np.cross(r, [0, 0, 1]) * 1.2), tuple(r), (0, 0, 1), col='#3A2E26', must=(k == 0))
+        token_capsule(g, tuple(cc - np.cross(r, [0, 0, 1]) * 0.2), w, em * kk * 1.45, r, lin('#E8A94A'))
+        S.txt('f_tok%d' % k, t, em, tuple(cc + np.cross(r, [0, 0, 1]) * (em * kk * 1.45 * 0.12 + 0.6)), tuple(r), (0, 0, 1), col='#3A2E26', must=True)   # in front of the capsule's face
         x += w + gaps[k]
     # its trail below: the line's path up from her window
     for t in np.linspace(0.08, 0.9, 10):
@@ -245,10 +248,11 @@ def strip_front(yf):
     g = Geo()
     x = G.FACE_X + 9.0 - 0.5
     z = G.BASE + 2.0
-    g.face([(x, -2450, z + 2.5), (x, yf, z + 2.5), (x, yf, z + G.ROW - 2.5), (x, -2450, z + G.ROW - 2.5)], W.C['strip'], lit=False)
+    y0s = G.STRIP_Y[0]
+    g.face([(x, y0s, z + 2.5), (x, yf, z + 2.5), (x, yf, z + G.ROW - 2.5), (x, y0s, z + G.ROW - 2.5)], W.C['strip'], lit=False)
     # its fill front: a brighter feathered edge where the pages arrive
     g.face([(x - 0.2, yf - 60, z + 2.5), (x - 0.2, yf, z + 2.5), (x - 0.2, yf, z + G.ROW - 2.5), (x - 0.2, yf - 60, z + G.ROW - 2.5)], lin('#F4E8D0'), lit=False)
-    for k, yy in enumerate(np.arange(-2450, yf, 40.0)):
+    for k, yy in enumerate(np.arange(G.STRIP_Y[0], yf, 40.0)):
         hh = 6 + 10 * h01(k, 3)
         g.face([(x - 0.1, yy, z + G.ROW), (x - 0.1, yy + 40, z + G.ROW), (x - 0.1, yy + 40, z + G.ROW + hh * 0.6), (x - 0.1, yy, z + G.ROW + hh)], mix(W.C['strip'], W.C['face_foot'], 0.4), lit=False)
     K.to_mesh('f_strip', g)
@@ -256,14 +260,14 @@ def strip_front(yf):
 
 def kf06(f):
     # lines 6-7: pages leave the coast's windows street by street and rise in soft streams to the strip's fill front
-    yf = 640.0
+    yf = G.YF6
     strip_front(yf)
     g = Geo()
     cp = np.array(f['cam'])
     streams = [(-150.0, 12.0), (-60.0, 9.0), (70.0, 15.0), (160.0, 8.0), (250.0, 18.0), (345.0, 11.0), (430.0, 14.0)]
     for si, (y0, z0) in enumerate(streams):
         src = np.array((22.5, y0, z0))
-        dst = np.array((G.FACE_X + 8.0, y0 + 170.0, G.BASE + 18 + 30 * h01(si, 5)))
+        dst = np.array((G.FACE_X + 8.0, (G.STRIP_Y[0] + 30.0 + (yf - G.STRIP_Y[0] - 60.0) * si / (len(streams) - 1)) if G.CLOUD == 'hero' else y0 + 170.0, G.BASE + 18 + 30 * h01(si, 5)))
         for k in range(11):
             t = (k + 0.5 * h01(si, k)) / 11.0
             p = src + (dst - src) * np.array([t ** 0.6, t, t ** 1.3])
@@ -289,7 +293,8 @@ def kf07(f):
     bpy.data.objects['ferry'].location = (700.0, -900.0, 0.0)
     g = Geo()
     x = G.FACE_X + 8.7
-    g.face([(x, -2450, G.BASE + 2 + G.ROW - 1.5), (x, 9000, G.BASE + 2 + G.ROW - 1.5), (x, 9000, G.BASE + 2 + G.ROW + 2.5), (x, -2450, G.BASE + 2 + G.ROW + 2.5)], lin('#FFF4E0'), lit=False)
+    ya, yb = G.STRIP_Y
+    g.face([(x, ya, G.BASE + 2 + G.ROW - 1.5), (x, yb, G.BASE + 2 + G.ROW - 1.5), (x, yb, G.BASE + 2 + G.ROW + 2.5), (x, ya, G.BASE + 2 + G.ROW + 2.5)], lin('#FFF4E0'), lit=False)
     K.to_mesh('f_glint', g)
 
 
@@ -302,7 +307,8 @@ def kf08(f):
 def kf09(f):
     # line 11: the push along the rows: the same snippets row on row, the rows running on into the cloud's surface
     S.show_rows(11)
-    S.cumulus('f_swallow', (G.FACE_X + 20, 1560.0, G.BASE + 10), 300, 820, 23, n=26, col_top='#E6D6D0', col_base='#A89AA6')
+    if G.CLOUD != 'hero':
+        S.cumulus('f_swallow', (G.FACE_X + 20, 1560.0, G.BASE + 10), 300, 820, 23, n=26, col_top='#E6D6D0', col_base='#A89AA6')
 
 
 def kf10(f):
@@ -311,6 +317,24 @@ def kf10(f):
     near = sorted(W.ROOFS, key=lambda r: math.hypot(r[0] - HER_ROOF[0], r[1] - HER_ROOF[1]))[:30]
     S.rain(f['cam'], f['lens'], near, k_beads=3, wmin=4.0, keep=0.7)
     g = Geo()
+    if G.CLOUD == 'hero':
+        # R3-C3: her block stands 650 m east of the hero's base, so each skylight's thread rises and arcs west into
+        # the base's east edge; the three arcs run side by side (sources 4.5 m apart, ends 45 m apart), never crossing
+        cam, lens = f['cam'], f['lens']
+        for j, (k, xc) in enumerate(sorted(G.ROOMS.items(), key=lambda kv: -kv[1])):
+            if k not in ('R1', 'R2', 'R3'):
+                continue
+            p0 = np.array((xc, 57.7, G.BLOCK[4] + 0.5))
+            p3 = np.array((G.FACE_X - 170.0 - 45.0 * j, 200.0 + 40.0 * j, G.BASE + 14.0))
+            p1 = p0 + np.array((-90.0, 0.0, 150.0)); p2 = p3 + np.array((260.0, 0.0, -25.0))
+            pts = [tuple((1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t * t * p2 + t ** 3 * p3) for t in np.linspace(0, 1, 28)]
+            thick_line(g, cam, lens, pts, 4.0, '#E8A94A')
+            for t in (0.22, 0.47, 0.71):
+                q = (1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t * t * p2 + t ** 3 * p3
+                g.sphere(tuple(q), px_w(cam, lens, tuple(q), 9.0) / 2, lin('#FFE9C0'), nu=8, nv=5, lit=False)
+            g.box(xc - 0.8, xc + 0.8, 57.0, 58.4, G.BLOCK[4] + 0.5, G.BLOCK[4] + 0.56, lin('#FFE2A8'), lit=False)
+        K.to_mesh('f_hero_threads', g)
+        return
     for k, xc in G.ROOMS.items():
         if k in ('R1', 'R2', 'R3'):
             zt = under_z(xc, 57.7)
@@ -434,7 +458,18 @@ def kf17(f):
     px0, px1, py0, py1, ph = G.PORT_OFFICE
     cx, cy = (px0 + px1) / 2, (py0 + py1) / 2
     # the token stream: one bright shaft from the cloud's base onto the office roof
-    honey_shaft(g, cam, lens, cx, cy, ph + 0.3, under_z(cx, cy), px=7.0, beads=5)
+    if G.CLOUD == 'hero':
+        # R3-C3: the port office stands 600 m east of the hero's base: its token stream arcs down from the base's east
+        # edge onto the roof (one source, one destination; it crosses no wire: the feeder runs north on the coast road)
+        p0 = np.array((cx, cy, ph + 0.3)); p3 = np.array((G.FACE_X - 260.0, -250.0, G.BASE + 14.0))
+        p1 = p0 + np.array((-60.0, 30.0, 170.0)); p2 = p3 + np.array((260.0, -60.0, -20.0))
+        pts = [tuple((1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t * t * p2 + t ** 3 * p3) for t in np.linspace(0, 1, 32)]
+        thick_line(g, cam, lens, pts, 7.0, '#E8A94A')
+        for t in (0.15, 0.32, 0.5, 0.68, 0.85):
+            q = (1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t * t * p2 + t ** 3 * p3
+            g.sphere(tuple(q), px_w(cam, lens, tuple(q), 12.0) / 2, lin('#FFE9C0'), nu=8, nv=5, lit=False)
+    else:
+        honey_shaft(g, cam, lens, cx, cy, ph + 0.3, under_z(cx, cy), px=7.0, beads=5)
     g.box(px0 + 3, px1 - 3, py0 + 3, py1 - 3, ph, ph + 0.4, lin('#FFE2A8'), lit=False)
     # the electron stream: the feeder's wires drawn readable, a bright pulse arriving at the office
     for seg in W.FEED_WIRES:
@@ -475,6 +510,8 @@ def high(f, keep_city=False):
         hide('ground', 'city', 'city_windows', 'city_far', 'trees', 'lamps', 'bridges', 'harbour', 'hero_shells',
              'hero_windows', 'rooms', 'office', 'plant', 'pylons', 'wires', 'ferry', 'hills')   # the local ridge is a flat plate at region scale
     show('lights_elec')
+    if not keep_city:
+        show('lights_elec_c')          # R3-W3: our city as lights only where the built city is hidden
     for n in ('deck_top', 'deck_face'):
         K.TINT[n] = (0.62, lin('#C9925A'), 0.12)
 
@@ -485,7 +522,7 @@ def kf19(f):
     hide('trees', 'lamps', 'ferry')
 
 
-def town_lines(g, col, q, glow=1.0):
+def town_lines(g, col, q, glow=1.0, cam=None, lens=None, px=4.5):
     """blue-white lines along the coast, the rivers and the railways between towns (the industrial grid)"""
     T = W._town_centres()
     Re = 6371000.0
@@ -499,6 +536,10 @@ def town_lines(g, col, q, glow=1.0):
             if any(G.is_sea(ax + (bx_ - ax) * t, ay + (by_ - ay) * t) for t in (0.2, 0.35, 0.5, 0.65, 0.8)):
                 continue                                  # no grid line across open water
             w = q * (1.0 + 0.8 * min(s_, s2))
+            if cam is not None:
+                # R3-W3: the line drawn px wide where it is (4.5 px: a glowing thread), not a fixed 260-600 m band
+                # that reads as a white road near the lens
+                w = px_w(cam, lens, ((ax + bx_) / 2, (ay + by_) / 2, 0.0), px * (0.8 + 0.4 * min(s_, s2))) / 2
             z = lambda x, y: -((x + 3000) ** 2 + (y - 2000) ** 2) / (2 * Re) + 4.0
             pa = (ax - uy * w, ay + ux * w); pb = (bx_ - uy * w, by_ + ux * w); pc = (bx_ + uy * w, by_ - ux * w); pd = (ax + uy * w, ay - ux * w)
             g.face([(pa[0], pa[1], z(*pa)), (pd[0], pd[1], z(*pd)), (pc[0], pc[1], z(*pc)), (pb[0], pb[1], z(*pb))], col, lit=False)
@@ -508,17 +549,18 @@ def kf20(f):
     # line 25a: the industrial grid: electric light along the coast, rivers and railways between the towns
     high(f)
     g = Geo()
-    town_lines(g, lin('#DCEAFA'), 260.0)
+    town_lines(g, lin('#DCEAFA'), 260.0, cam=f['cam'], lens=f['lens'])
     K.to_mesh('f_grid', g, haze=False)
 
 
 def kf21(f):
     # line 25b: a cognitive revolution: honey grows inside each town and rises to its own small cloud: threads to the sky
-    high(f)
+    high(f, keep_city=True)            # R3-S3: the dive is at 1.1 km: the built city, not its region lights
+    hide('trees', 'lamps', 'ferry')
     show('lights_tok')
     W.deck_thickness(0.6)
     g = Geo()
-    town_lines(g, mix(lin('#DCEAFA'), lin('#2A2A31'), 0.55), 200.0)
+    town_lines(g, mix(lin('#DCEAFA'), lin('#2A2A31'), 0.55), 200.0, cam=f['cam'], lens=f['lens'], px=3.5)
     K.to_mesh('f_grid', g, haze=False)
     t = Geo()
     Re = 6371000.0
@@ -526,6 +568,8 @@ def kf21(f):
     for n, (tx, ty, s_) in enumerate(W._town_centres()):
         if s_ < 0.75 or G.is_sea(tx, ty) or math.hypot(tx - cam[0], ty - cam[1]) > 90000:
             continue
+        if G.CLOUD == 'hero' and math.hypot(tx + 1200.0, ty) < 4000.0:
+            continue                      # our city's cloud is the hero cloud (no second thread and cloud over it)
         z0 = -((tx + 3000) ** 2 + (ty - 2000) ** 2) / (2 * Re) + 5
         top = z0 + 2600 + 1800 * s_
         honey_shaft(t, cam, lens, tx, ty, z0, top, px=2.2, col='#E8A94A')
@@ -781,10 +825,14 @@ def kf29(f):
     y0, y1 = S.oxyz(0, 1.1, 0)[1], S.oxyz(0, 5.3, 0)[1]
     z0, z1 = S.oxyz(0, 0, 0.85)[2], S.oxyz(0, 0, 2.15)[2]
     wx = S.oxyz(0.012, 0, 0)[0]
-    for k in range(6):
-        e = 0.08 + (5 - k) * 0.09
-        g.face([(wx + k * 0.0015, y0 - e, z0 - e), (wx + k * 0.0015, y1 + e, z0 - e), (wx + k * 0.0015, y1 + e, z1 + e), (wx + k * 0.0015, y0 - e, z1 + e)],
-               mix(lin('#B8905E'), lin('#F0C27A'), k / 5), lit=False)
+    # R3 (KF29): the glow as 28 fine steps from the night wall's own value (outermost) to honey, eased (t^2), so it
+    # reads as light on the wall, not six stepped picture frames
+    nstep = 28
+    for k in range(nstep):
+        t = k / (nstep - 1.0)
+        e = 0.06 + (1.0 - t) * 0.62
+        g.face([(wx + k * 0.0004, y0 - e, z0 - e), (wx + k * 0.0004, y1 + e, z0 - e), (wx + k * 0.0004, y1 + e, z1 + e), (wx + k * 0.0004, y0 - e, z1 + e)],
+               mix(lin('#3A3A4E'), lin('#F0C27A'), t * t), lit=False)
     K.to_mesh('f_glow', g, haze=False)
     words = ['the', 'river', 'of', 'news', 'Katze', 'said', 'merci', 'and', 'tapis', 'went', 'home', 'λόγος', 'rain', 'we', 'letters',
              'years', 'mat', 'chat', 'was', 'Haus', 'if', 'today', 'sur', 'night', 'read', 'una', 'story', 'bridge', 'notes', 'city']
@@ -937,8 +985,10 @@ def kf36(f):
     # line 40: "river" rises over the river from her window, the question left open
     show('people_end')
     S.rain(f['cam'], f['lens'], [r for r in W.ROOFS if math.hypot(r[0], r[1] - 60) < 600] + [HER_ROOF], k_beads=0, wmin=2.0, honey=0.6, keep=0.12, near_r=150.0, keep_far=0.03)
-    p = (6.0, 2.0, 10.5)
-    S.txt('f_river', 'river', 2.9, p, *K.facing(p, f['cam']), must=True)
+    # R3 (S7's camera, 50 m off her block): the word over the water in frame, 10 deg right of centre, rising toward her
+    # window (round 2's place, (6, 2, 10.5), now lay behind the lens: em 3,439 px)
+    p = (9.0, 22.0, 2.4)        # low over the water (its ring on the water, 4.5:1); against the facade it read at 1.7:1
+    S.txt('f_river', 'river', 1.1, p, *K.facing(p, f['cam']), must=True)
     g = Geo()
     for t in np.linspace(0.1, 0.85, 7):
         q = (0.0 + 4.0 * t, 55.0 - 37.0 * t, 22.3 + (p[2] + 2.0 - 22.3) * t)
