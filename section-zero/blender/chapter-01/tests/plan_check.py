@@ -1,0 +1,84 @@
+"""Read-only checks plus temporary copies. Run after extracting the private inputs."""
+from pathlib import Path
+import csv, json, shutil, sys, tempfile
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from timeline import Production, ROOT, load, write, valid, seal, digest
+from studio import lookup
+from engine import scene_id, pending
+
+def check():
+    p=Production()
+    assert p.length==10150 and p.spf*p.length==16240000
+    assert p.offset=={1:0,2:1356,3:4104,4:8188}
+    for f in range(1,p.length+1):
+        u,n=p.at(f)
+        assert n+p.offset[u]==f
+        m,rest=divmod(f-1,1800)
+        assert p.frame(f'{m}:{rest//30}:{rest%30}')==f
+    assert lookup(p,'05:25:13')['local']==1576 and lookup(p,'1576',4)['joined']==9764
+    assert lookup(p,'B016')[0]['value']==1.60
+    assert any(x['cue']=='B016' and x['local']==1450 for x in p.cues)
+    with (ROOT/'inputs/Flight-index.csv').open(encoding='utf-8-sig') as f:
+        rows=list(csv.DictReader(f))
+    assert len(rows)==20
+    assert [int(x['Joined contact']) for x in rows if x['Source']=='CRT']==[4159,8234,9791]
+    for row in rows:
+        for key in ('cue','takeoff','apex','contact'):
+            assert p.offset[int(row['Unit'])]+int(row['Unit '+key])==int(row['Joined '+key])
+        assert p.frame(row['Contact MM:SS:FF'])==int(row['Joined contact'])
+    assert [len(list(p.tasks(i,p.controls(i)))) for i in p.units]==[1356,1446,1587,1337]
+    assert (p.schedule(3,p.controls(3))[2963],p.schedule(4,p.controls(4))[696])==(2961,696)
+    cases={'sign':(.05,'picture',20,986,1005),'dolly':(.535,'picture',3,1379,1384),
+           'size':(1.75,'strip',72,2932,3811),'galleon':(48.,'picture',38,4285,4322),
+           'print':(.1,'picture',14,7085,7154),'hold':(.1,'picture',1,4507,4507),
+           'question':(286.,'picture',34,9757,9790)}
+    for name,(value,layer,count,a,b) in cases.items():
+        r=p.rules[name];i=r['unit']; before=p.controls(i); after={**before,r['key']:value}
+        change=p.change(i,before,after)
+        assert change['exposure']==(name=='print') and list(change['layers'])==[layer]
+        x=change['layers'][layer]
+        assert (x['pose_count'],x['joined'])==(count,[[a,b]]), (name,x)
+        if name=='hold':
+            assert p.schedule(i,after)[400:405]==[401,401,403,401,401]
+            assert p.schedule(i,before)[400:405]==[401]*5
+        if i==2:
+            old=p.controls
+            p.controls=lambda n:after
+            v=scene_id(p,2,True)
+            p.controls=old
+            assert (scene_id(p,2,True)==v)==(name=='size')
+        print(name,count,layer,a,b,flush=True)
+    with tempfile.TemporaryDirectory() as d:
+        root=Path(d)
+        # Copy only registered inputs so hidden dependencies cannot fill gaps.
+        files={'chapter.json','inputs/assets.json','inputs/cues.json'}
+        for i,u in p.units.items():
+            files.update(p.inventory(i));files.add(u['controls'])
+        for f in files:
+            (root/f).parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(ROOT/f,root/f)
+        def changed():
+            q=Production(root)
+            return [i for i in p.units if q.signature(i)!=p.signature(i)]
+        assert not changed()
+        for file,users in [('kit/assets/grid.blend',[3,4]),('kit/workshop_set.blend',[1,2,3,4]),
+                           ('unit1-build/spec/anim.json',[1]),('unit3-build/assets/u3_props.blend',[3,4])]:
+            # Digest test only. A real shared property edit is a separate render trial.
+            target=root/file
+            with target.open('ab') as f:f.write(b'probe')
+            assert changed()==users,file
+            shutil.copyfile(ROOT/file,target)
+            assert not changed()
+        p.cache=root/'cache'
+        first,second=list(p.tasks(1,p.controls(1),[1,2]))
+        a=first[-1];b=second[-1];a.parent.mkdir(exist_ok=True,parents=True)
+        b.parent.mkdir(exist_ok=True,parents=True)
+        a.write_bytes(b'valid');seal(a);assert valid(a)
+        assert len(pending(p,[1],(1,2))[1][(1,'picture')])==1
+        a.write_bytes(b'stale');assert not valid(a)
+        b.write_bytes(b'');assert not valid(b)
+        assert len(pending(p,[1],(1,2))[1][(1,'picture')])==2
+    print('PASS clocks, 20 flights, 7 local edits, photo consumers, asset scopes, stale and interrupted work')
+if __name__=='__main__':
+    if not __debug__:sys.exit('Assertions required')
+    check()

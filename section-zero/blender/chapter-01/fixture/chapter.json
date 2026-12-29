@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "Bounce study",
+  "film": "Call and response",
+  "fps": 30,
+  "audio_hz": 48000,
+  "dimensions": [480, 270],
+  "toolchain": {"blender": "4.3.2", "ffmpeg": "7.1.6"},
+  "units": [
+    {
+      "number": 1, "title": "Two beats", "frames": 24, "step": 3,
+      "controls": "controls.json", "scene": "out/beats.blend",
+      "profile": "miniature", "operations": "fixture_scene"
+    }
+  ]
+}

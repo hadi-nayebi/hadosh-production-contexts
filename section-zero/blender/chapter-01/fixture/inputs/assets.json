@@ -1,0 +1,5 @@
+[
+  {"pattern": "spec/*.json", "consumers": [1]},
+  {"pattern": "kit/*.py", "consumers": [1], "shared": true},
+  {"pattern": "fixture_scene.py", "consumers": [1], "shared": true}
+]

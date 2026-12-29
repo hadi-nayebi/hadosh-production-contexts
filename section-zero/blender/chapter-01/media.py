@@ -1,7 +1,7 @@
 """Local conform from current generated poses. No reference movie is a build input."""
 from pathlib import Path
 import os, subprocess, sys, tempfile, time, json, shutil, itertools, hashlib
-from timeline import ROOT,key,load,write,digest,seal,valid
+from timeline import ROOT,key,load,write,digest,seal,valid,codec
 from engine import log,commit_copy
 sys.path.insert(0,str(ROOT/'kit'))
 import encode
@@ -18,7 +18,24 @@ def confirm(path,n,p):
     video,*other=info(path)
     if (int(video['nb_frames']),video['avg_frame_rate'],int(video['start_pts']),video['width'],video['height'])!=(n,str(p.fps)+'/1',0,*p.data['dimensions']):
         raise ValueError(f'Incorrect picture stream at {path}')
-    if video['color_space']!='bt709' or video['pix_fmt']!='yuv420p':raise ValueError('Unexpected conversion')
+    if (video['codec_name']!='h264' or video['pix_fmt']!='yuv420p' or video['color_range']!='tv'
+        or any(video[k]!='bt709' for k in ('color_space','color_primaries','color_transfer'))
+        or video.get('sample_aspect_ratio','1:1')!='1:1' or video['time_base']!='1/15360'):
+        raise ValueError(f'Unexpected conversion at {path}')
+    step,rem=divmod(15360,p.fps)
+    fields=json.loads(command('ffprobe','-v','error','-select_streams','v:0','-show_entries',
+                'packet=pts,dts,duration','-of','json',path))['packets']
+    if (rem or int(video['duration_ts'])!=n*step
+        or sorted((int(f['pts']),int(f['duration'])) for f in fields)!=[(k*step,step) for k in range(n)]
+        or any(int(a['dts'])>=int(b['dts']) for a,b in zip(fields,fields[1:]))):
+        raise ValueError(f'Picture timestamp error at {path}')
+def vcl(path):
+    coded=ff('-i',path,'-map','0:v:0','-c:v','copy','-bsf:v',
+        'h264_mp4toannexb,filter_units=pass_types=1-5','-f','framehash','-hash','sha256','-')
+    return [row.split(b',')[5].strip() for row in coded.splitlines() if not row.startswith(b'#')]
+def audio_clock(path):
+    return command('ffprobe','-v','error','-select_streams','a:0','-show_entries',
+                   'packet=pts,dts,duration,size','-of','csv=p=0',path)
 def audio_hash(path):
     return ff('-i',path,'-map','0:a:0','-c:a','copy','-f','hash','-hash','sha256','-').strip()
 def merge(p,paths,counts,target,mix=None,first=1,full=False):
@@ -38,11 +55,17 @@ def merge(p,paths,counts,target,mix=None,first=1,full=False):
         else:audio=['-map','0:v:0','-c:v','copy','-an']
         ff('-f','concat','-safe','1','-i',playlist,*audio,*MUX,result)
         confirm(result,sum(counts),p)
+        if len(paths)>1 or full:
+            frames=[h for src in paths for h in vcl(src)]
+            if len(frames)!=sum(counts) or frames!=vcl(result):raise ValueError('Coded pictures changed during join')
         if mix:
             sound=info(result)[1]
+            if (sound['channels']!=2 or sound['codec_name']!='aac' or sound['start_pts']!=0 or
+                sound['time_base']!='1/'+str(p.data['audio_hz'])):raise ValueError('Incorrect audio format')
             if int(sound['duration_ts'])!=sum(counts)*p.spf or sound['sample_rate']!=str(p.data['audio_hz']):
                 raise ValueError('Audio samples shifted')
-            if full and audio_hash(mix)!=audio_hash(result):raise ValueError('AAC payload changed')
+            if full and (audio_hash(mix)!=audio_hash(result) or audio_clock(mix)!=audio_clock(result)):
+                raise ValueError('AAC payload, priming or packet timing changed')
         os.replace(result,target)
 
 def overlay(source,strip,offset,last,n,target):
@@ -117,6 +140,8 @@ def encode_pictures(p,i,clock,a,b,folder,target):
     confirm(target,n,p)
 
 def segment(p,i,a,b):
+    if any('version '+p.data['toolchain']['ffmpeg'] not in v['version'] for v in codec().values()):
+        raise ValueError('Unexpected FFmpeg toolchain')
     c=p.controls(i)
     profile=p.layers(i,c)
     folder=p.cache/'encode'
@@ -125,7 +150,7 @@ def segment(p,i,a,b):
     for layer,pose,path in p.tasks(i,c,range(a,b+1)):
         if not valid(path):raise ValueError(f'Missing or stale pose {path.name}')
         paths[layer].append((pose,path.name,load(str(path)+'.receipt')['sha256']))
-    token=key(digest(__file__),digest(ROOT/'kit/encode.py'),p.data['toolchain'],i,a,b,paths['picture'],profile['picture'][a-1:b])
+    token=key(digest(__file__),digest(ROOT/'kit/encode.py'),p.data['toolchain'],codec(),i,a,b,paths['picture'],profile['picture'][a-1:b])
     base=folder/(token+'.mp4')
     with tempfile.TemporaryDirectory(dir=folder) as temp:
         tmp=Path(temp)
@@ -156,6 +181,7 @@ def review(p,window):
         if selected:
             parts.append(segment(p,i,selected.start,selected.stop-1));counts.append(len(selected))
     preview=p.out/f'Preview-{a:05}-{b:05}.mp4'
+    if p.revision()!=type(p)(p.root).revision():raise ValueError('Source changed during preview')
     merge(p,parts,counts,preview,p.root/p.data['mix'] if p.data.get('mix') else None,a)
     write(preview.with_suffix('.json'),dict(first=a,last=b,source=p.revision(),sha256=digest(preview)))
     return preview
@@ -164,25 +190,33 @@ def publish_local(p):
     """Write a local joined movie only. No network or publication."""
     out=p.out/'Chapter-1.mp4'
     rev=p.revision()
-    token=key(rev,digest(__file__),digest(ROOT/'kit/encode.py'))
-    if valid(out) and out.with_suffix('.revision').exists() and load(out.with_suffix('.revision'))['token']==token:
-        return out
+    if out.is_file() and not valid(out):raise RuntimeError('Unverified movie, save it separately before rebuilding')
     parts=[];counts=[]
     for i,u in p.units.items():
         picture=segment(p,i,1,u['frames'])
         parts.append(picture);counts.append(u['frames'])
     if rev!=type(p)(p.root).revision():raise ValueError('Inputs changed during encode')
+    token=key(rev,digest(__file__),digest(ROOT/'kit/encode.py'),codec(),[digest(q) for q in parts])
+    if valid(out) and out.with_suffix('.revision').exists() and load(out.with_suffix('.revision'))['token']==token:
+        return out
     start=time.monotonic()
     merge(p,parts,counts,out,p.root/p.data['aac'] if p.data.get('aac') else None,full=True)
     seal(out)
-    write(out.with_suffix('.revision'),dict(source=rev,token=token,units=[digest(q) for q in parts]))
+    write(out.with_suffix('.revision'),dict(source=rev,token=token,codec=codec(),units=[digest(q) for q in parts]))
     log(p,stage='mux',seconds=round(time.monotonic()-start,3))
     return out
 
 def verify(p,ref):
     """Verify rendered RGB before the distribution movie against external references."""
     from PIL import Image
+    movie=p.out/'Chapter-1.mp4'
+    if not valid(movie) or load(movie.with_suffix('.revision'))['source']!=p.revision():
+        raise ValueError('No current conform available for verification')
+    for name,expected in {'baseline.json': '9ac86a1edffd2bc372d6c8979ed80f9224eb1fab3405681c30be69aa7c3580f9', 'picture.framehash': 'c84d5e378bffa00dcab4a9659230855e36c706f724e5cf1e68d3b2d6033849c4', 'poses.json': '11c31b75918a285315274615b7e9898f8055de135bbbbc2e50f5b8f64aa9586d', 'verify_picture.py': 'bcc65ad39813478416654fcc463bc840907c39fdaa0bdd6f7b1575e930a44797'}.items():
+        if digest(ref/name)!=expected:raise ValueError(f'Unexpected R5 reference {name}')
     poses=load(ref/'poses.json')
+    if {k:len(v['pose_to_rgb24_sha256']) for k,v in poses.items()}!={'3':1587,'4':1337}:
+        raise ValueError('Incomplete R5 pose baseline')
     problems=[]
     for n,item in poses.items():
         i=int(n);c=p.controls(i)
@@ -193,5 +227,5 @@ def verify(p,ref):
             with Image.open(path) as image:actual=hashlib.sha256(image.convert('RGB').tobytes()).hexdigest()
             if actual!=expected:problems.append((n,number,actual))
     write(p.out/'rgb-differences.json',problems)
-    done=subprocess.run([sys.executable,str(ref/'verify_picture.py'),str(p.out/'Chapter-1.mp4')])
+    done=subprocess.run([sys.executable,'-I',str(ref/'verify_picture.py'),str(p.out/'Chapter-1.mp4')])
     if done.returncode or problems:raise RuntimeError(f'{len(problems)} RGB or cadence differences, first {problems[:1]}, verifier exit {done.returncode}')

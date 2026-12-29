@@ -1,5 +1,5 @@
 """Pure clock, resource graph and content-addressed work planner."""
-import csv, hashlib, json, math, os, re, tempfile
+import csv, hashlib, json, math, os, re, tempfile, shutil, subprocess, functools
 from pathlib import Path
 from collections import defaultdict
 
@@ -9,6 +9,15 @@ def load(path):
 def digest(path):
     with open(path,'rb') as f:
         return hashlib.file_digest(f,'sha256').hexdigest()
+@functools.lru_cache(maxsize=None)
+def executable(program):
+    file=shutil.which(program)
+    if not file:raise FileNotFoundError(program)
+    return digest(file)
+@functools.lru_cache(maxsize=None)
+def codec():
+    return {binary:dict(sha256=executable(binary),version=subprocess.check_output(
+        [binary,'-version'],text=True).splitlines()[0]) for binary in ('ffmpeg','ffprobe')}
 def key(*args):
     return hashlib.sha256(json.dumps(args,separators=(',',':'),sort_keys=True,allow_nan=False).encode()).hexdigest()
 def write(path, obj):
@@ -103,7 +112,16 @@ class Production:
             ref=r.get('focus',(a+b)//2)+self.offset[u]
             result.append(dict(id=rid,**r,source=self.units[u]['controls'],value=self.controls(u)[r['key']],
                                joined=[a+self.offset[u],b+self.offset[u]],review=self.window(ref)))
-        if not result:
+        for match in result:
+            unit=match['unit']
+            c=self.controls(unit)
+            k=match['key']
+            trial=match['default'] if c[k]!=match['default'] else match['max']
+            match['impact']=self.change(unit,c,{**c,k:trial})
+            match['dependencies']=[self.units[unit]['scene']]
+            if match['impact']['exposure']:
+                match['dependencies'].append(self.units[unit]['exposure']+'.png')
+        if not result or any(q==c['cue'].casefold() for c in self.cues):
             for c in self.cues:
                 if q in (c['cue']+' '+c.get('label','')).casefold():
                     result.append(dict(**c,joined=c['local']+self.offset[c['unit']]))
@@ -131,7 +149,7 @@ class Production:
     def signature(self,i):
         if i not in self._scopes:
             u=self.units[i]
-            self._scopes[i]=key(self.inventory(i),u,self.fps,self.data['dimensions'],self.data['toolchain'])
+            self._scopes[i]=key(self.inventory(i),u,self.fps,self.data['dimensions'],self.data['toolchain']['blender'],executable('blender'))
         return self._scopes[i]
     def link(self,i,controls):
         return key(self.signature(i),controls,self.hash(self.data['mix']) if self.data.get('mix') else None,self.offset[i])
@@ -208,7 +226,7 @@ def valid(path):
     path=Path(path)
     try:
         r=load(str(path)+'.receipt')
-        return path.name==r['name'] and path.stat().st_size==r['bytes'] and r['sha256']==digest(path)
+        return r["bytes"]>0 and path.name==r['name'] and path.stat().st_size==r['bytes'] and r['sha256']==digest(path)
     except (OSError,KeyError,ValueError,TypeError):
         return False
 def seal(path):

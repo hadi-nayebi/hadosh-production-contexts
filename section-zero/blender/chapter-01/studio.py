@@ -2,7 +2,7 @@
 """Chapter 1 command line. All edits operate on sources in the current project copy."""
 import argparse, json, os, sys, time, fcntl, contextlib
 from pathlib import Path
-from timeline import Production, ROOT, load, write, digest, valid
+from timeline import Production, ROOT, load, write, digest, valid, seal
 from engine import assemble_scenes, execute, blender, scene_file, scene_id, ensure_scene, log
 
 def show(v):
@@ -30,8 +30,16 @@ def mark_stale(p):
     master=p.root/'Chapter-1.blend'
     meta=master.with_suffix('.source.json')
     if master.exists() and meta.exists() and digest(master)==load(meta)['hash']:
-        os.replace(master,master.with_name('Previous-revision.blend'))
-        os.replace(meta,master.with_name('Previous-revision.source.json'))
+        old=master.with_name(f'Previous-{time.time_ns()}.blend')
+        os.replace(master,old)
+        os.replace(meta,old.with_suffix('.source.json'))
+    movie=p.out/'Chapter-1.mp4'
+    if movie.is_file() and valid(movie):
+        old=p.out/f'Previous-{time.time_ns()}.mp4'
+        for x,y in [(movie,old),(movie.with_suffix('.revision'),old.with_suffix('.revision')),
+                    (Path(str(movie)+'.receipt'),Path(str(old)+'.receipt'))]:
+            if x.exists():os.replace(x,y)
+        seal(old)
     write(p.out/'changed.json',dict(rebuild='python3 studio.py build',reason='Control source changed'))
 def undo(p):
     items=sorted((p.out/'undo').glob('*.json'))
@@ -79,11 +87,18 @@ def main():
     a.add_parser('times')
     args=par.parse_args()
     p=Production(args.project)
+    if p.root!=ROOT and (p.root/'studio.py').is_file():
+        raise ValueError('Run the target chapter’s own studio.py. --project is for a shared-engine fixture.')
+    if p.root!=ROOT and any(not unit.get('operations') or not any(
+            rule.get('shared') and rule['pattern']==unit['operations']+'.py' for rule in p.assets)
+            for unit in p.units.values()):
+        raise ValueError('External projects must register their shared scene module')
     mode=args.action
+    if getattr(args,'unit',None) is not None and args.unit not in p.units:par.error('Unknown unit')
     if mode=='inspect':return show(lookup(p,args.query,args.unit))
     if mode=='times':
-        data=(p.out/'times.jsonl').read_text().splitlines()
-        return show([json.loads(l) for l in data][-30:])
+        from latency import report
+        return show(report(p))
     start=time.monotonic()
     p.out.mkdir(exist_ok=True)
     with (p.out/'.studio.lock').open('w') as lock:
@@ -112,12 +127,15 @@ def main():
                     if digest(path)!=load(path.with_suffix('.source.json'))['hash']:raise ValueError('Modified scene')
                     blender(p,'check',i,source=path,signature=scene_id(p,i,b))
             info=load(p.root/'Chapter-1.source.json')
+            if info['hash']!=digest(p.root/'Chapter-1.blend'):raise ValueError('Untracked master edit')
             if info['revision']!=p.revision():raise ValueError('Master is stale')
             if info.get('conform') and digest(p.root/info['conform'])!=info['conform_sha']:raise ValueError('Movie is stale')
             blender(p,'verify_master',revision=p.revision(),source=p.root/'Chapter-1.blend',conform=info['conform'],conform_sha=info['conform_sha'])
             if args.reference:
+                if not info['conform']:raise ValueError('Build a current movie before comparing it with R5')
                 from media import verify
                 verify(p,args.reference.resolve())
+            log(p,stage='verify',seconds=round(time.monotonic()-start,3),reference=bool(args.reference))
             return
         window=None
         if getattr(args,'span',None):
@@ -128,8 +146,20 @@ def main():
         if mode=='preview':
             if args.center in p.rules:
                 rule=p.rules[args.center]
+                if unit is not None and rule['unit']!=unit:raise ValueError('Control belongs to a different unit')
                 center=p.offset[rule['unit']]+rule.get('focus',sum(rule['check'])//2)
-            else:center=lookup(p,args.center,unit)['joined']
+            else:
+                data=lookup(p,args.center,unit)
+                if isinstance(data,dict):
+                    center=data['joined']
+                else:
+                    positions=[]
+                    for match in data:
+                        if 'id' in match and args.center.casefold()!=match['cue'].casefold():
+                            positions.append(p.offset[match['unit']]+match.get('focus',sum(match['check'])//2))
+                        elif 'id' not in match:positions.append(match['joined'])
+                    if len(set(positions))!=1:raise ValueError('Use inspect, then choose one control or a numbered frame')
+                    center=positions[0]
             units=list(p.units)
             window=p.window(center)
         if mode=='build':assemble_scenes(p)
@@ -142,7 +172,7 @@ def main():
                 path=publish_local(p)
                 assemble_scenes(p,conform=True)
                 (p.out/'changed.json').unlink(missing_ok=True)
-            log(p,stage=mode,seconds=round(time.monotonic()-start,3),path=path.name,renders=result['to_render'])
+            log(p,stage=mode,seconds=round(time.monotonic()-start,3),path=path.name,renders=result['to_render'],window=str(window))
 if __name__=='__main__':
     if not __debug__:raise ValueError('Run with assertions enabled')
     main()

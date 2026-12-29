@@ -1,7 +1,7 @@
 """Scene and image cache operations. Work receipts survive an interrupted run."""
 import subprocess, time, os, shutil, datetime, json
 from pathlib import Path
-from timeline import ROOT, Production, load, write, valid, seal, digest, key, runs
+from timeline import ROOT, Production, load, write, valid, seal, digest, key, runs, executable
 
 def log(p, **event):
     dest=p.out/'times.jsonl'
@@ -27,7 +27,7 @@ def blender(p,mode,unit=0,source=None,**params):
     event=dict(stage=mode,unit=unit,seconds=elapsed,status=proc.returncode,log=report.name)
     if mode=='render':
         frames=[x[0] for x in params['tasks']]
-        event.update(count=len(frames),frames=runs(frames),layer=params['layer'])
+        event.update(count=len(frames),frames=runs(frames),layer=params['layer'],threads=params['threads'])
     if mode=='scene':event.update(exposure=params.get('photo_job',False),base=params['base'])
     log(p,**event)
     if proc.returncode:
@@ -50,7 +50,9 @@ def has_scene(path,signature):
         if info['hash']!=digest(path):
             raise RuntimeError(f'Unsourced scene change in {path.name}. Save it as a separate file, capture supported controls, then move that changed output aside.')
         return info['signature']==signature
-    except FileNotFoundError:return False
+    except FileNotFoundError:
+        if path.exists():raise RuntimeError(f'Untracked {path.name}. Move it aside before rebuilding.')
+        return False
 
 def photo_file(p,i):
     name=p.units[i].get('exposure')
@@ -88,15 +90,15 @@ def ensure_scene(p,i,base=False):
         blender(p,'scene',i,base=base,path=str(scratch.relative_to(p.root)),signature=token,
                 exposure=str(dest) if reuse else None,photo_job=bool(cached and not reuse))
         blender(p,'check',i,source=scratch,signature=token)
+        if scene_id(Production(p.root),i,base)!=token:raise RuntimeError('Inputs changed during generation')
         if cached and not reuse:
             commit_copy(dest,cached)
             seal(cached)
-        if scene_id(Production(p.root),i,base)!=token:raise RuntimeError('Inputs changed during generation')
         commit_copy(scratch,slot)
         seal(slot)
         os.replace(scratch,path)
     write(path.with_suffix('.source.json'),dict(signature=token,hash=digest(path),controls=c,inputs=p.inventory(i),
-          exposure=photo_key,base=base,toolchain=p.data['toolchain']))
+          exposure=photo_key,base=base,toolchain=p.data['toolchain'],blender_sha256=executable('blender')))
     return path
 
 def assemble_scenes(p,conform=False):
@@ -113,8 +115,13 @@ def assemble_scenes(p,conform=False):
     mid=key(args,digest(ROOT/'editor.py'),[digest(scene_file(p,i)) for i in p.units])
     if not has_scene(master,mid):
         blender(p,'master',**args)
-        blender(p,'verify_master',source=master,**args)
-        write(master.with_suffix('.source.json'),dict(signature=mid,hash=digest(master),**args))
+        try:
+            blender(p,'verify_master',source=master,**args)
+            if Production(p.root).revision()!=args['revision']:raise RuntimeError('Source changed during master generation')
+            write(master.with_suffix('.source.json'),dict(signature=mid,hash=digest(master),**args))
+        except Exception:
+            if master.exists():os.replace(master,p.out/f'unverified-{time.time_ns()}.blend')
+            raise
     log(p,stage='linked-master',seconds=round(time.monotonic()-t,3),revision=p.revision(),conformed=conform)
 
 def pending(p,units,window=None):
