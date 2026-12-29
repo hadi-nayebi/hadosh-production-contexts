@@ -75,3 +75,9 @@ python3 -B export_r5.py --films ../assembled --out ../next --verify
 ```
 
 Use `--unit ../Direction-Unit-09-R5.mp4` in place of `--reels ../cache` to reassemble from the delivered standalone. Keep the 150-frame lead for transition review only. The final 24,500-frame film already contains those pictures. Continue on frame 24,501 and score sample 25,937,862 (zero based, 48 kHz). The final camera approaches English obliquely. Preserve that velocity on the next frame.
+
+## Reproduce the localized label correction
+
+R5 was first built with a brief overlap between the fading Azerbaijani name and the incoming Turkish name. The final scene separates the two fades. Only the opacity and visibility of one label and its shadow change, on frames 613–634. The corrected render replaces the complete 541–675 interval. The additional title check includes fades down to 4.5 percent opacity and requires at least 12 native pixels between these names.
+
+For an ordinary rebuild, use all 18 intervals in the delivered archive, or render all frames from the final scene. For a production audit, the separate interval evidence includes the trial map, trial scene and original fifth interval. They are historical evidence only. The original render identity, all unaffected animation curves, the two language-tag actions, all 36 boundary images and each copied packet stream are checked by `reuse09.py`. The proof binds the old and new input signatures and the hashes of the 17 retained reels. No R4 pictures enter the new unit.

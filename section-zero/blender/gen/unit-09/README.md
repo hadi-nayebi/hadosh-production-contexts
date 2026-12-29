@@ -23,3 +23,5 @@ The animation is authored independently of the measured speech clock. `test_cloc
 The actual shot needs additional checks. The motion probe measures both angle and screen distance at 420 pixels wide. A change that closes the angle but spreads the tips on screen fails the test. The return probe counts all thirteen inherited arrowheads at every sampled frame. The release verifier compares evaluated curve endpoints, original active transforms, score clock, native RGB rebuilds and film digests. Run the original synthetic and delivery tests in the matching checkout for each version.
 
 The branch carries source and tests. Recordings, production media and private review material remain separate.
+
+One final reading check measures the dim ends of label fades. The Azerbaijani name leaves before the Turkish name enters. This change is isolated to the fifth interval. The [interval verifier](r5pack/reuse09.py) compares the two builds, unaffected animation, both sides of each interval and the retained movie hashes. The separate package verifier checks the reconstructed final shot, the audio and all 18 ordered reels.

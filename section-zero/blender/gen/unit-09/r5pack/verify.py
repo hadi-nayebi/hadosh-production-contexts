@@ -340,7 +340,7 @@ ASSEMBLY = {'assembly.json','master-audio.json','review-audio.json','standalone-
             'sound.json','bridge.json'}
 POSES = (1,631,901,1312,1361,1857,2241,2394)
 R5_REPORTS = REPORTS|{'checks/rebuild.json','checks/motion.json','checks/links.json'}
-R5_SUPPLEMENT = SUPPLEMENT|{'inspect09.py','assemble_r5.py','volumes09.py','export_r5.py'}
+R5_SUPPLEMENT = SUPPLEMENT|{'inspect09.py','assemble_r5.py','volumes09.py','export_r5.py','reuse09.py'}
 EVIDENCE = {'checks/'+k for k in ASSEMBLY}|{'checks/render-inputs.json','checks/intervals.json',
            'checks/receipt.json','source09.json'}
 

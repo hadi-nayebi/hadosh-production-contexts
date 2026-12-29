@@ -99,6 +99,7 @@ trial_gaps=[]
 recall=[o for o in s.objects if o.name.startswith('Recall | ')]
 assert len(recall)==6
 recall_gaps=[]
+name_clearance=[]
 def lettering(f):
  boxes=[];overlap=[];clipped=[]
  vp=cam.matrix_world.inverted()
@@ -161,6 +162,19 @@ def lettering(f):
   if a[0].startswith('Yacht | ') and b[0].startswith('Yacht | '):continue
   if min(a[3],b[3])-max(a[1],b[1])>1 and min(a[4],b[4])-max(a[2],b[2])>1:
    overlap.append([a[0],b[0]])
+ # A brief crossfade below ordinary reading contrast can still put
+ # two words in the same place. Include the faint edges of both fades.
+ names=[]
+ for o in type_obs:
+  if o.hide_render or o.color[3]<.045 or not o.name.startswith(('Text | Language |','Text | Local |','Text | Between |')):continue
+  M=vp@o.matrix_world
+  v=[M@V(corner) for corner in o.bound_box]
+  x,y=zip(*((640-1280*35/36*p.x/p.z,360+1280*35/36*p.y/p.z) for p in v))
+  names.append((o.name,min(x),min(y),max(x),max(y)))
+ for (k,a,b,c,d),(w,A,B,C,D) in combinations(names,2):
+  gap=math.hypot(max(0,a-C,A-c),max(0,b-D,B-d))
+  name_clearance.append((gap,f,k,w))
+  if gap<12:overlap.append([k,w])
  if overlap or clipped:checks.append({'frame':f,'overlap':overlap,'outside':clipped})
 sys.path.insert(0,str(P/'filmwork/kit'))
 from clock09 import curve,points
@@ -362,6 +376,7 @@ for f in range(1,2702):
  if f in [1,2,3]:prefix.append(pose(f))
 if s['read_type']=='measured':
  assert frame_number(calc['hold_until'])-frame_number(calc['sentence'])>=42
+print('FAINT NAME minimum separation',min(name_clearance),flush=True)
 print('LETTERING exceptions',len(checks),flush=True)
 if '--write' in sys.argv:(P/'checks'/'lettering.json').write_text(json.dumps({'tested':s.frame_end,'exceptions':checks},indent=2)+'\n')
 assert not checks,checks[:5]
@@ -375,7 +390,7 @@ assert leader_gap<1e6
 with Path(bpy.data.filepath).open('rb') as blend:
  scene_sha=hashlib.file_digest(blend,'sha256').hexdigest()
 check={'scene_sha256':scene_sha,'minimum_yacht_or_pin_alpha':lowest_signal,'carrier_position_error':carrier_error,
- 'word_count':sum(o['words'] for o in heads),'word_cap_fraction_bound':occupied,'title_clearance':min(atlas_gaps)[0],'meaning_clearance_px':leader_gap,'trial_clearance_px':min(trial_gaps)[0],'recall_clearance_px':min(recall_gaps)[0],'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
+ 'word_count':sum(o['words'] for o in heads),'word_cap_fraction_bound':occupied,'minimum_fading_name_separation_px':min(name_clearance)[0],'title_clearance':min(atlas_gaps)[0],'meaning_clearance_px':leader_gap,'trial_clearance_px':min(trial_gaps)[0],'recall_clearance_px':min(recall_gaps)[0],'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
 if '--write' in sys.argv:(P/'checks'/'visual-story.json').write_text(json.dumps(check,indent=2)+'\n')
 print('STORY',json.dumps({k:v for k,v in check.items() if k!='sampled_views'}),flush=True)
 s.frame_set(s.frame_end)
