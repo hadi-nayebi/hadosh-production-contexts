@@ -73,7 +73,7 @@ def merge(p,paths,counts,target,mix=None,first=1,full=False):
                 raise ValueError('AAC payload, priming or packet timing changed')
         os.replace(result,target)
 
-def overlay(source,strip,offset,last,n,target):
+def overlay(source,strip,offset,last,n,target,*,seek=None):
     """Composite the cropped 8-sample label pass in limited-range BT.709."""
     x,y,w,h=row.RECT
     graph=(f'[1:v]scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p[plate];'
@@ -81,7 +81,7 @@ def overlay(source,strip,offset,last,n,target):
            "geq=lum='255*clip(min(min(X,W-X-1),min(Y,H-Y-1))/12,0,1)'[mask];"
            f'[plate][mask]alphamerge,settb=1/30,setpts=PTS-STARTPTS+{offset}[type];'
            f"[0:v][type]overlay=x={x}:y={y}:format=yuv420:eof_action=pass:repeatlast=0:enable='between(n,{offset},{last})'[out]")
-    ff('-threads','1','-i',source,'-threads','1','-framerate','30','-start_number',1,
+    ff('-threads','1',*(['-ss',seek] if seek is not None else []),'-i',source,'-threads','1','-framerate','30','-start_number',1,
        '-i',strip/'f%05d.png','-filter_complex',graph,'-map','[out]','-an','-frames:v',n,
        '-threads:v','2','-preset','medium','-c:v','libx264','-crf','9','-pix_fmt','yuv420p',
        '-g','250','-sc_threshold','0',*encode.COLOR_TAGS,*MUX,target)

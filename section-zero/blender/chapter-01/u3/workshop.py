@@ -64,11 +64,15 @@ def install(sc,adjust,layout):
         tag.location.x=x
         tag.keyframe_insert('location',index=0,frame=frame)
     spindle=O['Origin grid | Grid • size and history | z spindle']
-    spindle.hide_render=True
-    spindle.hide_viewport=True
-    if spindle.animation_data and spindle.animation_data.action:
-        for fc in spindle.animation_data.action.fcurves:
-            if fc.data_path=='hide_render':fc.mute=True
+    # The approved cut retains GEN's opening pose, then switches to the
+    # horizontal plane. The unrevealed spindle has zero alpha at frame 1,
+    # but excluding its collection still changes Cycles light sampling.
+    for path in ('hide_render', 'hide_viewport'):
+        for frame, hidden in ((1, False), (2, True)):
+            setattr(spindle, path, hidden)
+            spindle.keyframe_insert(path, frame=frame)
+        for key in spindle.animation_data.action.fcurves.find(path).keyframe_points:
+            key.interpolation = 'CONSTANT'
     # Delay the plane's drawing until we reach the workshop viewing angle.
     grid=O['Origin grid | Grid • size and history']
     for fc in grid.animation_data.action.fcurves:

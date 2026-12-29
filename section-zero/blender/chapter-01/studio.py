@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Chapter 1 command line. All edits operate on sources in the current project copy."""
-import argparse, json, os, sys, time, fcntl, contextlib
+import io, argparse, json, os, sys, time, fcntl, contextlib
 from pathlib import Path
 from timeline import Production, ROOT, load, write, digest, valid, seal
 from engine import assemble_scenes, execute, blender, scene_file, scene_id, ensure_scene, log
@@ -24,7 +24,23 @@ def control_change(p,i,values,label,apply):
         write(p.root/p.units[i]['controls'],new)
         data['undo']=undo.name
         mark_stale(p)
+        data['cached']=cached_scenes(Production(p.root),i)
     show(data)
+
+def cached_scenes(q,i):
+    """Keep reusable Blender scenes consistent with an applied edit or undo."""
+    relinked=[]
+    for base in ([False,True] if q.units[i].get('base') else [False]):
+        token=scene_id(q,i,base)
+        photo=q.exposure_key(i,q.controls(i))
+        if not valid(q.cache/'scenes'/(token+'.blend')):continue
+        if photo and not valid(q.cache/'photos'/(photo+'.png')):continue
+        with contextlib.redirect_stdout(io.StringIO()):
+            try:restored=ensure_scene(q,i,base)
+            except RuntimeError:continue
+        relinked.append(restored.name)
+    return relinked
+
 def mark_stale(p):
     # Never leave a previous review movie looking current.
     master=p.root/'Chapter-1.blend'
@@ -39,6 +55,14 @@ def mark_stale(p):
         for x,y in [(movie,old),(movie.with_suffix('.revision'),old.with_suffix('.revision')),
                     (Path(str(movie)+'.receipt'),Path(str(old)+'.receipt'))]:
             if x.exists():os.replace(x,y)
+        seal(old)
+    review=p.out/'Joined-review.mp4'
+    if review.is_file() and valid(review) and review.with_suffix('.json').is_file():
+        old=p.out/'previous-reviews'/f'{time.time_ns()}.mp4'
+        old.parent.mkdir(exist_ok=True)
+        os.replace(review,old)
+        os.replace(review.with_suffix('.json'),old.with_suffix('.json'))
+        Path(str(review)+'.receipt').unlink(missing_ok=True)
         seal(old)
     write(p.out/'changed.json',dict(rebuild='python3 studio.py build',reason='Control source changed'))
 def undo(p):
@@ -57,7 +81,32 @@ def undo(p):
     else:write(target,data['before'])
     f.replace(f.with_suffix('.restored'))
     mark_stale(p)
-    show(dict(restored=i,controls=data['before']))
+    # Restore generated scenes only from sealed cache entries. A hand-edited file
+    # must survive intact. Never launch a long rebuild as an undo side effect.
+    from timeline import key
+    from engine import has_scene
+    q=Production(p.root)
+    relinked=cached_scenes(q,i)
+    master=q.root/'Chapter-1.blend'
+    if not master.exists() and not master.with_suffix('.source.json').exists():
+        for receipt in sorted(q.root.glob('Previous-*.source.json'),reverse=True):
+            info=load(receipt)
+            if info.get('conform') or info.get('revision')!=q.revision():continue
+            original=receipt.with_suffix('').with_suffix('.blend')
+            if not original.exists() or digest(original)!=info['hash']:continue
+            try:
+                if not all(has_scene(scene_file(q,j,b),scene_id(q,j,b))
+                     for j,u in q.units.items() for b in ([False,True] if u.get('base') else [False])):continue
+            except RuntimeError:continue
+            args=dict(revision=q.revision(),conform=None,conform_sha=None)
+            signature=key(args,digest(ROOT/'editor.py'),[digest(scene_file(q,j)) for j in q.units])
+            if info['signature']!=signature:continue
+            os.replace(original,master)
+            os.replace(receipt,master.with_suffix('.source.json'))
+            relinked.append(master.name)
+            break
+    show(dict(restored=i,controls=data['before'],cached=relinked,
+              next_step='python3 studio.py scenes' if master.name not in relinked else 'python3 studio.py verify'))
 def lookup(p,q,u=None):
     if u is not None and q.replace(':','').isdigit():
         n=p.frame(q)
@@ -86,12 +135,19 @@ def main():
     sub=a.add_parser('edit');sub.add_argument('id');sub.add_argument('value',type=float);sub.add_argument('--apply',action='store_true')
     sub=a.add_parser('capture');sub.add_argument('unit',type=int);sub.add_argument('copy',type=Path);sub.add_argument('--apply',action='store_true')
     a.add_parser('restore')
+    sub=a.add_parser('listen',help='Exact inclusive WAV from the continuous mix')
+    sub.add_argument('first');sub.add_argument('last');sub.add_argument('--unit',type=int)
+    sub=a.add_parser('quick',help='Fast five-second review with the approved unchanged context')
+    sub.add_argument('id')
+    sub.add_argument('--plan',action='store_true')
     for action in ('plan','pictures','resume','scenes','preview'):
         sub=a.add_parser(action)
         sub.add_argument('--unit',type=int)
         if action=='preview':sub.add_argument('center')
         elif action!='scenes':sub.add_argument('--range',nargs=2,dest='span',metavar=('FIRST','LAST'))
     a.add_parser('build')
+    sub=a.add_parser('review-cut',help='Generate a separate verified joined review against the approved cache')
+    sub.add_argument('--plan',action='store_true')
     a.add_parser('verify').add_argument('--reference',type=Path)
     a.add_parser('times')
     args=par.parse_args()
@@ -117,9 +173,24 @@ def main():
             val=int(args.value) if isinstance(r['default'],int) and args.value.is_integer() else args.value
             return control_change(p,r['unit'],{r['key']:val},args.id,args.apply)
         if mode=='restore':return undo(p)
+        if mode=='listen':
+            from audition import listen
+            return show(listen(p,args.first,args.last,args.unit))
+        if mode=='quick':
+            from quick import short
+            return show(short(p,args.id,args.threads,args.plan))
+        if mode=='review-cut':
+            from review_cut import run
+            return show(run(p,args.threads,args.plan))
         if mode=='capture':
             temp=p.out/'capture.json'
-            blender(p,'capture',args.unit,source=args.copy.resolve(),dest=str(temp))
+            artist=args.copy.resolve()
+            before=digest(artist)
+            revision=scene_id(p,args.unit)
+            blender(p,'check',args.unit,source=artist,signature=revision)
+            blender(p,'capture',args.unit,source=artist,dest=str(temp))
+            if digest(artist)!=before or scene_id(Production(p.root),args.unit)!=revision:
+                raise ValueError('Artist file or source changed during capture')
             return control_change(p,args.unit,load(temp)['values'],'Blender custom properties',args.apply)
         unit=getattr(args,'unit',None)
         units=[unit] if unit else list(p.units)
@@ -184,7 +255,8 @@ def main():
                 (p.out/'changed.json').unlink(missing_ok=True)
             log(p,stage=mode,seconds=round(time.monotonic()-start,3),path=path.name,
                 renders=result['to_render'],window=str(window),media_work=work,
-                threads=args.threads if result['to_render'] else None,
+                threads=tuple(sorted({min(2,args.threads) if k.endswith('/picture') and p.units[int(k.split('/')[0])]['profile'].startswith('gen')
+                       else args.threads for k in result['affected']})) if result['to_render'] else None,
                 layers=sorted(result['affected']),exposures=result['exposure_jobs'])
 if __name__=='__main__':
     if not __debug__:raise ValueError('Run with assertions enabled')

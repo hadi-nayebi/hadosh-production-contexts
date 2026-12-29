@@ -10,10 +10,12 @@ def group(e):
     if stage in ('preview','build'):
         # A cache hit for every pose can still cost a full movie encode.
         work=(','.join(e['media_work']) or 'reuse') if 'media_work' in e else 'unclassified'
-        return (stage,e.get('window'),e['renders'],work,e.get('threads'),
+        return (stage,e.get('window'),e['renders'],work,str(e.get('threads')),
                 ','.join(e.get('layers',[])),','.join(e.get('exposures',[])))
     if stage=='encode':return (stage,e['unit'],e['frames'])
     if stage=='verify':return (stage,e.get('reference'))
+    if stage=='quick':return (stage,e['mode'],e['control'],e['renders'],e.get('threads'))
+    if stage=='joined-review':return (stage,e['mode'],e['renders'])
     if stage in ('master','check','verify_master','composite'):return (stage,e.get('unit'))
 
 def compare(events):

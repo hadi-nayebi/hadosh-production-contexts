@@ -124,24 +124,29 @@ def assemble_scenes(p,conform=False):
             raise
     log(p,stage='linked-master',seconds=round(time.monotonic()-t,3),revision=p.revision(),conformed=conform)
 
-def pending(p,units,window=None):
+def pending(p,units,window=None,selection=None):
     groups={}
     total=0
     for i in units:
         selected=p.local(i,*window) if window else None
         for layer,f,path in p.tasks(i,p.controls(i),selected):
+            if selection is not None and f not in selection.get((i,layer),()):continue
             total+=1
             if not valid(path):
                 groups.setdefault((i,layer),[]).append((f,str(path)))
     return total,groups
 
-def execute(p,units,window=None,plan=False,threads=6):
+def execute(p,units,window=None,plan=False,threads=6,selection=None):
     start=time.monotonic()
-    total,groups=pending(p,units,window)
+    if type(threads)!=int or threads<1 or threads>1024: raise ValueError('Invalid thread count')
+    total,groups=pending(p,units,window,selection)
+    if selection is not None and total!=sum(len(v) for v in selection.values()):
+        raise ValueError('Requested pose outside the current schedule')
     n=sum(len(items) for items in groups.values())
     exposure=[]
     for i in units:
         if window and not p.local(i,*window):continue
+        if not any(pair[0]==i for pair in groups):continue
         ex=p.exposure_key(i,p.controls(i))
         if ex and not valid(p.cache/'photos'/(ex+'.png')):exposure.append(p.units[i]['exposure'])
     result=dict(requested=total,cache_hits=total-n,to_render=n,exposure_jobs=exposure,
@@ -154,7 +159,9 @@ def execute(p,units,window=None,plan=False,threads=6):
         for j in range(0,len(tasks),256):
             block=tasks[j:j+256]
             if scene_id(Production(p.root),i,base)!=scene_id(p,i,base):raise RuntimeError('Source changed mid-render')
-            blender(p,'render',i,source=scene,signature=scene_id(p,i,base),tasks=block,layer=layer,threads=threads)
+            # The inherited GEN preset limits full opening pictures to two threads.
+            actual=min(2,threads) if layer=='picture' and p.units[i]['profile'].startswith('gen') else threads
+            blender(p,'render',i,source=scene,signature=scene_id(p,i,base),tasks=block,layer=layer,threads=actual)
             if not all(valid(x) for f,x in block):raise RuntimeError('Incomplete batch')
     log(p,stage='pictures',seconds=round(time.monotonic()-start,3),rendered=n,hits=total-n)
     return result

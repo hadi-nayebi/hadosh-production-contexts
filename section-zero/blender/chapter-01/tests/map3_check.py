@@ -19,6 +19,8 @@ from mathutils import Vector
 
 LABEL = 'B022 | Label galleon'
 HOLD = (LABEL, 'delta_location', 0)
+SPINDLE = 'Origin grid | Grid • size and history | z spindle'
+OPENING = {(SPINDLE, path, 0) for path in ('hide_render', 'hide_viewport')}
 
 
 def read_scene(path):
@@ -55,12 +57,34 @@ def values(scene, keys):
             for k, c in channels(scene) if k in keys}
 
 
+def check_opening(scene):
+    """The approved first picture retains GEN's transparent spindle in Cycles."""
+    spindle = scene.objects[SPINDLE]
+    tracks = [(key, c) for key, c in channels(scene) if key[0] == SPINDLE]
+    assert len(tracks) == 2 and {key for key, c in tracks} == OPENING
+    for key, c in tracks:
+        assert not c.mute and not c.modifiers and not c.sampled_points, key
+        assert c.extrapolation == 'CONSTANT'
+        assert [(tuple(k.co), k.interpolation) for k in c.keyframe_points] == [
+            ((1, 0), 'CONSTANT'), ((2, 1), 'CONSTANT')], key
+        assert [c.evaluate(f) for f in range(1, 4085)] == [0.] + [1.]*4083, key
+    for frame, fraction in ((1, 0.), (1, .5), (1, 255/256), (2, 0.), (241, 0.), (4084, 0.)):
+        scene.frame_set(frame, subframe=fraction)
+        assert spindle.hide_render == spindle.hide_viewport == (frame >= 2)
+        if frame == 1:
+            assert spindle['grid_alpha'] == spindle['grid_reveal'] == 0.
+    return dict(object=SPINDLE, properties=sorted(k[1] for k in OPENING),
+                zero_alpha_frame=1, hidden_from=2, interpolation='CONSTANT')
+
+
 def compare(path_a, path_b, edited):
     a = collect(read_scene(path_a))
     current = read_scene(path_b)
     b = collect(current)
     assert not (a.keys()-b.keys()), 'Missing channels'
-    assert b.keys()-a.keys() == ({HOLD} if edited else set()), 'Unexpected channels'
+    assert b.keys()-a.keys() == ({HOLD} if edited else OPENING), 'Unexpected channels'
+    assert len(a) == (2406 if edited else 2404)
+    check_opening(current)
     differing = {k for k in a if a[k] != b[k]}
     new = values(current, differing)
     if edited:
@@ -75,12 +99,14 @@ def compare(path_a, path_b, edited):
     expected = {(LABEL, 'location', 2): list(range(181, 219))} if edited else {}
     assert changes == expected, {k: (len(v), v[0], v[-1]) for k, v in changes.items()}
     return dict(common_channels=len(a), different_definitions=len(differing),
+                added_channels=sorted(b.keys()-a.keys()),
                 different_integer_values=[dict(channel=k, frames=v) for k, v in changes.items()],
                 added_hold_frame=403 if edited else None)
 
 
 def validate(sc):
     assert all(lib.filepath.startswith('//') for lib in bpy.data.libraries)
+    opening = check_opening(sc)
     photo, = [im for im in bpy.data.images if im.name.startswith('B033 | ')]
     assert photo.packed_file and tuple(photo.size) == (1280, 720)
     assert photo.name == sc['unit3_exposure'] and sc['B033 shutter frame'] == 2964
@@ -95,7 +121,7 @@ def validate(sc):
     sc.frame_set(4084)
     pins = [o for o in sc.objects if o.name.startswith('Map pin | ') and not o.hide_render]
     assert len(pins) == 12
-    return dict(objects=len(sc.objects), visible_pins=len(pins),
+    return dict(objects=len(sc.objects), visible_pins=len(pins), opening=opening,
                 contact_error=error, exposure_sha256=sc['B033 exposure sha256'])
 
 
