@@ -24,4 +24,4 @@ The actual shot needs additional checks. The motion probe measures both angle an
 
 The branch carries source and tests. Recordings, production media and private review material remain separate.
 
-One final reading check measures the dim ends of label fades. The Azerbaijani name leaves before the Turkish name enters. This change is isolated to the fifth interval. The [interval verifier](r5pack/reuse09.py) compares the two builds, unaffected animation, both sides of each interval and the retained movie hashes. The separate package verifier checks the reconstructed final shot, the audio and all 18 ordered reels.
+Two reading checks measure the dim ends of label fades and project animated arrowheads against the actual type. The Azerbaijani name leaves before the Turkish name enters. The English and Spanish labels move clear of their growing banks. The [interval verifier](r5pack/reuse09.py) compares the two R5 builds, unaffected animation, geometry, the first and last picture of every retained interval and the retained movie hashes. The separate package verifier checks reconstructed pictures, audio and all 18 ordered reels.

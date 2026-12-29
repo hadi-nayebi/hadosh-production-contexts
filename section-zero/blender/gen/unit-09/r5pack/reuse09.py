@@ -1,8 +1,8 @@
-"""Prove equality outside one label edit before retaining unchanged R5 reels.
+"""Prove equality outside isolated typography edits before retaining unchanged R5 reels.
 
 usage: python3 -B reuse09.py OLD_PROJECT OLD_CACHE NEW_CACHE NEW_EVIDENCE
 Both trees must have been built from the corresponding R5 specifications.
-Render frames 541..675 in NEW_CACHE first. No old interval is overwritten.
+Render 406..1350 and 2161..2394 in NEW_CACHE first. No old interval is overwritten.
 """
 import os,sys,json,hashlib,subprocess as sp,shutil,tempfile,argparse
 from pathlib import Path
@@ -12,8 +12,13 @@ MAP='filmwork/unit9-build/spec/map.json'
 KEY='Azerbaijani'
 N=2394
 REEL=135
-START=541
-END=675
+BUILD='filmwork/build09.py'
+PATCHES=[[406,1350],[2161,2394]]
+LABELS={'Language | '+KEY,'Spanish','English','boat','Language | English','Language | Spanish',
+        'Study | Spanish','Study | English'}
+
+def changed(frame):
+    return any(a<=frame<=b for a,b in PATCHES)
 
 def need(ok,msg):
     if not ok: raise ValueError(str(msg))
@@ -37,8 +42,7 @@ def probe(out):
     need(bpy.app.version[:3]==(4,3,2) and s.frame_end==N and s.camera,'Wrong scene')
     files=json.loads(s['build'])
     need(files.pop(MAP.split('/',1)[-1])==sha(Path(bpy.data.filepath).parents[1]/MAP.split('/',1)[-1]),'Wrong saved map')
-    # The sole modified record is an opacity window. Everything else in the
-    # build, geometry, animation and maps must be the same in both scenes.
+    need(files.pop('build09.py')==sha(Path(bpy.data.filepath).parents[1]/'build09.py'),'Stale builder')
     shapes={}
     for mesh in bpy.data.meshes:
         shapes[mesh.name]=sig([list(v.co) for v in mesh.vertices])
@@ -52,30 +56,41 @@ def probe(out):
         controls[act.name]=sig([(f.data_path,f.array_index,[(tuple(p.co),tuple(p.handle_left),tuple(p.handle_right),p.interpolation)
                                    for p in f.keyframe_points]) for f in act.fcurves])
     tags={};owners={}
-    for kind in ['Text','Shade']:
-        ob=s.objects[kind+' | Language | '+KEY]
-        action=ob.animation_data.action
-        owners[kind]=action.name
-        # Test the entire interpolation, including visibility at the ends.
-        tags[kind]=[(f.data_path,f.array_index,[f.evaluate(i) for i in range(1,N+1)]) for f in action.fcurves]
-        controls.pop(action.name)
+    for label in sorted(LABELS):
+        for kind in ['Text','Shade']:
+            key=kind+' | '+label
+            ob=s.objects[key]
+            action=ob.animation_data.action
+            owners[key]=action.name
+            for fc in action.fcurves:
+                if fc.data_path=='delta_location':
+                    need(fc.array_index in (0,1,2),'Invalid delta channel')
+            # The old scene had no trim channels. Missing components equal zero.
+            curves={(fc.data_path,fc.array_index):fc for fc in action.fcurves}
+            if label!='Language | '+KEY:
+                for j in range(3):
+                    curves.setdefault(('delta_location',j),None)
+            tags[key]=[(p,j,[fc.evaluate(i) for i in range(1,N+1)] if fc else [0.0]*N)
+                       for (p,j),fc in sorted(curves.items())]
+            controls.pop(action.name)
     write(out,dict(build=sig(files),clock=sig(s['staging_clock']),geometry=geometry,
                    objects=objects,controls=controls,owners=owners,tags=tags))
 
 def compare(a,b):
     old,new=load(a),load(b)
     A=old.pop('tags');B=new.pop('tags')
-    need(old==new,'More than the selected label changed. Re-render the full shot.')
-    changed=set()
+    need(old==new,'Other animation changed. Re-render the full shot.')
+    touched=set()
     for k in A:
         for (p,i,u),(q,j,v) in zip(A[k],B[k],strict=True):
             need((p,i)==(q,j),'Changed curve target')
             if u==v:continue
-            need((p=='color' and i==3) or p in ('hide_render','hide_viewport'),(p,i))
-            changed.update(f for f,(x,y) in enumerate(zip(u,v,strict=True),1) if x!=y)
-    need(changed and min(changed)>=START and max(changed)<=END,'Edit escaped the selected interval')
+            allowed=((p=='color' and i==3) or p in ('hide_render','hide_viewport')) if k.endswith(' | '+KEY) else (p=='delta_location' and i<2)
+            need(allowed,(k,p,i))
+            touched.update(f for f,(x,y) in enumerate(zip(u,v,strict=True),1) if x!=y)
+    need(touched and all(changed(f) for f in touched),'Edit escaped selected intervals')
     return dict(only_actions=old['owners'],other_actions=len(old['controls']),stable=sig(old),
-                changed_frames=sorted(changed),geometry=old['geometry'],clock=old['clock'])
+                changed_frames=sorted(touched),geometry=old['geometry'],clock=old['clock'])
 
 def boundary(root,stage,tag,frames,env):
     from verify import rgb_digest
@@ -83,12 +98,14 @@ def boundary(root,stage,tag,frames,env):
     sp.run([sys.executable,'-B','run.py','render',path,*map(str,frames)],cwd=root,env=env,check=True)
     return {str(f):rgb_digest(path/f'{f:05d}.png') for f in frames}
 
-def run(before,source,target,evidence):
+def run(before,source,target,evidence,proof_only=False):
     import render_stamp09 as stamp
     before,source,target,evidence=map(Path.resolve,(before,source,target,evidence))
     need(source!=target and before!=HERE,'Separate sources required')
     a=load(before/MAP);b=load(HERE/MAP)
     wa=a['name_windows'].pop(KEY);wb=b['name_windows'].pop(KEY)
+    trims=b.pop('optical_trims')
+    need(set(trims)==LABELS-{'Language | '+KEY},'Unexpected typography changes')
     need(a==b and wa==[21.78,22.66,25.72,26.3] and wb==[21.78,22.66,25.11,25.76],'Check intended timings')
     env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',THREADS=os.environ.get('THREADS','2'))
     meta={}
@@ -97,9 +114,12 @@ def run(before,source,target,evidence):
         need(record['inputs']==stamp.sources(root) and record['settings']==dict(GLOW=1,SIZE=100,SAMPLES=4),'Unmatched rendering')
         meta[name]=record
     x=meta['old']['inputs']['files'];y=meta['new']['inputs']['files']
-    need(x.keys()==y.keys() and {k for k in x if x[k]!=y[k]}=={SCENE,MAP} and
+    need(x.keys()==y.keys() and {k for k in x if x[k]!=y[k]}=={SCENE,MAP,BUILD} and
          meta['old']['inputs']['shared']==meta['new']['inputs']['shared'],'Source, assets or audio differ')
-    frames=sorted(set([f for f in range(1,N+1,REEL)]+[min(f+REEL-1,N) for f in range(1,N+1,REEL)]))
+    need(x[BUILD]=='ece1061ef0ddb26e09c7ce2b37e85dfaed1f7bc21aa676bfdca979ec45c95f73'
+         and y[BUILD]=='79cca224af03bd9d370cd65f922cd72bc822dbc4bab55ccd3bb14fc6d3149899','Check optical trims')
+    frames=sorted({p for f in range(1,N+1,REEL) if not changed(f)
+                   for p in [f,min(N,f+REEL-1)]}|{406,1350,2161,N})
     evidence.mkdir(exist_ok=True,parents=True)
     pin=sig(meta)
     check=evidence/'equivalence.json'
@@ -121,15 +141,15 @@ def run(before,source,target,evidence):
          cert['boundary_rgb_sha256']==load(evidence/'new-rgb.json')==load(evidence/'old-rgb.json') and
          set(map(int,cert['boundary_rgb_sha256']))==set(frames),'Check retained evidence')
     print('Verified identical unaffected curves and all boundary pictures',flush=True)
+    if proof_only:return
     imported=[]
     for f in range(1,N+1,REEL):
         old=source/f'{f:05d}.mp4';new=target/old.name
         last=min(f+REEL-1,N)
-        stamp.interval(old,f,last)
-        if f==START:
+        if changed(f):
             stamp.interval(new,f,last)
-            need(sha(new)!=sha(old),'Missing corrected interval')
             continue
+        stamp.interval(old,f,last)
         if not new.exists():
             tmp=target/('verified-'+new.name)
             shutil.copyfile(old,tmp)
@@ -138,12 +158,14 @@ def run(before,source,target,evidence):
         need(sha(old)==sha(new),'Reused picture stream changed')
         imported.append(load(old.with_suffix('.interval.json')))
     write(evidence/'provenance.json',dict(before=meta['old'],after=meta['new'],proof=cert,unchanged=imported,
-          regenerated=[START,END],new_interval=load(target/f'{START:05d}.interval.json')))
-    print('Proved and copied',len(imported),'identical intervals. Rendered',START,END,flush=True)
+          regenerated=PATCHES,new_intervals=[load(target/f'{i:05d}.interval.json') for i in range(1,N+1,REEL) if changed(i)]))
+    print('Proved and copied',len(imported),'identical intervals. Rendered',PATCHES,flush=True)
 
 if __name__=='__main__':
     if '--probe' in sys.argv:probe(Path(sys.argv[-1]))
     else:
         p=argparse.ArgumentParser(description=__doc__)
         for f in ('before','source','target','evidence'):p.add_argument(f,type=Path)
-        run(**vars(p.parse_args()))
+        p.add_argument('--proof-only',action='store_true')
+        args=p.parse_args()
+        run(args.before,args.source,args.target,args.evidence,args.proof_only)

@@ -9,6 +9,16 @@ for mod in ('passage09','training09','calculator09'):
 import traveller09,clock09
 traveller09.bind()
 clock09.apply(bpy,sc)
+# Fine optical trims are measured in the recorded shot, after retiming.
+# Move the word and its shade together. The real endpoint stays anchored.
+for name,marks in spec.get('optical_trims',{}).items():
+ px=bpy.data.objects['Tag | '+name]['pixel_size']
+ for layer in ('Text','Shade'):
+  ob=bpy.data.objects[layer+' | '+name]
+  assert not any(f.data_path=='delta_location' for f in ob.animation_data.action.fcurves)
+  for picture,dx,dy in marks:
+   ob.delta_location=(dx/px,-dy/px,0)
+   ob.keyframe_insert(data_path='delta_location',frame=picture)
 audio=P/'audio'/'Unit-09.wav'
 assert audio.is_file()
 if audio.exists():

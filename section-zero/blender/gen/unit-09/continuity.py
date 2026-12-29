@@ -100,6 +100,33 @@ recall=[o for o in s.objects if o.name.startswith('Recall | ')]
 assert len(recall)==6
 recall_gaps=[]
 name_clearance=[]
+# Evaluate the word arrows as real mesh vertices. Merely comparing label
+# boxes misses the edge of a word when one of the animated tips crosses it.
+import numpy as np
+head_points={}
+for mesh in heads:
+ vertices=np.empty(len(mesh.data.vertices)*3,dtype='f')
+ mesh.data.vertices.foreach_get('co',vertices)
+ head_points[mesh.name]=vertices.reshape((-1,3))
+closest_tip=(1.e8,)
+def word_clearance(vp,f,boxes):
+ global closest_tip
+ labels=[b for b in boxes if b[0][7:] in ('English','Spanish','boat','barco','Home') or
+         b[0].startswith(('Text | Study | ','Text | Language | ','Text | Local | ','Text | Between | '))]
+ if not labels:return
+ points=[]
+ for mesh in heads:
+  if mesh.hide_render or mesh.color[3]<.10:continue
+  transform=np.asarray(vp@mesh.matrix_world)
+  points.append(head_points[mesh.name]@transform[:3,:3].T+transform[:3,3])
+ if not points:return
+ xyz=np.concatenate(points)
+ x=640-(1280*35/36)*xyz[:,0]/xyz[:,2]
+ y=360+(1280*35/36)*xyz[:,1]/xyz[:,2]
+ for name,a,b,c,d in labels:
+  gap=float(np.maximum(np.maximum(a-x,x-c),np.maximum(b-y,y-d)).min())
+  closest_tip=min(closest_tip,(gap,f,name))
+
 def lettering(f):
  boxes=[];overlap=[];clipped=[]
  vp=cam.matrix_world.inverted()
@@ -140,6 +167,7 @@ def lettering(f):
      x,y=640-extent*p.x/p.z,360+extent*p.y/p.z
      gap=math.hypot(max(0.,box[1]-x,x-box[3]),max(0.,box[2]-y,y-box[4]))
      if not atlas_gaps or gap<atlas_gaps[-1][0]:atlas_gaps.append((gap,f,layer.name))
+ word_clearance(vp,f,boxes)
  # Check projected marker geometry even at low opacity. A pair of
  # labels can be separated and still have dots running through the type.
  for dot in trials:
@@ -377,7 +405,9 @@ for f in range(1,2702):
 if s['read_type']=='measured':
  assert frame_number(calc['hold_until'])-frame_number(calc['sentence'])>=42
 print('FAINT NAME minimum separation',min(name_clearance),flush=True)
-print('LETTERING exceptions',len(checks),flush=True)
+print('WORD HEAD minimum separation',closest_tip,flush=True)
+assert 4.<closest_tip[0]<1.e5,('Word tip crossed type',closest_tip)
+print('LETTERING exceptions' ,len(checks),flush=True)
 if '--write' in sys.argv:(P/'checks'/'lettering.json').write_text(json.dumps({'tested':s.frame_end,'exceptions':checks},indent=2)+'\n')
 assert not checks,checks[:5]
 assert max(err)<.00002
@@ -390,7 +420,7 @@ assert leader_gap<1e6
 with Path(bpy.data.filepath).open('rb') as blend:
  scene_sha=hashlib.file_digest(blend,'sha256').hexdigest()
 check={'scene_sha256':scene_sha,'minimum_yacht_or_pin_alpha':lowest_signal,'carrier_position_error':carrier_error,
- 'word_count':sum(o['words'] for o in heads),'word_cap_fraction_bound':occupied,'minimum_fading_name_separation_px':min(name_clearance)[0],'title_clearance':min(atlas_gaps)[0],'meaning_clearance_px':leader_gap,'trial_clearance_px':min(trial_gaps)[0],'recall_clearance_px':min(recall_gaps)[0],'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
+ 'word_head_clearance':closest_tip,'word_count':sum(o['words'] for o in heads),'word_cap_fraction_bound':occupied,'minimum_fading_name_separation_px':min(name_clearance)[0],'title_clearance':min(atlas_gaps)[0],'meaning_clearance_px':leader_gap,'trial_clearance_px':min(trial_gaps)[0],'recall_clearance_px':min(recall_gaps)[0],'language_names':sorted(names),'depth_span':max(depths)-min(depths),'angular_separation':sizes,'preserved_relative_directions_error':max(paired),'one_pair_travel':max_free,'settled_travel':min_free,'calculator_error':max(deviation),'second_transfer_error':max(paper),'calculator_frames':{k:frame_number(v) for k,v in calc.items()},'min_tip_distance_px':visible_separation,'max_rendered_camera_step':screen_step,'sampled_views':measurements}
 if '--write' in sys.argv:(P/'checks'/'visual-story.json').write_text(json.dumps(check,indent=2)+'\n')
 print('STORY',json.dumps({k:v for k,v in check.items() if k!='sampled_views'}),flush=True)
 s.frame_set(s.frame_end)
