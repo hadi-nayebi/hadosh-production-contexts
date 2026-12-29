@@ -42,13 +42,13 @@ blender -b --factory-startup --disable-autoexec "$SCENE" -t 1 --python-exit-code
 python3 check_entrance.py bake
 python3 check_labels.py bake --json labels.json
 g++ -std=c++17 -O3 -ffast-math -march=native -o fast/film fast/render.cpp
-PARALLEL=3 python3 fast/encode.py bake frames
+PARALLEL=3 python3 fast/encode.py bake renders
 ```
 
 Use the comparison command only on the unchanged project. It compares all exported geometry, camera data and animation against the reference projection. The reference compiler target and CPU can affect the renderer executable. The frame table comes from Blender’s scene duration. The output is the silent picture. The separate audio archive supplies the recorded takes, score, sample clock, cue sheet and offline rebuild. To attach its rebuilt stereo master, run from this directory using the path to the rebuilt mix.
 
 ```sh
-ffmpeg -n -i frames/picture.mp4 -i sound/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -threads:a 1 -b:a 320k -video_track_timescale 90000 -movie_timescale 48000 -movflags +faststart solo.mp4
+ffmpeg -n -i renders/picture.mp4 -i sound/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -threads:a 1 -b:a 320k -video_track_timescale 90000 -movie_timescale 48000 -movflags +faststart solo.mp4
 ```
 
 The projection and audio use 7,578 pictures and 12,124,800 stereo samples. Inspect the actual rendered motion around each changed interval. The Blender viewport is for editing and uses different line shading. Avoid changing the relative paths or flattening the scene to a backing video.
@@ -61,7 +61,7 @@ Use the full R6 through-nine master, the standalone R5 Unit 10 and the continuou
 python3 assembly/native.py through-09.mp4 solo.mp4 viewing-01-10.mp4 master.mp4
 ```
 
-Use the private production archive for the assembly scripts. The output must use a new path. The utility checks per-packet presentation time, slice identity, audio packet hashes and all decoded pictures. Allow disk space for the 1.13 GB output. The combined picture clock starts Unit 10 at frame 24,153 and ends at frame 31,730.
+Use the private production archive for the assembly scripts. The output must use a new path. Unit 10 is encoded losslessly with the same AVC profile and colour description as the R6 master. A mixed-profile stream changed decoded samples despite preserving coded slices. The utility compares the unified stream with both original decoded films, and checks presentation times and the joined AAC packets. Allow 3 GB of free space for the 1.775 GB output and temporary files. The combined picture clock starts Unit 10 at frame 24,153 and ends at frame 31,730.
 
 ## Verification scope
 
