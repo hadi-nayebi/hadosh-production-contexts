@@ -59,30 +59,46 @@ def estimate(p,control,threads):
     # is equivalent to a benchmark. Prefer a complete local observation.
     history=p.out/'times.jsonl'
     events=[json.loads(s) for s in history.read_text().splitlines() if s.strip()] if history.exists() else []
-    def predict(stage,mode,renders,profile,prior):
+    def predict(stage,mode,renders,profile):
         sample=[x['seconds'] for x in events if x.get('stage')==stage
                and x.get('status',0)==0 and x.get('mode')==mode and x.get('renders')==renders
                and x.get('profile')==profile and (stage!='quick' or x.get('control')==control)]
-        if not sample:return dict(seconds=prior,basis='development trial' if prior is not None else 'unmeasured')
-        return dict(seconds=round(statistics.median(sample[-5:]),3),basis='local median',observations=len(sample[-5:]))
+        if not sample:return dict(seconds=None,basis='unmeasured')
+        recent=sample[-5:]
+        return dict(seconds=round(statistics.median(recent),3),basis='local median',
+                    observations=len(recent),observed_seconds=[min(recent),max(recent)])
     trials=row.get('direct_quick_trials',[])
-    values=[trial['seconds'] for trial in trials if trial['profile']==focused['profile']]
-    fast=row['clip_s'] if not request else round(statistics.median(values),3) if values else None
+    comparable=[t for t in trials if t['profile']==focused['profile']]
+    def observed(values):
+        if not values:return dict(seconds=None,basis='unmeasured')
+        return dict(seconds=round(statistics.median(values),3),basis='development trial',
+                    observations=len(values),observed_seconds=[min(values),max(values)])
+    def calibrated(stage,mode,count,profile,values):
+        local=predict(stage,mode,count,profile)
+        return local if local['seconds'] is not None else observed(values)
     forecast={}
     if current:
-        forecast['new_quick_clip']=predict('quick','edited',request,focused['profile'],fast)
-        forecast['same_finished_clip']=predict('quick','reuse',0,[],row['repeat_s'])
-        forecast['new_verified_join']=predict('joined-review',control,total,full['profile'],row['verified_join_s'] if total==0 else None)
+        values=[t['seconds'] for t in comparable] if request else [row['clip_s']]
+        forecast['new_quick_clip']=calibrated('quick','edited',request,focused['profile'],values)
+        forecast['same_finished_clip']=calibrated('quick','reuse',0,[],[t['repeat_s'] for t in trials])
+        cost=[t['remaining_s'] for t in trials if t['remaining_profile']==full['profile']]
+        forecast['new_verified_join']=calibrated('joined-review',control,total,full['profile'],cost)
+        # Joining immediately and joining after a preview require different
+        # measurements. Keep pairs intact instead of adding two medians.
+        if comparable and not focused['finished'] and not full['finished'] and total==row['poses']:
+            forecast['join_after_clip']=observed([t['remaining_s'] for t in comparable])
+            forecast['clip_plus_join']=observed([round(t['seconds']+t['remaining_s'],3) for t in comparable])
+            forecast['restore_after_join']=observed([t['restore_s'] for t in comparable])
         if focused['finished']:forecast.pop('new_quick_clip')
         if full['finished']:
             forecast.pop('new_verified_join')
-            forecast['same_verified_join']=predict('joined-review','reuse',0,[],None)
+            forecast['same_verified_join']=predict('joined-review','reuse',0,[])
     return dict(control=control,active=full['controls'],
                 already_finished=dict(clip=focused['finished'],join=full['finished']),
                 missing_now=dict(five_seconds=request,whole_review=total,exposures=full['exposure_jobs']),
                 estimates=forecast,
-                interpretation=('These are separate operations. First generate the clip, then run estimate again for the remaining join. '
-                                'Use times for measured errors.' if current else
+                interpretation=('new_verified_join starts now. clip_plus_join already includes the clip and its subsequent join. Recheck after the clip. '
+                                'Observed ranges describe past runs. Load can change. Use times for measured errors.' if current else
                                 'Reference only. A local forecast requires this one control to be changed.'),
                 profile_fields=['unit','layer','missing poses','threads','scene work','new photo'],
                 preview_work=focused['profile'],join_work=full['profile'],

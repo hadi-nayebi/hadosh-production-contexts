@@ -30,7 +30,7 @@ def check(reference, threads):
     for rule in source.rules.values():
         if source.controls(rule['unit'])[rule['key']] != rule['default']:
             raise ValueError('Run on an unedited project')
-    probes = {2: [1], 3: [1, 2, *range(119, 131)], 4: [101, 466]}
+    probes = {2: [1], 3: [1, 2, *range(119, 131)], 4: [47, 51, 101, 153, 291, 466]}
     started = time.monotonic()
     records = []
     with tempfile.TemporaryDirectory() as folder:

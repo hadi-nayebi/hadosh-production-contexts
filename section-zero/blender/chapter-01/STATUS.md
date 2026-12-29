@@ -1,4 +1,6 @@
-# Chapter 1 · Production checkpoint
+# Chapter 1 · First production checkpoint
+
+Historical record. See [READINESS.md](READINESS.md) for the current R2 tests and open gates.
 
 28 December 2026 · Direction workshop · Units 1–4
 
