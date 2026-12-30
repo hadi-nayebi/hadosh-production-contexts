@@ -1,0 +1,625 @@
+"""Direction A hybrid proof (04-style/directions/proof): the shared kit for the four proof frames.
+
+Read-only use of the direction scripts (dlib, dlayout, dbuild, a_common), the bible (blib, bbake) and the key frames'
+people (bpeople3). Everything new for the seven lock conditions lives here:
+  scene()        A's scene, no denoiser (condition 6), optional motion blur
+  cloud          ONE cloud design, built once and cached as a mesh (condition 3): fewer, larger forms; a pouched,
+                 rimmed base (no flat cut); no glow from below; the same mesh, size and place in every shot
+  tokens         world-anchored token streaks (condition 4): every token is a short streak, bright head up, moving
+                 along a fixed path (a curve per stream) by scene time inside Geometry Nodes, so positions are a
+                 function of the world and the clock, never of screen area (nothing boils), and Cycles gets true
+                 deformation motion blur
+  figure         a person built by bpeople3 (her design fixed there), shaded by a pre-lit lamp shader: C's material
+                 values (diffuse albedo, cloth sheen) lit by motivated lamps evaluated in the shader (lambert with wrap
+                 and inverse-square falloff), a rim from the set's light, contact AO; emission output (no light noise)
+  checks         type (em, title-safe, contrast against the glyph ring, halo) and stream crossings in screen space
+Every placement comes from a stated rule or the fixed hash; nothing calls a random generator.
+"""
+import math
+import os
+import sys
+import json
+import time
+import numpy as np
+import bpy
+from mathutils import Matrix, Vector
+
+STUDIO = '/home/claude/q4/wt/studio'
+DIRS = STUDIO + '/04-style/directions'
+PROOF = DIRS + '/proof'
+BAKE = PROOF + '/bake'
+for p in (DIRS + '/scripts', STUDIO + '/04-style/bible/scripts', STUDIO + '/05-keyframes/scripts', STUDIO + '/04-style/scripts'):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+import dlib as D          # noqa: E402
+import dlayout as L       # noqa: E402
+import dbuild as B        # noqa: E402
+import a_common as A      # noqa: E402
+import sflib              # noqa: E402
+from sflib import new_material  # noqa: E402
+G = L.G
+os.makedirs(BAKE, exist_ok=True)
+os.makedirs(PROOF + '/renders', exist_ok=True)
+
+FPS = 30
+FILM_OFFSET = 1.600       # film clock = WAV + 1.600 s
+
+
+def scene(name, spp=24, glossy=1, transparent=12, blur=False, pct=100):
+    sc = D.scene(name, samples=spp, diffuse=0, glossy=glossy, transparent=transparent)
+    sc.cycles.use_denoising = False                     # condition 6: no denoiser (no flicker by construction)
+    sc.cycles.use_animated_seed = False
+    sc.render.resolution_percentage = pct
+    sc.render.fps = FPS
+    sc.render.use_motion_blur = blur
+    sc.render.motion_blur_shutter = 0.5                 # 180 degrees
+    try:
+        sc.cycles.motion_blur_position = 'CENTER'
+    except Exception:
+        pass
+    return sc
+
+
+# ======================================================================== the one cloud (condition 3)
+CC = (-3150.0, 900.0)       # its place over the city, 3.3 km up the river from her block (locked)
+CBASE = 420.0               # condensation level (locked)
+CS = 0.95                   # scale (locked): about 1.75 km across
+SQUASH = 0.12               # everything under the condensation level is flattened to this: rounded pouches, not a cut
+
+
+def cloud_heads():
+    """the design as stated spheres (x y z r level). Body: dlayout's 14 stated masses. Foot: 9 broad pouches of
+    stated sizes (240-400 m) at stated places in the footprint ellipse, each hanging a stated depth, so the underside
+    is a few large rounded pouches with darker hearts and lit rims (dlayout's foot was ~150 equal 250 m spheres:
+    the flat glittering plate). One generation of children only, on the body's upper caps, sizes varied 0.34-0.60 of
+    the parent by the hash, and none under 70 m: fewer, larger forms."""
+    s = CS
+    cx, cy = CC
+    M = [(-80, 0, 300, 380), (380, 100, 250, 300), (-520, -40, 235, 290), (150, -320, 220, 260), (-200, 330, 220, 260),
+         (650, -150, 185, 220), (-780, 200, 170, 200), (820, 220, 150, 180), (-950, -120, 140, 165),
+         (-150, 40, 560, 300), (260, -40, 480, 250), (-480, 100, 450, 230), (-60, -60, 770, 220), (130, 120, 690, 180)]
+    out = [(cx + a * s, cy + b * s, CBASE + z * s * 0.9 - r * s * 0.15, r * s, 0) for (a, b, z, r) in M]
+    # the foot: (along, across, radius, hang below the condensation level before the squash)
+    P = [(-640, -40, 330, 40), (-250, 150, 380, 70), (130, -110, 400, 30), (500, 90, 350, 85), (800, -60, 270, 20),
+         (-880, 160, 240, 55), (-120, -330, 300, 25), (330, 330, 290, 60), (-470, -290, 260, 10)]
+    for (a, b, r, hang) in P:
+        out.append((cx + a * s, cy + b * s, CBASE + r * s * 0.07, r * s * 0.7, 0))      # mostly under the level: a pouch, not a balloon
+    hang_of = {len(M) + i: P[i][3] for i in range(len(P))}
+    ga = math.pi * (3 - math.sqrt(5))
+    kids = []
+    for pi_, (px, py, pz, pr, lv) in enumerate(out[:len(M)]):
+        if pz < CBASE + 120 * s:
+            continue
+        nk = 9 if pz > CBASE + 330 * s else 7          # the crown carries more heads than the flanks
+        for k in range(nk):
+            t = (k + 0.5) / nk
+            pol = math.acos(1 - t * (1 - math.cos(math.radians(118))))
+            az = k * ga + pi_ * 1.7 + 1
+            rr = pr * (0.30 + 0.24 * L.h(pi_, k, 5.5))
+            d = pr * 0.90
+            z = pz + d * math.cos(pol)
+            if rr < 70 * s or z - rr < CBASE + 40:
+                continue
+            kids.append((px + d * math.sin(pol) * math.cos(az), py + d * math.sin(pol) * math.sin(az), z, rr, 1))
+    # a sparse third tier on the sunlit crown only: three heads on each large child, 0.40-0.55 of it
+    g2 = []
+    for ki, (px, py, pz, pr, lv) in enumerate(kids):
+        if pr < 80 * s or pz < CBASE + 260 * s:
+            continue
+        for k in range(4):
+            t = (k + 0.5) / 4
+            pol = math.acos(1 - t * (1 - math.cos(math.radians(78))))
+            az = k * ga + ki * 2.3
+            rr = pr * (0.36 + 0.16 * L.h(ki, k, 7.7))
+            d = pr * 0.88
+            g2.append((px + d * math.sin(pol) * math.cos(az), py + d * math.sin(pol) * math.sin(az), pz + d * math.cos(pol), rr, 2))
+    kids += g2
+    H = np.array(out + kids, float)
+    return H, hang_of
+
+
+def sdf_union_smooth(name, S, voxel, mean_width=2, mean_iter=3):
+    """spheres -> one closed mesh through an OpenVDB SDF union, then the level set's mean filter (rounds the creases
+    where spheres meet into merged lobes); applied"""
+    S = np.asarray(S, float)
+    me = bpy.data.meshes.new(name + '_src')
+    me.from_pydata([tuple(p) for p in S[:, :3]], [], [])
+    a = me.attributes.new('r', 'FLOAT', 'POINT'); a.data.foreach_set('value', S[:, 3].astype(np.float32))
+    ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
+    ng = bpy.data.node_groups.new('sdfs_' + name, 'GeometryNodeTree')
+    ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
+    ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    N = ng.nodes; Lk = ng.links.new
+    gi = N.new('NodeGroupInput'); go = N.new('NodeGroupOutput')
+    na = N.new('GeometryNodeInputNamedAttribute'); na.data_type = 'FLOAT'; na.inputs['Name'].default_value = 'r'
+    mp = N.new('GeometryNodeMeshToPoints'); Lk(gi.outputs[0], mp.inputs['Mesh']); Lk(na.outputs[0], mp.inputs['Radius'])
+    sd = N.new('GeometryNodePointsToSDFGrid'); sd.inputs['Voxel Size'].default_value = voxel
+    Lk(mp.outputs[0], sd.inputs['Points'])
+    na2 = N.new('GeometryNodeInputNamedAttribute'); na2.data_type = 'FLOAT'; na2.inputs['Name'].default_value = 'r'
+    Lk(na2.outputs[0], sd.inputs['Radius'])
+    g = sd.outputs[0]
+    if mean_iter:
+        # re-voxelize the union's surface with a wide narrow band, so the mean filter has valid distances to work on
+        g2m = N.new('GeometryNodeGridToMesh'); g2m.inputs['Threshold'].default_value = 0.0; Lk(g, g2m.inputs['Grid'])
+        m2s = N.new('GeometryNodeMeshToSDFGrid'); m2s.inputs['Voxel Size'].default_value = voxel
+        m2s.inputs['Band Width'].default_value = 2 * mean_width * mean_iter + 3
+        Lk(g2m.outputs[0], m2s.inputs['Mesh']); g = m2s.outputs[0]
+        mn = N.new('GeometryNodeSDFGridMean'); mn.inputs['Width'].default_value = mean_width; mn.inputs['Iterations'].default_value = mean_iter
+        Lk(g, mn.inputs['Grid']); g = mn.outputs[0]
+    gm = N.new('GeometryNodeGridToMesh'); gm.inputs['Threshold'].default_value = 0.0
+    Lk(g, gm.inputs['Grid']); Lk(gm.outputs[0], go.inputs[0])
+    mod = ob.modifiers.new('sdf', 'NODES'); mod.node_group = ng
+    ev = ob.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    m2 = bpy.data.meshes.new_from_object(ev)
+    ob.modifiers.clear(); old = ob.data; ob.data = m2; bpy.data.meshes.remove(old); bpy.data.node_groups.remove(ng)
+    m2.materials.clear()
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(m2)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)      # the filtered level set comes back with mixed winding
+    bm.to_mesh(m2); bm.free()
+    m2.shade_smooth()
+    return ob
+
+
+def cloud_mesh_arrays(voxel=11.0):
+    """V (n,3), T (m,3) of the one cloud, cached in bake/cloud_v2.npz (built once; every shot loads the same mesh)"""
+    p = f'{BAKE}/cloud_v2.npz'
+    if os.path.exists(p):
+        z = np.load(p)
+        return z['V'], z['T'], z['H']
+    H, hang_of = cloud_heads()
+    ob = sdf_union_smooth('cloud_build', H[:, :4], voxel, mean_width=int(os.environ.get('CMW', '1')), mean_iter=int(os.environ.get('CMEAN', '2')))
+    V, T, _ = D.mesh_arrays(ob)
+    V = V.astype(np.float64)
+    # the pouches: each foot sphere hangs by its stated depth (a smooth bump field under the condensation level)
+    # the base: a C1 squash under the condensation level (slope 1 at the level, SQUASH far under it; no crease),
+    # then each pouch lowered by its stated hang where it already hangs (round pouches of different depths)
+    hang = np.zeros(len(V))
+    for i, hd in hang_of.items():
+        x, y, z, r, _ = H[i]
+        dd = np.hypot(V[:, 0] - x, V[:, 1] - y) / r
+        hang += hd * CS * np.exp(-2.2 * dd * dd)
+    d = np.minimum(V[:, 2] - CBASE, 0.0)
+    Bk = 25.0
+    V[:, 2] = np.where(d < 0, CBASE + SQUASH * d - (1 - SQUASH) * Bk * (1 - np.exp(d / Bk)), V[:, 2])
+    depth = np.clip((CBASE - V[:, 2]) / 50.0, 0, 1)
+    V[:, 2] -= hang * depth * 0.30
+    bpy.data.objects.remove(ob)
+    np.savez_compressed(p, V=V.astype(np.float32), T=T.astype(np.int32), H=H.astype(np.float32))
+    return V.astype(np.float32), T.astype(np.int32), H.astype(np.float32)
+
+
+def cloud_object(mat, name='cloud', offset=(0.0, 0.0, 0.0)):
+    V, T, H = cloud_mesh_arrays()
+    ob = D.mesh(name, V + np.asarray(offset, np.float32), T, mat=mat, smooth=True)
+    return ob, H
+
+
+def cloud_dusk_colours(ob, H):
+    """A's sunset cumulus light, with the honey glow from within removed (condition 3: no orange underglow) and the
+    underside a cool value from a darker heart to a lighter, lifted rim (the pouches read by their rims)"""
+    V, _, Nn = D.mesh_arrays(ob)
+    col = A.cloud_light(V, Nn, H, CBASE, glow_pools=())
+    # rim light on the pouches: where a pouch turns from its underside up into its flank it catches the sky (a lit
+    # rim round each darker heart); keyed on the normal only, so it follows every pouch's own outline
+    nz = -Nn[:, 2]
+    turn = np.clip((nz - 0.2) / 0.35, 0, 1) * np.clip((0.92 - nz) / 0.25, 0, 1)
+    col = col + D.lin3('#A08EBA')[None] * (turn * 0.30 * np.clip((CBASE - 5 - V[:, 2]) / 25.0, 0, 1))[:, None]
+    # painterly value break-up in world space (about 160 m and 60 m dabs, +-7 %): no plastic, fixed to the cloud
+    vn = 0.65 * L.value_noise(V[:, 0] + 0.7 * V[:, 2], V[:, 1] - 0.4 * V[:, 2], 160.0, 3.0) + 0.35 * L.value_noise(V[:, 0] - V[:, 2], V[:, 1] + V[:, 2], 60.0, 4.0)
+    col = col * (1.0 + 0.14 * (vn - 0.5))[:, None]
+    # more value design than A's (its cloud read as one pink-lavender mass at 3 km): spread the values about their
+    # mean luminance, the sunlit side warmer, the shade side cooler
+    lum = (col * np.array([0.2126, 0.7152, 0.0722])).sum(1, keepdims=True)
+    m = float(np.median(lum))
+    lum2 = np.clip(m + (lum - m) * 1.35, 0.02, None)
+    col = col * (lum2 / np.maximum(lum, 1e-4))                 # value only: the hues stay A's
+    S = A.sun_vec()
+    sun = np.clip(Nn @ S, 0, 1)[:, None]
+    col = col * (1 - 0.20 * sun) + D.lin3('#FFC58E')[None] * 0.28 * sun ** 1.5
+    col = col + (D.lin3('#6A6898') - col) * (0.15 * np.clip(-(Nn @ S), 0, 1) * (1 - np.clip(-Nn[:, 2], 0, 1)))[:, None]
+    D.set_pattr(ob, 'col', col.astype(np.float32))
+    return col
+
+
+# ======================================================================== tokens (condition 4)
+def gn_tokens_group(name='tokens_gn'):
+    """Geometry Nodes: seed points (attributes cid, phase, spd, spx, lpx, br) are moved along their stream's curve by
+    scene time (Sample Curve, by length), sized in pixels from the camera's distance (screen-steady size, world-steady
+    place), and each becomes a streak instance aligned head-first to the path's tangent; realized, so the token mesh
+    keeps one topology every frame (Cycles' deformation blur works). 'w' (the path envelope: fade in at the source,
+    fade out before the cloud's base) rides to the shader."""
+    ng = bpy.data.node_groups.get(name)
+    if ng:
+        return ng
+    ng = bpy.data.node_groups.new(name, 'GeometryNodeTree')
+    I = ng.interface
+    I.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
+    for nm, st in (('Paths', 'NodeSocketObject'), ('Streak', 'NodeSocketObject'), ('Camera', 'NodeSocketObject'),
+                   ('Material', 'NodeSocketMaterial')):
+        I.new_socket(nm, in_out='INPUT', socket_type=st)
+    s = I.new_socket('fpx', in_out='INPUT', socket_type='NodeSocketFloat'); s.default_value = 1280.0
+    s = I.new_socket('fade0', in_out='INPUT', socket_type='NodeSocketFloat'); s.default_value = 0.70
+    s = I.new_socket('fade1', in_out='INPUT', socket_type='NodeSocketFloat'); s.default_value = 0.90
+    s = I.new_socket('t0', in_out='INPUT', socket_type='NodeSocketFloat'); s.default_value = 0.0
+    s = I.new_socket('zf0', in_out='INPUT', socket_type='NodeSocketFloat'); s.default_value = 1.0e6
+    s = I.new_socket('zf1', in_out='INPUT', socket_type='NodeSocketFloat'); s.default_value = 1.1e6
+    I.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    N = ng.nodes; Lk = ng.links.new
+    gi = N.new('NodeGroupInput'); go = N.new('NodeGroupOutput')
+
+    def attr(nm, typ='FLOAT'):
+        n = N.new('GeometryNodeInputNamedAttribute'); n.data_type = typ; n.inputs['Name'].default_value = nm
+        return n.outputs['Attribute']
+
+    def m(op, a, b=None, c=None):
+        n = N.new('ShaderNodeMath'); n.operation = op
+        for i, v in enumerate((a, b, c)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            else:
+                Lk(v, n.inputs[i])
+        return n.outputs[0]
+    po = N.new('GeometryNodeObjectInfo'); po.transform_space = 'ORIGINAL'; Lk(gi.outputs['Paths'], po.inputs['Object'])
+    so = N.new('GeometryNodeObjectInfo'); so.transform_space = 'ORIGINAL'; Lk(gi.outputs['Streak'], so.inputs['Object'])
+    co = N.new('GeometryNodeObjectInfo'); co.transform_space = 'ORIGINAL'; Lk(gi.outputs['Camera'], co.inputs['Object'])
+    st = N.new('GeometryNodeInputSceneTime')
+    tsec = m('ADD', st.outputs['Seconds'], gi.outputs['t0'])
+    f = m('FRACT', m('ADD', attr('phase'), m('MULTIPLY', tsec, attr('spd'))))
+    sc_ = N.new('GeometryNodeSampleCurve'); sc_.mode = 'FACTOR'; sc_.use_all_curves = False
+    Lk(po.outputs['Geometry'], sc_.inputs['Curves'])
+    Lk(f, sc_.inputs['Factor'])
+    cid = N.new('FunctionNodeFloatToInt'); cid.rounding_mode = 'ROUND'; Lk(attr('cid'), cid.inputs[0])
+    Lk(cid.outputs[0], sc_.inputs['Curve Index'])
+    sp = N.new('GeometryNodeSetPosition')
+    Lk(gi.outputs['Geometry'], sp.inputs['Geometry']); Lk(sc_.outputs['Position'], sp.inputs['Position'])
+    # envelope: in over the first 6 % of the path, out between fade0 and fade1 (before the base)
+    e_in = N.new('ShaderNodeMapRange'); e_in.interpolation_type = 'SMOOTHSTEP'
+    Lk(f, e_in.inputs['Value']); e_in.inputs['From Min'].default_value = 0.0; e_in.inputs['From Max'].default_value = 0.06
+    e_out = N.new('ShaderNodeMapRange'); e_out.interpolation_type = 'SMOOTHSTEP'
+    Lk(f, e_out.inputs['Value']); Lk(gi.outputs['fade0'], e_out.inputs['From Min']); Lk(gi.outputs['fade1'], e_out.inputs['From Max'])
+    e_out.inputs['To Min'].default_value = 1.0; e_out.inputs['To Max'].default_value = 0.0
+    # and out by height: every token is gone before it reaches the cloud's base (no lit ring under the cloud)
+    sxz = N.new('ShaderNodeSeparateXYZ'); Lk(sc_.outputs['Position'], sxz.inputs[0])
+    e_z = N.new('ShaderNodeMapRange'); e_z.interpolation_type = 'SMOOTHSTEP'
+    Lk(sxz.outputs['Z'], e_z.inputs['Value']); Lk(gi.outputs['zf0'], e_z.inputs['From Min']); Lk(gi.outputs['zf1'], e_z.inputs['From Max'])
+    e_z.inputs['To Min'].default_value = 1.0; e_z.inputs['To Max'].default_value = 0.0
+    w = m('MULTIPLY', m('MULTIPLY', m('MULTIPLY', e_in.outputs['Result'], e_out.outputs['Result']), e_z.outputs['Result']), attr('br'))
+    sw = N.new('GeometryNodeStoreNamedAttribute'); sw.data_type = 'FLOAT'; sw.domain = 'POINT'; sw.inputs['Name'].default_value = 'w'
+    Lk(sp.outputs['Geometry'], sw.inputs['Geometry']); Lk(w, sw.inputs['Value'])
+    # size in metres from the pixel size at this distance
+    pos = N.new('GeometryNodeInputPosition')
+    dv = N.new('ShaderNodeVectorMath'); dv.operation = 'DISTANCE'; Lk(pos.outputs[0], dv.inputs[0]); Lk(co.outputs['Location'], dv.inputs[1])
+    k = m('DIVIDE', dv.outputs['Value'], gi.outputs['fpx'])
+    sxy = m('MULTIPLY', k, attr('spx'))
+    sz = m('MULTIPLY', k, attr('lpx'))
+    cmb = N.new('ShaderNodeCombineXYZ'); Lk(sxy, cmb.inputs[0]); Lk(sxy, cmb.inputs[1]); Lk(sz, cmb.inputs[2])
+    al = N.new('FunctionNodeAlignRotationToVector'); al.axis = 'Z'; Lk(sc_.outputs['Tangent'], al.inputs['Vector'])
+    ip = N.new('GeometryNodeInstanceOnPoints')
+    Lk(sw.outputs['Geometry'], ip.inputs['Points']); Lk(so.outputs['Geometry'], ip.inputs['Instance'])
+    Lk(al.outputs[0], ip.inputs['Rotation']); Lk(cmb.outputs[0], ip.inputs['Scale'])
+    ri = N.new('GeometryNodeRealizeInstances'); Lk(ip.outputs[0], ri.inputs[0])
+    sm = N.new('GeometryNodeSetMaterial'); Lk(ri.outputs[0], sm.inputs['Geometry']); Lk(gi.outputs['Material'], sm.inputs['Material'])
+    Lk(sm.outputs[0], go.inputs[0])
+    return ng
+
+
+def streak_object(name='streak_unit'):
+    """the unit streak: head at the origin (radius 1), tail at z = -1 (radius 0.3); attribute s = 1 at the head, 0 at
+    the tail. Hidden from render; the token instances copy it."""
+    if name in bpy.data.objects:
+        return bpy.data.objects[name]
+    rings = [(0.18, 0.0, 1.0), (0.0, 0.85, 1.0), (-0.12, 1.0, 0.97), (-0.45, 0.72, 0.6), (-1.0, 0.3, 0.0)]
+    seg = 8
+    V, F, S = [], [], []
+    for (z, r, s) in rings:
+        for k in range(seg):
+            a = 2 * math.pi * k / seg
+            V.append((r * math.cos(a), r * math.sin(a), z)); S.append(s)
+    for i in range(len(rings) - 1):
+        for k in range(seg):
+            k2 = (k + 1) % seg
+            F.append([i * seg + k, i * seg + k2, (i + 1) * seg + k2, (i + 1) * seg + k])
+    F.append([(len(rings) - 1) * seg + k for k in range(seg)][::-1])
+    ob = D.mesh(name, np.array(V), F, pattrs={'s': np.array(S)}, smooth=True)
+    ob.hide_render = True
+    ob.hide_viewport = True
+    return ob
+
+
+def mat_token(name, col, strength=4.0, haze_scale=5.0):
+    """the token's light: honey emission, brightest at the head (s), scaled by the path envelope (w); the tail fades
+    to transparent"""
+    m = bpy.data.materials.new(name)
+    nt = D.nodes(m); N = nt.nodes; Lk = nt.links.new
+    rgb = N.new('ShaderNodeRGB'); rgb.outputs[0].default_value = D.lin(col)
+    hz = N.new('ShaderNodeGroup'); hz.node_tree = A.haze_group(); hz.inputs['Scale'].default_value = haze_scale
+    Lk(rgb.outputs[0], hz.inputs['Color'])
+    a_s = N.new('ShaderNodeAttribute'); a_s.attribute_name = 's'
+    a_w = N.new('ShaderNodeAttribute'); a_w.attribute_name = 'w'
+    pw = N.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 1.6; Lk(a_s.outputs['Fac'], pw.inputs[0])
+    al = N.new('ShaderNodeMath'); al.operation = 'MULTIPLY_ADD'; al.inputs[1].default_value = 0.85; al.inputs[2].default_value = 0.15
+    Lk(pw.outputs[0], al.inputs[0])
+    aw = N.new('ShaderNodeMath'); aw.operation = 'MULTIPLY'; aw.use_clamp = True; Lk(al.outputs[0], aw.inputs[0]); Lk(a_w.outputs['Fac'], aw.inputs[1])
+    e = N.new('ShaderNodeEmission'); Lk(hz.outputs[0], e.inputs['Color']); e.inputs['Strength'].default_value = strength
+    tr = N.new('ShaderNodeBsdfTransparent')
+    mx = N.new('ShaderNodeMixShader'); Lk(aw.outputs[0], mx.inputs[0]); Lk(tr.outputs[0], mx.inputs[1]); Lk(e.outputs[0], mx.inputs[2])
+    o = N.new('ShaderNodeOutputMaterial'); Lk(mx.outputs[0], o.inputs['Surface'])
+    return m
+
+
+def paths_object(name, paths):
+    """a curves object, one POLY spline per stream (the world-fixed tracks the tokens ride)"""
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'
+    for P in paths:
+        sp = cu.splines.new('POLY'); sp.points.add(len(P) - 1)
+        for i, p in enumerate(P):
+            sp.points[i].co = (float(p[0]), float(p[1]), float(p[2]), 1.0)
+    ob = bpy.data.objects.new(name, cu)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.hide_render = True
+    return ob
+
+
+def token_system(name, paths, per_stream, cam_ob, fpx, mat, spx=2.2, lpx=16.0, spd=None, br=None, fade=(0.70, 0.90), t0=0.0, seed=0.0, zfade=(1.0e6, 1.1e6)):
+    """tokens on the given world paths: per_stream[i] tokens on path i, evenly phased plus a fixed hash offset.
+    spx, lpx: half-width and length in px (scalars or per stream); spd: path fraction per second per stream."""
+    po = paths_object(name + '_paths', paths)
+    so = streak_object()
+    P, CID, PH, SP, SX, LX, BR = [], [], [], [], [], [], []
+    for i, n in enumerate(per_stream):
+        for k in range(n):
+            P.append(paths[i][0]); CID.append(i)
+            PH.append(((k + L.h(i, k, seed + 3.3) * 0.8) / n) % 1.0)
+            SP.append(spd[i] if spd is not None else 0.08)
+            SX.append((spx[i] if np.ndim(spx) else spx) * (0.85 + 0.3 * L.h(i, k, seed + 1.1)))
+            LX.append((lpx[i] if np.ndim(lpx) else lpx) * (0.8 + 0.4 * L.h(i, k, seed + 2.2)))
+            BR.append((br[i] if br is not None else 1.0) * (0.75 + 0.25 * L.h(i, k, seed + 4.4)))
+    ob = D.mesh(name, np.array(P), [], pattrs=None)
+    for nm, a in (('cid', CID), ('phase', PH), ('spd', SP), ('spx', SX), ('lpx', LX), ('br', BR)):
+        D.set_pattr(ob, nm, np.array(a, np.float32))
+    md = ob.modifiers.new('tokens', 'NODES')
+    md.node_group = gn_tokens_group()
+    ids = {s.name: s.identifier for s in md.node_group.interface.items_tree if s.item_type == 'SOCKET' and s.in_out == 'INPUT'}
+
+    def setin(nm, v):
+        try:
+            getattr(md.properties.inputs, ids[nm]).value = v          # Blender 5.x
+        except AttributeError:
+            md[ids[nm]] = v
+    for nm, v in (('Paths', po), ('Streak', so), ('Camera', cam_ob), ('Material', mat), ('fpx', float(fpx)),
+                  ('fade0', float(fade[0])), ('fade1', float(fade[1])), ('t0', float(t0)), ('zf0', float(zfade[0])), ('zf1', float(zfade[1]))):
+        setin(nm, v)
+    ob.data.materials.append(mat)
+    return ob, po
+
+
+def bezier_pts(P0, P1, P2, P3, n):
+    t = np.linspace(0, 1, n)[:, None]
+    return ((1 - t) ** 3) * P0 + 3 * ((1 - t) ** 2) * t * P1 + 3 * (1 - t) * t * t * P2 + t ** 3 * P3
+
+
+def tube_px(name, pts, cam, px, mat, seg=10, taper=None):
+    """a tube whose diameter is px pixels at every point (from the camera geometry); taper (n,) multiplies it"""
+    pts = np.asarray(pts, float)
+    z = cam.cam(pts)[:, 2]
+    r = z * (px / 2.0) / cam.fpx
+    if taper is not None:
+        r = r * np.asarray(taper)
+    ob = B.tube(name, pts, r, mat, seg=seg)
+    return ob
+
+
+
+def mat_stream(name, col, strength=2.5, alpha=1.0):
+    """a stream's thread: emission whose alpha is the attribute 'a' (the path envelope baked per vertex)"""
+    m = bpy.data.materials.new(name)
+    nt = D.nodes(m); N = nt.nodes; Lk = nt.links.new
+    at = N.new('ShaderNodeAttribute'); at.attribute_name = 'a'
+    mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.use_clamp = True; mu.inputs[1].default_value = alpha
+    Lk(at.outputs['Fac'], mu.inputs[0])
+    e = N.new('ShaderNodeEmission'); e.inputs['Color'].default_value = D.lin(col); e.inputs['Strength'].default_value = strength
+    hz = N.new('ShaderNodeGroup'); hz.node_tree = A.haze_group(); hz.inputs['Scale'].default_value = 5.0
+    rgb = N.new('ShaderNodeRGB'); rgb.outputs[0].default_value = D.lin(col); Lk(rgb.outputs[0], hz.inputs['Color']); Lk(hz.outputs[0], e.inputs['Color'])
+    tr = N.new('ShaderNodeBsdfTransparent')
+    mx = N.new('ShaderNodeMixShader'); Lk(mu.outputs[0], mx.inputs[0]); Lk(tr.outputs[0], mx.inputs[1]); Lk(e.outputs[0], mx.inputs[2])
+    o = N.new('ShaderNodeOutputMaterial'); Lk(mx.outputs[0], o.inputs['Surface'])
+    return m
+
+
+def stream_thread(name, P, cam, px0, px1, mat, zfade, fin=0.04, seg=8):
+    """a stream's thread along path P: width px0 at the source to px1 at the far end (pixels), alpha 'a' fading in over
+    the first fin of the path and out by height (zfade) before the cloud's base"""
+    P = np.asarray(P, float)
+    t = np.linspace(0, 1, len(P))
+    a = np.clip(t / max(fin, 1e-6), 0, 1)
+    zf = np.clip((P[:, 2] - zfade[0]) / (zfade[1] - zfade[0]), 0, 1)
+    a = a * (1 - zf * zf * (3 - 2 * zf))
+    keep = np.where(a > 0.003)[0]
+    P, t, a = P[:keep[-1] + 2], t[:keep[-1] + 2], a[:keep[-1] + 2]
+    ob = tube_px(name, P, cam, 1.0, mat, seg=seg, taper=px0 + (px1 - px0) * t)
+    D.set_pattr(ob, 'a', np.repeat(a, seg).astype(np.float32))
+    return ob
+
+
+
+def spill(name, plane_y, rect, extent, col, k, fall=0.55, normal_sign=-1.0, res=0.08):
+    """warm light leaking from an opening onto the wall round it: an additive (transparent + emission) grid just in
+    front of the wall, strength k*exp(-d/fall) by the distance d (m) from the opening's rectangle; pre-lit, no noise"""
+    x0, x1, z0, z1 = rect
+    X0, X1, Z0, Z1 = extent
+    xs = np.arange(X0, X1 + 1e-6, res); zs = np.arange(Z0, Z1 + 1e-6, res)
+    V, F_, Wt = [], [], []
+    for j, z in enumerate(zs):
+        for i, x in enumerate(xs):
+            dx = max(x0 - x, 0.0, x - x1); dz = max(z0 - z, 0.0, z - z1)
+            V.append((x, plane_y, z)); Wt.append(k * math.exp(-math.hypot(dx, dz) / fall) * (0.0 if (dx == 0 and dz == 0) else 1.0))
+    nx = len(xs)
+    for j in range(len(zs) - 1):
+        for i in range(nx - 1):
+            a = j * nx + i
+            F_.append([a, a + 1, a + nx + 1, a + nx] if normal_sign < 0 else [a, a + nx, a + nx + 1, a + 1])
+    m = bpy.data.materials.new(name + '_m')
+    nt = D.nodes(m); N = nt.nodes; Lk = nt.links.new
+    at = N.new('ShaderNodeAttribute'); at.attribute_name = 'w'
+    e = N.new('ShaderNodeEmission'); e.inputs['Color'].default_value = D.lin(col); Lk(at.outputs['Fac'], e.inputs['Strength'])
+    tr = N.new('ShaderNodeBsdfTransparent')
+    ad = N.new('ShaderNodeAddShader'); Lk(tr.outputs[0], ad.inputs[0]); Lk(e.outputs[0], ad.inputs[1])
+    o = N.new('ShaderNodeOutputMaterial'); Lk(ad.outputs[0], o.inputs['Surface'])
+    ob = D.mesh(name, np.array(V), F_, mat=m, pattrs={'w': np.array(Wt, np.float32)})
+    ob.visible_shadow = False
+    return ob
+
+
+# ======================================================================== the figure (condition 1)
+def mat_lamplit(name, alb_kind, p, lamps, amb=('#5A5070', 0.55), rim=None, ao=0.35, haze=20.0, sheen=0.0, emit_add=None):
+    """C's material values lit by motivated lamps evaluated in the shader (pre-lit: no light sampling, no noise).
+    lamps: [(pos (3,), hex colour, intensity, falloff radius m, wrap)]; amb: (hex, k) the set's soft fill, stronger
+    on up-facing parts; rim: (direction toward the rim light (3,), hex, k); ao: contact occlusion strength (Cycles AO,
+    0.12 m); sheen: cloth's grazing-angle lift (C's sheen 0.3 on cloth)."""
+    import blib
+    m, b = new_material(name)
+    tc = b.node('ShaderNodeTexCoord')
+    co = tc.outputs['Object']
+    if alb_kind == 'flat':
+        col = b.rgb(p['c'])
+    else:
+        col, height, bf = blib.ALB[alb_kind](b, co, p)
+    geo = b.geo()
+    Nn = geo.outputs['Normal']
+    P = geo.outputs['Position']
+    up = b.clamp01(b.add(0.6, b.mul(0.4, b.sep(Nn)[2])))
+    acc = b.cscale(b.cmul(col, b.rgb(amb[0])), b.mul(amb[1], up))
+    for (lp, lc, k, r, wrap) in lamps:
+        Lv = b.vmath('SUBTRACT', b.vec(tuple(float(v) for v in lp)), P)
+        d = b.vmath('LENGTH', Lv)
+        Ln = b.vmath('NORMALIZE', Lv)
+        ndl = b.dot(Nn, Ln)
+        wr = b.clamp01(b.math('DIVIDE', b.add(ndl, wrap), 1.0 + wrap))
+        q = b.math('DIVIDE', d, r)
+        fall = b.math('DIVIDE', k, b.add(1.0, b.mul(q, q)))
+        acc = b.cadd(acc, b.cscale(b.cmul(col, b.rgb(lc)), b.mul(wr, fall)))
+    I = geo.outputs['Incoming']
+    facing = b.math('ABSOLUTE', b.dot(Nn, I))
+    if sheen:
+        acc = b.cadd(acc, b.cscale(b.cmul(col, b.rgb(amb[0])), b.mul(sheen, b.smooth(0.3, 1.0, b.sub(1.0, facing)))))
+    if rim:
+        rd, rc, rk = rim
+        rdv = b.vmath('NORMALIZE', b.vec(tuple(float(v) for v in rd)))
+        rr = b.mul(b.smooth(0.45, 0.95, b.sub(1.0, facing)), b.clamp01(b.dot(Nn, rdv)))
+        acc = b.cadd(acc, b.cscale(b.rgb(rc), b.mul(rr, rk)))
+    if ao:
+        aon = b.node('ShaderNodeAmbientOcclusion'); aon.samples = 6
+        b._set(aon.inputs['Distance'], 0.12)
+        occ = b.mul(b.sub(1.0, aon.outputs['AO']), ao)
+        acc = b.cscale(acc, b.sub(1.0, occ))
+    if emit_add is not None:
+        acc = b.cadd(acc, b.rgb(emit_add))
+    hz = b.node('ShaderNodeGroup'); hz.node_tree = A.haze_group(); hz.inputs['Scale'].default_value = haze
+    b.nt.links.new(acc, hz.inputs['Color'])
+    b.out_emission(hz.outputs[0])
+    return m
+
+
+def person_lit(key, pose, expr, origin, yaw, lamps, amb=('#5A5070', 0.55), rim=None, tag=None, haze=20.0, screen_col=None):
+    """a bpeople3 figure (geometry and design unchanged, incl. her fixed bob) re-shaded with mat_lamplit per part.
+    The catch-lights and the prop's screen stay emissive."""
+    import blib
+    import bpeople3 as BP3
+    spec = BP3.CAST[key]
+    objs = BP3.person(key, pose=pose, expr=expr, origin=origin, yaw_deg=yaw, mode='emit', look=blib.LOOK_DUSK, tag=tag)
+    skin = spec['skin']
+    parts = dict(
+        skin=('skin', dict(c=skin, space='OBJECT', bscale=10.0), 0.0),
+        nose=('skin', dict(c=skin, space='OBJECT', bscale=10.0), 0.0),
+        hair=('hair2', dict(c=spec['hair'], space='OBJECT', sheen_z=origin[2] + spec['H'] * 0.955, sheen_w=spec['H'] * 0.016,
+                            sheen_c=BP3.blib_lighter(spec['hair']), lock_scale=6.0), 0.15),
+        top=('cloth2', dict(c=spec['top'], space='OBJECT', fold_scale=2.4, fold=0.05), 0.3),
+        rib=('cloth2', dict(c=BP3.blib_darker(spec['top'], 0.88), space='OBJECT'), 0.3),
+        bottom=('cloth2', dict(c=spec['bottom'], space='OBJECT', fold_scale=2.0, fold=0.05), 0.3),
+        shoe=('flat', dict(c=spec['shoe']), 0.0),
+        brow=('flat', dict(c=BP3.blib_darker(spec['hair'])), 0.0),
+        mouth=('flat', dict(c='#8A4A44'), 0.0),
+        inner=('flat', dict(c='#4A2624'), 0.0),
+        cheek=('flat', dict(c=sflib.mix_hex(skin, '#E58A7A', 0.45)), 0.0),
+        eye=('flat', dict(c='#2A201E'), 0.0),
+        prop=('flat', dict(c='#3E3A46'), 0.0),
+        paper=('flat', dict(c='#F2EBDD'), 0.0),
+        glasses=('flat', dict(c='#3A3036'), 0.0),
+    )
+    mats = {}
+    for ob in objs:
+        if ob.type not in ('MESH', 'CURVE'):
+            continue
+        part = ob.name.rsplit('_', 1)[-1]
+        if part in ('white',):
+            continue
+        if part == 'screen':
+            if screen_col:
+                ob.data.materials.clear(); ob.data.materials.append(D.mat_emit(f'{ob.name}_m', screen_col, 1.6))
+            continue
+        if part not in parts:
+            continue
+        if part not in mats:
+            kind, p, sh = parts[part]
+            mats[part] = mat_lamplit(f'{key}_{part}_lit', kind, p, lamps, amb=amb, rim=rim, haze=haze, sheen=sh,
+                                     ao=0.0 if part in ('eye', 'brow', 'mouth', 'inner') else 0.35)
+        ob.data.materials.clear()
+        ob.data.materials.append(mats[part])
+    return objs
+
+
+# ======================================================================== checks
+from pkit_measure import lum, type_measure  # noqa: E402,F401
+
+
+def seg_cross(P, Q):
+    """True if 2-D polylines P (n,2) and Q (m,2) properly intersect (shared end points do not count)"""
+    def orient(a, b, c):
+        return (b[..., 0] - a[..., 0]) * (c[..., 1] - a[..., 1]) - (b[..., 1] - a[..., 1]) * (c[..., 0] - a[..., 0])
+    a0, a1 = P[:-1][:, None], P[1:][:, None]
+    b0, b1 = Q[:-1][None], Q[1:][None]
+    d1 = orient(a0, a1, b0); d2 = orient(a0, a1, b1); d3 = orient(b0, b1, a0); d4 = orient(b0, b1, a1)
+    hit = (d1 * d2 < 0) & (d3 * d4 < 0)
+    return bool(hit.any())
+
+
+def streams_crossings(cam, paths, cut=(0.0, 1.0)):
+    """pairs of stream paths that cross each other on screen (each path cut to the visible part of its envelope)"""
+    S = []
+    for P in paths:
+        P = np.asarray(P)
+        n = len(P)
+        P = P[int(cut[0] * (n - 1)):int(cut[1] * (n - 1)) + 1]
+        u, v, z = cam.px(P)
+        S.append(np.stack([u, v], 1)[z > 0])
+    bad = []
+    for i in range(len(S)):
+        for j in range(i + 1, len(S)):
+            if len(S[i]) > 1 and len(S[j]) > 1 and seg_cross(S[i], S[j]):
+                bad.append((i, j))
+    return bad
+
+
+def views(p):
+    from PIL import Image
+    im = Image.open(p).convert('RGB')
+    im.resize((480, 270), Image.LANCZOS).save(p.replace('.png', '_480.png'))
+    im.resize((390, 219), Image.LANCZOS).save(p.replace('.png', '_390.png'))
+
+
+def log(path, d):
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    old.update(d)
+    json.dump(old, open(path, 'w'), indent=1)
+
+
+def save_blend(path):
+    for img in bpy.data.images:
+        if img.packed_file:
+            img.unpack(method='REMOVE')
+    bpy.ops.wm.save_as_mainfile(filepath=path, compress=True)
+    if os.path.exists(path + '1'):
+        os.remove(path + '1')
