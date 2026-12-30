@@ -3,9 +3,10 @@ import bpy,os,sys,time,json,argparse
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
-import studio, camera, arrows, light, sound
+import studio, camera, arrows, light, sound, edits
 
 def build(cfg, path):
+    edits.validate(cfg)
     start=time.perf_counter()
     def log(msg):
         print('BUILD %.2fs'%(time.perf_counter()-start),msg,flush=True)
@@ -29,6 +30,7 @@ def build(cfg, path):
     arrows.build(group('Bearings'),meshes,cfg)
     log('bearings')
     studio.build(s,art,cfg,group)
+    edits.sphere(s,cfg.get('retract'))
     log('performance')
     light.build(s,group('Origin grid'))
     sound.build(s,blend_path=str(path),markers=cfg['markers'])
@@ -49,4 +51,6 @@ if __name__=='__main__':
     cli.add_argument('--settings',type=Path,default=ROOT/'chapter.json')
     cli.add_argument('--out',type=Path,default=ROOT/'Chapter-2.blend')
     args=cli.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
+    if args.out.exists():
+        raise FileExistsError('Preserve existing Blender edits. Supply --out with a fresh filename.')
     build(json.loads(args.settings.read_text()),args.out.resolve())
