@@ -2,6 +2,10 @@
 
 On this branch [HQ.json](HQ.json) retains the production lineage. The active work is confined to section-zero/blender/chapter-02. Hadi approved one native scene, one continuous camera and one asset definition per recurring element. Preserve the incoming Clean Arrows cut, all prior sources and the B083 exit. The older records below govern their own releases.
 
+Hadi’s Chapter 2 review governs each revision. Deliver the playable review privately to his Google Drive and verify the received file. Observe any separate transfer restrictions on sensitive source media. Check musical continuity against one consecutive source interval over the entire chapter, including inside former units. A hash of a historical mix cannot establish that. Listen across prior joins and reported interruptions. Preserve the narrator’s timing.
+
+Each bent teaching map has thirteen bearings, a short, sharp turn at its own hub, and three or five named examples at the teaching moment. Keep the feature pair legible. Reuse its real word family, the shared heads and established colors. Make projection and perpendicular guides dashed, mark the common perpendicular when introduced, and inspect the gaps, label clearance and membership on rendered frames. Do not add observations to measured sets to reach a graphic count.
+
 # Quadrillions film
 
 This branch builds the November Unit One film from the supplied Google Drive production batch. Use a cloud workspace and the GitHub connection. Hadi's personal laptop is outside this workflow. Keep remote commands noninteractive and bounded. Record an executable checkpoint on this branch after verifying each major increment so another session can resume.
