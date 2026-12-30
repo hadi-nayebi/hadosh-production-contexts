@@ -1,0 +1,88 @@
+event,beat,source_id,kind,start_sample,stop_sample,timing,text
+B049/01,B049,B049,speech,33600,83520,approximate,Remember this photograph?
+B049/02,B049,B049,speech,107040,286560,approximate,"We gave each boat word two numbers, one for size and one for history."
+B049/03,B049,B049,speech,298080,381120,approximate,Together they gave each word a direction.
+B050/01,B050,B050,speech,430560,512640,approximate,Then we gave speed its own axis.
+B050/02,B050,B050,speech,535200,720000,approximate,That third number lifted some arrows above the plane and sent others below it.
+B051/01,B051,B051,speech,749760,857280,approximate,"Here, each boat sits at the tip of its arrow."
+B051/02,B051,B051,speech,869280,1030560,approximate,"Size, history, and speed show how one differs from the next."
+B051/03,B051,B051,speech,1068000,1129920,approximate,But what makes them all boats?
+B052/01,B052,B052,speech,1204320,1363680,approximate,"What they share needs one more direction, perpendicular to all three."
+B052/02,B052,B052,speech,1392480,1472160,approximate,In the workshop there was no room for it.
+B052/03,B052,B052,speech,1490880,1538400,approximate,"In here, there is."
+B052.1/01,B052.1,B052.1,speech,1580160,1610400,approximate,Look closer.
+B052.1/02,B052.1,B052.1,speech,1752960,1863840,approximate,"Keep the tips where they are, and follow the arrows back."
+B052.1/03,B052.1,B052.1,speech,1874880,1916640,approximate,They don't start here.
+B052.1/04,B052.1,B052.1,speech,1939200,2035200,approximate,"Their origin is much, much farther away."
+B053/01,B053,B053,speech,2078400,2195520,approximate,"From the side, most of each arrow runs together."
+B053.1/01,B053.1,B053.1,speech,2228160,2304480,approximate,There are two ways to draw these arrows.
+B053.1/02,B053.1,B053.1,speech,2330880,2420640,approximate,As straight lines from the distant origin.
+B053.1/03,B053.1,B053.1,speech,2463840,2615520,approximate,"That way, every arrow carries the long part they all have in common."
+B053.1/04,B053.1,B053.1,speech,2657280,2737920,approximate,Or bend them at the local origin.
+B053.1/05,B053.1,B053.1,speech,2767680,2919840,approximate,"In higher dimensions, they share a direction perpendicular to all three."
+B053.1/06,B053.1,B053.1,speech,2942400,3019680,approximate,"Here, we magnify their differences."
+B053.1/07,B053.1,B053.1,speech,3056160,3212160,approximate,"We'll stay with the straight lines, and bring the local view back when we need it."
+B054/01,B054,B054,speech,3277440,3483360,approximate,"On the tray, those tips looked far apart, as if each boat pointed its own way."
+B054/02,B054,B054,speech,3513600,3624480,approximate,"From here, they point almost the same way."
+B055/01,B055,B055,speech,3658080,3735840,approximate,This middle arrow is their average.
+B055/02,B055,B055,speech,3751200,3912000,approximate,"Here in concept space, it stands for what makes a boat a boat."
+B055/03,B055,boatness,speech,3916800,4043520,authored,Let's make up a word for it. Boatness.
+B056/01,B056,return,speech,4089600,4240800,authored,Now look back down that arrow toward the local origin.
+B056/02,B056,B056,speech,4262880,4461600,approximate,"As the shafts line up, the pattern from our second photograph comes back into view."
+B057/01,B057,B057,speech,4511040,4571040,approximate,Our workshop map had a limit.
+B057/02,B057,B057,speech,4585920,4747680,approximate,"The houseboat and the cutter came close on size, age, and speed."
+B058/01,B058,B058,speech,4793280,4883040,approximate,One was designed to be a home.
+B058/02,B058,B058,speech,4895520,4958880,approximate,The other was built to patrol.
+B058/03,B058,B058,speech,4974720,5102880,approximate,Where could we put that difference on our three axes?
+B059/01,B059,B059,speech,5182560,5288160,approximate,We could describe these boats with many more properties.
+B059/02,B059,B059,speech,5302560,5430240,approximate,We chose three because we can picture three dimensions at once.
+B059.1/01,B059.1,purpose,speech,5452320,5505868,authored,Let's choose a different three.
+B059.1/02,B059.1,purpose,speech,5520960,5547586,authored,"This time,"
+B059.1/03,B059.1,purpose,speech,5559840,5658544,authored,we want to know what each boat is used for.
+B060/01,B060,B060,speech,5690880,5717760,approximate,"Try price,"
+B060/02,B060,B060,speech,5757120,5811360,approximate,"how much a boat can carry,"
+B060/03,B060,B060,speech,5846400,5917920,approximate,and the time people spend on board.
+B060/04,B060,B060,speech,5972160,6125280,approximate,"Together, they turn boats with similar uses toward similar directions."
+B061/01,B061,B061,speech,6194880,6243360,approximate,Some boats carry goods.
+B061/02,B061,B061,speech,6293280,6388800,approximate,Others are built for sport or patrol.
+B061/03,B061,B061,speech,6441120,6597600,approximate,A cruise ship and a houseboat both make room for people to stay aboard.
+R3/nearby,Discovery,nearby,speech,6648960,6798720,new,But staying on a boat and living on one are two different things.
+R3/asked,Discovery,asked,speech,6855840,7039200,new,"If boatness is what they all have in common, what does the houseboat add?"
+R3/add,Discovery,add,speech,7103040,7409760,new,"Let's take the little step from boatness to houseboat. If we start that step at the common origin, which way does it point?"
+R3/longhouse,Discovery,longhouse,speech,7484640,7703520,new,"Toward the idea of a house. After all, a houseboat is a boat you can live in."
+R3/withboats,Discovery,withboats,speech,7752960,8206560,new,"With boats, we started with words like canoe and kayak, and found the direction they shared. This time, we start with the direction. House."
+B066/01,B066,B066,speech,8270400,8500272,authored,Which words live in this neighborhood? Cabin. Cottage. Mansion.
+B066.1/01,B066.1,B066.1,speech,8536800,8600601,authored,Would cave be a neighbor?
+B066.2/01,B066.2,B066.2,speech,8656800,8832768,authored,"A more distant one, perhaps. People have made their homes in caves."
+R3/size2,Discovery,size2,speech,8872320,9189120,new,A hut and a mansion. How big is each one? A cave and a high-rise. What era comes to mind?
+R3/reverse,Discovery,reverse,speech,9234720,9479040,new,"When I said cabin, did you picture logs? How did wood get in there? I only gave you a word."
+R3/aRate,Discovery,aRate,speech,9538560,9776640,new,How strongly does each word suggest wood? Let's give it a score from zero to ten.
+R3/anchor,Discovery,anchor,speech,9839040,10021440,new,I'd give cabin a nine. A high-rise? Maybe a one.
+R3/scale3,Discovery,scale3,speech,10054560,10305600,new,"Let's score stone and brick the same way. A castle suggests stone. A townhouse, brick."
+R3/four,Discovery,four,speech,10340640,10452960,new,These four words suggest wood most strongly.
+R3/watch,Discovery,watch,speech,10495200,10813920,new,We already have the average of all twelve. That's houseness. The step to the average of these four points toward wood.
+R3/rest,Discovery,rest,speech,10853760,10952160,new,The same idea gives us stone and brick.
+R3/aRecall,Discovery,aRecall,speech,10999680,11166240,new,Remember the step from boatness to houseboat? It pointed toward house.
+R3/question,Discovery,question,speech,11211360,11407680,new,What did the cutter give us? The job it was built to do. Patrol.
+R3/race,Discovery,race,speech,11450400,11652000,new,Race a kayak against a canoe. What do they have in common now? Sport.
+R3/load,Discovery,load,speech,11715360,11906880,new,And when that ship carries goods from one port to another? Transport.
+R3/other3,Discovery,other3,speech,11964480,12256800,new,"Size, age and speed get directions of their own. So do the water under a boat, and the glass in a window."
+R3/compare2,Discovery,compare2,speech,12293760,12652800,new,"Where does brick belong? With wood and stone, if we ask what a house is made of. With boats and houses, if we ask what people make."
+R3/words,Discovery,words,speech,12688320,12940320,new,"Size, age and speed describe things. Patrol, sport and transport are things we do."
+R3/final,Discovery,final,speech,12973920,13264320,new,"A boat, what it's made of, even what we use it for. All on one map. That's our concept space."
+B079.1/01,B079.1,B079.1,speech,13323040,13490560,authored,"Now add every concept we know, each with a direction of its own."
+B079.2/01,B079.2,B079.2,speech,13535200,13781530,authored,"With arrows of equal length, the tips trace a sphere. In higher dimensions, a hypersphere."
+B079.3/01,B079.3,B079.3,speech,13823200,14571040,authored,"Remember giving every word one number? Then two. Then three. The largest version of GPT-3 used about twelve thousand numbers for each word or piece of a word. Now picture each number on its own number line, with all those lines perpendicular to one another."
+B079.4/01,B079.4,B079.4,speech,14626240,14820160,authored,"From out here, each arrow shows up as a single point, where it reaches the surface."
+B079.5/01,B079.5,B079.5,speech,14863360,15257440,authored,"But every arrow is a whole path through those twelve thousand dimensions. From the surface, we can't see where it begins, or the local maps it passes through along the way."
+B079.6/01,B079.6,B079.6,speech,15283840,15538240,authored,"Seeing inside takes a new way of looking, and we'll build it later. For now, let's stay on the surface."
+B080/01,B080,B080,speech,15593440,15689920,authored,"Some neighborhoods up here, we can already read."
+B080.1/01,B080.1,B080.1,speech,15737920,16125760,authored,"In one, a small step takes man to woman. Far across the sphere, brother to sister. Somewhere else, king to queen."
+B082.1/01,B082.1,B082.1,speech,16178560,16395520,authored,"Different places, the same step. Each one points toward the idea of gender."
+B082.2/01,B082.2,B082.2,speech,16481920,16862560,authored,"Other steps repeat too. Boat to boats, house to houses: one direction, toward plurality."
+B082.4/01,B082.4,B082.4,score,16872000,17155200,authored,[score]
+B082.5/01,B082.5,B082.5,speech,17163040,17377120,authored,"Look back at a few of these concepts. Up close, each seems to point its own way."
+B082.6/01,B082.6,B082.6,speech,17421760,17762560,authored,"But just like our boats, from far enough away, they've been leaning the same way all along."
+B082.6a/01,B082.6a,B082.6a,speech,17926720,18191680,authored,"We called the direction our boats shared boatness. What do a boat, a house, and a sport have in common?"
+B082.7/01,B082.7,B082.7,score,18200800,18258400,authored,[score]
+B082.8/01,B082.8,B082.8,speech,18264640,18449920,authored,What they share is English. And English is only one language.
