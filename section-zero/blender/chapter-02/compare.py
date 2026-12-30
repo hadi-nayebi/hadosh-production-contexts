@@ -274,7 +274,9 @@ def compare(opts, sink):
     requested = ranges(opts.range)
     hashes = read_master(opts.master)
     ref_info = clock(opts.baseline)
-    require(ref_info['checked_pts'] >= OFFSET+END+5, 'Reference lacks external neighbors')
+    start=getattr(opts,'first_program_frame',1)
+    require(1<=start<=OFFSET-4 and ref_info['checked_pts']+start-1 >= OFFSET+END+5, 'Reference lacks external neighbors')
+    ref_info['first_program_frame']=start
     intervals, candidate_info, source = inputs(opts, requested)
     total = stats()
     windows = {n:stats() for n in WATCH}
@@ -303,7 +305,7 @@ def compare(opts, sink):
     for path, first, a, b in intervals:
         before = 5 if a == 1 else 0
         after = 5 if b == END else 0
-        with decoder(opts.baseline, OFFSET+a-1-before, b-a+1+before+after) as original, \
+        with decoder(opts.baseline, OFFSET+a-start-before, b-a+1+before+after) as original, \
              decoder(path, a-first, b-a+1) as generated:
             for f in range(a-before, b+after+1):
                 ref, old_hash = original()
@@ -361,6 +363,7 @@ def main():
     p.add_argument('--baseline', required=True, type=Path)
     p.add_argument('--master', required=True, type=Path)
     p.add_argument('--candidate', required=True, type=Path)
+    p.add_argument('--first-program-frame',type=int,default=1,help='First program frame in a stream-copied reference. Every frame still requires its original digest.')
     p.add_argument('--candidate-start', type=int, default=1)
     p.add_argument('--range', nargs=2, type=int, action='append', metavar=('FIRST','LAST'))
     p.add_argument('--out', required=True, help='Evidence prefix, or - for a JSON summary on stdout')

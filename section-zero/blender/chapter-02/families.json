@@ -1,0 +1,40 @@
+{
+  "units": "Each neighbor has a word, azimuth in degrees in the local grid, reach and depth in thousandths of a Blender unit, and optionally the side of its label. Two original endpoints plus these eleven neighbors form each family.",
+  "spaces": [
+    {"pair":["man","woman"], "family":"People", "label_end":9928,
+     "neighbors":[
+       ["person",161,49,4,"left"], ["adult",15,45,-5,"right"], ["child",329,44,5,"right"],
+       ["infant",188,34,-4], ["toddler",213,42,6], ["teenager",235,30,-4],
+       ["youth",253,35,4], ["elder",286,33,-3], ["newborn",307,29,5],
+       ["girl",354,34,4], ["boy",88,22,-2]
+     ]},
+    {"pair":["brother","sister"], "family":"Relatives", "label_end":10021,
+     "neighbors":[
+       ["sibling",164,49,-3,"left"], ["cousin",18,50,4,"right"], ["parent",215,45,5,"left"],
+       ["uncle",190,36,3], ["aunt",235,34,-5], ["father",253,39,6],
+       ["mother",289,29,-4], ["son",311,42,6], ["daughter",337,31,-4],
+       ["niece",358,40,4], ["nephew",78,20,-2]
+     ]},
+    {"pair":["king","queen"], "family":"Royalty", "label_end":10114,
+     "neighbors":[
+       ["prince",160,48,5,"left"], ["princess",19,48,4,"right"], ["monarch",348,44,-3,"right"],
+       ["emperor",185,40,-2], ["empress",207,30,3], ["duke",231,39,5],
+       ["duchess",252,29,-2], ["regent",288,37,4], ["sultan",312,31,3],
+       ["heir",330,36,-3], ["sovereign",98,22,-5]
+     ]},
+    {"pair":["boat","boats"], "family":"Watercraft", "label_end":10558,
+     "neighbors":[
+       ["canoe",184,48,-3,"left"], ["kayak",221,45,4,"left"], ["ferry",342,38,5,"right"],
+       ["yacht",201,35,2], ["dinghy",247,31,-3], ["raft",97,26,4],
+       ["sloop",290,37,-3], ["barge",316,30,5], ["skiff",1,31,3],
+       ["sailboat",21,42,-5], ["ship",43,29,3]
+     ]},
+    {"pair":["house","houses"], "family":"Homes", "label_end":10558,
+     "neighbors":[
+       ["villa",207,35,-3,"left"], ["cabin",18,48,4,"right"], ["cottage",342,48,5,"right"],
+       ["bungalow",180,40,-4], ["flat",99,26,4], ["apartment",230,38,-3],
+       ["farmhouse",252,32,4], ["chalet",291,36,-4], ["lodge",314,31,3],
+       ["mansion",359,35,-3], ["townhouse",46,29,3]
+     ]}
+  ]
+}

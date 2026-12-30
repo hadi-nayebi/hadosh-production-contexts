@@ -341,7 +341,7 @@ def encoder(path):
                      '-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r','30','-i','-','-an',
                      '-vf','scale=1280:720:out_color_matrix=bt709:flags=lanczos,format=yuv420p',
                      '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',
-                     '-c:v','libx264','-threads','1','-crf','14','-preset','fast',
+                     '-c:v','libx264','-threads','1','-crf','18','-preset','fast',
                      '-video_track_timescale','15360','-movie_timescale','48000','-movflags','+faststart',str(path)],stdin=sp.PIPE)
 
 

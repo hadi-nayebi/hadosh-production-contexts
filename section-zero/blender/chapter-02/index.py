@@ -70,6 +70,29 @@ def inventory():
     for word in motion.M['sport']:register('arrow/step.sport','arrow/boat.'+word)
     for word in ['wood','brick','stone','patrol','sport','transport']:
         register('arrow/concept.'+word,'arrow/step.'+word)
+    # A record for every additional generated dependency. The small maps
+    # still use the base-anchored profile, plus live world-space label rigs.
+    def generated(k,windows,desc,*controls):
+        note(k,'teaching geometry',windows,desc)
+        for c in controls:register(k,c)
+    guide=sha(ROOT/'normal.py')
+    generated('fleet/common-perpendicular',[[1711,1899]],guide,'normal.py','Common run',*('arrow/boat.'+w for w in motion.BOATS))
+    spec=read('families.json')
+    for family in spec['spaces']:
+        names=family['pair']
+        k='family/'+names[0]
+        visible=[[10326,10557]] if names[0] in ('boat','house') else [[9814,10272]]
+        generated(k,visible,[family,sha(ROOT/'families.py')],'families.py','families.json','profile','Raised hub | '+names[0])
+        for w in names+[r[0] for r in family['neighbors']]:
+            register(k,'word/'+w)
+            if w in motion.BOATS:register(k,'identity/'+w)
+            if w in motion.HOMES:register(k,'identity/home.'+w)
+            if w in motion.CONCEPTS:register(k,'arrow/concept.'+w)
+    maps=sha(ROOT/'context_maps.py')
+    for group,span,words in [('boat',[9379,9515],motion.BOATS),('concept',[9417,9519],motion.CONCEPTS)]:
+        generated('interior/'+group,[span],[maps,words],'context_maps.py','profile','families.py',
+                  *('arrow/'+group+'.'+word for word in words))
+    generated('wood/scores',[[6334,6485]],maps,'context_maps.py',*['identity/home.'+w for w in motion.HOMES])
     register('Lettering | Destination','caption')
     register('arrow/concept.house','copy_scale')
     register('@camera','identity/houseboat')
@@ -97,7 +120,7 @@ if __name__=='__main__':
         db=inventory()
         raw=gzip.compress(json.dumps(db,ensure_ascii=False,separators=(',',':')).encode(),6,mtime=0)
         atomic(ROOT/'art/index.json.gz',raw)
-        lock={'version':1,'scene':sha(ROOT/'Chapter-2.blend'),'picture':picture_source(),
+        lock={'version':2,'scene':sha(ROOT/'Chapter-2.blend'),'picture':picture_source(),
               'assets':{p.name:sha(p) for p in sorted((ROOT/'art').glob('*')) if p.is_file()},
               'sound':read('sound/mix.json')['pcm_sha256'],'records':len(db)}
         atomic(ROOT/'release.json',json.dumps(lock,indent=2).encode())

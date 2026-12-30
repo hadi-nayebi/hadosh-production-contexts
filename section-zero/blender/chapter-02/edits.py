@@ -104,7 +104,7 @@ def exposure(cfg,f):
 def picture_source():
     files=[ROOT/n for n in ['animate.py','arrows.py','build.py','studio.py','light.py','project.py','paint.cc','edits.py',
                              'camera/__init__.py','camera/edit.py','camera/path.py','camera/rail.json','camera/glass.cc','camera/glass.inc',
-                             'motion/__init__.py']]
+                             'motion/__init__.py','normal.py','families.py','families.json','context_maps.py']]
     files+=list((ROOT/'art').glob('*'))+[p for p in (ROOT/'motion').glob('*.json') if p.name not in {'exit_target.json','pilot_checks.json'}]
     return digest({str(p.relative_to(ROOT)):sha(p) for p in files if p.is_file()})
 

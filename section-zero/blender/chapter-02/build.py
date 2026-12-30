@@ -3,7 +3,7 @@ import bpy,os,sys,time,json,argparse
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
-import studio, camera, arrows, light, sound, edits
+import studio, camera, arrows, light, sound, edits, normal, families, context_maps
 
 def build(cfg, path):
     edits.validate(cfg)
@@ -30,6 +30,9 @@ def build(cfg, path):
     arrows.build(group('Bearings'),meshes,cfg)
     log('bearings')
     studio.build(s,art,cfg,group)
+    normal.install(s,cfg)
+    context_maps.install(s,cfg)
+    families.install(s,cfg)
     edits.sphere(s,cfg.get('retract'))
     log('performance')
     light.build(s,group('Origin grid'))

@@ -23,3 +23,16 @@ blender -b --factory-startup --disable-autoexec -t 2 Chapter-2.blend --python-ex
 The check examines geometry and visibility, all frames of both bends, all three old joins including fractional frames and the full terminal hold. Append `-- --all-frames` to examine each frame of the chapter. Append `-- --negative` for a deliberate failure simulating a visible terminal opal. The historical exit fixture is used only by this test. `pilot_checks.json` records the exact scene hash for its sample. Run the check again after a revision.
 
 The corrected coincident palace arrow shares green with castle until the wood coordinate separates the two. The original drawing colors remain independent. The English cone is fitted to the short first segment of its growth. Its shaft now meets the neck directly, removing the historical extension inside the cone. These adjustments can change a pixel comparison against the historical reference.
+
+## Revision 2 teaching controls
+
+The primary bearings retain their names. The twelve measured dwelling examples and their mean form the housing group. The traveled wood step stays a separate calculation. Use the four-point curve in `_house_turn` for the local corner.
+
+At the fleet hold, `../normal.py` trims the thirteen coincident curve starts to the end of the first cubic. One dashed mesh takes their place and the construction reverses during departure. Change the caption, tip names and timing there. For the lifted families edit `../families.json`. The evaluator in `../families.py` builds each curve in the local grid and holds the three pairs into the comparison. The two maps inside the sphere use the same turn function and head profile. Their directions, menu of three labels each and the wood score adjustment live in `../context_maps.py`.
+
+Run these checks from the chapter root in a disposable copy.
+
+```sh
+blender -b -t 1 --factory-startup --disable-autoexec Chapter-2.blend --python-exit-code 1 -P proof/review_maps.py -- ../map-trial.json
+blender -b -t 1 --factory-startup --disable-autoexec Chapter-2.blend --python-exit-code 1 -P motion/check_exit.py
+```

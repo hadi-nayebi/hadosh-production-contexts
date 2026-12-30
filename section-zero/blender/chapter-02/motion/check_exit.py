@@ -167,6 +167,7 @@ def check_native(name, k):
     if k.shaft_visible:
         if curved:
             pts = bend.data.splines[0].bezier_points
+            require(len(pts) == 4 and len(k.bend) == 10, 'Expected two straight spans and one elbow '+name)
             tail, seat = bend.matrix_world @ pts[0].co, bend.matrix_world @ pts[-1].co
             for actual, expected in zip([bend.matrix_world @ v for p in pts for v in
                                          (p.handle_left, p.co, p.handle_right)][1:-1], k.bend):
@@ -230,6 +231,44 @@ def test_seams():
     totals['seam_probes'] = 27
 
 
+def check_guide(f):
+    """A dash must have real space behind it, including on the native curves."""
+    run = get('Common run')
+    hold = 1716 <= f <= 1894
+    require(visible(run) == (1711 <= f <= 1899), 'Common guide exposure')
+    if f == 1716:
+        mesh = run.data
+        count, remainder = divmod(len(mesh.vertices), 24)
+        require(count >= 18 and not remainder, 'Expected separated guide rods')
+        end = 1.001
+        for i in range(count):
+            heights = [mesh.vertices[j].co.z for j in range(24*i, 24*(i+1))]
+            require(min(heights) < max(heights) < end, 'Missing gap between dashes')
+            end = min(heights)
+        for face in mesh.polygons:
+            require(len({j//24 for j in face.vertices}) == 1, 'Joined dashes')
+        totals['guide_dashes'] = count
+    for name in motion.BOATS:
+        bend = get('arrow/boat.'+name+'/bend')
+        if hold:
+            require_shown(bend)
+            require(bend.data.bevel_factor_mapping_start == 'RESOLUTION', 'Wrong trim parameter '+name)
+            compare((bend.data.bevel_factor_start,), (1/3,), 'shared stem trim', item=name)
+            first = bend.data.splines[0].bezier_points[1]
+            compare(bend.matrix_world @ first.co, run.matrix_world @ z_axis, 'trim to guide', item=name)
+        if f <= 1710 or f >= 1900:
+            compare((bend.data.bevel_factor_start,), (0.,), 'restored bearing', item=name)
+    if f in (1710, 1750, 1880, 1900):
+        caption = get('Type | fourth direction')
+        require(visible(caption) == hold, 'Normal caption exposure')
+        require(caption.data.body == 'perpendicular to all three', 'Normal caption text')
+        for name in ('longship','hovercraft','houseboat'):
+            label = get('Type | local '+name)
+            require(visible(label) == hold, 'Tip label exposure '+name)
+            require(label.data.body == name and label['reference'] == 'arrow/boat.'+name+'/head',
+                    'Tip association '+name)
+
+
 def motion_check():
     tracks = motion.tracks()
     points = {1, 118, 119, 329, 357, 861, 901, 1005, 2289, 2498, 2508, 2534, 2544, 2545,
@@ -245,6 +284,8 @@ def motion_check():
     totals.update(active=0, joined=0, curved=0, inspected_frames=len(points))
     for f in sorted(points):
         seek(f)
+        if 1710 <= f <= 1900:
+            check_guide(f)
         for n, tr in tracks.items():
             check_native(n, tr.at(f))
         if f in (9134, 9135, 9592, 9593, 10571, 10733, 10734):

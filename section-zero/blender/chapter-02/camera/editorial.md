@@ -1,3 +1,5 @@
+> Archived first-edition notes. The music breaks discovered after this review are corrected in revision 2. For current results see ../proof/REPORT.md and ../sound/continuity.json.
+
 # Closing sequence review · frames 8,401–11,608
 
 Keep the current timing. No blocking picture or cue defect found in this pass.

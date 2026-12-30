@@ -1,3 +1,5 @@
+> Archived first-edition notes. The music breaks discovered after this review are corrected in revision 2. For current results see ../proof/REPORT.md and ../sound/continuity.json.
+
 # Concept Space review, frames 4,801–8,400
 
 I found no new cut, missed teaching cue or audible break in this two-minute passage. The transition from the cutter to patrol is fast. The illustration, dotted path and spoken instruction make the copy understandable. The smallest side-column scores are difficult to read at 320 × 180. The highlighted cabin 9 and high-rise 1 remain distinct. I would preserve the current timing.

@@ -19,7 +19,7 @@ def execute(a):
     output.parent.mkdir(parents=True,exist_ok=True)
     lock=edits.read('release.json')
     ledger=edits.read('proof/exposures.json')
-    review=edits.read('proof/'+('Direction-Chapter-02-Concept-Space-proof.json'))
+    review=edits.read('proof/'+('Direction-Chapter-02-Concept-Space-R2-proof.json'))
     if edits.sha(a.film)!=review['sha256']:raise ValueError('Use the exact matching Chapter 2 viewing film.')
     if edits.sha(ROOT/'Chapter-2.blend')!=lock['scene'] or edits.picture_source()!=lock['picture']:raise ValueError('Base revision changed')
     for name,sha in ledger['producer'].items():
@@ -62,7 +62,7 @@ def execute(a):
                 receipt['windows'].append([l,r,result['renders'],result['hits'],result['seconds']])
                 pack(['ffmpeg','-y','-v','error','-filter_threads','1','-threads','1','-framerate','30','-start_number',str(l),'-i',dest/'%05d.png',
                       '-vf','format=rgb24,scale=1280:720:out_color_matrix=bt709:flags=lanczos,format=yuv420p','-colorspace','bt709','-color_primaries','bt709',
-                      '-color_trc','bt709','-c:v','libx264','-threads','1','-crf','14','-preset','fast','-video_track_timescale','15360','-movie_timescale','48000',path],a)
+                      '-color_trc','bt709','-c:v','libx264','-threads','1','-crf','18','-preset','fast','-video_track_timescale','15360','-movie_timescale','48000',path],a)
                 shutil.rmtree(dest)
             video.append("file '%03d.mp4'"%i)
         manifest=d/'video.ffconcat'

@@ -35,7 +35,7 @@ def witness(s):
 rail=edits.read('camera/tests.json')['easing']
 trials={
     'caption':({'caption':dict(start=4182,end=4196,offset_px=[0,24])}, [4081,4181,*range(4182,4197),4197,4311,4550,5155],4189),
-    'profile':({'profile':dict(width=1.25)},[1,490,1770,2808,2809,4580,5154,5155,5940,6810,7440,8314,8315,8640,9182,9540,9970,10733,11532],8640),
+    'profile':({'profile':dict(width=1.25)},[1,490,1770,2808,2809,4580,5154,5155,5940,6810,7440,8314,8315,8640,9182,9467,9540,9900,9970,10240,10467,10733,11532],8640),
     'copy':({'copy_scale':1.10},[4381,4458,4459,4460,4512,4580,4644,4699,4700,4701,5155],4580),
     'easing':({'rail':rail['changes']},[757,758,759,760,761,762,2808],759),
     'atlas':({'retract':.29},[8315,8543,8544,8585,8621,8710,8785,8786,9000],8621),
@@ -91,7 +91,7 @@ def run(case,more,frames,example):
     if case=='markers':assert not changed
     if case=='hold':assert len({inc[f]['rgb'] for f in range(8311,8319)})==1
     if case=='profile':
-        assert {490,5940,8314,8640,11532}.issubset(changed) and 1 not in changed
+        assert {490,5940,8314,8640,9467,9900,10467,11532}.issubset(changed) and 1 not in changed
     warm=cache.renders
     assert inc=={f:cache.obtain(cfg,ranges,f,r.raster) for f in frames}
     assert cache.renders==warm

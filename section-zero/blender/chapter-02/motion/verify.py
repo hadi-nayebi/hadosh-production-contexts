@@ -36,7 +36,11 @@ def pure_checks():
                 expect(k.shaft_radius > 0, n+' shaft')
                 expect(k.visible, n+' unseated shaft')
                 if k.bend:
-                    expect(len(k.bend) == (10 if n.startswith('boat.') else 4), n+' cubic degree')
+                    expect(len(k.bend) == 10, n+' cubic degree')
+                    if n.startswith('home.'):
+                        near(k.bend[3],motion.HOUSE,.004101,n+' sharp incoming elbow')
+                        near(k.bend[6],motion.HOUSE,.004101,n+' sharp outgoing elbow')
+                        near(np.cross(np.subtract(k.tip,motion.HOUSE),k.direction),0.,1.e-6,n+' radial house tip')
                     near(k.bend[0], k.tail, 1.e-6, n+' start')
                     near(k.bend[-1], k.neck, 1.e-6, n+' end')
                 else:

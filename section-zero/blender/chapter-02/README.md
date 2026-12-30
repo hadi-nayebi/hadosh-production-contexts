@@ -1,8 +1,8 @@
 # Direction · Chapter 2 · Concept Space
 
-**Private review edition for Hadi.** Open `Chapter-2.blend` in Blender 4.3.2 after extracting the entire folder. Keep `sound/Chapter2.wav` beside the scene in the sound folder. All artwork and the four used fonts are packed in the scene. Automatic script execution can remain disabled. The saved scene runs from frame 1 to 11,608 at 30 fps. Each picture covers 1,600 stereo sample frames. The first point continues Chapter 1 and the full English hold ends at program frame 21,758. Continue with B083.
+**Revision 2 for Hadi, private review.** Open `Chapter-2.blend` in Blender 4.3.2 after extracting the entire folder. Keep `sound/Chapter2.wav` beside the scene in the sound folder. All artwork and the four used fonts are packed in the scene. Automatic script execution can remain disabled. The saved scene runs from frame 1 to 11,608 at 30 fps. Each picture covers 1,600 stereo sample frames. The first point continues Chapter 1 and the full English hold ends at program frame 21,758. Continue with B083.
 
-Use the viewing film to judge motion and the file with lossless audio for precise sound comparison. For editing, press Numpad 0 in the viewport to look through the camera. Frame 1 is intentionally almost dark. For a more informative first look, jump to 4,189 for the houseboat, 6,481 for the dwelling comparison, 8,640 for the sphere or 11,532 for English. The timeline includes 100 navigation markers. The grid and foreground share the camera and are combined in the compositor. A solid viewport is useful for geometry. Render a frame for the final lighting and labels.
+Use the viewing film to judge motion and the file with lossless audio for precise sound comparison. For editing, press Numpad 0 in the viewport to look through the camera. Frame 1 is intentionally almost dark. For a more informative first look, jump to 4,189 for the houseboat, 6,442 for the dwelling comparison, 8,640 for the sphere, 9,467 for its two local maps, 9,906 for people, 10,240 for gender, 10,520 for plurality or 11,532 for English. The timeline includes 100 navigation markers. The grid and foreground share the camera and are combined in the compositor. A solid viewport is useful for geometry. Render a frame for the final lighting and labels.
 
 The optional command below opens a flat, object-color camera view in Layout. It changes only the live session. Save interactive work under a new name.
 
@@ -10,11 +10,17 @@ The optional command below opens a flat, object-color camera view in Layout. It 
 blender Chapter-2.blend -P open_camera.py
 ```
 
+## Revision 2
+
+The new narration and music stems cover the full film. The narration follows the existing cues. The score comes from one continuous section of the workshop recording. Early speech was recovered from an existing combined mix and may retain faint traces of it. Use the two new stems for gain edits. The full soundtrack in the source folder preserves exact PCM. The viewing MP4 uses one 320 kbps AAC encode. Both annotated screenshots are in `proof/notes`.
+
+The fleet shares a dashed perpendicular at frame 1,770. Edit `normal.py` for its lettering, dash lengths and arrival. The wood comparison uses larger, brighter scores. Both interior maps draw on the established boats and concepts. Their layouts and score treatment are in `context_maps.py`. The five word families draw the pair plus eleven specific neighbors. Change labels and spatial coordinates in `families.json`, and change the short turn or cue controls in `families.py`. These are native curves and text. Rebuild after changing generator files and run `proof/review_maps.py` on the new scene.
+
 ## Ownership
 
 The top-level directory here is the chapter source root. The private code review is [production pull request 97](https://github.com/hadi-nayebi/hadosh-production-contexts/pull/97). This package also supplies the media, native scene, control records, proofs and checksums. The code review by itself lacks the larger resources.
 
-- `chapter.json` defines the clock, output and baseline controls. `release.json` pins the scene, inputs and approved mix. `SHA256SUMS` covers each shipped file except itself.
+- `chapter.json` defines the clock, output and baseline controls. `release.json` pins the scene, inputs and revision mix. `SHA256SUMS` covers each shipped file except itself.
 - `build.py` starts with empty Blender data. The drawing library in `art/Studio.blend` has no scene, object, action or camera. `art/grid.blend` supplies the reusable grid collection, materials and node groups. `studio.py` assembles named native objects, parents, drivers, per-face assignments, constraints and keyframes from the compressed JSON records. There are no runtime links to the former unit files.
 - `art/registry.json.gz` identifies the designs. `stage.json.gz`, `look.json.gz` and `phrases.json.gz` in that folder describe the additional artwork, local motion, exposure intervals, and animation of materials and shape keys. For an isolated change to a shared channel, create a new record ID and repoint just that consumer. The files contain UTF-8 JSON compressed with gzip.
 - `arrows.py` constructs the bearings. A common radial profile supports both tip and base conventions. `motion/measurements.json` owns measured locations, scores for the dwelling examples and the directions on the sphere. `motion/events.json` sets the gestures. See [motion controls](motion/README.md) for the full model. Each bearing keeps its identity while its shape, appearance or context changes.
@@ -69,8 +75,8 @@ blender -b -t 1 --factory-startup --disable-autoexec Chapter-2.blend --python-ex
 For a complete revised film, place the original viewing MP4 beside the extracted folder. The command accepts only the exact fresh viewing version with the recorded checksum. It validates the scene, renders affected ranges, checks raw frames outside the forecast within regenerated windows, and verifies unchanged video packets outside those windows. The unchanged picture stream comes from this chapter's own render. For unrestricted scene changes or a new baseline, use the full exporter.
 
 ```sh
-python3 revise.py ../Direction-Chapter-02-Concept-Space.mp4 proof/edits/lift.json ../lifted.mp4 ../edit-cache
-python3 revise.py ../Direction-Chapter-02-Concept-Space.mp4 proof/edits/base.json ../restored.mp4 ../edit-cache
+python3 revise.py ../Direction-Chapter-02-Concept-Space-R2.mp4 proof/edits/lift.json ../lifted.mp4 ../edit-cache
+python3 revise.py ../Direction-Chapter-02-Concept-Space-R2.mp4 proof/edits/base.json ../restored.mp4 ../edit-cache
 ```
 
 Add `--plan` for a forecast. For an audio-only change, follow the sound instructions, rebuild the WAV, and use the empty override with `--lossless`. Use a fresh project copy for changed sound. Keep the source film for undo. The revision command is designed for small changes. For a global profile change, a complete build and render is more efficient.

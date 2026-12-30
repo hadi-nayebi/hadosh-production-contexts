@@ -146,17 +146,17 @@ def _dwelling_map():
 
 
 def _house_turn(tail, tip, height):
-    """A single articulated approach ending tangent to the moving cone."""
+    """Two straight legs connected by one compact elbow at the house hub."""
     span = H-tail
-    d = _length(span)
-    axis = _unit(tip-H+span/(1+d/.083))
-    end = tip-axis*height[:, None]
-    amount = _ease(d, 0, .13)
-    elbow = .33*(end-tail)
-    a = tail+elbow+amount*(.62*span-elbow)
-    w = _length(end-tail)
-    b = end-axis*(.33*w + amount*(np.minimum(.072, .43*w)-.33*w))
-    return axis, np.stack((tail, a, b, end), axis=1)
+    approach, axis = _unit(span), _unit(tip-H)
+    neck = tip-axis*height[:, None]
+    radius = np.minimum(.0041, np.minimum(.45*_length(span),.23*_length(neck-H)))
+    left = H-approach*radius
+    right = H+axis*radius
+    arc = [tail,_between(tail,left,1/3),_between(tail,left,2/3),left,
+           _between(left,H,2/3),_between(H,right,1/3),right,
+           _between(right,neck,1/3),_between(right,neck,2/3),neck]
+    return axis, np.stack(arc, axis=1)
 
 
 def _fleet_turn(tail, tip, height, controls, f):
