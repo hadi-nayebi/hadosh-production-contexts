@@ -1,0 +1,95 @@
+{
+  "label": "Reference only. Full-quality R8 master and continuous decoded audio.",
+  "fps": 30,
+  "first_frame": 1,
+  "count": 11608,
+  "sample_rate": 48000,
+  "channels": 2,
+  "program_frame_range_inclusive": [
+    10151,
+    21758
+  ],
+  "sample_range_half_open": [
+    16240000,
+    34812800
+  ],
+  "stereo_sample_frames": 18572800,
+  "decoder": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "master": {
+    "name": "Direction-Units-01-09-R8.mp4",
+    "size": 1033699606,
+    "sha256": "dcb1477c51bd4653ec4417054eeb1adb046d0bde043772aa9f1d5d393b2790b0",
+    "video_header": "SHA256:fe59bb6c2a020a7569fd75290e34299a1d8c3efe1213174c516677fc7208ae28",
+    "video_packet_bytes": "2ea2f2b819d450747861bcb2f22f44d2ad384eb336918022dd8809160e7cb902",
+    "video_packets": 24152,
+    "packet_timing_and_bytes": "9c4e3897ccc0ca265c15b6645d27bc73d8cd2cd33ac8629624e0f9ba74fa19d4",
+    "aac_payload": "SHA256=81b1b90c3279e64fcbec65aab3fc475250f7f75ae88502767f425484c3d5643f",
+    "audio_samples": 38643200,
+    "prior_audio_packets_unchanged": 37563,
+    "first_changed_audio_sample": 38463488
+  },
+  "reference_pcm_s16le_sha256": "c5974101d7bbd8cb5685b0e210f3839d1fe426a4c0b4e8d5b7fd01bcf0c156ae",
+  "same_pcm_on_review_and_m4a_with_handles": true,
+  "units": [
+    {
+      "unit": 5,
+      "chapter": [
+        1,
+        2808
+      ],
+      "program": [
+        10151,
+        12958
+      ],
+      "program_sample_start": 16240000,
+      "chapter_sample_start": 0,
+      "count": 2808,
+      "s16le_sha256": "89a79d940514b3b57074378ec2306100bbc43d1e107dac6d1c16e988207aae62"
+    },
+    {
+      "unit": 6,
+      "chapter": [
+        2809,
+        5154
+      ],
+      "program": [
+        12959,
+        15304
+      ],
+      "program_sample_start": 20732800,
+      "chapter_sample_start": 4492800,
+      "count": 2346,
+      "s16le_sha256": "a840e711292e654a143812396851a554f692c84c535f76bf751b05a044299615"
+    },
+    {
+      "unit": 7,
+      "chapter": [
+        5155,
+        8314
+      ],
+      "program": [
+        15305,
+        18464
+      ],
+      "program_sample_start": 24486400,
+      "chapter_sample_start": 8246400,
+      "count": 3160,
+      "s16le_sha256": "50b1380d8f8a0b3b2a172e3d7f97502748b1c6fc8c6a68abe526fb4b86b7aaa5"
+    },
+    {
+      "unit": 8,
+      "chapter": [
+        8315,
+        11608
+      ],
+      "program": [
+        18465,
+        21758
+      ],
+      "program_sample_start": 29542400,
+      "chapter_sample_start": 13302400,
+      "count": 3294,
+      "s16le_sha256": "d45b281b8dad0ca6b8f9efb99fd60abeb78dc411073d3cc7ef5c95c7bdad23de"
+    }
+  ]
+}

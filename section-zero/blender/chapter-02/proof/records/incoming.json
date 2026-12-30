@@ -1,0 +1,41 @@
+{
+  "chapter_1_file": "Chapter-1-Clean-Arrows.mp4",
+  "chapter_1_sha256": "24fc186a28084ba568cb2aec021fb4f6c21f60b1d6b0804b0ffa70ec1e5e24a9",
+  "other_file": "Direction-Units-01-09-R8.mp4",
+  "frames": [
+    10091,
+    10150
+  ],
+  "samples_half_open": [
+    16144000,
+    16240000
+  ],
+  "decoding": "FFmpeg yuv420p, stereo s16le. Independent continuous decodes. Only the two incoming tails are compared.",
+  "frames_matching": 0,
+  "pcm_blocks_matching": 0,
+  "last_five_frames_matching": 0,
+  "last_five_pcm_blocks_matching": 0,
+  "last_picture_mae_Y": 0.07542209201388889,
+  "last_picture_max_Y": 10,
+  "last_2s": {
+    "rms_difference_s16": 137.14189991954197,
+    "max_abs_s16": 1648.0,
+    "zero_lag_correlation": 0.999403987330704,
+    "nonidentical_samples_per_channel": [
+      91897,
+      91889
+    ]
+  },
+  "last_five_pictures_audio": {
+    "rms_difference_s16": 5.343290184895445,
+    "max_abs_s16": 47.0,
+    "zero_lag_correlation": 0.9997551596213969,
+    "nonidentical_samples_per_channel": [
+      7388,
+      7379
+    ]
+  },
+  "decoded_to_eof_stereo_samples": 16240640,
+  "chapter_1_sample_end_exclusive": 16240000,
+  "decoded_padding_samples": 640
+}
