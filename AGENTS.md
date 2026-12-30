@@ -22,6 +22,12 @@ Before any replacement take, check the full claim with the picture hidden. What 
 
 For listening alternatives test the underlying inference first. Reject both if they inherit the same faulty premise. Do not let a technical timing, smooth-motion, or unchanged-picture check stand in for that test. When the picture embeds a rejected premise, correct the picture with the narration. Keep the film and audio unchanged when the authorized step is diagnosis and writing only.
 
+### House neighborhood · R4
+
+Keep brainstorming in the design record. Before a take, separate the explanation into the clue that leads to the house neighborhood, the examples chosen there, what is held fixed, the independent measurements and the untested prediction. The clue from houseboat precedes the list. The mean of the list is a later reference point. Never swap those operations. A new measurement can separate a pair without identifying every material.
+
+Run the R4 fixture and geometry checks after any replot. Confirm the paired homes coincide on the first two measurements, the added offset is normal to that plane, and the group centers and outgoing steps match the actual tips through the turn. Keep at least one plausible failure case. Mark a transfer to another family as a question until tested in a common representation. Document any calibration of the presentation separately from the inference. Require a separate spoken export with no rating exercise or camera notes.
+
 # Quadrillions film
 
 This branch builds the November Unit One film from the supplied Google Drive production batch. Use a cloud workspace and the GitHub connection. Hadi's personal laptop is outside this workflow. Keep remote commands noninteractive and bounded. Record an executable checkpoint on this branch after verifying each major increment so another session can resume.
