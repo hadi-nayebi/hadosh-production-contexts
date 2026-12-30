@@ -1,0 +1,24 @@
+{
+ "scene": "e9794011879a185e6f47b8b701bce07badad574684d400a86776e3d2e5341bf5",
+ "baseline": "e6ea57e73d7611d0febc16907d8f15fa881a7f6885d2dd9a23f3461ac65cec88",
+ "settings": {},
+ "forecast": {},
+ "encoding": [],
+ "raw_changed": [],
+ "windows": [],
+ "sound": {
+  "codec": "aac",
+  "samples_per_channel": 18572800,
+  "ignored_after_declared_duration": 128,
+  "first_changed": 3,
+  "last_changed": 18442161,
+  "changed_stereo_samples": 1201983,
+  "peak_error_s16": 312,
+  "peak_at": 3943036,
+  "root_mean_squared_error_s16": 1.3555866112993211,
+  "snr_db": 68.806
+ },
+ "changed_packet_count": 0,
+ "sha256": "e6ea57e73d7611d0febc16907d8f15fa881a7f6885d2dd9a23f3461ac65cec88",
+ "seconds": 6.5762
+}

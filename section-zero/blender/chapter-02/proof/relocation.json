@@ -1,0 +1,193 @@
+{
+ "approved_scene": "c4cd238130618d9d98750fe6b14ab6aeeacd708a5f04962d0a24511cdd67d472",
+ "second_extraction": "e9794011879a185e6f47b8b701bce07badad574684d400a86776e3d2e5341bf5",
+ "stage_hash": "06608a5ccc2b2ab5c3d9826830e57725739a850cb38e35cfdb5f83dc990a49d2",
+ "reordered_seek_checks": 78,
+ "files": [
+  ".building-Chapter-2.blend@",
+  "animate.py",
+  "arrows.py",
+  "art",
+  "art/Studio.blend",
+  "art/grid.blend",
+  "art/look.json.gz",
+  "art/phrases.json.gz",
+  "art/registry.json.gz",
+  "art/stage.json.gz",
+  "build.py",
+  "camera",
+  "camera/__init__.py",
+  "camera/edit.py",
+  "camera/glass.inc",
+  "camera/path.py",
+  "camera/rail.json",
+  "chapter.json",
+  "edits.py",
+  "light.py",
+  "motion",
+  "motion/__init__.py",
+  "motion/boat_style.json",
+  "motion/concept_style.json",
+  "motion/events.json",
+  "motion/fleet.json",
+  "motion/home_style.json",
+  "motion/measurements.json",
+  "motion/step_style.json",
+  "sound",
+  "sound/Chapter2.wav",
+  "sound/__init__.py",
+  "sound/cues.csv",
+  "sound/gain.json",
+  "sound/markers.csv",
+  "sound/media",
+  "sound/mix.json",
+  "studio.py"
+ ],
+ "forbidden_opens": [],
+ "rgb": [
+  {
+   "frame": 11532,
+   "rgb": "b977b3e091c5afa1ae4c66b87bf0793a4db13434a06e1e3ee5296ff9f4c07f7e",
+   "render": 0.232054,
+   "elapsed": 3.01081
+  },
+  {
+   "frame": 8640,
+   "rgb": "b408fc97c508ef8cc8abad001be8a272efc3d93c6cc1d14516aed98cdf0d1bce",
+   "render": 1.061707,
+   "elapsed": 4.07447
+  },
+  {
+   "frame": 2400,
+   "rgb": "ae20a17d7c28a6f31dc8414661d665340ecda5a106d68f089170682c91c5d8ab",
+   "render": 0.167082,
+   "elapsed": 4.24358
+  },
+  {
+   "frame": 2808,
+   "rgb": "a578b8d9455111cd5da8dbc69dd726090499fbe40f19b516b1751901a9605507",
+   "render": 0.15013,
+   "elapsed": 4.39539
+  },
+  {
+   "frame": 2809,
+   "rgb": "a578b8d9455111cd5da8dbc69dd726090499fbe40f19b516b1751901a9605507",
+   "render": 0.115302,
+   "elapsed": 4.51236
+  },
+  {
+   "frame": 4189,
+   "rgb": "8aa70525c5d43ba3073dda8f2e8601aef3da14b673418a06bb5328803ba48d50",
+   "render": 0.088222,
+   "elapsed": 4.60231
+  },
+  {
+   "frame": 5154,
+   "rgb": "63caddd785254a3d045a3b2989829cd5a899473c1cb84fd7b937ae3116d46c89",
+   "render": 0.142275,
+   "elapsed": 4.74627
+  },
+  {
+   "frame": 5155,
+   "rgb": "9acb3caa2db261c32181c456ebd7572e38e59b1efc10cc3f548f7ac2bc35b31a",
+   "render": 0.122023,
+   "elapsed": 4.86994
+  },
+  {
+   "frame": 6810,
+   "rgb": "dec935be8befbb6ace15d1bc92f660c4f212e30de3fb6d91311f5ed1446ac991",
+   "render": 0.165025,
+   "elapsed": 5.03662
+  },
+  {
+   "frame": 8314,
+   "rgb": "d2ae23acf061c46496c3714071d5462534dd575fe42e6e496d8d36da2eb2690f",
+   "render": 0.121565,
+   "elapsed": 5.15982
+  },
+  {
+   "frame": 8315,
+   "rgb": "d72c0ad637136adce2047a94317245dd6bfaa9765ebd1c42a8e0f0e6620acfa2",
+   "render": 0.111264,
+   "elapsed": 5.27274
+  },
+  {
+   "frame": 1,
+   "rgb": "3e8ac09447171b5badf4249900a7eaa00a750cd0db20c50405dfec27be0ff98f",
+   "render": 0.086674,
+   "elapsed": 5.36103
+  },
+  {
+   "frame": 490,
+   "rgb": "04b606ba513d5b22806a6ca66d414f6ef94621f63a7bc75297e18890fd957eb9",
+   "render": 0.499262,
+   "elapsed": 5.86211
+  },
+  {
+   "frame": 1770,
+   "rgb": "4f728cbfd8d1b4e609d8825359fe1d798ad06d9a1bab47e58115e07c80f0052c",
+   "render": 0.153429,
+   "elapsed": 6.01721
+  },
+  {
+   "frame": 10815,
+   "rgb": "126218c3f8131b0dc227023e74f566638d66a8cf4cd256b32b8a991ac00e46ae",
+   "render": 0.206867,
+   "elapsed": 6.22587
+  },
+  {
+   "frame": 758,
+   "rgb": "a7ff83813d07a2da981e72c4b71d93654aeb11c885c713289d7e1fcb66158d13",
+   "render": 0.086425,
+   "elapsed": 6.31406
+  },
+  {
+   "frame": 8801,
+   "rgb": "91ccbba0e4e3314faa4b84cd0897d6dc5527fcfd92ef6cac6e30d40a8d6fa1ca",
+   "render": 0.635364,
+   "elapsed": 6.95112
+  },
+  {
+   "frame": 11170,
+   "rgb": "43cfcb7b95f15efa1299f65d3e3184419d62303985ca518b8f074ea8cfbce210",
+   "render": 1.029205,
+   "elapsed": 7.98203
+  },
+  {
+   "frame": 9291,
+   "rgb": "1006c06fb99e3e3a9f0e7fec834e8f154a4687906cdd9e4348aa75f9d884c558",
+   "render": 0.334091,
+   "elapsed": 8.3178
+  },
+  {
+   "frame": 10110,
+   "rgb": "8a17fa1c704e7dd5da4bd6e5b163bce950007632931a1463eda228b253c12056",
+   "render": 1.632653,
+   "elapsed": 9.95219
+  },
+  {
+   "frame": 11439,
+   "rgb": "29fa1e4dd974adef168f6544738f7a5805ebdb1f6ad550db9601cfff145e96a6",
+   "render": 0.153453,
+   "elapsed": 10.10751
+  },
+  {
+   "frame": 11608,
+   "rgb": "2dac214196d3ec32c3bf27cad0943ac5c46f6aba83e789854c820c70cb6fc619",
+   "render": 0.130934,
+   "elapsed": 10.24068
+  },
+  {
+   "frame": 8314,
+   "rgb": "d2ae23acf061c46496c3714071d5462534dd575fe42e6e496d8d36da2eb2690f",
+   "render": 0.133555,
+   "elapsed": 10.37588
+  },
+  {
+   "frame": 490,
+   "rgb": "04b606ba513d5b22806a6ca66d414f6ef94621f63a7bc75297e18890fd957eb9",
+   "render": 0.338154,
+   "elapsed": 10.71587
+  }
+ ]
+}

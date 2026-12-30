@@ -1,0 +1,100 @@
+{
+  "scene_sha256": "e9794011879a185e6f47b8b701bce07badad574684d400a86776e3d2e5341bf5",
+  "baseline_sha256": "97c66a955d0c3243c9718d6dfa25a4d366d03584bde770779ed3772a9f4fab7f",
+  "pixel_tolerance": 0.1,
+  "reference_sha256": [
+    "92ad38b257486cbb0895caa2dcb8dc2558c5082e74113d0ed04fe10aae2c33f5",
+    "17c5516680631c98b710b8e72de99489270e4e2fe3cbfc9e80a5a47602b3325f",
+    "b161282f8c7a6e949cc7bc53f952c9741028b7235955db5029aaff4b58439499",
+    "52965e29aaebf2595564b1e06c91ce0a45ee45244cfd6fcf5faceb76f2768b65"
+  ],
+  "joins": {
+    "2808": {
+      "samples": 21,
+      "historic_samples": 18,
+      "interpolated_bridges": 3,
+      "projected_per_sample": 39,
+      "camera_matrix": 1.1920928955078125e-07,
+      "camera_optics": 0,
+      "depth_range": [
+        0.15700015647831123,
+        0.20220784928942237
+      ],
+      "max_by_family": {
+        "boat": {
+          "max_px": 0.002477758758718759,
+          "name": "boat.coracle/neck",
+          "frame": 2809.5
+        }
+      },
+      "item": "boat.coracle/neck",
+      "max_residual_change_px": 0.0024777606803280407,
+      "accepted": true
+    },
+    "5154": {
+      "samples": 21,
+      "historic_samples": 18,
+      "interpolated_bridges": 3,
+      "projected_per_sample": 468,
+      "camera_matrix": 4.76837158203125e-07,
+      "camera_optics": 0,
+      "depth_range": [
+        0.17827992511470825,
+        1.2040355787623014
+      ],
+      "max_by_family": {
+        "home": {
+          "max_px": 0.00406866191178199,
+          "name": "home.high-rise/apex",
+          "frame": 5153.75
+        },
+        "drawing": {
+          "max_px": 0.003512216044984939,
+          "name": "drawing.castle/gold/2",
+          "frame": 5153.75
+        }
+      },
+      "item": "drawing.castle/gold/2",
+      "max_residual_change_px": 0.003512204829867366,
+      "accepted": true
+    },
+    "8314": {
+      "samples": 21,
+      "historic_samples": 18,
+      "interpolated_bridges": 3,
+      "projected_per_sample": 206,
+      "camera_matrix": 2.9802322387695312e-08,
+      "camera_optics": 0,
+      "depth_range": [
+        0.020307744400071215,
+        7.279905802648091
+      ],
+      "max_by_family": {
+        "concept": {
+          "max_px": 0.00012408242021363992,
+          "name": "concept.patrol/neck",
+          "frame": 8312.0
+        },
+        "label": {
+          "max_px": 0.0771543807427875,
+          "name": "label.sport/0",
+          "frame": 8314.75
+        },
+        "seed": {
+          "max_px": 8.490399004697814e-05,
+          "name": "seed.11/tip",
+          "frame": 8315.0
+        },
+        "glow": {
+          "max_px": 1.7242531074119433e-05,
+          "name": "glow.0/extent",
+          "frame": 8315.0
+        }
+      },
+      "item": "label.transport/4",
+      "max_residual_change_px": 0.07799397352436703,
+      "accepted": true
+    }
+  },
+  "seconds": 4.069
+}

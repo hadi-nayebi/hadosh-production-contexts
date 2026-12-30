@@ -1,0 +1,170 @@
+{
+  "scene_sha256": "e9794011879a185e6f47b8b701bce07badad574684d400a86776e3d2e5341bf5",
+  "blender": "4.3.2",
+  "clip": [
+    9.999999747378752e-05,
+    145.0
+  ],
+  "lens_mm": [
+    35.0,
+    329.5250244140625
+  ],
+  "samples": 1179,
+  "integer_frames": 1053,
+  "stride": 15,
+  "guards": "Markers, focal and shift extrema, camera motion peaks, chapter beats. Quarter frames from -3 through +4 at 2808, 5154, 8314, 4489, 4895 and 11085.",
+  "sign": "Positive scene depth along camera -Z. Each bound is [depth, frame, object].",
+  "method": "Both view layers. Clip evaluated triangles to the four lateral planes before testing depth. Keep occluded surfaces, back faces and shader-masked geometry conservatively. Exclude hidden and zero object alpha as in project.py.",
+  "limits": "Sampled times only. The test bounds geometry, not per-pixel opacity or z-fighting.",
+  "counts": {
+    "triangles": 224976376,
+    "triangles_touching_view": 138767215,
+    "intersecting_objects": 63247,
+    "modified_samples": 2394,
+    "fully_outside": 3858,
+    "curve_or_font_sources": 16705,
+    "mesh_instances": 16693,
+    "crowd_samples": 145
+  },
+  "sources": {
+    "MESH": 50412,
+    "CURVE": 12184,
+    "FONT": 4509
+  },
+  "unique_mesh_names": 1217,
+  "ranges": [
+    {
+      "start": 1,
+      "historical_clip": [
+        0.0005,
+        65
+      ],
+      "depth": {
+        "min": [
+          0.027514918851767548,
+          2498,
+          "Name • boatness"
+        ],
+        "max": [
+          2.6662981993071404,
+          1246,
+          "Origin grid | shared direction"
+        ]
+      },
+      "samples": 235
+    },
+    {
+      "start": 2809,
+      "historical_clip": [
+        0.0001,
+        65
+      ],
+      "depth": {
+        "min": [
+          0.07713780064483301,
+          4113,
+          "Illustration | carrack 1084 gold"
+        ],
+        "max": [
+          4.586837547626976,
+          4909,
+          "Origin grid | common part"
+        ]
+      },
+      "samples": 307
+    },
+    {
+      "start": 5155,
+      "historical_clip": [
+        0.0005,
+        80
+      ],
+      "depth": {
+        "min": [
+          0.014932870856241027,
+          6774,
+          "Type | word cottage"
+        ],
+        "max": [
+          7.285161549672959,
+          7321,
+          "arrow/concept.brick/head"
+        ]
+      },
+      "samples": 298
+    },
+    {
+      "start": 8315,
+      "historical_clip": [
+        0.0008,
+        145
+      ],
+      "depth": {
+        "min": [
+          0.020307302452251902,
+          8315,
+          "Type | end transport"
+        ],
+        "max": [
+          61.616587717497474,
+          11356,
+          "Origin grid | Language space"
+        ]
+      },
+      "samples": 339
+    }
+  ],
+  "by_type": {
+    "MESH": {
+      "min": [
+        0.02870544700075634,
+        2498,
+        "Keystone | porcelain"
+      ],
+      "max": [
+        61.616587717497474,
+        11356,
+        "Origin grid | Language space"
+      ]
+    },
+    "CURVE": {
+      "min": [
+        0.019796810364596566,
+        7201,
+        "cutter | rim"
+      ],
+      "max": [
+        37.653906297597544,
+        11297,
+        "Reader • boat"
+      ]
+    },
+    "FONT": {
+      "min": [
+        0.014932870856241027,
+        6774,
+        "Type | word cottage"
+      ],
+      "max": [
+        44.491485792285616,
+        11356,
+        "Shade | common origin"
+      ]
+    },
+    "crowd": {
+      "min": [
+        0.21010180058151973,
+        9859,
+        "ATLAS • Surface dots"
+      ],
+      "max": [
+        6.224270836650771,
+        10711,
+        "ATLAS • Surface dots"
+      ]
+    }
+  },
+  "plane_contacts": {},
+  "elapsed_s": 162.7,
+  "peak_rss_kib": 753196
+}

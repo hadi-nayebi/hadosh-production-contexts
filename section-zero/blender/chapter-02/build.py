@@ -43,6 +43,15 @@ def build(cfg, path):
     log('controls')
     temp=path.with_name('.building-'+path.name)
     bpy.ops.wm.save_as_mainfile(filepath=str(temp),compress=True,relative_remap=False)
+    # Blender tracks the provenance of appended art and the strip directory
+    # separately from sound.filepath. Resolve both from the saved directory.
+    bpy.context.preferences.filepaths.save_version=0
+    bpy.ops.file.make_paths_relative()
+    snd=s.sequence_editor.sequences[0]
+    if hasattr(snd,'directory'):
+        snd.directory='//' + os.path.relpath(ROOT/'sound',path.parent)+'/'
+    assert not [ref for ref in bpy.utils.blend_paths(absolute=False,packed=False) if ref and not ref.startswith('//')]
+    bpy.ops.wm.save_as_mainfile(filepath=str(temp),compress=True,relative_remap=False)
     os.replace(temp,path)
     log('saved %s objects %s bytes'%(len(s.objects),path.stat().st_size))
 

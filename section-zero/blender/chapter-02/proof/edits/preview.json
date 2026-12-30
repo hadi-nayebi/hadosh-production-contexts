@@ -1,0 +1,66 @@
+[
+  {
+    "source_sha256": "e9794011879a185e6f47b8b701bce07badad574684d400a86776e3d2e5341bf5",
+    "revision": {},
+    "forecast": {},
+    "seconds": 4.47603,
+    "renders": 17,
+    "hits": 0
+  },
+  {
+    "source_sha256": "e9794011879a185e6f47b8b701bce07badad574684d400a86776e3d2e5341bf5",
+    "revision": {
+      "caption": {
+        "start": 4182,
+        "end": 4196,
+        "offset_px": [
+          0,
+          24
+        ]
+      }
+    },
+    "forecast": {
+      "caption": [
+        [
+          4182,
+          4196
+        ]
+      ]
+    },
+    "seconds": 4.126,
+    "renders": 15,
+    "hits": 2
+  },
+  {
+    "source_sha256": "e9794011879a185e6f47b8b701bce07badad574684d400a86776e3d2e5341bf5",
+    "revision": {
+      "caption": {
+        "start": 4182,
+        "end": 4196,
+        "offset_px": [
+          0,
+          24
+        ]
+      }
+    },
+    "forecast": {
+      "caption": [
+        [
+          4182,
+          4196
+        ]
+      ]
+    },
+    "seconds": 0.00557,
+    "renders": 0,
+    "hits": 17
+  },
+  {
+    "source_sha256": "e9794011879a185e6f47b8b701bce07badad574684d400a86776e3d2e5341bf5",
+    "revision": {},
+    "forecast": {},
+    "seconds": 0.00634,
+    "renders": 0,
+    "hits": 17
+  }
+]

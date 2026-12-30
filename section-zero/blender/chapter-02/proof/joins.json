@@ -1,0 +1,136 @@
+{
+ "stream": "SHA256=480c2340d7c6eb10a17c5b019f0138cdc59ace593c6153c0d9b3a61affe7dcba",
+ "lossless_pts": 11608,
+ "lossless_equal": true,
+ "exact": {
+  "peak": 28820,
+  "rms": 3736.3321143518797,
+  "stereo": 0.9967803329160347,
+  "clipped": 0
+ },
+ "listening": {
+  "peak": 28820,
+  "rms": 3736.332121406199,
+  "stereo": 0.9967803116684264,
+  "clipped": 0
+ },
+ "chapter_one_discarded": 640,
+ "chapter_two_discarded": 128,
+ "lossless_joins": {
+  "incoming": [
+   8,
+   10
+  ],
+  "r8_in": [
+   16,
+   -2
+  ],
+  "outgoing": [
+   2,
+   14
+  ],
+  "r8_out": [
+   2,
+   14
+  ],
+  "five_picture_correlations": [
+   0.9997551596213969,
+   1.0,
+   0.9999999999999998
+  ],
+  "internal": [
+   {
+    "frame": 2809,
+    "change": [
+     3,
+     7
+    ],
+    "r8_change": [
+     3,
+     7
+    ]
+   },
+   {
+    "frame": 5155,
+    "change": [
+     -8,
+     6
+    ],
+    "r8_change": [
+     -8,
+     6
+    ]
+   },
+   {
+    "frame": 8315,
+    "change": [
+     -6,
+     -4
+    ],
+    "r8_change": [
+     -6,
+     -4
+    ]
+   }
+  ]
+ },
+ "view_joins": {
+  "incoming": [
+   8,
+   10
+  ],
+  "r8_in": [
+   16,
+   -2
+  ],
+  "outgoing": [
+   2,
+   14
+  ],
+  "r8_out": [
+   2,
+   14
+  ],
+  "five_picture_correlations": [
+   0.9997551596213969,
+   0.9999990984513334,
+   0.9999999999999998
+  ],
+  "internal": [
+   {
+    "frame": 2809,
+    "change": [
+     3,
+     7
+    ],
+    "r8_change": [
+     3,
+     7
+    ]
+   },
+   {
+    "frame": 5155,
+    "change": [
+     -8,
+     6
+    ],
+    "r8_change": [
+     -8,
+     6
+    ]
+   },
+   {
+    "frame": 8315,
+    "change": [
+     -6,
+     -4
+    ],
+    "r8_change": [
+     -6,
+     -4
+    ]
+   }
+  ]
+ },
+ "clean_arrows_last_to_fresh_first_mae_y": 0.32391493055555554
+}
