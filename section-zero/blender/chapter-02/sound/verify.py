@@ -80,7 +80,9 @@ def test():
         except InterruptedError:
             require(digest(dest/'Chapter2.wav') == original, 'Damaged last approved mix')
         report['interrupted_write_rejected'] = True
-        disabled = dict(track='voice',event='B049/01',gain_db=-1,fade_samples=480)
+        edits.append(dict(track='voice',event='B049/01',gain_db=-2.5,fade_samples=480))
+        edits.append(dict(track='score',start_sample=4044624,stop_sample=4150000,gain_db=-2.5,fade_samples=960))
+        disabled = dict(track='missing',event='B049/01',gain_db=-1,fade_samples=480)
         for bad in ([disabled],[edits[0],edits[0]], [dict(edits[0],stop_sample=n+1)],
                     [dict(edits[0],gain_db=float('nan'))],[dict(edits[0],fade_samples=2**30)]):
             try:

@@ -1,0 +1,522 @@
+{
+  "master": "30da09c05b3e149031014f8246f056ed6916603992263d64c96a65378899d57f",
+  "sample_frames": 18572800,
+  "source": [
+    3534662,
+    22107462
+  ],
+  "stem_sum_exact": true,
+  "dialogue_cues": 95,
+  "lowest_dialogue_correlation_to_old_centre": {
+    "event": "B059.1/01",
+    "coherence": 0.996245,
+    "gain": 0.9928435
+  },
+  "method": "Unshifted stereo cosine similarity against the known recording in quarter-second windows. Excludes the opening carry and one short reverb return, both tested sample for sample by rebuild.py. Prior side-channel estimates reduce interference from centred speech and may include codec artefacts.",
+  "quarter_second_windows": 1502,
+  "worst": {
+    "first": 18516000,
+    "coherence": 0.999641,
+    "gain": 0.059466
+  },
+  "max_adjacent_gain_change_db": 0.8223,
+  "quietest_50ms_dbfs": -61.117,
+  "loudness": {
+    "media/Approved.flac": {
+      "integrated_lufs": -14.9,
+      "true_peak_dbtp": -1.1,
+      "range_lu": 4.0
+    },
+    "Chapter2.wav": {
+      "integrated_lufs": -14.9,
+      "true_peak_dbtp": -1.4,
+      "range_lu": 3.9
+    },
+    "media/Listening.m4a": {
+      "integrated_lufs": -14.9,
+      "true_peak_dbtp": -1.4,
+      "range_lu": 3.9
+    },
+    "media/Bed.flac": {
+      "integrated_lufs": -41.1,
+      "true_peak_dbtp": -25.7,
+      "range_lu": 2.9
+    }
+  },
+  "old_and_new_source_alignment": [
+    {
+      "start_seconds": 6,
+      "old_offset": 2849862,
+      "old_side_estimate": {
+        "coherence": 0.831295,
+        "gain": 0.041614
+      },
+      "new_offset": 3534662,
+      "new_stereo": {
+        "coherence": 0.99997,
+        "gain": 0.0614312
+      }
+    },
+    {
+      "start_seconds": 10,
+      "old_offset": 2977862,
+      "old_side_estimate": {
+        "coherence": 0.80821,
+        "gain": 0.0397558
+      },
+      "new_offset": 3534662,
+      "new_stereo": {
+        "coherence": 0.999997,
+        "gain": 0.0692452
+      }
+    },
+    {
+      "start_seconds": 83,
+      "old_offset": 2977862,
+      "old_side_estimate": {
+        "coherence": 0.926391,
+        "gain": 0.0550428
+      },
+      "new_offset": 3534662,
+      "new_stereo": {
+        "coherence": 0.999991,
+        "gain": 0.0557823
+      }
+    },
+    {
+      "start_seconds": 85,
+      "old_offset": 3534662,
+      "old_side_estimate": {
+        "coherence": 0.751367,
+        "gain": 0.0904862
+      },
+      "new_offset": 3534662,
+      "new_stereo": {
+        "coherence": 1.0,
+        "gain": 0.0567164
+      }
+    }
+  ],
+  "inspected_200ms_sides": [
+    {
+      "sample": 401520,
+      "seconds": 8.365,
+      "before": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.071962,
+          "gain": 0.0030273
+        },
+        "new_stereo": {
+          "coherence": 0.999997,
+          "gain": 0.0673217
+        }
+      },
+      "after": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.132071,
+          "gain": 0.0013261
+        },
+        "new_stereo": {
+          "coherence": 0.999999,
+          "gain": 0.0678365
+        }
+      },
+      "decoded_aac_side": {
+        "coherence": 0.999944,
+        "gain": 0.9979679
+      }
+    },
+    {
+      "sample": 4016640,
+      "seconds": 83.68,
+      "before": {
+        "prior_side_at_new_offset": {
+          "coherence": -0.003101,
+          "gain": -0.0006498
+        },
+        "new_stereo": {
+          "coherence": 0.999998,
+          "gain": 0.0562271
+        }
+      },
+      "after": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.022368,
+          "gain": 0.0045219
+        },
+        "new_stereo": {
+          "coherence": 0.999998,
+          "gain": 0.0564085
+        }
+      },
+      "decoded_aac_side": {
+        "coherence": 0.999431,
+        "gain": 0.9948592
+      }
+    },
+    {
+      "sample": 4052616,
+      "seconds": 84.4295,
+      "before": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.002104,
+          "gain": 0.0002311
+        },
+        "new_stereo": {
+          "coherence": 0.999999,
+          "gain": 0.0566597
+        }
+      },
+      "after": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.779831,
+          "gain": 0.0551946
+        },
+        "new_stereo": {
+          "coherence": 0.999999,
+          "gain": 0.056695
+        }
+      },
+      "decoded_aac_side": {
+        "coherence": 0.99978,
+        "gain": 0.9954601
+      }
+    },
+    {
+      "sample": 4128000,
+      "seconds": 86.0,
+      "before": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.665473,
+          "gain": 0.0750182
+        },
+        "new_stereo": {
+          "coherence": 0.999999,
+          "gain": 0.0567645
+        }
+      },
+      "after": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.770375,
+          "gain": 0.0563655
+        },
+        "new_stereo": {
+          "coherence": 1.0,
+          "gain": 0.0568151
+        }
+      },
+      "decoded_aac_side": {
+        "coherence": 0.998681,
+        "gain": 0.9957711
+      }
+    },
+    {
+      "sample": 4492800,
+      "seconds": 93.6,
+      "before": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.989299,
+          "gain": 0.0571309
+        },
+        "new_stereo": {
+          "coherence": 0.999999,
+          "gain": 0.0636032
+        }
+      },
+      "after": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.981422,
+          "gain": 0.0567882
+        },
+        "new_stereo": {
+          "coherence": 0.999999,
+          "gain": 0.063611
+        }
+      },
+      "decoded_aac_side": {
+        "coherence": 0.999927,
+        "gain": 0.9981941
+      }
+    },
+    {
+      "sample": 5433600,
+      "seconds": 113.2,
+      "before": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.935445,
+          "gain": 0.0810916
+        },
+        "new_stereo": {
+          "coherence": 0.999994,
+          "gain": 0.0522467
+        }
+      },
+      "after": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.962433,
+          "gain": 0.1016387
+        },
+        "new_stereo": {
+          "coherence": 0.999995,
+          "gain": 0.0517213
+        }
+      },
+      "decoded_aac_side": {
+        "coherence": 0.99949,
+        "gain": 0.9966059
+      }
+    },
+    {
+      "sample": 5435520,
+      "seconds": 113.24,
+      "before": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.953119,
+          "gain": 0.0863097
+        },
+        "new_stereo": {
+          "coherence": 0.999994,
+          "gain": 0.0521416
+        }
+      },
+      "after": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.975169,
+          "gain": 0.104416
+        },
+        "new_stereo": {
+          "coherence": 0.999995,
+          "gain": 0.0516268
+        }
+      },
+      "decoded_aac_side": {
+        "coherence": 0.999648,
+        "gain": 0.9972107
+      }
+    },
+    {
+      "sample": 5683200,
+      "seconds": 118.4,
+      "before": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.981784,
+          "gain": 0.0551557
+        },
+        "new_stereo": {
+          "coherence": 0.999999,
+          "gain": 0.0491068
+        }
+      },
+      "after": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.956993,
+          "gain": 0.0553037
+        },
+        "new_stereo": {
+          "coherence": 0.999999,
+          "gain": 0.0491402
+        }
+      },
+      "decoded_aac_side": {
+        "coherence": 0.999776,
+        "gain": 0.9958224
+      }
+    },
+    {
+      "sample": 5687520,
+      "seconds": 118.49,
+      "before": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.962184,
+          "gain": 0.0554435
+        },
+        "new_stereo": {
+          "coherence": 0.999999,
+          "gain": 0.0491252
+        }
+      },
+      "after": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.875364,
+          "gain": 0.0545172
+        },
+        "new_stereo": {
+          "coherence": 0.999999,
+          "gain": 0.0491468
+        }
+      },
+      "decoded_aac_side": {
+        "coherence": 0.993143,
+        "gain": 0.9939562
+      }
+    },
+    {
+      "sample": 8246400,
+      "seconds": 171.8,
+      "before": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.139255,
+          "gain": 0.0090166
+        },
+        "new_stereo": {
+          "coherence": 0.999998,
+          "gain": 0.0670761
+        }
+      },
+      "after": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.534444,
+          "gain": 0.0375961
+        },
+        "new_stereo": {
+          "coherence": 0.999997,
+          "gain": 0.0670723
+        }
+      },
+      "decoded_aac_side": {
+        "coherence": 0.999897,
+        "gain": 0.9989006
+      }
+    },
+    {
+      "sample": 11719920,
+      "seconds": 244.165,
+      "before": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.996725,
+          "gain": 0.0823261
+        },
+        "new_stereo": {
+          "coherence": 0.999999,
+          "gain": 0.0686346
+        }
+      },
+      "after": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.99978,
+          "gain": 0.0823414
+        },
+        "new_stereo": {
+          "coherence": 0.999999,
+          "gain": 0.0685298
+        }
+      },
+      "decoded_aac_side": {
+        "coherence": 0.999682,
+        "gain": 0.9966437
+      }
+    },
+    {
+      "sample": 13281120,
+      "seconds": 276.69,
+      "before": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.995552,
+          "gain": 0.0635232
+        },
+        "new_stereo": {
+          "coherence": 0.999998,
+          "gain": 0.0591802
+        }
+      },
+      "after": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.998499,
+          "gain": 0.0676535
+        },
+        "new_stereo": {
+          "coherence": 0.999998,
+          "gain": 0.0590602
+        }
+      },
+      "decoded_aac_side": {
+        "coherence": 0.999827,
+        "gain": 0.9989327
+      }
+    },
+    {
+      "sample": 13302400,
+      "seconds": 277.13333,
+      "before": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.999605,
+          "gain": 0.0655988
+        },
+        "new_stereo": {
+          "coherence": 0.999998,
+          "gain": 0.0589248
+        }
+      },
+      "after": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.999554,
+          "gain": 0.0655083
+        },
+        "new_stereo": {
+          "coherence": 0.999998,
+          "gain": 0.0588247
+        }
+      },
+      "decoded_aac_side": {
+        "coherence": 0.999924,
+        "gain": 0.9975569
+      }
+    },
+    {
+      "sample": 13499200,
+      "seconds": 281.23333,
+      "before": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.999459,
+          "gain": 0.0709307
+        },
+        "new_stereo": {
+          "coherence": 0.999998,
+          "gain": 0.0599604
+        }
+      },
+      "after": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.999822,
+          "gain": 0.0721325
+        },
+        "new_stereo": {
+          "coherence": 0.999998,
+          "gain": 0.0601656
+        }
+      },
+      "decoded_aac_side": {
+        "coherence": 0.999894,
+        "gain": 0.9986459
+      }
+    },
+    {
+      "sample": 13812160,
+      "seconds": 287.75333,
+      "before": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.999577,
+          "gain": 0.0649538
+        },
+        "new_stereo": {
+          "coherence": 0.999996,
+          "gain": 0.0560068
+        }
+      },
+      "after": {
+        "prior_side_at_new_offset": {
+          "coherence": 0.998737,
+          "gain": 0.0637389
+        },
+        "new_stereo": {
+          "coherence": 0.999996,
+          "gain": 0.0556086
+        }
+      },
+      "decoded_aac_side": {
+        "coherence": 0.999815,
+        "gain": 0.9984823
+      }
+    }
+  ]
+}

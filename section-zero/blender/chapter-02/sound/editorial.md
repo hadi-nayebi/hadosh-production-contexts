@@ -1,3 +1,5 @@
+> Archived first-revision review. See README.md and continuity.json for the current soundtrack and its verification.
+
 # Picture and narration review · frames 1–4,800
 
 The opening through the house reveal reads as one continuous move. I found no material editorial break in this interval. The review includes the replacement render of frames 1,681–1,920.

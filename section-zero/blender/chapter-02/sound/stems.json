@@ -1,37 +1,21 @@
 {
-  "scope": "Approved audio is the continuous program decode. Signed changes on documented stems apply to the exact program mix. The chapter mix includes prior mastering and codec residue. Dry stem sums reproduce local PCM, and never replace the joined program at the edges.",
-  "boundaries": "Stereo sample frames, 48 kHz. Starts included, stops excluded. Track gain changes are confined to first_editable through stop_editable. Full-mix edits cover the complete chapter.",
+  "scope": "Continuous score revision. Private project sources. Use the two full-length renders for gain edits. The earlier combined recording is solely an input to dialogue recovery and the opening handle.",
+  "boundaries": "48 kHz. All sample ranges include the start and exclude the end.",
   "regions": [
     {
-      "voice": "media/Purpose-voice.flac",
-      "score": "media/Purpose-score.flac",
-      "starts": 5447328,
-      "stops": 5671392,
-      "first_editable": 5447328,
-      "stop_editable": 5671392
-    },
-    {
-      "voice": "media/Homes-voice.flac",
-      "score": "media/Homes-score.flac",
-      "starts": 8246400,
-      "stops": 13302400,
-      "first_editable": 8318400,
-      "stop_editable": 13230400
-    },
-    {
-      "voice": "media/Sphere-voice.flac",
-      "score": "media/Sphere-score.flac",
-      "starts": 13302400,
+      "voice": "media/Narration.flac",
+      "score": "media/Bed.flac",
+      "starts": 0,
       "stops": 18572800,
-      "first_editable": 13321600,
-      "stop_editable": 18534400
+      "first_editable": 0,
+      "stop_editable": 18572800
     }
   ],
-  "baseline": "media/Approved.flac",
+  "baseline": "media/Continuous.flac",
   "source": "Audio-Units-01-09-R8.m4a",
   "source_sha256": "08c98b0cff5abffcb962b8a6cadfa8e937733fdd4ee6274f8fdc0552865abb7d",
-  "pcm_sha256": "c5974101d7bbd8cb5685b0e210f3839d1fe426a4c0b4e8d5b7fd01bcf0c156ae",
-  "unresolved": "Earlier narration and score are mixed, apart from the purpose pickup centre. The first and last approved cut points retain continuous program music. All previous mixing and mastering decisions stay audible.",
+  "pcm_sha256": "30da09c05b3e149031014f8246f056ed6916603992263d64c96a65378899d57f",
+  "unresolved": "Narration before sample 8246400, except the dry purpose pickup, is reference-separated from AAC. Some quiet bleed or codec texture can remain. The prior programme and raw speech are preserved as supplied.",
   "prior_edits": {
     "scope": "Final samples already contain all adjustments. Never reapply.",
     "opening_removed_samples": 128000,
@@ -1148,6 +1132,26 @@
     "media/Purpose-voice.flac": "a427e73be55721fe18795b1e23c9512c52b9662be8b18997624005a8da60808d",
     "media/Sphere-score.flac": "0b3d887a7dc49ea5f9e83b796b92c8cbc67de4e89d671bed2cf4d13ce8a7f73f",
     "media/Sphere-take.wav": "de7fdea12fdb72beb53af4d03b986991f9d9f9f553b88bcbc65f4f0332304771",
-    "media/Sphere-voice.flac": "680cd0e61618e4fa819ce17894b88774354dfc9e3b76273313d957408cbc0b5f"
-  }
+    "media/Sphere-voice.flac": "680cd0e61618e4fa819ce17894b88774354dfc9e3b76273313d957408cbc0b5f",
+    "media/Workshop.mp3": "bd790d65a86d6d8cbf12058e22f1b5c1d1b2e48433bbfeb807edea9d20235dc5",
+    "media/Narration.flac": "462b06124f634bf962c5d515d1a327febba81b9d1bc1c64682dfb3b0e0ea6c38",
+    "media/Bed.flac": "f593eff659acd428019c3b07405638dd19688d703b2330d80eec87539bf9ff38",
+    "media/Continuous.flac": "a7d87546daa67f898c41e6e90bacdaca65f0f917c9e28f958fb009a9b0458c29"
+  },
+  "original_program_pcm_sha256": "c5974101d7bbd8cb5685b0e210f3839d1fe426a4c0b4e8d5b7fd01bcf0c156ae",
+  "recording": "media/Workshop.mp3",
+  "recording_source": "workshop-underscore.mp3",
+  "continuous_source_samples": [
+    3534662,
+    22107462
+  ],
+  "incoming_tail": [
+    11713934,
+    11831534
+  ],
+  "incoming_blend_samples": 117600,
+  "source_release_reverb_samples": [
+    8640000,
+    9072000
+  ]
 }

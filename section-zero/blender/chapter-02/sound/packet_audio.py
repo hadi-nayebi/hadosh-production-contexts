@@ -1,4 +1,4 @@
-"""Trim authenticated continuous AAC without re-encoding. Only for the unchanged approved mix."""
+"""Encode the full listening copy once, then check every presentation timestamp and encoded payload."""
 import argparse
 import hashlib
 import json
@@ -21,36 +21,28 @@ def probe(path):
 
 def prepare(source, out):
     spec, block, count = clock()
-    a = spec['program_offset'] * block
-    b = a + count
-    with source.open('rb') as fp:
-        require(hashlib.file_digest(fp, 'sha256').hexdigest() == read('stems.json')['source_sha256'],
-                'Use the approved original continuous AAC file')
+    key = wav_hash(source)
+    require(key == read('mix.json')['pcm_sha256'] == read('stems.json')['pcm_sha256']
+            and not read('gain.json'), 'Use lossless export for sound revisions')
     packet = 1024
-    priming = packet + a % packet
-    tail = b % packet or packet
-    packets = (b + packet - 1) // packet - a // packet + 1
+    priming = packet
+    tail = count % packet or packet
+    packets = (count+packet-1)//packet+1
     ff = ['ffmpeg', '-v', 'error', '-xerror', '-nostdin', '-threads', '1']
-    # Seek one full access unit early. The edit list removes it and the partial
-    # packet preceding chapter zero. Keep exactly the intended last packet duration.
-    selection = ['-ss', f'{(a-packet)/spec["rate"]:.12f}', '-i', str(source), '-frames:a', str(packets),
-                 '-map', '0:a:0', '-c:a', 'copy']
-    timing = fr'setts=ts=TS-{packet}:duration=if(eq(N\,{packets-1})\,{tail}\,DURATION)'
-    def payload(options):
-        return sp.check_output(ff + options + ['-f', 'hash', '-hash', 'sha256', '-']).decode().strip()
     with TemporaryDirectory(dir=out.parent) as temp:
-        target = Path(temp) / 'trim.m4a'
-        sp.run(ff + selection + ['-movie_timescale',str(spec['rate']),'-avoid_negative_ts','disabled',
-                                 '-bsf:a',timing, '-map_metadata', '-1', str(target)], check=True)
+        target=Path(temp)/'listen.m4a'
+        sp.run(ff+['-i',str(source),'-map','0:a:0','-map_metadata','-1',
+                   '-c:a','aac','-b:a','320k','-ar','48000','-movie_timescale','48000',
+                   '-avoid_negative_ts','disabled','-movflags','+faststart',str(target)],check=True)
         meta, rows = probe(target)
         require(meta['time_base'] == '1/48000' and meta['duration_ts'] == count and
                 meta['start_pts'] == 0 and meta['channels'] == 2, 'Audio duration or sample clock changed')
         require(len(rows) == packets and all(p['pts'] == j*packet-priming for j,p in enumerate(rows)) and
                 all(p['duration'] == packet for p in rows[:-1]) and rows[-1]['duration'] == tail,
                 'Packet presentation times changed')
-        sha = payload(['-i',str(target),'-map','0:a:0','-c:a','copy'])
-        require(payload(selection) == sha, 'AAC payloads changed')
-        receipt = dict(packets=packets, pre_skip=priming, final_packet=tail, duration=count, payload=sha,
+        sha = sp.check_output(ff+['-i',str(target),'-map','0:a:0','-c:a','copy',
+                                    '-f','hash','-hash','sha256','-']).decode().strip()
+        receipt = dict(pcm_sha256=key,packets=packets, pre_skip=priming, final_packet=tail, duration=count, payload=sha,
                        file_sha256=hashlib.sha256(target.read_bytes()).hexdigest())
         target.replace(out)
     return receipt
@@ -61,7 +53,7 @@ def verify_film(path, require_pcm=False):
     master = HERE / 'Chapter2.wav'
     expected = wav_hash(master)
     require(expected == read('mix.json')['pcm_sha256'], 'Listening master was modified')
-    meta, _ = probe(path)
+    meta, rows = probe(path)
     require(meta['time_base'] == '1/48000' and meta['duration_ts'] == count and
             meta['start_pts'] == 0 and meta['channels'] == 2, 'Unexpected chapter duration')
     args = ['ffmpeg', '-v', 'error', '-nostdin', '-xerror', '-threads', '1', '-i', str(path), '-map', '0:a:0']
@@ -69,7 +61,11 @@ def verify_film(path, require_pcm=False):
         require(not read('gain.json') and expected == read('stems.json')['pcm_sha256'],
                 'Use lossless master or freshly encode the edited sound')
         payload = sp.check_output(args + ['-c:a', 'copy','-f','hash','-hash','sha256','-']).decode().strip()
-        require(payload == read('packets.json')['payload'], 'Changed AAC packets')
+        packet=read('packets.json')
+        require(payload == packet['payload'] and expected == packet['pcm_sha256'], 'Wrong AAC source or payload')
+        require(len(rows)==packet['packets'] and all(r['pts']==j*1024-packet['pre_skip']
+                for j,r in enumerate(rows)) and all(r['duration']==1024 for r in rows[:-1]) and
+                rows[-1]['duration']==packet['final_packet'], 'Changed AAC time map')
     import numpy as np
     import wave
     nbytes = 4 * spec['rate']
@@ -100,7 +96,7 @@ def verify_film(path, require_pcm=False):
             decoder.kill()
             raise
     padding = len(trailing)//4
-    require(padding == (128 if meta['codec_name'] == 'aac' else 0), 'Unexpected codec padding')
+    require(padding == ((-count)%1024 if meta['codec_name'] == 'aac' else 0), 'Unexpected codec padding')
     require(not require_pcm or different == 0, 'Lossless master changed')
     return dict(codec=meta['codec_name'], samples_per_channel=offset,
                 ignored_after_declared_duration=padding, first_changed=first, last_changed=last,
@@ -111,12 +107,12 @@ def verify_film(path, require_pcm=False):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--from-aac', type=Path)
+    p.add_argument('--encode',action='store_true')
     p.add_argument('--verify',type=Path)
     p.add_argument('--exact',action='store_true')
     a = p.parse_args()
-    if a.from_aac:
-        r = prepare(a.from_aac, HERE/'media/Listening.m4a')
+    if a.encode:
+        r = prepare(HERE/'Chapter2.wav', HERE/'media/Listening.m4a')
         (HERE/'packets.json').write_text(json.dumps(r,indent=2)+'\n')
         print(r)
     if a.verify:
