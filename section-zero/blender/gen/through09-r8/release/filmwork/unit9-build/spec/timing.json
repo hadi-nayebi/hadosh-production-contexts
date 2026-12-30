@@ -1,0 +1,1142 @@
+{
+  "performance": "measured",
+  "fps": 30,
+  "frames": 2394,
+  "samples": 3830400,
+  "sample_rate": 48000,
+  "duration": 79.8,
+  "cues": [
+    {
+      "id": "B083",
+      "text": "Let's carry one idea out of English: the one we started with, boat.",
+      "start": 0.505,
+      "end": 3.83,
+      "words": [
+        {
+          "word": "Let's",
+          "start": 0.505,
+          "end": 0.725
+        },
+        {
+          "word": "carry",
+          "start": 0.735,
+          "end": 1.026
+        },
+        {
+          "word": "one",
+          "start": 1.075,
+          "end": 1.243
+        },
+        {
+          "word": "idea",
+          "start": 1.245,
+          "end": 1.508
+        },
+        {
+          "word": "out",
+          "start": 1.517,
+          "end": 1.66
+        },
+        {
+          "word": "of",
+          "start": 1.66,
+          "end": 1.75
+        },
+        {
+          "word": "English:",
+          "start": 1.75,
+          "end": 2.17
+        },
+        {
+          "word": "the",
+          "start": 2.31,
+          "end": 2.436
+        },
+        {
+          "word": "one",
+          "start": 2.436,
+          "end": 2.58
+        },
+        {
+          "word": "we",
+          "start": 2.58,
+          "end": 2.68
+        },
+        {
+          "word": "started",
+          "start": 2.68,
+          "end": 3.052
+        },
+        {
+          "word": "with,",
+          "start": 3.052,
+          "end": 3.39
+        },
+        {
+          "word": "boat.",
+          "start": 3.527,
+          "end": 3.83
+        }
+      ],
+      "file": "takes/B083.wav",
+      "file_start_sample": 13440
+    },
+    {
+      "id": "B083.1",
+      "text": "The idea stays the same. Only the language it travels through changes.",
+      "start": 5.066666666666666,
+      "end": 8.762666666666666,
+      "words": [
+        {
+          "word": "The",
+          "start": 5.066666666666666,
+          "end": 5.193666666666667
+        },
+        {
+          "word": "idea",
+          "start": 5.193666666666667,
+          "end": 5.5136666666666665
+        },
+        {
+          "word": "stays",
+          "start": 5.5136666666666665,
+          "end": 5.808666666666666
+        },
+        {
+          "word": "the",
+          "start": 5.808666666666666,
+          "end": 5.950666666666667
+        },
+        {
+          "word": "same.",
+          "start": 5.950666666666667,
+          "end": 6.3036666666666665
+        },
+        {
+          "word": "Only",
+          "start": 6.603666666666666,
+          "end": 6.870666666666667
+        },
+        {
+          "word": "the",
+          "start": 6.870666666666667,
+          "end": 7.020666666666667
+        },
+        {
+          "word": "language",
+          "start": 7.020666666666667,
+          "end": 7.398666666666666
+        },
+        {
+          "word": "it",
+          "start": 7.398666666666666,
+          "end": 7.493666666666667
+        },
+        {
+          "word": "travels",
+          "start": 7.493666666666667,
+          "end": 7.887666666666667
+        },
+        {
+          "word": "through",
+          "start": 7.909666666666666,
+          "end": 8.165666666666667
+        },
+        {
+          "word": "changes.",
+          "start": 8.175666666666666,
+          "end": 8.762666666666666
+        }
+      ],
+      "file": "takes/B083.1.wav",
+      "file_start_sample": 237248
+    },
+    {
+      "id": "B084",
+      "text": "Barco. Same idea, same direction, in Spanish.",
+      "start": 9.566666666666666,
+      "end": 12.762666666666666,
+      "words": [
+        {
+          "word": "Barco.",
+          "start": 9.566666666666666,
+          "end": 10.002666666666666
+        },
+        {
+          "word": "Same",
+          "start": 10.392666666666667,
+          "end": 10.667666666666667
+        },
+        {
+          "word": "idea,",
+          "start": 10.672666666666666,
+          "end": 11.104666666666667
+        },
+        {
+          "word": "same",
+          "start": 11.150666666666666,
+          "end": 11.432666666666666
+        },
+        {
+          "word": "direction,",
+          "start": 11.432666666666666,
+          "end": 12.002666666666666
+        },
+        {
+          "word": "in",
+          "start": 12.068666666666667,
+          "end": 12.258666666666667
+        },
+        {
+          "word": "Spanish.",
+          "start": 12.276666666666667,
+          "end": 12.762666666666666
+        }
+      ],
+      "file": "takes/B084.wav",
+      "file_start_sample": 450560
+    },
+    {
+      "id": "B085",
+      "text": "That trip is a translation.",
+      "start": 13.9,
+      "end": 15.21,
+      "words": [
+        {
+          "word": "That",
+          "start": 13.9,
+          "end": 14.08
+        },
+        {
+          "word": "trip",
+          "start": 14.08,
+          "end": 14.3
+        },
+        {
+          "word": "is",
+          "start": 14.3,
+          "end": 14.43
+        },
+        {
+          "word": "a",
+          "start": 14.43,
+          "end": 14.51
+        },
+        {
+          "word": "translation.",
+          "start": 14.51,
+          "end": 15.21
+        }
+      ],
+      "file": "takes/B085.wav",
+      "file_start_sample": 659040
+    },
+    {
+      "id": "B085.1",
+      "text": null,
+      "words": [],
+      "start": 15.466666666666667,
+      "end": 16.566666666666666
+    },
+    {
+      "id": "B086",
+      "text": "Every language has a direction of its own, and the same idea waits in each of them: bateau, Boot, fune, tekne.",
+      "start": 16.8,
+      "end": 23.358,
+      "words": [
+        {
+          "word": "Every",
+          "start": 16.8,
+          "end": 17.092
+        },
+        {
+          "word": "language",
+          "start": 17.092,
+          "end": 17.519
+        },
+        {
+          "word": "has",
+          "start": 17.519,
+          "end": 17.709
+        },
+        {
+          "word": "a",
+          "start": 17.709,
+          "end": 17.791
+        },
+        {
+          "word": "direction",
+          "start": 17.791,
+          "end": 18.159
+        },
+        {
+          "word": "of",
+          "start": 18.159,
+          "end": 18.261
+        },
+        {
+          "word": "its",
+          "start": 18.261,
+          "end": 18.438
+        },
+        {
+          "word": "own,",
+          "start": 18.438,
+          "end": 18.687
+        },
+        {
+          "word": "and",
+          "start": 18.932,
+          "end": 19.058
+        },
+        {
+          "word": "the",
+          "start": 19.058,
+          "end": 19.17
+        },
+        {
+          "word": "same",
+          "start": 19.17,
+          "end": 19.428
+        },
+        {
+          "word": "idea",
+          "start": 19.443,
+          "end": 19.779
+        },
+        {
+          "word": "waits",
+          "start": 19.779,
+          "end": 20.058
+        },
+        {
+          "word": "in",
+          "start": 20.058,
+          "end": 20.178
+        },
+        {
+          "word": "each",
+          "start": 20.178,
+          "end": 20.378
+        },
+        {
+          "word": "of",
+          "start": 20.378,
+          "end": 20.492
+        },
+        {
+          "word": "them:",
+          "start": 20.492,
+          "end": 20.738
+        },
+        {
+          "word": "bateau,",
+          "start": 21.003,
+          "end": 21.547
+        },
+        {
+          "word": "Boot,",
+          "start": 21.663,
+          "end": 21.986
+        },
+        {
+          "word": "fune,",
+          "start": 22.216,
+          "end": 22.644
+        },
+        {
+          "word": "tekne.",
+          "start": 22.77,
+          "end": 23.358
+        }
+      ],
+      "file": "takes/B086.wav",
+      "file_start_sample": 798432
+    },
+    {
+      "id": "B086.1",
+      "text": "This is language space.",
+      "start": 24.513,
+      "end": 25.701,
+      "words": [
+        {
+          "word": "This",
+          "start": 24.513,
+          "end": 24.757
+        },
+        {
+          "word": "is",
+          "start": 24.757,
+          "end": 24.918
+        },
+        {
+          "word": "language",
+          "start": 24.918,
+          "end": 25.307
+        },
+        {
+          "word": "space.",
+          "start": 25.307,
+          "end": 25.701
+        }
+      ],
+      "file": "takes/B086.1.wav",
+      "file_start_sample": 1133856
+    },
+    {
+      "id": "B086.2",
+      "text": "No one drew these directions. A model learns them from translations: books, laws, websites, subtitles. Millions of sentences, said in multiple languages.",
+      "start": 26.301,
+      "end": 35.038,
+      "words": [
+        {
+          "word": "No",
+          "start": 26.301,
+          "end": 26.491
+        },
+        {
+          "word": "one",
+          "start": 26.491,
+          "end": 26.643
+        },
+        {
+          "word": "drew",
+          "start": 26.643,
+          "end": 26.869
+        },
+        {
+          "word": "these",
+          "start": 26.869,
+          "end": 27.086
+        },
+        {
+          "word": "directions.",
+          "start": 27.086,
+          "end": 27.71
+        },
+        {
+          "word": "A",
+          "start": 27.94,
+          "end": 28.063
+        },
+        {
+          "word": "model",
+          "start": 28.063,
+          "end": 28.409
+        },
+        {
+          "word": "learns",
+          "start": 28.409,
+          "end": 28.701
+        },
+        {
+          "word": "them",
+          "start": 28.701,
+          "end": 28.873
+        },
+        {
+          "word": "from",
+          "start": 28.873,
+          "end": 29.041
+        },
+        {
+          "word": "translations:",
+          "start": 29.041,
+          "end": 29.822
+        },
+        {
+          "word": "books,",
+          "start": 29.923,
+          "end": 30.291
+        },
+        {
+          "word": "laws,",
+          "start": 30.375,
+          "end": 30.852
+        },
+        {
+          "word": "websites,",
+          "start": 30.878,
+          "end": 31.454
+        },
+        {
+          "word": "subtitles.",
+          "start": 31.454,
+          "end": 32.145
+        },
+        {
+          "word": "Millions",
+          "start": 32.433,
+          "end": 32.835
+        },
+        {
+          "word": "of",
+          "start": 32.835,
+          "end": 32.932
+        },
+        {
+          "word": "sentences,",
+          "start": 32.932,
+          "end": 33.545
+        },
+        {
+          "word": "said",
+          "start": 33.667,
+          "end": 33.933
+        },
+        {
+          "word": "in",
+          "start": 33.933,
+          "end": 34.037
+        },
+        {
+          "word": "multiple",
+          "start": 34.037,
+          "end": 34.474
+        },
+        {
+          "word": "languages.",
+          "start": 34.474,
+          "end": 35.038
+        }
+      ],
+      "file": "takes/B086.2.wav",
+      "file_start_sample": 1259376
+    },
+    {
+      "id": "B086.3",
+      "text": "Each pair is a small equation the directions have to satisfy. Like in algebra, one equation can't pin the unknowns down. Millions can. Training is that solving, and because languages lean so alike, each pair tightens many directions at once.",
+      "start": 35.638,
+      "end": 48.832,
+      "words": [
+        {
+          "word": "Each",
+          "start": 35.638,
+          "end": 35.871
+        },
+        {
+          "word": "pair",
+          "start": 35.924,
+          "end": 36.196
+        },
+        {
+          "word": "is",
+          "start": 36.205,
+          "end": 36.37
+        },
+        {
+          "word": "a",
+          "start": 36.37,
+          "end": 36.447
+        },
+        {
+          "word": "small",
+          "start": 36.447,
+          "end": 36.75
+        },
+        {
+          "word": "equation",
+          "start": 36.75,
+          "end": 37.286
+        },
+        {
+          "word": "the",
+          "start": 37.382,
+          "end": 37.498
+        },
+        {
+          "word": "directions",
+          "start": 37.498,
+          "end": 37.935
+        },
+        {
+          "word": "have",
+          "start": 37.935,
+          "end": 38.11
+        },
+        {
+          "word": "to",
+          "start": 38.11,
+          "end": 38.209
+        },
+        {
+          "word": "satisfy.",
+          "start": 38.209,
+          "end": 38.81
+        },
+        {
+          "word": "Like",
+          "start": 39.336,
+          "end": 39.526
+        },
+        {
+          "word": "in",
+          "start": 39.526,
+          "end": 39.626
+        },
+        {
+          "word": "algebra,",
+          "start": 39.626,
+          "end": 40.061
+        },
+        {
+          "word": "one",
+          "start": 40.251,
+          "end": 40.416
+        },
+        {
+          "word": "equation",
+          "start": 40.416,
+          "end": 40.852
+        },
+        {
+          "word": "can't",
+          "start": 40.852,
+          "end": 41.099
+        },
+        {
+          "word": "pin",
+          "start": 41.132,
+          "end": 41.297
+        },
+        {
+          "word": "the",
+          "start": 41.297,
+          "end": 41.426
+        },
+        {
+          "word": "unknowns",
+          "start": 41.426,
+          "end": 41.756
+        },
+        {
+          "word": "down.",
+          "start": 41.756,
+          "end": 42.097
+        },
+        {
+          "word": "Millions",
+          "start": 42.326,
+          "end": 42.774
+        },
+        {
+          "word": "can.",
+          "start": 42.794,
+          "end": 43.077
+        },
+        {
+          "word": "Training",
+          "start": 43.532,
+          "end": 43.909
+        },
+        {
+          "word": "is",
+          "start": 43.909,
+          "end": 44.009
+        },
+        {
+          "word": "that",
+          "start": 44.009,
+          "end": 44.176
+        },
+        {
+          "word": "solving,",
+          "start": 44.176,
+          "end": 44.612
+        },
+        {
+          "word": "and",
+          "start": 44.612,
+          "end": 44.748
+        },
+        {
+          "word": "because",
+          "start": 44.748,
+          "end": 45.063
+        },
+        {
+          "word": "languages",
+          "start": 45.063,
+          "end": 45.519
+        },
+        {
+          "word": "lean",
+          "start": 45.519,
+          "end": 45.757
+        },
+        {
+          "word": "so",
+          "start": 45.779,
+          "end": 45.986
+        },
+        {
+          "word": "alike,",
+          "start": 45.986,
+          "end": 46.39
+        },
+        {
+          "word": "each",
+          "start": 46.687,
+          "end": 46.926
+        },
+        {
+          "word": "pair",
+          "start": 46.926,
+          "end": 47.186
+        },
+        {
+          "word": "tightens",
+          "start": 47.186,
+          "end": 47.595
+        },
+        {
+          "word": "many",
+          "start": 47.595,
+          "end": 47.848
+        },
+        {
+          "word": "directions",
+          "start": 47.848,
+          "end": 48.339
+        },
+        {
+          "word": "at",
+          "start": 48.339,
+          "end": 48.476
+        },
+        {
+          "word": "once.",
+          "start": 48.476,
+          "end": 48.832
+        }
+      ],
+      "file": "takes/B086.3.wav",
+      "file_start_sample": 1701840
+    },
+    {
+      "id": "B086.4",
+      "text": "Most people first met language models as chatbots. We can also see them as text calculators. The numbers describe directions. Now we can calculate with those directions. Keep the meaning. Change the language.",
+      "start": 50.06666666666667,
+      "end": 61.32666666666667,
+      "words": [
+        {
+          "word": "Most",
+          "start": 50.06666666666667,
+          "end": 50.30266666666667
+        },
+        {
+          "word": "people",
+          "start": 50.30266666666667,
+          "end": 50.593666666666664
+        },
+        {
+          "word": "first",
+          "start": 50.593666666666664,
+          "end": 50.83266666666667
+        },
+        {
+          "word": "met",
+          "start": 50.83266666666667,
+          "end": 51.038666666666664
+        },
+        {
+          "word": "language",
+          "start": 51.038666666666664,
+          "end": 51.38166666666667
+        },
+        {
+          "word": "models",
+          "start": 51.38166666666667,
+          "end": 51.72366666666667
+        },
+        {
+          "word": "as",
+          "start": 51.72366666666667,
+          "end": 51.827666666666666
+        },
+        {
+          "word": "chatbots.",
+          "start": 51.827666666666666,
+          "end": 52.46966666666667
+        },
+        {
+          "word": "We",
+          "start": 52.86666666666667,
+          "end": 52.962666666666664
+        },
+        {
+          "word": "can",
+          "start": 52.962666666666664,
+          "end": 53.089666666666666
+        },
+        {
+          "word": "also",
+          "start": 53.089666666666666,
+          "end": 53.324666666666666
+        },
+        {
+          "word": "see",
+          "start": 53.324666666666666,
+          "end": 53.504666666666665
+        },
+        {
+          "word": "them",
+          "start": 53.504666666666665,
+          "end": 53.656666666666666
+        },
+        {
+          "word": "as",
+          "start": 53.656666666666666,
+          "end": 53.77166666666667
+        },
+        {
+          "word": "text",
+          "start": 53.77166666666667,
+          "end": 54.05866666666667
+        },
+        {
+          "word": "calculators.",
+          "start": 54.05866666666667,
+          "end": 54.73266666666667
+        },
+        {
+          "word": "The",
+          "start": 55.120666666666665,
+          "end": 55.24766666666667
+        },
+        {
+          "word": "numbers",
+          "start": 55.24766666666667,
+          "end": 55.599666666666664
+        },
+        {
+          "word": "describe",
+          "start": 55.599666666666664,
+          "end": 55.94766666666667
+        },
+        {
+          "word": "directions.",
+          "start": 55.94766666666667,
+          "end": 56.556666666666665
+        },
+        {
+          "word": "Now",
+          "start": 56.952666666666666,
+          "end": 57.15266666666667
+        },
+        {
+          "word": "we",
+          "start": 57.15266666666667,
+          "end": 57.278666666666666
+        },
+        {
+          "word": "can",
+          "start": 57.278666666666666,
+          "end": 57.44466666666667
+        },
+        {
+          "word": "calculate",
+          "start": 57.44466666666667,
+          "end": 57.897666666666666
+        },
+        {
+          "word": "with",
+          "start": 57.897666666666666,
+          "end": 58.02466666666667
+        },
+        {
+          "word": "those",
+          "start": 58.02466666666667,
+          "end": 58.208666666666666
+        },
+        {
+          "word": "directions.",
+          "start": 58.208666666666666,
+          "end": 58.80166666666667
+        },
+        {
+          "word": "Keep",
+          "start": 59.117666666666665,
+          "end": 59.340666666666664
+        },
+        {
+          "word": "the",
+          "start": 59.340666666666664,
+          "end": 59.47866666666667
+        },
+        {
+          "word": "meaning.",
+          "start": 59.47866666666667,
+          "end": 59.83866666666667
+        },
+        {
+          "word": "Change",
+          "start": 60.31466666666667,
+          "end": 60.659666666666666
+        },
+        {
+          "word": "the",
+          "start": 60.659666666666666,
+          "end": 60.82366666666667
+        },
+        {
+          "word": "language.",
+          "start": 60.82366666666667,
+          "end": 61.32666666666667
+        }
+      ],
+      "file": "takes/B086.4.wav",
+      "file_start_sample": 2392256
+    },
+    {
+      "id": "B086.5",
+      "text": "In fact, the 2017 Google paper behind today's language models was first tested on translation.",
+      "start": 63.526666666666664,
+      "end": 68.69166666666666,
+      "words": [
+        {
+          "word": "In",
+          "start": 63.526666666666664,
+          "end": 63.64666666666667
+        },
+        {
+          "word": "fact,",
+          "start": 63.64666666666667,
+          "end": 63.98866666666667
+        },
+        {
+          "word": "the",
+          "start": 64.09466666666667,
+          "end": 64.22716666666666
+        },
+        {
+          "word": "2017",
+          "start": 64.22716666666666,
+          "end": 65.20866666666667
+        },
+        {
+          "word": "Google",
+          "start": 65.20866666666667,
+          "end": 65.51466666666667
+        },
+        {
+          "word": "paper",
+          "start": 65.51466666666667,
+          "end": 65.80166666666666
+        },
+        {
+          "word": "behind",
+          "start": 65.80166666666666,
+          "end": 66.08666666666667
+        },
+        {
+          "word": "today's",
+          "start": 66.08666666666667,
+          "end": 66.41866666666667
+        },
+        {
+          "word": "language",
+          "start": 66.41866666666667,
+          "end": 66.75566666666667
+        },
+        {
+          "word": "models",
+          "start": 66.75566666666667,
+          "end": 67.08966666666667
+        },
+        {
+          "word": "was",
+          "start": 67.08966666666667,
+          "end": 67.27466666666666
+        },
+        {
+          "word": "first",
+          "start": 67.27466666666666,
+          "end": 67.51866666666666
+        },
+        {
+          "word": "tested",
+          "start": 67.51866666666666,
+          "end": 67.87266666666666
+        },
+        {
+          "word": "on",
+          "start": 67.87266666666666,
+          "end": 67.98566666666666
+        },
+        {
+          "word": "translation.",
+          "start": 67.98566666666666,
+          "end": 68.69166666666666
+        }
+      ],
+      "file": "takes/B086.5.wav",
+      "file_start_sample": 3037760
+    },
+    {
+      "id": "B086.6",
+      "text": "But translation is just one thing a text calculator can do. Every relationship we add pins the directions down a little more. Let's see what else we can calculate in English.",
+      "start": 69.29166666666667,
+      "end": 78.25866666666667,
+      "words": [
+        {
+          "word": "But",
+          "start": 69.29166666666667,
+          "end": 69.42466666666667
+        },
+        {
+          "word": "translation",
+          "start": 69.42466666666667,
+          "end": 70.04766666666667
+        },
+        {
+          "word": "is",
+          "start": 70.04766666666667,
+          "end": 70.18166666666667
+        },
+        {
+          "word": "just",
+          "start": 70.18166666666667,
+          "end": 70.41466666666666
+        },
+        {
+          "word": "one",
+          "start": 70.41466666666666,
+          "end": 70.59966666666666
+        },
+        {
+          "word": "thing",
+          "start": 70.59966666666666,
+          "end": 70.86766666666666
+        },
+        {
+          "word": "a",
+          "start": 70.86766666666666,
+          "end": 70.96766666666667
+        },
+        {
+          "word": "text",
+          "start": 70.96766666666667,
+          "end": 71.26166666666667
+        },
+        {
+          "word": "calculator",
+          "start": 71.26166666666667,
+          "end": 71.72066666666667
+        },
+        {
+          "word": "can",
+          "start": 71.72066666666667,
+          "end": 71.89166666666667
+        },
+        {
+          "word": "do.",
+          "start": 71.89166666666667,
+          "end": 72.15266666666666
+        },
+        {
+          "word": "Every",
+          "start": 72.46966666666667,
+          "end": 72.75966666666666
+        },
+        {
+          "word": "relationship",
+          "start": 72.75966666666666,
+          "end": 73.34966666666666
+        },
+        {
+          "word": "we",
+          "start": 73.34966666666666,
+          "end": 73.51166666666667
+        },
+        {
+          "word": "add",
+          "start": 73.57766666666667,
+          "end": 73.83866666666667
+        },
+        {
+          "word": "pins",
+          "start": 74.05666666666667,
+          "end": 74.30066666666667
+        },
+        {
+          "word": "the",
+          "start": 74.30066666666667,
+          "end": 74.44366666666667
+        },
+        {
+          "word": "directions",
+          "start": 74.44366666666667,
+          "end": 74.90966666666667
+        },
+        {
+          "word": "down",
+          "start": 74.90966666666667,
+          "end": 75.14366666666666
+        },
+        {
+          "word": "a",
+          "start": 75.14366666666666,
+          "end": 75.22166666666666
+        },
+        {
+          "word": "little",
+          "start": 75.22166666666666,
+          "end": 75.44766666666666
+        },
+        {
+          "word": "more.",
+          "start": 75.44766666666666,
+          "end": 75.76766666666667
+        },
+        {
+          "word": "Let's",
+          "start": 76.51466666666667,
+          "end": 76.69166666666666
+        },
+        {
+          "word": "see",
+          "start": 76.69166666666666,
+          "end": 76.79066666666667
+        },
+        {
+          "word": "what",
+          "start": 76.79066666666667,
+          "end": 76.86266666666667
+        },
+        {
+          "word": "else",
+          "start": 76.86266666666667,
+          "end": 77.05866666666667
+        },
+        {
+          "word": "we",
+          "start": 77.05866666666667,
+          "end": 77.13666666666667
+        },
+        {
+          "word": "can",
+          "start": 77.13666666666667,
+          "end": 77.29066666666667
+        },
+        {
+          "word": "calculate",
+          "start": 77.29066666666667,
+          "end": 77.71666666666667
+        },
+        {
+          "word": "in",
+          "start": 77.71666666666667,
+          "end": 77.82366666666667
+        },
+        {
+          "word": "English.",
+          "start": 77.82366666666667,
+          "end": 78.25866666666667
+        }
+      ],
+      "file": "takes/B086.6.wav",
+      "file_start_sample": 3316256
+    }
+  ]
+}
