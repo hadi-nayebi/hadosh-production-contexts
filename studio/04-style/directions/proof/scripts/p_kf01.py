@@ -70,7 +70,7 @@ F.balconies(A.mat_prelit('bslab', const='#5A4E6A', haze_scale=20), A.mat_prelit(
 _r = cam.ray(*[float(v) for v in cam.px(np.array([0.25, y0, FL + 1.05]))[:2]])
 _tt = (y0 + 1.45 - cam.pos[1]) / _r[1]
 _hp = cam.pos + _r * _tt
-HER_AT = np.array([_hp[0], y0 + 1.45, FL]); HER_YAW = -4.0
+HER_AT = np.array([_hp[0], y0 + 1.45, FL]); HER_YAW = 6.0          # v3: turned 10 deg toward the window (both eyes read)
 fw = np.array([math.sin(math.radians(HER_YAW)), -math.cos(math.radians(HER_YAW)), 0.0])
 SCREEN = HER_AT + fw * 0.70 + np.array([0, 0, 1.00])       # the laptop's screen (its lid 0.76 m in front of her)
 DLAMP = HER_AT + np.array([-1.0, 1.8, 1.25])              # the lamp's bulb, on a side table 1.8 m behind her (v2: seen right of her head, so her words' thread rises clear of it)
@@ -124,30 +124,26 @@ for sx in (-0.45, 0.45):
     for sy in (-0.3, 0.3):
         q = desk_c + np.array([math.cos(math.radians(HER_YAW)), math.sin(math.radians(HER_YAW)), 0]) * sx + fw * sy
         B.box('leg', (q[0], q[1], FL + 0.385), (0.04, 0.04, 0.77), mat=lit('leg', '#3A2A2E'))
-B.box('seat', tuple(HER_AT - fw * 0.02 + np.array([0, 0, 0.46])), (0.46, 0.46, 0.05), rotz=HER_YAW, mat=lit('seat', '#5A3E44'))
-B.box('back', tuple(HER_AT - fw * 0.25 + np.array([0, 0, 0.78])), (0.44, 0.04, 0.62), rotz=HER_YAW, mat=lit('seatb', '#5A3E44'))
+K.chair('chair', HER_AT - fw * 0.02, HER_YAW, lit('chairw', '#6A4434'), lit('chairs', '#7A5048'))     # v3: a chair, not a slab
 lb = DLAMP + np.array([0.15, -0.05, -1.18])
 B.box('lbase', (lb[0], lb[1], FL + 0.82), (0.16, 0.16, 0.03), mat=lit('lb', '#3A3A44'))
 B.box('sidetable', (lb[0], lb[1], FL + 0.40), (0.45, 0.45, 0.80), mat=lit('sidetable', '#6A4636'))
 B.tube('larm', np.array([[lb[0], lb[1], FL + 0.82], [lb[0] - 0.05, lb[1], FL + 1.15], DLAMP + np.array([0.0, 0.0, 0.08])]), 0.012, lit('la', '#3A3A44'), seg=6)
-B.lathe('lshade', [(0.13, 0), (0.05, 0.13)], DLAMP[0], DLAMP[1], seg=18, mat=A.mat_glow('lshade', '#FFE0A8', strength=2.4, haze=False), z0=DLAMP[2] - 0.05)
+B.lathe('lshade', [(0.13, 0), (0.05, 0.13)], DLAMP[0], DLAMP[1], seg=18, mat=A.mat_glow('lshade', '#FFDCA0', strength=0.80, haze=False), z0=DLAMP[2] - 0.05)   # v3: peak under 240 (v2 clipped white)
+_rim = [DLAMP + np.array([0.132 * math.cos(a), 0.132 * math.sin(a), -0.05]) for a in np.linspace(0, 2 * math.pi, 25)]
+B.tube('lrim', np.array(_rim), 0.007, lit('lrim', '#B8864E'), seg=6)                 # v3: the shade's bound rim
 # a framed print, seen left of her words above the laptop (placed by its screen point at the key, on whichever wall
 # that ray meets first: the oblique view sees the room's west side wall there)
 _rp = D.Cam(KEY['pos'], KEY['bearing'], KEY['pitch'], KEY['lens']).ray(540.0, 420.0)
 _kp = KEY['pos']
 _tx = (-2.13 - _kp[0]) / _rp[0]; _ty = (y0 + 4.17 - _kp[1]) / _rp[1]
 PR = _kp + _rp * min(_tx, _ty)
-if _tx < _ty:
-    B.box('print', tuple(PR), (0.03, 0.42, 0.32), mat=lit('print', '#6E5A50'))
-    B.box('printin', tuple(PR + np.array([0.02, 0, 0])), (0.03, 0.34, 0.24), mat=lit('printin', '#B89478'))
-    B.box('printin2', tuple(PR + np.array([0.04, 0.03, -0.02])), (0.01, 0.20, 0.10), mat=lit('printin2', '#6E80A0'))
-else:
-    B.box('print', tuple(PR), (0.42, 0.03, 0.32), mat=lit('print', '#6E5A50'))
-    B.box('printin', tuple(PR + np.array([0, -0.02, 0])), (0.34, 0.03, 0.24), mat=lit('printin', '#B89478'))
-    B.box('printin2', tuple(PR + np.array([0.03, -0.04, -0.02])), (0.20, 0.01, 0.10), mat=lit('printin2', '#6E80A0'))
+# v3 (KF01 fix 7): a framed painting (pkit.picture: a soft landscape), not a grey rectangle in a brown frame
+_kl = 0.55 + 0.9 / (1 + (np.linalg.norm(PR - DLAMP) / 1.1) ** 2)
+K.picture('print', PR, '+x' if _tx < _ty else '-y', 0.46, 0.36, lit('print', '#6E5A50'), _kl)
 fm = A.mat_prelit('frame', const='#8A7E78', haze_scale=20)
 ox1 = F.WW / 2
-K.spill('spill', y0 - 0.135, (-F.WW / 2, F.WW / 2, G.HER_SILL, G.HER_HEAD), (-3.2, 3.2, FL - 0.6, FL + 4.2), '#FFB06A', 0.22, fall=0.6)
+K.spill('spill', y0 - 0.135, (-F.WW / 2, F.WW / 2, G.HER_SILL, G.HER_HEAD), (-3.2, 3.2, FL - 0.6, FL + 4.2), '#FFB06A', 0.14, fall=0.45)   # v3: weaker (it browned the shutters)
 # v2: the left reveal takes the room's warm spill near its inner edge (the cold blue strip fought the warm room)
 def spill_reveal(name, x, y_in, y_out, z0, z1, col, k, fall=0.18, res=0.02):
     ys = np.arange(y_out, y_in + 1e-6, res); zs = np.arange(z0, z1 + 1e-6, 0.08)
@@ -172,37 +168,59 @@ def spill_reveal(name, x, y_in, y_out, z0, z1, col, k, fall=0.18, res=0.02):
 
 spill_reveal('reveal_spill', -F.WW / 2 + 0.004, y0 + F.RD, y0, G.HER_SILL, G.HER_HEAD, '#FFB27A', 0.40, fall=0.32)
 # the left leaf open flat against the reveal (a frame edge only)
-B.box('lfl', (-ox1 + 0.03, y0 + F.RD + 0.02, (G.HER_SILL + G.HER_HEAD) / 2), (0.05, 0.05, G.HER_HEAD - G.HER_SILL), mat=fm)
+# v3 (review-proof-v2 KF01 fix 6: "a cold grey strip"): the open leaf is painted cream wood lit by the room (warm on
+# its room side), not a grey prelit bar
+mleaf = K.mat_lamplit('leaf', 'flat', dict(c='#D8C6A8'), [(DLAMP, '#FFC27A', 0.9, 1.4, 0.5)], amb=('#8E7E8A', 0.40), ao=0.0, haze=20.0)
+B.box('lfl', (-ox1 + 0.03, y0 + F.RD + 0.02, (G.HER_SILL + G.HER_HEAD) / 2), (0.05, 0.05, G.HER_HEAD - G.HER_SILL), mat=mleaf)
+# v3 (KF01 fix 5: no plain surface over 25 % of the frame): her window's two board shutters folded back on the wall
+# outside the stone surround (pkit.shutter_leaf: boards, joints, ledges and brace), painted grey-blue, in the dusk
+# sky's fill with the room's spill over them; a zinc downpipe with collars beyond the right one
+SKYD = (0.25, -0.9, 0.45)
+for side in (-1, 1):
+    xa_, xb_ = sorted((side * (ox1 + 0.18), side * (ox1 + 0.18 + 0.84)))
+    K.shutter_leaf(f'shut{"LR"[side > 0]}', xa_, xb_, G.HER_SILL - 0.02, G.HER_HEAD + 0.02, y0, col='#8494AC', amb=('#C8C2E2', 1.15), sky=SKYD,
+                   lamps=[(np.array([side * 0.3, y0 - 0.8, G.HER_HEAD - 0.6]), '#FFB27A', 0.18, 1.2, 0.5)], brace_up=(side > 0))
+mzinc = K.mat_lamplit('zinc', 'flat', dict(c='#6A6E80'), [], amb=('#A8A4C8', 0.55), rim=(SKYD, '#E6E2FF', 0.40), ao=0.0, haze=20.0)
+XP = ox1 + 0.18 + 0.84 + 0.34
+B.tube('downpipe', np.array([[XP, y0 - 0.10, FL - 3.0], [XP, y0 - 0.10, FL + 3.2]]), 0.055, mzinc, seg=16)
+for zc in np.arange(FL - 2.4, FL + 3.0, 1.05):
+    B.tube('collar', np.array([[XP, y0 - 0.10, zc - 0.03], [XP, y0 - 0.10, zc + 0.03]]), 0.068, mzinc, seg=16)
+    B.box('clip', (XP, y0 - 0.025, zc), (0.025, 0.07, 0.04), mat=mzinc)
 
 # ---------------------------------------------------------------- her (lit face)
 # v2 (G4): the screen is her key, stronger and cooler, and visibly so on her face, hands and the desk; both lamps cast
 # shadows on her (ray-cast per vertex: nose, hair on the forehead, the arm on the body); her bob's side curtains
 # pulled in (the 'earmuff' lump)
-lamps_her = [(SCREEN, '#BCD4FF', 2.9, 0.45, 0.15), (DLAMP, '#FFC27A', 1.1, 0.9, 0.35)]
-objs_her = K.person_lit('her', 'typing', 'curious', tuple(HER_AT), HER_YAW, lamps_her, amb=('#5E4E60', 0.24),
+lamps_her = [(SCREEN, '#DDE6F8', 2.7, 0.45, 0.15), (DLAMP, '#FFC27A', 1.15, 0.9, 0.35)]   # v3: the screen a near-white key (warm skin reads)
+import pfigure as _PF0
+POSE01 = dict(_PF0.POSES['typing'], head=(16, -12, 0))      # v3: her head turned 16 deg more toward us (the far eye was foreshortened)
+objs_her = K.person_lit('her', POSE01, 'soft', tuple(HER_AT), HER_YAW, lamps_her, amb=('#5E4E60', 0.24),
                         rim=((-0.48, 0.86, 0.3), '#FFC79A', 0.34), tag='her', haze=20.0, screen_col='#E6F0FA')
-n_slim = K.slim_bob(objs_her, HER_AT, HER_YAW, keep=0.118, k=0.30)
+n_slim = 0                    # v3: the bob is pfigure's shell (no slimming pass)
 # the laptop: a silver lid lit by the lamp (not a black slab), a cool glow leaking round its edges (the lit screen
 # behind it), a glow on the keyboard and a cool pool on the desk
 for o in objs_her:
     if o.name.endswith('_prop'):
         o.data.materials.clear()
-        o.data.materials.append(K.mat_lamplit('lid', 'flat', dict(c='#A6A2B8'), [(DLAMP, '#FFC27A', 1.0, 1.0, 0.4)], amb=('#6E6680', 0.45),
-                                              rim=((0.0, -1.0, 0.3), '#CFE0FF', 0.35), ao=0.0, haze=20.0))
+        # v3: no point-lamp falloff on the lid's back (v2: a dark round spot); brushed aluminium in the room's soft fill,
+        # lighter toward its top edge (it faces the dusk window), the lamp's warmth only as a rim on its edges
+        o.data.materials.append(K.mat_lamplit('lid', 'flat', dict(c='#AEB0C2'), [], amb=('#8C88A6', 0.62),
+                                              rim=((0.0, -1.0, 0.5), '#E2E8FF', 0.30), ao=0.0, haze=20.0))
 hu = 1.66 / 5.0
 _cy, _sy = math.cos(math.radians(HER_YAW)), math.sin(math.radians(HER_YAW))
 Rz = np.array([[_cy, -_sy, 0], [_sy, _cy, 0], [0, 0, 1]])
 _q = np.array([0, 0.30, 1.0]); _q /= np.linalg.norm(_q)
 base_l = np.array([0, -1.95 * hu, 2.55 * hu])
-lid_l = base_l + np.array([0, -0.48 * hu, 0.03 * hu]) + _q * 0.45 * hu
+import pfigure as _PF
+lid_l = base_l + np.array([0, -0.36 * hu, 0.025 * hu]) + _q * (_PF.LAP_H / 2) * hu
 lid_w = HER_AT + Rz @ lid_l
 lid_n = Rz @ np.array([0, -_q[2], _q[1]])                  # the lid's back normal (toward the window)
 lid_u = Rz @ np.array([1.0, 0, 0]); lid_v = Rz @ _q
 gc = lid_w + lid_n * (-0.012)                               # just behind the lid, on her side
-GV = [gc + lid_u * su * 0.705 * hu + lid_v * sv * 0.472 * hu for (su, sv) in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+GV = [gc + lid_u * su * (_PF.LAP_W / 2 + 0.005) * hu + lid_v * sv * (_PF.LAP_H / 2 + 0.006) * hu for (su, sv) in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
 D.mesh('bezel_glow', np.array(GV), [[0, 1, 2, 3]], mat=A.mat_glow('bezel', '#B8D0F4', strength=0.9, haze=False))
 kb = HER_AT + Rz @ (base_l + np.array([0, 0.05 * hu, 0.035 * hu]))
-D.mesh('kbd_glow', np.array([kb + lid_u * su * 0.6 * hu + Rz @ np.array([0, sv * 0.4 * hu, 0]) for (su, sv) in ((-1, -1), (1, -1), (1, 1), (-1, 1))]), [[0, 1, 2, 3]],
+D.mesh('kbd_glow', np.array([kb + lid_u * su * 0.46 * hu + Rz @ np.array([0, sv * 0.30 * hu, 0]) for (su, sv) in ((-1, -1), (1, -1), (1, 1), (-1, 1))]), [[0, 1, 2, 3]],
        mat=A.mat_glow('kbd', '#9FB8E0', strength=0.55, haze=False))
 
 
@@ -248,7 +266,7 @@ em_m = D.em_for(cam, txt_loc, em_px)
 mat_t = D.mat_emit('cream', A.PAL['cream'], 1.0)
 t1 = D.text('w1', 'hamburger', em_m, txt_loc + v * em_m * 0.62, u, v, mat_t)
 t2 = D.text('w2', 'near me?', em_m, txt_loc - v * em_m * 0.62, u, v, mat_t)
-scr_top = SCREEN + np.array([0, 0, 0.16]) - fw * 0.03
+scr_top = lid_w + lid_v * (_PF.LAP_H / 2) * hu + np.array([0, 0, 0.03])        # v3: from the lid's top edge (the smaller lid)
 end = txt_loc - v * em_m * 1.50 - u * em_m * 0.6        # under the words' middle (v2: never across her face)
 thread = B.bezier(scr_top, scr_top + np.array([0, 0, 0.30]) - u * 0.12, end - v * 0.35 - u * 0.05, end, 50)
 tt = np.linspace(0, 1, len(thread))
@@ -280,10 +298,11 @@ info = dict(build_s=round(time.time() - t0, 1), spp=spp, text_em_px=round(float(
 print('INFO', info)
 OUT = K.PROOF + '/renders'
 if MODE == 'still':
-    out = f'{OUT}/P_KF01.png' if pct == 100 else f'/tmp/pf/P_KF01_{pct}.png'
+    TEST = os.environ.get('PTEST')                      # v3: test renders go to /tmp/pf, never over the deliverable
+    out = f'{OUT}/P_KF01.png' if (pct == 100 and not TEST) else f'/tmp/pf/P_KF01_{pct}{TEST or ""}.png'
     info['render'] = D.render(out)
     print('RENDER', info['render'])
-    if pct == 100:
+    if pct == 100 and not TEST:
         K.views(out)
         K.log(f'{OUT}/timings.json', {'P_KF01': info})
         K.save_blend(f'{K.PROOF}/P_KF01.blend')

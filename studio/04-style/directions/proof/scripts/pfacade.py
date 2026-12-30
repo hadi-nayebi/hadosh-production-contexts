@@ -470,9 +470,61 @@ def quay_windows(blds, cam=None, name='quay_glass'):
 
 
 # ------------------------------------------------------------------ the baked render material
-def baked_mat(name, img_path, haze_scale=1.0, rim_k=0.35, tint=1.0):
+SKIN = dict(fine=0.19, fine_scale=150.0, mid=0.40, mid_scale=10.0, clip_dn=0.13, clip_up=0.12,
+            fine_fade=(25.0, 45.0), mid_fade=(70.0, 170.0))
+
+
+def skin_layer(N, Lk, col_socket, sk=None):
+    """proof v3 (review-proof-v2 section 8: the plaster back inside the bible's band): a render-time value layer over
+    the paint map, resolution independent (the 0.57 cm texels blurred v2's tooth below 1 %): a fine tooth (noise at
+    150/m, about 6 mm) and mid dabs twice v1's size (noise at 6.5/m, 8-25 cm, stretched along the wall), both value only
+    (every channel scaled alike: no warm/cool flip), the dabs' darkening clipped at -13 % linear (about -6 % of the
+    value) so nothing reads as a stain, and each faded out by view distance before it falls under a pixel (no shimmer
+    in a move). Returns the multiplied colour socket."""
+    sk = dict(SKIN, **(sk or {}))
+    geo = N.new('ShaderNodeNewGeometry')
+    cd = N.new('ShaderNodeCameraData')
+
+    def fade(f0, f1):
+        mr = N.new('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'
+        mr.inputs['From Min'].default_value = f0; mr.inputs['From Max'].default_value = f1
+        mr.inputs['To Min'].default_value = 1.0; mr.inputs['To Max'].default_value = 0.0
+        Lk(cd.outputs['View Distance'], mr.inputs['Value'])
+        return mr.outputs['Result']
+
+    def noise(scale, detail, rough, stretch=(1.0, 1.0, 1.0)):
+        vm = N.new('ShaderNodeVectorMath'); vm.operation = 'MULTIPLY'; vm.inputs[1].default_value = stretch
+        Lk(geo.outputs['Position'], vm.inputs[0])
+        nz = N.new('ShaderNodeTexNoise'); nz.noise_dimensions = '3D'
+        nz.inputs['Scale'].default_value = scale; nz.inputs['Detail'].default_value = detail; nz.inputs['Roughness'].default_value = rough
+        Lk(vm.outputs[0], nz.inputs['Vector'])
+        return nz.outputs['Fac']
+
+    def signed(fac, amp, lo, hi):
+        mr = N.new('ShaderNodeMapRange'); mr.clamp = True
+        mr.inputs['From Min'].default_value = 0.5 - 0.5 / max(amp, 1e-6) * 1.0; mr.inputs['From Max'].default_value = 0.5 + 0.5 / max(amp, 1e-6) * 1.0
+        mr.inputs['To Min'].default_value = -1.0; mr.inputs['To Max'].default_value = 1.0
+        mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = 1.0
+        mr.inputs['To Min'].default_value = -amp; mr.inputs['To Max'].default_value = amp
+        Lk(fac, mr.inputs['Value'])
+        cl = N.new('ShaderNodeClamp'); cl.inputs['Min'].default_value = lo; cl.inputs['Max'].default_value = hi
+        # centre: noise Fac sits about 0.5, so the map gives about 0 there
+        Lk(mr.outputs['Result'], cl.inputs['Value'])
+        return cl.outputs['Result']
+    fv = signed(noise(sk['fine_scale'], 3.0, 0.55), 2 * sk['fine'], -1.0, 1.0)
+    mv = signed(noise(sk['mid_scale'], 1.5, 0.45, (1.0, 1.0, 1.7)), 2 * sk['mid'], -sk['clip_dn'], sk['clip_up'])
+    a = N.new('ShaderNodeMath'); a.operation = 'MULTIPLY'; Lk(fv, a.inputs[0]); Lk(fade(*sk['fine_fade']), a.inputs[1])
+    b_ = N.new('ShaderNodeMath'); b_.operation = 'MULTIPLY'; Lk(mv, b_.inputs[0]); Lk(fade(*sk['mid_fade']), b_.inputs[1])
+    s_ = N.new('ShaderNodeMath'); s_.operation = 'ADD'; Lk(a.outputs[0], s_.inputs[0]); Lk(b_.outputs[0], s_.inputs[1])
+    one = N.new('ShaderNodeMath'); one.operation = 'ADD'; one.inputs[1].default_value = 1.0; Lk(s_.outputs[0], one.inputs[0])
+    mul = N.new('ShaderNodeVectorMath'); mul.operation = 'SCALE'
+    Lk(col_socket, mul.inputs[0]); Lk(one.outputs[0], mul.inputs['Scale'])
+    return mul.outputs[0]
+
+
+def baked_mat(name, img_path, haze_scale=1.0, rim_k=0.35, tint=1.0, skin=None):
     """one paint-map lookup (UV 'lm'), the sun's rim on silhouettes facing away from the low sun (view dependent, so
-    not in the bake), and A's haze"""
+    not in the bake), and A's haze; proof v3: the render-time skin layer (skin_layer) over the paint"""
     import os
     m = bpy.data.materials.new(name)
     nt = D.nodes(m); N = nt.nodes; Lk = nt.links.new
@@ -485,13 +537,13 @@ def baked_mat(name, img_path, haze_scale=1.0, rim_k=0.35, tint=1.0):
     tn = N.new('ShaderNodeMix'); tn.data_type = 'RGBA'; tn.blend_type = 'MULTIPLY'; tn.inputs[0].default_value = 1.0
     Lk(t.outputs['Color'], tn.inputs[6]); tn.inputs[7].default_value = (tint, tint * 0.97, tint, 1.0) if not isinstance(tint, tuple) else tint
     hz = N.new('ShaderNodeGroup'); hz.node_tree = A.haze_group(); hz.inputs['Scale'].default_value = haze_scale
-    Lk(tn.outputs[2], hz.inputs['Color'])
+    Lk(skin_layer(N, Lk, tn.outputs[2], skin) if skin is not False else tn.outputs[2], hz.inputs['Color'])
     e = N.new('ShaderNodeEmission'); Lk(hz.outputs[0], e.inputs['Color'])
     o = N.new('ShaderNodeOutputMaterial'); Lk(e.outputs[0], o.inputs['Surface'])
     return m
 
 
-def load_baked(lib_path, haze=None, tint=None):
+def load_baked(lib_path, haze=None, tint=None, skin=None):
     """append the baked groups (meshes with their 'lm' UVs) from the bake library; give each its baked material"""
     import os
     with bpy.data.libraries.load(lib_path, link=False) as (src, dst):
@@ -502,7 +554,7 @@ def load_baked(lib_path, haze=None, tint=None):
             continue
         bpy.context.scene.collection.objects.link(ob)
         p = f'{K.BAKE}/{ob.name}_paint.png'
-        m = baked_mat(f'{ob.name}__baked', p, haze_scale=(haze or {}).get(ob.name, 1.0), tint=(tint or {}).get(ob.name, 1.0))
+        m = baked_mat(f'{ob.name}__baked', p, haze_scale=(haze or {}).get(ob.name, 1.0), tint=(tint or {}).get(ob.name, 1.0), skin=skin)
         ob.data.materials.clear(); ob.data.materials.append(m)
         out[ob.name] = ob
     return out

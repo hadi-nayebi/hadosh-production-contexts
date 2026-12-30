@@ -1,4 +1,72 @@
-# Direction A hybrid: proof of the seven lock conditions (v2)
+# Direction A hybrid: proof v3 (review-proof-v2 fixes)
+
+## v3 progress log (newest last; read this first after a cut)
+- 07:40 Read review-proof-v2 whole and proof.md. v2 renders, sheet, moving test and proof copied to `v2/`. Plan: every fix in a shared asset. Order: (1) figure builder `scripts/pfigure.py` (copy of bpeople3: head, hair shell, eyes, nose, hands, laptop) on a head test rig; (2) cloud floor in `pcloud.py`; (3) plaster band in `pfacade.py` + rebake; (4) KF20 kit (stations, towns, relief, rivers, rail, single strokes, cloud gap); (5) KF02 streams/her words/trees; (6) KF12 and KF01 framing faults; (7) moving test 3 on the real KF19->KF20 path; (8) type crops on every frame, sheet, this log.
+- 08:05 Figure builder `scripts/pfigure.py` (copy of bpeople3) and a head test rig (`p_headtest.py`: her and the neighbour from the KF01 angle, front, profile). Bob and bun rebuilt as one hair shell over the skull with a rounded lip at every edge (clean hairline, follows the skull, falls to the jaw, no lobe); no ear under a bob; skull and jaw one surface (smooth max: no seam across the face); eyes and cheeks on the face's own frame; nose 30 % smaller and sunk; laptop 0.35 m wide; typing fingers open; upper arm 15 % shorter; phone hand open round the phone. pkit.person_lit: skin albedo 16 % warmer, hair sheen placed from the built hair.
+- 08:20 Cloud floor (`pcloud.py`, cache `cloud_v4.npz`): three passes. A depth compression to a soft ceiling made a thicker plate; linear 0.25 scaling made stacked lenses with rim creases; the kept rule is a rounded turn-under (45 m radius, slope 1 at the level) plus 13 % of the skirts' own round depth and three stated pouches, the floor graded lighter toward the afterglow.
+- 08:35 Plaster: a render-time value layer in `pfacade.baked_mat` (skin_layer: fine tooth 150/m, mid dabs 4/m, value only, darkening clipped, faded by view distance). The reviewer's measure reproduced (sRGB luma, Gaussian 3 / 20 px over the local mean: 0.42 / 0.70 on v2 KF01 against their 0.45 / 0.72) in `scripts/pwall.py`. First amplitudes overshot (KF12 pilaster 5.1 / 10.1 %, stain-like): lowered.
+- 08:40 Shared set kit in pkit: `shutter_leaf` (boards, dark joints, ledges and brace), `picture` (a painted landscape canvas), `chair` (bent top rail); `mat_lamplit(grain=...)` for painted wood. KF01: her window's two shutters folded back fill both flanks; lid without the falloff spot; leaf painted cream; turned 10 deg and her head 16 deg toward us (equal eyes). KF12: 185 mm (head ~240 px), shutters from the kit, the open leaf (the "bracket") removed, lamp re-sited wholly inside the opening (smaller, peak under 240), books on the cupboard top, the breath leaves 14 px in front of her lips and runs 50 px horizontally before rising.
+- 08:55 KF02: the token fade-in bug found (v2 left the envelope's settings inside a comment: every token faded in over its whole trip, so sources were invisible); fixed to 3 %. Mid-ground heroes (300-800 m, 8 of them) with a 110 m first lift and glow pulses keyed to their even token phases; her words on their own system (crowd streak shape, 1.4x brighter, 60 tokens); the slab tower re-sited from under the cloud to the frame's right; three tree crown shapes, +15 L, warm rim.
+- 09:10 KF20 rebuilt on a new region kit (`scripts/pregion.py`): organic towns, stations as industrial forms with stacks and broken steam, single camera-facing strokes for power lines and rail, tributaries, shaded relief; far road lamps thinned to 6 px spacing and cut past 55 km; rivers cut past 85 km; cloud lifted 650 m with a moonlit rim; wave and far-town rises driven by per-light film times.
+- 09:25 Moving test 3 started alone on the CPU: `pregion.layout_region_cams` rebuilds the layout's KF19->KF20->KF21 camera (keys3 + path3's Hermite path and PCHIP image-travel timing, recomputed on keys 17-23) and re-anchors it on the proof's KF20 framing; 60 frames film 75.40-77.37, 1080p, 180 deg blur, 16 spp, no denoiser; ~14.5 s a frame.
+- 09:45 Moving test 3 first pass analysed (`scripts/panalyze3.py`): 12.8 s a frame; shimmer measured by carrying every light through the two cameras. Finals: KF01 32 spp, KF12 32, KF20 16, KF02 24. Type crops on all 60 frames of KF01, KF02, KF12.
+- 10:05 A held-camera control pass (`p_kf20.py control`: the key camera, film time running) showed the far-town ramp started at 76.30 for every light beyond the web: the frame faded up at once. One front for every light now (inside the web with the lines, beyond it slowing outward to 77.40).
+- 10:15 Plaster amplitudes re-tuned on clean patches (the first KF12 patch had the voice thread in it): fine 0.19, mid dabs 10/m at 0.40, darkening clipped at -13 % linear. KF12 pilaster 1.98 / 3.29 %, right wall 1.53 / 2.08 %.
+- 10:20 KF12 words on two lines ("Running" / "late."), centred on the leaf, and the drift slowed to 0.08 m/s: the one-line box left title-safe on frames 1-27 of the move. Second type crops: all 60 frames pass.
+- 10:30 Held-camera control 2: the lines' warm leading edge rose over 7 frames (10-90 %), 11 frames first to last: under the brief's 15-20. Front slowed to 0.95 s. KF20 cloud lift 650 -> 1000 -> 1400 m (the floor sat on the city glow, then on the far coast's edge). Control 3, moving test 3 (final) and the KF20 still re-rendered in that order, alone on the CPU.
+
+- 10:55 Final: moving test 3 (final) 13.99 s mean; analysis, checks, colour, wall, proof sheet, this document.
+
+## v3 result (review-proof-v2 fixes on the same four frames)
+Every fix sits in a shared asset: `pfigure.py` (figures), `pcloud.py` (cloud, cache `bake/cloud_v4.npz`), `pfacade.skin_layer` (plaster),
+`pkit.shutter_leaf / picture / chair / mat_lamplit(grain)` (set kit), `pregion.py` (region kit and the layout camera), the token envelope fix
+in `pkit.gn_tokens_group`. v2 renders, sheet, proof and moving test are in `v2/`; v2's moving-test frames in `frames/kf20_v2/`.
+
+| Fix | What was done | Measured |
+|---|---|---|
+| 1 Head and hands | bob and bun as one hair shell with a rounded lip (clean hairline, follows the skull to the jaw, no lobe, no ear under the bob); skull and jaw one surface; eyes and cheeks on the face's own frame; nose 30 % smaller, sunk; skin 16 % warmer, screen key near-white; typing fingers open; upper arm 15 % shorter; laptop 0.35 m (lid no wider than her shoulders); KF01 turned 10 deg, head 16 deg toward us | KF01 head 288 px; eyes 26 px tall each, centres 2 px apart in height, widths 17 / 21 px (3/4 foreshortening); lid 240 px vs shoulders ~250 px; KF12 head with bun 328 px |
+| 2 Cloud floor | rounded turn-under (45 m radius, slope 1 at the level) + 13 % of the skirts' own depth + three stated pouches; floor graded lighter toward the afterglow | no flat disc from KF02 or below (sheet row 4); KF02 sky between floor and any roof under it 104 px (geometry, every 8 px column) |
+| 3 Plaster | render-time value layer (fine 150/m, mid dabs 10/m, value only, darkening clipped at -13 % linear, faded by distance) | reviewer's method: KF12 pilaster 1.98 / 3.29 %, KF12 right wall 1.53 / 2.08 %, KF01 stone surrounds 1.52-2.08 / 2.49-4.40 %; flecks 0 on plaster (the stone surround's 84 / 10k is v2's too: its warm joints) |
+| 3b No plain surface over 25 % | KF01 both flanks are her folded board shutters; KF12 kit shutters (5 boards, joints, ledges, brace) and a painting on the back wall | KF12 floating battens and the leaf "bracket" gone; KF01 jamb leaf painted cream (no cold strip) |
+| 4 KF20 | stations as industrial forms (hall, boiler house, store, three stacks) with broken billowing steam; organic towns; shaded relief (14x), fields, two tributaries; rail lines (cool grey); one 2 px warm stroke per power line; far road lamps thinned to 6 px spacing and cut past 55 km; rivers cut past 85 km; cloud lifted 1400 m, moonlit rim | sea 13 %; cloud 113 px wide; its floor ~15 px above the far coast's edge and ~45 px above the first city light (by eye at 3x; the automated column measure is noisy: min 2, median 11 px) |
+| 5 Streams | token fade-in bug fixed (v2 tokens faded in over their whole trip); 8 mid-ground heroes 305-773 m out with a 110 m first lift and keyed glow pulses; her words on their own system (crowd streak, 7.0 vs 5.0 strength, 60 tokens) | 27 streams, 0 crossings on the checked frames; slab tower re-sited off the cloud |
+| 5b Trees | three crown shapes, +15 L, warm rim | still read as soft blobs (doubt) |
+| 6 KF12 | 185 mm; lamp re-sited, smaller; books on the cupboard; breath from in front of the lips, 50 px horizontal first; words on two lines; drift 0.08 m/s | lamp 140 px clear of the jamb; shade peak 235/255 (KF01 232); breath starts 14 px from the lips |
+
+**Type, every frame of each move** (60 crops each, the reviewers' ring method):
+
+| Frame | Em | Ratio p95 | Ratio p99 | Halo | Near 16 px | Title-safe |
+|---|---|---|---|---|---|---|
+| KF01 | 67.6-72.7 px | 5.73-5.76 | 5.38 | 1.01-1.02 | 0 | all |
+| KF02 (tilted) | 72.2-83.5 px | 8.21-8.24 | 7.81 | 1.02-1.03 | 0 | all |
+| KF12 (two lines) | 65.9-66.1 px | 9.32-9.34 | 8.78 | 1.01 | 0 | all |
+
+**Moving test 3** (`frames/kf20/`, `renders/moving_test_kf20.json`, `_720p.mp4`, `_1080p.mp4`; control in `frames/kf20_control/`):
+- path: layout keys3 KF19->KF20->KF21 with path3's Hermite path and PCHIP image-travel timing (recomputed on keys 17-23), re-anchored on this KF20 framing (offsets in position rotated by the bearing difference, bearing, pitch, log lens); film 75.40-77.37 crosses the apex at 76.4 into the dive
+- render 13.99 s mean, 18.1 s max a frame (1080p, 180 deg blur, 16 spp, no denoiser; budget 25 s)
+- image motion: ground p95 316 px/s mean (max 450); the lights themselves, carried through the two cameras: 286 px/s median (max 510), p95 734 (max 1600). Higher than path3's 237-418 px/s for these legs, because the proof's 30 mm framing (layout 20 mm) scales image speed by 1.5
+- shimmer: isolated 2.3 px lights' 15x15 flux frame to frame, less their block's change: median 2.0 %, p90 9.8 % (max 15.5 %); sky 0.35 levels a frame (the pitch moves the gradient)
+- wave (held camera, same timings): the lines' warm leading edge rises from 76.03 to 76.43 s (12 frames, 10-90 %; 14 first to 98 %); ring half-rise round the inland station 76.07 -> 76.57 (15 frames outward); round our station compressed (76.33-76.43)
+- far towns (held camera): rise 77.00-77.27 (10-90 %), largest single-frame step 10.2 %, done before "power," ends (77.84). In the moving frames the far-band measure is swamped by the camera's reframing (82 % "step" as the dive brings new land into the band): not a light step
+
+**Self-scores (mine, full size / 480 / 390):** KF01 6.5, KF02 6, KF12 6.5, KF20 6 (mean 6.25). My v2 self-scores ran 0.4 over the fresh reviewer, so expect about 5.8-6 cold.
+
+**Honest doubts:**
+- The figures are still procedural puppets: clothes are smooth tubes, hands small, hair a smooth helmet without strands. Cleaner, not yet animator-grade.
+- Her eyes match in height and size of design, but read 17 vs 21 px wide (the far eye foreshortened at 3/4).
+- KF02's flow still reads partly as dotted arcs; the mid-ground sources sit just under the horizon from this high camera, so "windows send words up" reads only at full size. The trees still read as blobs.
+- The cloud from the street (low angle) shows a second, lower belly behind the first: rounded now, but layered.
+- KF20's lower 40 % is still dark land: relief, fields and one tributary read at full size, barely at 390 px. Steam reads as industrial; the stations themselves are small.
+- The wave's visible travel is 12-15 frames, at or under the brief's 15-20; the front's last 0.3 s (to 76.80) is too faint to count.
+- The cloud's KF20 lift (1400 m over a 420 m base) is a per-shot height: layout must keep the cloud's height continuous through the climb and dive.
+- The KF02 slab tower was re-sited in the proof only: layout's G.TOWERS still has it under the cloud.
+- Plaster patches in KF01 are few now (shutters cover the flanks); the band is met on KF12's plaster and KF01's stone, under 3 % mid on KF12's right wall (2.08 %).
+- Measures are mine (shimmer, wave, gaps); the shimmer and wave methods are new and not compared with a reviewer's.
+
+## v3 files
+`scripts/pfigure.py`, `pregion.py`, `p_headtest.py`, `panalyze3.py`, `pchecks3.py`; changed: `pkit.py`, `pcloud.py`, `pfacade.py`, `ptowers.py`, `p_kf01/02/12/20.py`, `pwall.py`, `pcolour.py`, `psheet.py`. Renders: `renders/P_KF01/02/12/20.png` (+480, 390), `timings.json`, `wall_check.json`, `colour_check.json` (v2 vs v3), `checks_v3.json`, `moving_test_kf20.*`. Frames: `frames/kf20/`, `kf20_control/`, `kf01_type/`, `kf02_type/`, `kf12_type/`. Blends 1.4-39 MB, no .blend1.
+
+# (v2 record) Direction A hybrid: proof of the seven lock conditions (v2)
 
 ## Progress log (newest last; read this first after a cut)
 - 08:50 Read review-directions-v1 (whole), directions.md, the A scripts (a_common, a_kf02/12/20, dlib, dbuild, dlayout), c_wrap, bpeople3, blib, bbake, bshadow, sflib NB, keys3 cameras, script v8 and the v8 word timings. Plan below.

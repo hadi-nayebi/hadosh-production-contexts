@@ -26,6 +26,7 @@ MASSES = [(-60, 20, 540, 450),          # A: the tower (top about 1 km over the 
 HEADS_PER = [7, 4, 4, 3, 3, 2, 2]
 POUCHES = [(-520, 0, 420, 14), (-80, 230, 440, 22), (330, -160, 440, 10), (560, 260, 400, 26), (-200, -320, 380, 6)]
 MIN_HEAD = 118.0
+POUCHES4 = [(-420, 60, 360, 90), (180, -120, 400, 110), (560, 220, 300, 80)]   # v4 floor pouches (along, across, width, sag m)
 
 
 def heads():
@@ -86,7 +87,7 @@ def bake_ao(V, T, dist=160.0, samples=64):
 
 
 def mesh_arrays(voxel=11.0):
-    p = f'{K.BAKE}/cloud_v3.npz'
+    p = f'{K.BAKE}/cloud_v4.npz'
     if os.path.exists(p):
         z = np.load(p)
         return z['V'], z['T'], z['H'], z['AO']
@@ -94,24 +95,19 @@ def mesh_arrays(voxel=11.0):
     ob = K.sdf_union_smooth('cloud_build', H[:, :4], voxel, mean_width=2, mean_iter=4)
     V, T, _ = D.mesh_arrays(ob)
     V = V.astype(np.float64)
-    hang = np.zeros(len(V))
-    for i, hd in hang_of.items():
-        x, y, z, r, _ = H[i]
-        dd = np.hypot(V[:, 0] - x, V[:, 1] - y) / r
-        hang += hd * K.CS * np.exp(-2.2 * dd * dd)
-    d = np.minimum(V[:, 2] - K.CBASE, 0.0)
-    Bk = 25.0
-    V[:, 2] = np.where(d < 0, K.CBASE + K.SQUASH * d - (1 - K.SQUASH) * Bk * (1 - np.exp(d / Bk)), V[:, 2])
-    depth = np.clip((K.CBASE - V[:, 2]) / 50.0, 0, 1)
-    V[:, 2] -= hang * depth * 0.30
-    # one underside: everything under the level is pulled onto a single shallow dome (no stacked ledges where squashed
-    # masses overlapped): z = base - sag * (1 - (r/R)^2), R the footprint radius
-    rr = np.hypot((V[:, 0] - K.CC[0]) / (900 * K.CS), (V[:, 1] - K.CC[1]) / (760 * K.CS))
-    # one flat, very slightly domed floor for every mass (v3.1: the per-pouch hang and the 10 % of each skirt's depth
-    # that the floor kept left a stack of plates at different depths under the cloud, read from the street)
-    floor = K.CBASE - 8.0 * np.clip(1 - rr * rr, 0, 1)
-    under = V[:, 2] < K.CBASE
-    V[:, 2] = np.where(under, floor + (V[:, 2] - floor) * 0.015, V[:, 2])
+    # v4 (review-proof-v2 KF02 fix 1: "a cloud sitting on a plate"): no flat floor. Under the condensation level the
+    # union's own round undersides (each mass's skirt, the feet) are kept but scaled to a quarter of their depth,
+    # with a soft ceiling near SMAX: each mass hangs as its own shallow convex belly (35-75 m), the bellies meet in soft
+    # creases, and the outline rounds up into the sides (slope 1 at the level: no corner). Three stated pouches add
+    # up to 20 m more sag where the floor is broadest, so it never reads as one scalloped disc.
+    d = np.maximum(K.CBASE - V[:, 2], 0.0)
+    extra = np.zeros(len(V))
+    for (a, b, r, dep) in POUCHES4:
+        dd = np.hypot(V[:, 0] - (K.CC[0] + a * K.CS), V[:, 1] - (K.CC[1] + b * K.CS)) / (r * K.CS)
+        extra += dep * np.exp(-dd * dd)
+    SC = 45.0 * K.CS                                   # the turn-under's radius: a rounded corner, never a crease
+    dn = SC * (1 - np.exp(-d / SC)) + d * (0.13 + 0.0012 * extra)
+    V[:, 2] = np.where(d > 0, K.CBASE - dn, V[:, 2])
     bpy.data.objects.remove(ob)
     ao = bake_ao(V.astype(np.float32), T)
     np.savez_compressed(p, V=V.astype(np.float32), T=T.astype(np.int32), H=H.astype(np.float32), AO=ao.astype(np.float32))
@@ -149,7 +145,12 @@ def dusk_colours(V, Nn, H, AO, sun, lit='#FFEAD0', warm='#EE9A88', shade='#62589
     term = np.exp(-((ndl + 0.02) / 0.13) ** 2) * (0.35 + 0.65 * hgt)
     col = col + (D.lin3(warm) - col) * (term * 0.45)[:, None]
     down = np.clip(-Nn[:, 2], 0, 1) ** 2
-    col = col * (1 - down[:, None]) + D.lin3(base)[None] * down[:, None]
+    # v4: the floor graded lighter toward the afterglow (the low sun's side, bearing 255) and its pouches' rims lifted by
+    # the sky they turn toward, so the underside reads as soft pouches, not one dark disc
+    sxy = np.array([math.sin(math.radians(255.0)), math.cos(math.radians(255.0))])
+    tow = np.clip(((V[:, 0] - K.CC[0]) * sxy[0] + (V[:, 1] - K.CC[1]) * sxy[1]) / (850.0 * K.CS), -1, 1)
+    fl = D.lin3(base)[None] * (1.0 + 0.55 * np.clip(tow, 0, 1)[:, None] - 0.12 * np.clip(-tow, 0, 1)[:, None])
+    col = col * (1 - down[:, None]) + fl * down[:, None]
     occ = np.clip((AO - 0.30) / 0.65, 0, 1)
     col = col * (0.45 + 0.55 * occ)[:, None] + (D.lin3(crev) * 0.5)[None] * ((1 - occ) * 0.4)[:, None]
     return col.astype(np.float32)

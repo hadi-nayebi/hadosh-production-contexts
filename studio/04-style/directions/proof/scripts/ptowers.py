@@ -87,7 +87,7 @@ def tower_geo(i, x, y, h, hw):
     return V, F, Kd, W
 
 
-def build(cam, mat_body, mat_win, which=None, far_scale=1.0):
+def build(cam, mat_body, mat_win, which=None, far_scale=1.0, moved=None):
     """all six towers as one pre-lit mesh (sun rim on faces toward the low sun, darker piers, lighter bands) plus their
     lit windows; returns (body object, windows object, tower records)"""
     S = A.sun_vec()
@@ -97,6 +97,8 @@ def build(cam, mat_body, mat_win, which=None, far_scale=1.0):
     for i, (x, y, h, hw) in enumerate(G.TOWERS):
         if which is not None and i not in which:
             continue
+        if moved and i in moved:              # proof v3: a tower re-sited (KF02: the slab stood under the cloud's floor)
+            x, y = moved[i]
         V, F, Kd, W = tower_geo(i, x, y, h, hw)
         V = np.array(V, float)
         o = len(VV)

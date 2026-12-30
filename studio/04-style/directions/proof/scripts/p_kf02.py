@@ -40,6 +40,7 @@ _CL = np.array([K.CC[0], K.CC[1], 870.0]) - KPOS
 KB = math.degrees(math.atan2(_CL[0], _CL[1])) % 360 + math.degrees(math.atan2(320, 1280))
 KP = math.degrees(math.atan2(_CL[2], math.hypot(_CL[0], _CL[1]))) - math.degrees(math.atan2(210, 1280))
 SPD = 2.5
+TOWER_MOVE = {}
 TILT = -8.0                 # the line follows the roof's slope on screen (still facing the camera: no foreshortening)
 
 
@@ -116,7 +117,15 @@ for b in blds:
 D.mesh('windows', np.array(WV), WF, mat=A.mat_prelit('win', strength=2.2, haze_scale=1.6), pattrs={'col': np.array(WC)})
 
 # ---------------------------------------------------------------- the towers (three archetypes)
-T.build(cam, A.mat_prelit('towers'), A.mat_prelit('twin', strength=2.2, haze_scale=1.6))
+_tw = [(i, [round(float(q)) for q in cam.px(np.array([x, y, h]))[:2]], [round(float(q)) for q in cam.px(np.array([x, y, 0.0]))[:2]]) for i, (x, y, h, hw) in enumerate(G.TOWERS)]
+print('TOWERS_PX', _tw)
+# v3 (review-proof-v2 KF02 fix 2): the slab tower (2) stood under the cloud's floor (a tangency pinning the cloud to it);
+# re-sited on the ground where the frame's right side shows open sky over the flat city (screen x 1730 at its old
+# base height), so the floor has more than 40 px of sky over every roof
+_rr = cam.ray(1730.0, float(_tw[2][2][1]))
+_tg = -cam.pos[2] / _rr[2]
+TOWER_MOVE[2] = (float(cam.pos[0] + _rr[0] * _tg), float(cam.pos[1] + _rr[1] * _tg))
+T.build(cam, A.mat_prelit('towers'), A.mat_prelit('twin', strength=2.2, haze_scale=1.6), moved=TOWER_MOVE)
 
 # ---------------------------------------------------------------- her block and the quay neighbours (baked skin)
 F.load_baked(K.BAKE + '/blocks_baked.blend', tint={'quay': 0.42})
@@ -176,12 +185,17 @@ for (x, y, z, r) in TS:
         # a lumpy crown (three soft lobes by the hash), not a ball
         # v2: a varied crown (two lobe frequencies and a per-tree scale by the hash, not one boulder shape) with a
         # lighter sky-lit top and a warm rim on the side toward the afterglow
-        ks = 0.80 + 0.40 * L.h(x, y, 4.0)
-        rr = r * ks * (1.0 + 0.16 * math.sin(3 * ph + L.h(x, y, 1.0) * 6) * math.sin(th) + 0.10 * math.sin(5 * ph + L.h(x, y, 2.0) * 6) * math.sin(2 * th))
-        tv.append((x + rr * n[0], y + rr * n[1], z + rr * (0.80 + 0.15 * L.h(x, y, 3.0)) * n[2]))
-        lt = max(0.0, float(n @ S)) ** 1.2
-        c_ = D.lin3('#3E4458') * (0.85 + 0.25 * n[2]) + (D.lin3('#7C7C9E') - D.lin3('#3E4458')) * max(0.0, n[2]) ** 2 * 0.55
-        tc.append(c_ * (1 - lt) + D.lin3('#D29C7C') * lt)
+        # v3 (review-proof-v2 KF02 fix 5: "grey boulders"): three crown shapes by the hash (a round lime, a columnar
+        # poplar, a broad plane), a lighter value (+15 L), a sky-lit top and a warm afterglow rim on the sun side
+        typ = int(L.h(x, y, 7.0) * 2.999)
+        sxy, sz_ = ((1.0, 0.85), (0.72, 1.30), (1.18, 0.68))[typ]
+        ks = 0.85 + 0.30 * L.h(x, y, 4.0)
+        lob = (3, 2, 5)[typ]
+        rr = r * ks * (1.0 + 0.14 * math.sin(lob * ph + L.h(x, y, 1.0) * 6) * math.sin(th) + 0.08 * math.sin((lob + 2) * ph + L.h(x, y, 2.0) * 6) * math.sin(2 * th))
+        tv.append((x + rr * sxy * n[0], y + rr * sxy * n[1], z + rr * sz_ * n[2]))
+        lt = max(0.0, float(n @ S)) ** 1.1
+        c_ = D.lin3('#5C6680') * (0.85 + 0.25 * n[2]) + (D.lin3('#9C9CBE') - D.lin3('#5C6680')) * max(0.0, n[2]) ** 2 * 0.60
+        tc.append(c_ * (1 - lt) + D.lin3('#F2B48E') * lt)
     for i in range(6):
         for j in range(10):
             a = o + i * 10 + j; b_ = o + i * 10 + (j + 1) % 10
@@ -377,12 +391,24 @@ src = []
 for u0 in np.arange(40, 1820, 14.0):
     sub = sorted([c for c in cand if u0 <= c[1] < u0 + 14], key=lambda c: c[2])
     picked = []
-    for c in sub:                                       # the nearest lit window in each 18 px column, then up to two
+    for c in sub:                                       # the nearest lit window in each 14 px column, then up to two
         if not picked or c[2] > picked[-1][2] * 1.25:   # more behind it, each at least 1.25x as far
             picked.append(c)
         if len(picked) == 3:
             break
     src += picked
+# v3 (review-proof-v2 KF02 fix 3): the mid-ground sources (300-800 m out, below the horizon band, at least 70 px apart
+# on screen, up to 12) are the heroes: listed first, their windows glow and pulse as each token leaves, and their
+# streams rise steeply first (a 110 m lift: 45 deg or steeper on screen) before they turn to the base
+heroes_c = []
+for c in sorted([c for c in src if 300.0 <= c[2] <= 800.0 and 600 < cam.px(c[0])[1] < 1000], key=lambda c: c[2]):
+    if all(abs(c[1] - h[1]) >= 70.0 for h in heroes_c):
+        heroes_c.append(c)
+heroes_c = heroes_c[:12]
+_hid = set(id(c) for c in heroes_c)
+src = heroes_c + [c for c in src if id(c) not in _hid]
+n_hero = len(heroes_c)
+print('HEROSRC', n_hero, [(int(c[1]), int(cam.px(c[0])[1]), int(c[2])) for c in heroes_c])
 src_z = np.array([c[2] for c in src])
 src = np.array([c[0] for c in src])
 # destinations by angle (non-crossing by construction): seen from a focal point above the cloud's base, the sources
@@ -408,10 +434,10 @@ def dest_world(u):
     return cam.pos + r * (_zd / float(r @ cam.fwd))
 
 
-def straight(a, b_, n=64):
+def straight(a, b_, n=64, lift_m=45.0):
     """a source's path: it lifts 45 m clear of the roofs first (a straight path from a low window skims the rooftops
     and hides behind them), then runs on toward its place under the base"""
-    lift = a + np.array([0.0, 0.0, 45.0])
+    lift = a + np.array([0.0, 0.0, lift_m])
     return K.bezier_pts(a, lift, lift + (b_ - lift) * 0.5, b_, n)
 
 
@@ -421,6 +447,8 @@ for rank, idx in enumerate(order_all):
     if idx == n_s:      # hers starts 25 m from the camera, above her roof: no lift (it would leave the frame's top)
         d_ = dest_world(du_[rank])
         ALLP[idx] = K.bezier_pts(s_, s_ + (d_ - s_) * 0.02 + np.array([0, 0, 2.0]), s_ + (d_ - s_) * 0.5, d_, 160)
+    elif idx < n_hero:  # v3: a mid-ground source rises steeply first (a 110 m lift), then runs on to the base
+        ALLP[idx] = straight(s_, dest_world(du_[rank]), 72, lift_m=110.0)
     else:
         ALLP[idx] = straight(s_, dest_world(du_[rank]), 64)
 alive = list(range(n_s))
@@ -435,7 +463,7 @@ for _ in range(200):
                     cnt[alive[q]] = cnt.get(alive[q], 0) + 1
     if not cnt:
         break
-    worst = max(cnt, key=lambda k: (cnt[k], -src_z[k]))
+    worst = max(cnt, key=lambda k: (cnt[k] + (0 if k < n_hero else 1), -src_z[k]))      # v3: on a tie a far stream goes before a mid-ground hero
     alive.remove(worst)
 paths = [ALLP[k] for k in alive]
 P_her = ALLP[n_s]
@@ -444,31 +472,71 @@ n_s = len(alive)
 order = np.arange(n_s)
 paths_all = paths + [P_her]
 cross = K.streams_crossings(cam, paths_all, cut=(0.0, 0.9))
-# the nine nearest sources are the heroes (brighter, wider); the rest carry the volume
-hero = set(np.argsort(src_z[order])[:9].tolist())
-per = [20 if r in hero else 16 for r in range(n_s)] + [90]
-warp = [1.6 if r in hero else 1.3 for r in range(n_s)] + [4.0]
-spd = [0.050] * n_s + [0.040]
-spx = [2.5 if r in hero else 1.8 for r in range(n_s)] + [2.6]
-lpx = [34.0 if r in hero else 26.0 for r in range(n_s)] + [36.0]
-br = [1.0 if r in hero else 0.72 for r in range(n_s)] + [1.0]
+# the mid-ground sources are the heroes (brighter, wider, even phases so their windows pulse with each token); the
+# rest carry the volume. v3: her words ride their own system in the crowd's streak shape, 1.4x brighter
+hero = set(r for r, k in enumerate(alive) if k < n_hero)
+per = [20 if r in hero else 16 for r in range(n_s)]
+warp = [1.5 if r in hero else 1.3 for r in range(n_s)]
+spd = [0.050] * n_s
+spx = [2.5 if r in hero else 1.8 for r in range(n_s)]
+lpx = [34.0 if r in hero else 26.0 for r in range(n_s)]
+br = [1.0 if r in hero else 0.72 for r in range(n_s)]
+even = [r in hero for r in range(n_s)]
 ZF = (K.CBASE - 360.0, K.CBASE - 182.0)         # every token is gone 170 m under the base (a gap of sky under the cloud)
-tok, po = K.token_system('tokens', paths_all, per, co, cam.fpx, K.mat_token('tokm', A.PAL['honey_hi'], strength=5.0, haze_scale=5.0),
-                         spx=spx, lpx=lpx, spd=spd, br=br, fade=(0.97, 0.99), t0=KEY_T - F_KEY / K.FPS, zfade=ZF, warp=warp)
+T0 = KEY_T - F_KEY / K.FPS
+tok, po = K.token_system('tokens', paths, per, co, cam.fpx, K.mat_token('tokm', A.PAL['honey_hi'], strength=5.0, haze_scale=5.0),
+                         spx=spx, lpx=lpx, spd=spd, br=br, fade=(0.97, 0.99), t0=T0, zfade=ZF, warp=warp, even=even)
+tokh, poh = K.token_system('her_tokens', [P_her], [60], co, cam.fpx, K.mat_token('tokh', A.PAL['honey_hi'], strength=7.0, haze_scale=5.0),
+                           spx=[2.5], lpx=[34.0], spd=[0.030], br=[1.0], fade=(0.97, 0.99), t0=T0, zfade=ZF, warp=[3.0], seed=9.0)
+# the hero windows: a warm glow on each (a few px, under the bloom) whose strength jumps each time a token leaves it
+# (even phases: a departure every 1 / (n spd) s) and decays over a fifth of that; keyed per frame
+HERO_P = [paths[r][0] for r in sorted(hero)]
+for j, r in enumerate(sorted(hero)):
+    p0 = paths[r][0]
+    dz = float(cam.cam(p0)[2])
+    gm_ = A.mat_glow(f'srcglow{j}', '#FFD49A', strength=2.0, haze_scale=1.6)
+    D.points(f'srcglow{j}', p0[None], np.array([dz * 4.5 / cam.fpx]), gm_)
+    em_n = [n_ for n_ in gm_.node_tree.nodes if n_.type == 'EMISSION'][0]
+    for f in range(1, NF + 1):
+        tt_ = T0 + f / K.FPS
+        ph_ = (tt_ * spd[r] * per[r]) % 1.0
+        em_n.inputs['Strength'].default_value = 1.6 + 4.5 * math.exp(-ph_ / 0.18)
+        em_n.inputs['Strength'].keyframe_insert('default_value', frame=f)
 th_ob = None
 
 D.bloom(threshold=0.9, size=7, glare='BLOOM', strength=0.55)
 t_build = time.time() - t_build
-info = dict(build_s=round(t_build, 1), spp=spp, n_buildings=len(blds), n_quay=len(quay), n_sources=n_s, n_streams=n_s + 1, crossings=cross, text_margin_px=round(txt_margin, 1),
+# v3: the sky between the cloud's floor and any roof under it, per 8 px column of the cloud's width (geometry)
+_CV = np.array([cl.matrix_world @ v.co for v in cl.data.vertices])
+_cu, _cv, _ = cam.px(_CV)
+_R = []
+for b_ in blds:
+    for (xx_, yy_) in ((b_['x0'], b_['y0']), (b_['x1'], b_['y0']), (b_['x0'], b_['y1']), (b_['x1'], b_['y1'])):
+        _R.append((xx_, yy_, b_['h']))
+for i_, (x_, y_, h_, hw_) in enumerate(G.TOWERS):
+    if i_ in TOWER_MOVE:
+        x_, y_ = TOWER_MOVE[i_]
+    _R.append((x_, y_, h_ * 1.10))
+_R = np.array(_R, float)
+_ru, _rv, _rz = cam.px(_R)
+gaps = []
+for u_ in np.arange(_cu.min(), _cu.max(), 8.0):
+    m_ = (_cu >= u_) & (_cu < u_ + 8)
+    r_ = (_ru >= u_) & (_ru < u_ + 8) & (_rz > 0)
+    if m_.any() and r_.any():
+        gaps.append(float(_rv[r_].min() - _cv[m_].max()))
+CLOUD_ROOF_GAP = round(min(gaps), 1) if gaps else None
+info = dict(cloud_roof_gap_px=CLOUD_ROOF_GAP, build_s=round(t_build, 1), spp=spp, n_buildings=len(blds), n_quay=len(quay), n_sources=n_s, n_streams=n_s + 1, crossings=cross, text_margin_px=round(txt_margin, 1),
             text_em_px=round(float(D.em_px(cam, txt_loc, em_m)), 1), text_box=gbox)
 print('INFO', info)
 OUT = K.PROOF + '/renders'
 if MODE == 'still':
-    out = f'{OUT}/P_KF02.png' if pct == 100 else f'/tmp/pf/P_KF02_{pct}.png'
+    TEST = os.environ.get('PTEST')                      # v3: test renders go to /tmp/pf, never over the deliverable
+    out = f'{OUT}/P_KF02.png' if (pct == 100 and not TEST) else f'/tmp/pf/P_KF02_{pct}{TEST or ""}.png'
     tm = D.render(out)
     info['render'] = tm
     print('RENDER', tm)
-    if pct == 100:
+    if pct == 100 and not TEST:
         K.views(out)
         K.log(f'{OUT}/timings.json', {'P_KF02': info})
         K.save_blend(f'{K.PROOF}/P_KF02.blend')

@@ -281,7 +281,10 @@ def gn_tokens_group(name='tokens_gn'):
     Lk(gi.outputs['Geometry'], sp.inputs['Geometry']); Lk(sc_.outputs['Position'], sp.inputs['Position'])
     # envelope: in over the first 6 % of the path, out between fade0 and fade1 (before the base)
     e_in = N.new('ShaderNodeMapRange'); e_in.interpolation_type = 'SMOOTHSTEP'
-    Lk(f0, e_in.inputs['Value'])                       # in over the first 6 % of the token's time (not of the warped path); e_in.inputs['From Min'].default_value = 0.0; e_in.inputs['From Max'].default_value = 0.06
+    Lk(f0, e_in.inputs['Value'])                       # in over the first 3 % of the token's time (not of the warped path)
+    # proof v3: v2 left these two settings inside the comment above, so every token faded in over its WHOLE trip and was
+    # near-invisible at its source (the review's "sources invisible"); a token is now full a moment after it leaves
+    e_in.inputs['From Min'].default_value = 0.0; e_in.inputs['From Max'].default_value = 0.03
     e_out = N.new('ShaderNodeMapRange'); e_out.interpolation_type = 'SMOOTHSTEP'
     Lk(f, e_out.inputs['Value']); Lk(gi.outputs['fade0'], e_out.inputs['From Min']); Lk(gi.outputs['fade1'], e_out.inputs['From Max'])
     e_out.inputs['To Min'].default_value = 1.0; e_out.inputs['To Max'].default_value = 0.0
@@ -367,7 +370,7 @@ def paths_object(name, paths):
     return ob
 
 
-def token_system(name, paths, per_stream, cam_ob, fpx, mat, spx=2.2, lpx=16.0, spd=None, br=None, fade=(0.70, 0.90), t0=0.0, seed=0.0, zfade=(1.0e6, 1.1e6), warp=None):
+def token_system(name, paths, per_stream, cam_ob, fpx, mat, spx=2.2, lpx=16.0, spd=None, br=None, fade=(0.70, 0.90), t0=0.0, seed=0.0, zfade=(1.0e6, 1.1e6), warp=None, even=None):
     """tokens on the given world paths: per_stream[i] tokens on path i, evenly phased plus a fixed hash offset.
     spx, lpx: half-width and length in px (scalars or per stream); spd: path fraction per second per stream."""
     po = paths_object(name + '_paths', paths)
@@ -376,7 +379,7 @@ def token_system(name, paths, per_stream, cam_ob, fpx, mat, spx=2.2, lpx=16.0, s
     for i, n in enumerate(per_stream):
         for k in range(n):
             P.append(paths[i][0]); CID.append(i)
-            PH.append(((k + L.h(i, k, seed + 3.3) * 0.8) / n) % 1.0)
+            PH.append((k / n) if (even is not None and even[i]) else (((k + L.h(i, k, seed + 3.3) * 0.8) / n) % 1.0))   # v3: even phases on a source that pulses
             SP.append(spd[i] if spd is not None else 0.08)
             SX.append((spx[i] if np.ndim(spx) else spx) * (0.85 + 0.3 * L.h(i, k, seed + 1.1)))
             LX.append((lpx[i] if np.ndim(lpx) else lpx) * (0.8 + 0.4 * L.h(i, k, seed + 2.2)))
@@ -479,7 +482,7 @@ def spill(name, plane_y, rect, extent, col, k, fall=0.55, normal_sign=-1.0, res=
 
 
 # ======================================================================== the figure (condition 1)
-def mat_lamplit(name, alb_kind, p, lamps, amb=('#5A5070', 0.55), rim=None, ao=0.35, haze=20.0, sheen=0.0, emit_add=None):
+def mat_lamplit(name, alb_kind, p, lamps, amb=('#5A5070', 0.55), rim=None, ao=0.35, haze=20.0, sheen=0.0, emit_add=None, grain=None):
     """C's material values lit by motivated lamps evaluated in the shader (pre-lit: no light sampling, no noise).
     lamps: [(pos (3,), hex colour, intensity, falloff radius m, wrap)]; amb: (hex, k) the set's soft fill, stronger
     on up-facing parts; rim: (direction toward the rim light (3,), hex, k); ao: contact occlusion strength (Cycles AO,
@@ -492,6 +495,13 @@ def mat_lamplit(name, alb_kind, p, lamps, amb=('#5A5070', 0.55), rim=None, ao=0.
         col = b.rgb(p['c'])
     else:
         col, height, bf = blib.ALB[alb_kind](b, co, p)
+    if grain:
+        # proof v3: a value-only painted tooth and dabs (amp_fine, scale_fine, amp_mid, scale_mid) in object space, for
+        # painted wood and props that are not baked (the same band as the plaster's skin layer)
+        af, sf, am, sm = grain
+        gf = b.sub(b.noise(co, sf, detail=3.0, rough=0.55), 0.5)
+        gm = b.sub(b.noise(b.vmath('MULTIPLY', co, b.vec((1.0, 1.0, 0.35))), sm, detail=1.5, rough=0.45), 0.5)
+        col = b.cscale(col, b.add(1.0, b.add(b.mul(gf, 2 * af), b.mul(gm, 2 * am))))
     geo = b.geo()
     Nn = geo.outputs['Normal']
     P = geo.outputs['Position']
@@ -536,14 +546,19 @@ def person_lit(key, pose, expr, origin, yaw, lamps, amb=('#5A5070', 0.55), rim=N
     """a bpeople3 figure (geometry and design unchanged, incl. her fixed bob) re-shaded with mat_lamplit per part.
     The catch-lights and the prop's screen stay emissive."""
     import blib
-    import bpeople3 as BP3
+    import pfigure as BP3                               # proof v3: the proof's own copy of bpeople3
     spec = BP3.CAST[key]
     objs = BP3.person(key, pose=pose, expr=expr, origin=origin, yaw_deg=yaw, mode='emit', look=blib.LOOK_DUSK, tag=tag)
-    skin = spec['skin']
+    # proof v3: the hair's sheen band sits 7.5 cm under the top of the hair as built (seated or standing; v2 placed it
+    # at 0.955 H over the feet, above a seated head, so her hair showed no sheen)
+    bpy.context.view_layer.update()
+    _hz = [(o.matrix_world @ v.co).z for o in objs if o.type == 'MESH' and o.name.endswith('_hair') for v in o.data.vertices]
+    hair_top = max(_hz) if _hz else origin[2] + spec['H']
+    skin = sflib.mix_hex(spec['skin'], '#E49A7C', 0.16)     # proof v3: a warmer skin albedo (v2's face read grey-white under the screen)
     parts = dict(
         skin=('skin', dict(c=skin, space='OBJECT', bscale=10.0), 0.0),
         nose=('skin', dict(c=skin, space='OBJECT', bscale=10.0), 0.0),
-        hair=('hair2', dict(c=spec['hair'], space='OBJECT', sheen_z=origin[2] + spec['H'] * 0.955, sheen_w=spec['H'] * 0.016,
+        hair=('hair2', dict(c=spec['hair'], space='OBJECT', sheen_z=hair_top - 0.075, sheen_w=spec['H'] * 0.016,
                             sheen_c=BP3.blib_lighter(spec['hair']), lock_scale=6.0), 0.15),
         top=('cloth2', dict(c=spec['top'], space='OBJECT', fold_scale=2.4, fold=0.05), 0.3),
         rib=('cloth2', dict(c=BP3.blib_darker(spec['top'], 0.88), space='OBJECT'), 0.3),
@@ -552,7 +567,7 @@ def person_lit(key, pose, expr, origin, yaw, lamps, amb=('#5A5070', 0.55), rim=N
         brow=('flat', dict(c=BP3.blib_darker(spec['hair'])), 0.0),
         mouth=('flat', dict(c='#8A4A44'), 0.0),
         inner=('flat', dict(c='#4A2624'), 0.0),
-        cheek=('flat', dict(c=sflib.mix_hex(skin, '#E58A7A', 0.45)), 0.0),
+        cheek=('flat', dict(c=sflib.mix_hex(skin, '#E58A7A', 0.30)), 0.0),
         eye=('flat', dict(c='#2A201E'), 0.0),
         prop=('flat', dict(c='#3E3A46'), 0.0),
         paper=('flat', dict(c='#F2EBDD'), 0.0),
@@ -719,3 +734,111 @@ def save_blend(path):
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=True)
     if os.path.exists(path + '1'):
         os.remove(path + '1')
+
+
+# ======================================================================== proof v3 set kit (shared by the 36 keys)
+def _quadbox(name, P, mat):
+    """a box from its 8 corners (bottom 4 then top 4, counter-clockwise from outside)"""
+    F_ = [[0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]]
+    return D.mesh(name, np.asarray(P, float), F_, mat=mat)
+
+
+def shutter_leaf(name, xa, xb, za, zb, yf, col='#5E6E80', amb=('#9AA0C8', 0.42), sky=(0.35, -0.9, 0.35), lamps=(),
+                 n_boards=5, joint=0.016, haze=20.0, brace_up=True):
+    """a board shutter folded back flat on a wall (wall plane y = yf, facing -y), its inside face toward us:
+    n vertical boards (value steps of a fixed hash, +-4 %), dark joints between them on a darker backing, two ledges and
+    a diagonal brace (the ledge-and-brace Z) standing 2.2 cm proud, their top edges catching the sky. One painted colour
+    in the shot's light (mat_lamplit, pre-lit, no noise). Returns the objects."""
+    rim = (tuple(sky), '#C8C8EA', 0.16)
+    vals = (0.92, 1.0, 1.07, 0.96, 1.04)
+    mats = [mat_lamplit(f'{name}_b{k}', 'flat', dict(c=sflib.mix_hex(col, '#000000', 1 - v) if v < 1 else sflib.mix_hex(col, '#FFFFFF', v - 1)),
+                        list(lamps), amb=amb, rim=rim, ao=0.0, haze=haze, grain=(0.16, 160.0, 0.30, 9.0)) for k, v in enumerate(vals)]
+    mback = mat_lamplit(f'{name}_back', 'flat', dict(c=sflib.mix_hex(col, '#0A0610', 0.90)), [], amb=amb, ao=0.0, haze=haze)
+    mled = mat_lamplit(f'{name}_led', 'flat', dict(c=sflib.mix_hex(col, '#000000', 0.06)), list(lamps), amb=amb, rim=(tuple(sky), '#D8D8F4', 0.12), ao=0.0, haze=haze, grain=(0.16, 160.0, 0.30, 9.0))
+    out = [B.box(f'{name}_backing', ((xa + xb) / 2, yf - 0.003, (za + zb) / 2), (xb - xa, 0.004, zb - za), mat=mback)]
+    bw = (xb - xa - joint * (n_boards - 1)) / n_boards
+    for k in range(n_boards):
+        x0 = xa + k * (bw + joint)
+        out.append(B.box(f'{name}_board{k}', (x0 + bw / 2, yf - 0.018, (za + zb) / 2), (bw, 0.024, zb - za), mat=mats[int(L.h(k, xa, 3.1) * 4.999)]))
+    lh, yl = 0.11, yf - 0.030
+    zl = (za + 0.28, zb - 0.28)
+    for z in zl:
+        out.append(B.box(f'{name}_ledge', ((xa + xb) / 2, yl - 0.011, z), (xb - xa - 0.05, 0.022, lh), mat=mled))
+    # the brace: from the bottom ledge's top at the hinge-far end to the top ledge's bottom at the other end
+    xs0, xs1 = (xa + 0.06, xb - 0.06) if brace_up else (xb - 0.06, xa + 0.06)
+    p0 = np.array([xs0, zl[0] + lh / 2]); p1 = np.array([xs1, zl[1] - lh / 2])
+    dv = (p1 - p0) / np.linalg.norm(p1 - p0); nv = np.array([-dv[1], dv[0]]) * 0.05
+    q = [p0 - nv, p0 + nv, p1 + nv, p1 - nv]
+    P = [(q[i][0], yl, q[i][1]) for i in range(4)] + [(q[i][0], yl - 0.02, q[i][1]) for i in range(4)]
+    P = [P[0], P[3], P[2], P[1], P[4], P[7], P[6], P[5]]
+    out.append(_quadbox(f'{name}_brace', P, mled))
+    return out
+
+
+def painting_png(path, w=640, h=480):
+    """a soft, low-contrast painted landscape for the rooms' framed pictures (no blockout grey rectangle): a warm sky,
+    two bands of blue hills, a pale sea and a meadow, each band's edge a gentle curve, laid in with soft horizontal
+    strokes (a fixed sum of sines, no random numbers)"""
+    if os.path.exists(path):
+        return path
+    from PIL import Image
+    yy, xx = np.mgrid[0:h, 0:w] / np.array([h, w])[:, None, None]
+    def hx(c):
+        return np.array([int(c[1:3], 16), int(c[3:5], 16), int(c[5:7], 16)], float)
+    img = hx('#E9CDB4')[None, None] * (1 - yy[..., None] * 0.6) + hx('#D9A994')[None, None] * (yy[..., None] * 0.6)
+    bands = [(0.42, 0.06, 3.1, '#A9A6BE'), (0.52, 0.05, 5.3, '#8E8EAE'), (0.60, 0.015, 9.0, '#C9CCD8'), (0.70, 0.04, 2.3, '#9AA486'), (0.84, 0.03, 4.1, '#7E8A6E')]
+    for (y0, a, f, c) in bands:
+        edge = y0 + a * np.sin(xx * f * 2 + y0 * 9) + a * 0.4 * np.sin(xx * f * 5.3 + 1.7)
+        m = np.clip((yy - edge) / 0.012, 0, 1)[..., None]
+        img = img * (1 - m) + hx(c)[None, None] * m
+    stroke = 0.04 * np.sin(yy * 140 + np.sin(xx * 9) * 2.0) + 0.025 * np.sin(xx * 60 + yy * 23)
+    img = img * (1 + stroke[..., None])
+    Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(path)
+    return path
+
+
+def picture(name, centre, axis, w, h, lit_mat, k_light, frame_d=0.035, depth=0.03):
+    """a framed painting on a wall: axis is the wall's outward normal ('+x', '-x', '+y', '-y'); the frame a lit
+    moulding (lit_mat), the canvas the painting at the light it gets there (k_light, pre-lit emission)"""
+    c = np.asarray(centre, float)
+    s = 1.0 if axis[0] == '+' else -1.0
+    ax = axis[1]
+    if ax == 'x':
+        fr = B.box(name + '_frame', tuple(c), (depth, w, h), mat=lit_mat)
+        V = [c + np.array([s * (depth / 2 + 0.002), -u * w / 2 * (1 - frame_d * 2 / w) * s, v_ * h / 2 * (1 - frame_d * 2 / h)]) for (u, v_) in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    else:
+        fr = B.box(name + '_frame', tuple(c), (w, depth, h), mat=lit_mat)
+        V = [c + np.array([u * w / 2 * (1 - frame_d * 2 / w) * (-s), s * (depth / 2 + 0.002), v_ * h / 2 * (1 - frame_d * 2 / h)]) for (u, v_) in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    img_p = painting_png(BAKE + '/art_landscape.png')
+    m = bpy.data.materials.new(name + '_canvas'); nt = D.nodes(m); N = nt.nodes; Lk = nt.links.new
+    tc = N.new('ShaderNodeTexCoord'); ti = N.new('ShaderNodeTexImage'); ti.image = bpy.data.images.load(img_p, check_existing=True)
+    Lk(tc.outputs['UV'], ti.inputs['Vector'])
+    mu = N.new('ShaderNodeVectorMath'); mu.operation = 'SCALE'; mu.inputs['Scale'].default_value = k_light; Lk(ti.outputs['Color'], mu.inputs[0])
+    hz = N.new('ShaderNodeGroup'); hz.node_tree = A.haze_group(); hz.inputs['Scale'].default_value = 20.0; Lk(mu.outputs[0], hz.inputs['Color'])
+    e = N.new('ShaderNodeEmission'); Lk(hz.outputs[0], e.inputs['Color'])
+    o = N.new('ShaderNodeOutputMaterial'); Lk(e.outputs[0], o.inputs['Surface'])
+    cv = D.mesh(name + '_canvas', np.array(V), [[0, 1, 2, 3]], mat=m)
+    uv = cv.data.uv_layers.new(name='UVMap')
+    for li, (a_, b_) in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+        uv.data[li].uv = (a_, b_)
+    return fr, cv
+
+
+def chair(name, seat_c, yaw_deg, mat_wood, mat_seat, back_h=0.88):
+    """a dining chair: seat, four turned legs, two raked back posts and a rounded (bent) top rail with a slim mid rail
+    (no slab back): reads as a chair from any side"""
+    cy, sy = math.cos(math.radians(yaw_deg)), math.sin(math.radians(yaw_deg))
+    R = lambda v: np.array([cy * v[0] - sy * v[1], sy * v[0] + cy * v[1], v[2]]) + np.asarray(seat_c, float)   # noqa: E731
+    out = [B.box(name + '_seat', tuple(R((0, 0, 0.46))), (0.44, 0.42, 0.045), rotz=yaw_deg, mat=mat_seat)]
+    for (x, y) in ((-0.19, -0.18), (0.19, -0.18), (-0.19, 0.18), (0.19, 0.18)):
+        out.append(B.tube(name + '_leg', np.array([R((x, y, 0.0)), R((x * 1.02, y * 1.02, 0.44))]), 0.017, mat_wood, seg=8))
+    tops = []
+    for x in (-0.19, 0.19):
+        top = R((x, 0.21 + 0.05, back_h))
+        out.append(B.tube(name + '_post', np.array([R((x, 0.19, 0.44)), R((x, 0.225, 0.66)), top]), 0.016, mat_wood, seg=8))
+        tops.append(top)
+    arc = [R((0.19 * math.cos(a), 0.26 - 0.045 * math.sin(a), back_h + 0.015 * math.sin(a))) for a in np.linspace(0, math.pi, 13)]
+    out.append(B.tube(name + '_rail', np.array(arc), 0.030, mat_wood, seg=10))
+    mid = [R((0.19 * math.cos(a), 0.24 - 0.035 * math.sin(a), 0.66)) for a in np.linspace(0, math.pi, 11)]
+    out.append(B.tube(name + '_mid', np.array(mid), 0.014, mat_wood, seg=8))
+    return out

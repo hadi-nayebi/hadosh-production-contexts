@@ -1,5 +1,5 @@
-"""Colour step check (G7): each frame's mean CIE L*a*b* (D65) and hue spread, v1 against v2, and the pairwise
-Delta E76 between the four v2 frames (the colour script asks the acts to differ: act 1 lavender dusk, act 2 rose
+"""Colour step check (G7): each frame's mean CIE L*a*b* (D65) and hue spread, v2 against v3, and the pairwise
+Delta E76 between the four frames of each (the colour script asks the acts to differ: act 1 lavender dusk, act 2 rose
 dusk, act 3 blue hour into night). usage: python3 pcolour.py"""
 import json
 import numpy as np
@@ -19,12 +19,12 @@ def lab(img):
 
 
 out = {}
-for v in ('v1', 'v2'):
+for v in ('v2', 'v3'):
     for k in ('01', '02', '12', '20'):
-        p = f'{P}/v1/P_KF{k}.png' if v == 'v1' else f'{P}/renders/P_KF{k}.png'
+        p = f'{P}/v2/P_KF{k}.png' if v == 'v2' else f'{P}/renders/P_KF{k}.png'
         x = lab(p)
         out[f'{v}_KF{k}'] = dict(mean_Lab=[round(float(q), 1) for q in x.mean(0)], hue_deg=round(float(np.degrees(np.arctan2(x[:, 2].mean(), x[:, 1].mean()))), 1))
-for v in ('v1', 'v2'):
+for v in ('v2', 'v3'):
     m = {k: np.array(out[f'{v}_KF{k}']['mean_Lab']) for k in ('01', '02', '12', '20')}
     out[f'{v}_deltaE'] = {f'{a}-{b}': round(float(np.linalg.norm(m[a] - m[b])), 1) for a in m for b in m if a < b}
 json.dump(out, open(f'{P}/renders/colour_check.json', 'w'), indent=1)
