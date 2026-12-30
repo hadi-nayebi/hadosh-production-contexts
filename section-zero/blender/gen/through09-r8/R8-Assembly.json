@@ -1,0 +1,59 @@
+{
+  "fps": 30,
+  "frames": 24152,
+  "audio_samples": 38643200,
+  "starts": [
+    0,
+    1356,
+    4104,
+    8188,
+    10150,
+    12958,
+    15304,
+    18464,
+    21758
+  ],
+  "standalone_frames": 2394,
+  "standalone_samples": 3830400,
+  "solo": {
+    "name": "Direction-Unit-09-R8.mp4",
+    "size": 54802979,
+    "sha256": "bac8b46f0181d38b4a4a42dbb0d73aee46fcdd201762ccb4cc503c09a9004e4b",
+    "video_header": "SHA256:034e2d8c1022a37e1dec7797d341842f38bb7ce474cb0356ecf7e28c4628d091",
+    "video_packet_bytes": "c147223d82a330617883fab18edd916c61b003104fe77ff45d3580cb750fdce7",
+    "video_packets": 2394,
+    "packet_timing_and_bytes": "673997dfa24ceae15155ce1f9bb5429f1c74cd0b4d399a52180181cd1d4b388e",
+    "aac_payload": "SHA256=692943f0b4f8db2f0b9f10fa1f7ba23b5aa2796de28b447d59f9059b3ab6cee5",
+    "audio_samples": 3830400,
+    "prior_audio_packets_unchanged": 3566,
+    "first_changed_audio_sample": 3650560
+  },
+  "review": {
+    "name": "Direction-Units-01-09-R8-Review.mp4",
+    "size": 103623286,
+    "sha256": "1cf22f8f083cc3cf3df8cdce6dae6d226cb2d2b996fe744b68df60a369f29f26",
+    "video_header": "SHA256:a05c690629dbdf957f7930f6d9ea205dbc078be4242fab268cbd1f7da842d5c1",
+    "video_packet_bytes": "867e8e2045712f9b9457548006f5425aa60da4162aa61ad80f3a6c78ebcffaad",
+    "video_packets": 24152,
+    "packet_timing_and_bytes": "ab7ee0a954ebd1e0d08d30d1d0c8da6797454aaf857dbd45b6cdb01391f8e65e",
+    "aac_payload": "SHA256=81b1b90c3279e64fcbec65aab3fc475250f7f75ae88502767f425484c3d5643f",
+    "audio_samples": 38643200,
+    "prior_audio_packets_unchanged": 37563,
+    "first_changed_audio_sample": 38463488
+  },
+  "master": {
+    "name": "Direction-Units-01-09-R8.mp4",
+    "size": 1033699606,
+    "sha256": "dcb1477c51bd4653ec4417054eeb1adb046d0bde043772aa9f1d5d393b2790b0",
+    "video_header": "SHA256:fe59bb6c2a020a7569fd75290e34299a1d8c3efe1213174c516677fc7208ae28",
+    "video_packet_bytes": "2ea2f2b819d450747861bcb2f22f44d2ad384eb336918022dd8809160e7cb902",
+    "video_packets": 24152,
+    "packet_timing_and_bytes": "9c4e3897ccc0ca265c15b6645d27bc73d8cd2cd33ac8629624e0f9ba74fa19d4",
+    "aac_payload": "SHA256=81b1b90c3279e64fcbec65aab3fc475250f7f75ae88502767f425484c3d5643f",
+    "audio_samples": 38643200,
+    "prior_audio_packets_unchanged": 37563,
+    "first_changed_audio_sample": 38463488
+  },
+  "audio_track": "SHA256=81b1b90c3279e64fcbec65aab3fc475250f7f75ae88502767f425484c3d5643f",
+  "source_audio": "SHA256=692943f0b4f8db2f0b9f10fa1f7ba23b5aa2796de28b447d59f9059b3ab6cee5"
+}
