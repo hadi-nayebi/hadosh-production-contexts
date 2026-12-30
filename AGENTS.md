@@ -14,6 +14,14 @@ When editing a sequence, protect the setup of a later question. Listen across th
 
 Keep adjacent seams and the music clock fixed in a local revision. Check the full exported soundtrack against the continuous bed plus narration, and compare independent readings on identical pictures. Record changes in the chapter source folder and the private Google Doc. Treat a reading under review separately from a locked version.
 
+### Material comparison · December 30 correction
+
+Do not carry the R3 association exercise into a new recording or silently treat an inherited line as approved. Hadi's instruction concerns why an axis is needed and what it compares. Exact scores, display scales, endpoints, regrouping instructions and animation controls are production choices. Keep them out of speech unless separately requested. Retain R3A and R3B verbatim only as recorded references.
+
+Before any replacement take, check the full claim with the picture hidden. What do the existing coordinates fail to distinguish? What quantity changes with the others held fixed? Could two different materials have the same value? What stays the same if we change the object instead? Require independent, concrete answers. Name an explicit comparable attribute for a numeric axis and allow overlapping values. Show the same approved assets throughout. Never infer material identity from price or imply that a mean of examples preselected and scored as wood discovered wood. A proposed conceptual direction is a choice of representation. Preserve the distinction between a workshop example and a learned model result.
+
+For listening alternatives test the underlying inference first. Reject both if they inherit the same faulty premise. Do not let a technical timing, smooth-motion, or unchanged-picture check stand in for that test. When the picture embeds a rejected premise, correct the picture with the narration. Keep the film and audio unchanged when the authorized step is diagnosis and writing only.
+
 # Quadrillions film
 
 This branch builds the November Unit One film from the supplied Google Drive production batch. Use a cloud workspace and the GitHub connection. Hadi's personal laptop is outside this workflow. Keep remote commands noninteractive and bounded. Record an executable checkpoint on this branch after verifying each major increment so another session can resume.
