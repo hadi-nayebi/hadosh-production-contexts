@@ -32,14 +32,22 @@ sc.frame_set(F_KEY)
 # ---------------------------------------------------------------- the camera move: a steady pull back through the key
 # (4 m/s back along the view, 0.6 m/s up, turning 2 deg/s toward the cloud): the line stays over the roof mass on every
 # frame and never leaves the frame (the first plan, a crane up from her window, put the line on the sky: 0.6:1)
-KPOS = np.array([52.0, 9.5, 31.0]); KB, KP = 296.0, 7.0
+# v2: the key moved 12 m closer to her block and 5 m up (40, 25, 36), aimed so the cloud's centre sits at (640, 330):
+# her block's mansard then reads large enough to carry the line on its dark slate (G6; a search over 10 key positions,
+# kf02 probe); the pull back slowed to 2.5 m/s (the em changes under 10 % a second)
+KPOS = np.array([40.0, 25.0, 36.0])
+_CL = np.array([K.CC[0], K.CC[1], 870.0]) - KPOS
+KB = math.degrees(math.atan2(_CL[0], _CL[1])) % 360 + math.degrees(math.atan2(320, 1280))
+KP = math.degrees(math.atan2(_CL[2], math.hypot(_CL[0], _CL[1]))) - math.degrees(math.atan2(210, 1280))
+SPD = 2.5
+TILT = -8.0                 # the line follows the roof's slope on screen (still facing the camera: no foreshortening)
 
 
 def cam_at(f):
     t = (f - F_KEY) / K.FPS
     c0 = D.Cam(KPOS, KB, KP, 24.0)
     fh = np.array([c0.fwd[0], c0.fwd[1], 0.0]); fh /= np.linalg.norm(fh)
-    return D.Cam(KPOS - fh * 4.0 * t + np.array([0, 0, 0.6 * t]), KB - 2.0 * t, KP + 0.3 * t, 24.0)
+    return D.Cam(KPOS - fh * SPD * t + np.array([0, 0, 0.6 * t]), KB - 2.0 * t, KP + 0.3 * t, 24.0)
 
 
 cam = cam_at(F_KEY)
@@ -51,6 +59,9 @@ for f in range(1, NF + 1):
     co.matrix_world = Matrix(((R[0], U[0], -Fw[0], p[0]), (R[1], U[1], -Fw[1], p[1]), (R[2], U[2], -Fw[2], p[2]), (0, 0, 0, 1)))
     co.keyframe_insert('location', frame=f); co.keyframe_insert('rotation_euler', frame=f)
 sc.frame_set(F_KEY)
+# colour script act 1 (G7): the dusk a step bluer above the cloud, so the cloud separates and the frame leaves the
+# all-lilac range; the afterglow stays at the horizon
+A.PAL.update(zen='#2C3670', hi='#4F5F9C', mid='#8A8CB8', haze_cool='#8488B0')
 A.sky()
 CAMS = [cam_at(f) for f in range(1, NF + 1)]
 
@@ -89,7 +100,7 @@ for b in blds:
     dist = float(np.linalg.norm(np.array([(b['x0'] + b['x1']) / 2, (b['y0'] + b['y1']) / 2, 10]) - cam.pos))
     if dist > 3200:
         continue
-    for (c, n, ww, wh, on, warm) in L.windows(b, faces=('wall_s', 'wall_e', 'wall_n'), lit=0.10 if dist < 1200 else 0.07):
+    for (c, n, ww, wh, on, warm) in L.windows(b, faces=('wall_s', 'wall_e', 'wall_n'), lit=0.15 if dist < 1200 else 0.11):
         if not on:
             continue
         sc_ = max(1.0, (2.2 * dist / cam.fpx) / ww)
@@ -163,10 +174,14 @@ for (x, y, z, r) in TS:
     for (th, ph) in uvs:
         n = np.array([math.sin(th) * math.cos(ph), math.sin(th) * math.sin(ph), math.cos(th)])
         # a lumpy crown (three soft lobes by the hash), not a ball
-        rr = r * (1.0 + 0.12 * math.sin(3 * ph + L.h(x, y, 1.0) * 6) * math.sin(th))
-        tv.append((x + rr * n[0], y + rr * n[1], z + rr * 0.85 * n[2]))
-        lt = max(0.0, float(n @ S)) ** 1.5
-        tc.append(D.lin3('#3A3E4C') * (0.8 + 0.3 * n[2]) * (1 - lt) + D.lin3('#B98A6A') * lt)
+        # v2: a varied crown (two lobe frequencies and a per-tree scale by the hash, not one boulder shape) with a
+        # lighter sky-lit top and a warm rim on the side toward the afterglow
+        ks = 0.80 + 0.40 * L.h(x, y, 4.0)
+        rr = r * ks * (1.0 + 0.16 * math.sin(3 * ph + L.h(x, y, 1.0) * 6) * math.sin(th) + 0.10 * math.sin(5 * ph + L.h(x, y, 2.0) * 6) * math.sin(2 * th))
+        tv.append((x + rr * n[0], y + rr * n[1], z + rr * (0.80 + 0.15 * L.h(x, y, 3.0)) * n[2]))
+        lt = max(0.0, float(n @ S)) ** 1.2
+        c_ = D.lin3('#3E4458') * (0.85 + 0.25 * n[2]) + (D.lin3('#7C7C9E') - D.lin3('#3E4458')) * max(0.0, n[2]) ** 2 * 0.55
+        tc.append(c_ * (1 - lt) + D.lin3('#D29C7C') * lt)
     for i in range(6):
         for j in range(10):
             a = o + i * 10 + j; b_ = o + i * 10 + (j + 1) % 10
@@ -217,119 +232,234 @@ B.box('chair', tuple(HER_AT - _fw * 0.05 + np.array([0, 0, 0.47])), (0.45, 0.45,
 K.person_lit('her', 'typing', 'focused', tuple(HER_AT), HER_YAW, lamps_her, amb=('#6A5A78', 0.5),
              rim=((-0.6, -0.4, 0.5), '#FFC79A', 0.25), tag='her', haze=8.0, screen_col='#DCE8F6')
 
-# ---------------------------------------------------------------- the one cloud
-cm_ = A.mat_cloud('cloud')
-for n_ in cm_.node_tree.nodes:
-    if n_.bl_idname == 'ShaderNodeGroup':
-        n_.inputs['Scale'].default_value = 6.0          # less air on the hero cloud: its value design survives at 3 km
-cl, H = K.cloud_object(cm_)
-K.cloud_dusk_colours(cl, H)
+# ---------------------------------------------------------------- the one cloud (v3, G1)
+import pcloud as PC
+cl, H, CAO = PC.dusk_cloud()
 
-# ---------------------------------------------------------------- her line, her thread and the token flow
+# ---------------------------------------------------------------- her line on the dark mansard (G6), her tokens, the flow (G5)
+# The line faces the camera (the type rule), so its plane runs obliquely to her facade: it stands in the air in front
+# of her block, its right end just in front of the facade, and is placed so that on every frame of the move its glyph
+# box sits on the mansard's dark slate (front slope and flat top) at least 24 px inside the slate's outline (away from
+# the pale cornice, the far city and the sky) -- a search over key-frame screen positions, measured on all 60 cameras.
 win = np.array([0.0, y0 - 0.25, (G.HER_SILL + G.HER_HEAD) / 2 + 0.2])
-# the line: centred on screen at (960, 772), at the depth where it stands in the open air over the quay road (y 24),
-# so its whole plane is in front of her block's facade
-_r = cam.ray(960.0, 772.0)
-txt_loc = cam.pos + _r * ((24.0 - cam.pos[1]) / _r[1])
-tob, em_m = B.text_aligned('line', 'hamburger near me?', cam, txt_loc, 74.0, D.mat_emit('cream', A.PAL['cream'], 1.0))
-gbox = B.text_bbox(cam, tob)
-# the thread: her window -> the line's last letter's foot (8 px wide, a little thinner at the window)
-right_end = txt_loc + cam.right * (em_m * 5.30) + cam.up * (em_m * 0.62)
-thread = B.bezier(win, win + np.array([-0.5, -4.0, 2.2]), right_end + np.array([3.5, 1.0, -2.6]), right_end, 70)
-tt = np.linspace(0, 1, len(thread))
-th_ob = K.tube_px('thread', thread, cam, 8.0, A.mat_thread('thm', A.PAL['honey_hi'], strength=3.0), taper=0.65 + 0.35 * np.clip(tt / 0.3, 0, 1))
-D.set_pattr(th_ob, 't', np.repeat(0.45 + 0.55 * tt, 10))
+mat_cream = D.mat_emit('cream', A.PAL['cream'], 1.0)
+_r0 = cam.ray(960.0, 780.0)
+loc0 = cam.pos + _r0 * ((30.0 - cam.pos[1]) / _r0[1])
+tob, em_m0 = B.text_aligned('line', 'hamburger near me?', cam, loc0, 74.0, mat_cream, tilt=TILT)
+_dg = bpy.context.evaluated_depsgraph_get(); _me = tob.evaluated_get(_dg).to_mesh()
+GLY = np.array([tob.matrix_world @ v.co for v in _me.vertices]) - loc0          # glyph offsets at em_m0
+tob.evaluated_get(_dg).to_mesh_clear()
+z0_ = float(cam.cam(loc0)[2])
+X0b, X1b, Y0b, YBb = F.X0, F.X1, F.Y0, F.YB
+ROOF = np.array([(X0b, Y0b + 0.3, 24.45), (X1b, Y0b + 0.3, 24.45), (X1b - 1.3, YBb, 27.6), (X0b, YBb, 27.6)])
 
-# sources: lit windows on the river fronts the camera sees (generic city and quay blocks), one per screen bin
+
+def poly_margin(pts, poly, need=(18.0, 18.0, 0.0, 18.0)):
+    """smallest signed distance (px) of points to a convex polygon's edges, positive inside, less each edge's need:
+    18 px clear of the eave (the pale cornice) and of the roof's ends; the far edge only has to be inside (beyond it
+    the far city's dark roofs; its lit windows are caught by the 16 px measure on the render)"""
+    c = poly.mean(0)
+    m = np.inf
+    for i in range(len(poly)):
+        a, b_ = poly[i], poly[(i + 1) % len(poly)]
+        e = b_ - a; nrm = np.array([-e[1], e[0]]) / np.linalg.norm(e)
+        if (c - a) @ nrm < 0:
+            nrm = -nrm
+        m = min(m, float(((pts - a) @ nrm).min()) - need[i])
+    return m
+
+
+def line_at(u, v):
+    """the anchor on the ray through (u, v) whose glyph box's deepest point stands 0.8 m in front of the facade"""
+    r = cam.ray(u, v)
+    t = (40.0 - cam.pos[1]) / r[1]
+    for _ in range(6):
+        loc = cam.pos + r * t
+        k = float(cam.cam(loc)[2]) / z0_
+        ymax = float((loc + GLY * k)[:, 1].max())
+        t += (Y0b - 0.8 - ymax) / r[1]
+    loc = cam.pos + r * t
+    return loc, float(cam.cam(loc)[2]) / z0_
+
+
+best = None
+for vv_ in np.arange(820.0, 1000.0, 4.0):
+    for uu_ in np.arange(1200.0, 1640.0, 5.0):
+        loc, k = line_at(uu_, vv_)
+        Pg = loc + GLY * k
+        mm = np.inf
+        for c in CAMS:
+            u, v, z = c.px(Pg)
+            ru, rv, _ = c.px(ROOF)
+            mm = min(mm, poly_margin(np.stack([u, v], 1), np.stack([ru, rv], 1)), 1824 - u.max(), u.min() - 96, 1026 - v.max())
+        if best is None or mm > best[0]:
+            best = (mm, uu_, vv_, loc, k)
+txt_margin, txt_u, txt_v, txt_loc, kk = best
+bpy.data.objects.remove(tob)
+tob, em_m = B.text_aligned('line', 'hamburger near me?', cam, txt_loc, 74.0, mat_cream, tilt=TILT)
+gbox = B.text_bbox(cam, tob)
+print('TEXT', dict(margin_px=round(txt_margin, 1), at=(txt_u, txt_v), box=gbox, loc=[round(float(x), 2) for x in txt_loc]))
+
+# her tokens: they leave the line's left end (64 px clear of the "h", at the x-height's middle) and rise up and left
+# into the cloud's base as the right-most stream of the flow, in the flow's own gold-token look (no tube, no hook)
+gap_m = 64.0 * float(cam.cam(txt_loc)[2]) / cam.fpx      # v2: 64 px (a token's 36 px tail stays 28 px clear of the h)
+W_m = (gbox[2] - gbox[0]) * float(cam.cam(txt_loc)[2]) / cam.fpx
+_ta = math.radians(TILT)
+U_T = cam.right * math.cos(_ta) + cam.up * math.sin(_ta); V_T = -cam.right * math.sin(_ta) + cam.up * math.cos(_ta)
+_dg2 = bpy.context.evaluated_depsgraph_get(); _me2 = tob.evaluated_get(_dg2).to_mesh()
+_GP = np.array([tob.matrix_world @ v.co for v in _me2.vertices]); tob.evaluated_get(_dg2).to_mesh_clear()
+_left = float(((_GP - txt_loc) @ U_T).min())          # the "h"'s left edge along the line
+her_s = txt_loc + U_T * (_left - gap_m) + V_T * em_m * 0.12
+CCx, CCy = K.CC
+_fh = np.array([cam.fwd[0], cam.fwd[1], 0.0]); _fh /= np.linalg.norm(_fh)
+DC = np.array([CCx, CCy, K.CBASE - 165.0]) - _fh * 380.0
+RT = np.array([cam.right[0], cam.right[1], 0.0])
+
+
+def arc(s_, d, n=64):
+    rise = d[2] - s_[2]
+    return K.bezier_pts(s_, s_ + (d - s_) * 0.30 + np.array([0, 0, rise * 0.16]), s_ + (d - s_) * 0.70 + np.array([0, 0, rise * 0.05]), d, n)
+
+
+d_her = DC + RT * 230.0         # its end left of the deco tower (it never passes behind it)
+P_her = arc(her_s, d_her, 96)
+hu_, hv_, _ = cam.px(P_her)
+print('HERPATH', [(int(hu_[i]), int(hv_[i]), int(P_her[i, 2])) for i in (0, 5, 10, 20, 40, 60, 80, 95)])
+
+# the flow's sources: lit windows the camera sees on every frame of the move, anywhere in the visible city left of
+# her stream (sources to its right would cross it), never on her block; the nearest lit window in each 22 px column
 dg = bpy.context.evaluated_depsgraph_get()
-cand = []
 qlit = []
 for b_ in quay:
     faces = ('wall_s', 'wall_e') if b_['side'] > 0 else ('wall_n', 'wall_e')
     for (c, n, ww, wh, on, warm) in L.windows(b_, faces=faces, lit=0.12):
         if on:
             qlit.append((np.array(c) + np.array(n) * 0.02, np.array(n, float), 0.0, b_))
+
+
+def her_x_at(v):
+    """her stream's screen x at screen height v (the flow stays left of it, 40 px clear)"""
+    o = np.argsort(hv_)
+    return float(np.interp(v, hv_[o], hu_[o]))
+
+
+cand = []
+_cnt = [0, 0, 0, 0]
+_HIT = {}
+_HD = []
 for (c, n, dist, b_) in lit_fac + qlit:
-    if not (-1300 < c[0] < -60):
-        continue
     p = c + n * 0.6
-    u_, v_, z_ = cam.px(p)
-    if not (40 < u_ < 900 and 640 < v_ < 1000):
+    _cnt[0] += 1
+    if X0b - 2 < p[0] < X1b + 2 and Y0b - 2 < p[1] < YBb + 2:
         continue
+    u_, v_, z_ = cam.px(p)
+    if not (40 < u_ < 1500 and 560 < v_ < 1010):
+        continue
+    _cnt[1] += 1
+    if abs(u_ - her_x_at(v_)) < 40 or (u_ > 1000 and v_ > gbox[1] - 60) or z_ < 300.0:
+        continue                                        # (near windows swing huge arcs that cross the fan: 300 m+)
+    _cnt[2] += 1
     vis = True
-    for cc in (CAMS[0], cam, CAMS[-1]):
+    for cc in (cam, CAMS[-1]):
         dv = p - cc.pos
         ln = float(np.linalg.norm(dv))
         hit = sc.ray_cast(dg, tuple(cc.pos), tuple(dv / ln), distance=ln - 1.0)
         if hit[0]:
             vis = False
+            _HIT[hit[4].name] = _HIT.get(hit[4].name, 0) + 1
+            _HD.append(ln - float(np.linalg.norm(np.array(hit[1]) - cc.pos)))
             break
     if vis:
         cand.append((p, u_, z_))
+print('HITS', _HIT, np.percentile(_HD, [10, 50, 90]) if _HD else 0)
+print('CAND', _cnt, len(cand), 'herx', [round(her_x_at(v)) for v in (560, 650, 750, 850, 950)])
 src = []
-for u0 in np.arange(40, 900, 64.0):
-    sub = [c for c in cand if u0 <= c[1] < u0 + 64]
-    if sub:
-        src.append(min(sub, key=lambda c: c[2])[0])          # the nearest window in the bin (largest on screen)
-src = np.array(src)
-CCx, CCy = K.CC
-us, _, _ = cam.px(src)
-order = np.argsort(us)
+for u0 in np.arange(40, 1820, 14.0):
+    sub = sorted([c for c in cand if u0 <= c[1] < u0 + 14], key=lambda c: c[2])
+    picked = []
+    for c in sub:                                       # the nearest lit window in each 18 px column, then up to two
+        if not picked or c[2] > picked[-1][2] * 1.25:   # more behind it, each at least 1.25x as far
+            picked.append(c)
+        if len(picked) == 3:
+            break
+    src += picked
+src_z = np.array([c[2] for c in src])
+src = np.array([c[0] for c in src])
+# destinations by angle (non-crossing by construction): seen from a focal point above the cloud's base, the sources
+# (hers included) are ordered by angle and given places along the base's front in that order; each path is straight
+# in the world after a 45 m lift, so on screen it rises and then converges on the base; any pair still crossing on any of
+# the move's frames (checked every 6th frame) loses its weaker stream (never hers)
+CV_ = np.array([v.co for v in cl.data.vertices])
+_bu, _bv, _ = cam.px(CV_[CV_[:, 2] < K.CBASE + 40])
+base_u0, base_u1, base_v = float(np.percentile(_bu, 8)), float(np.percentile(_bu, 92)), float(np.percentile(_bv, 50))
+Fu, Fv = (base_u0 + base_u1) / 2, base_v - 520.0
+hs_u, hs_v, _ = cam.px(her_s)
+SU = np.concatenate([cam.px(src)[0], [hs_u]]); SV = np.concatenate([cam.px(src)[1], [hs_v]])
+ang = np.arctan2(SU - Fu, SV - Fv)
+order_all = np.argsort(ang)                           # left to right on screen
 n_s = len(src)
-paths = []
-# destinations under the cloud's heart along the camera's right axis (narrower than the sources: the column narrows),
-# assigned in screen order; the right-most is her stream's
-dest_u = np.linspace(-430, 260, n_s + 1)
-_fh = np.array([cam.fwd[0], cam.fwd[1], 0.0]); _fh /= np.linalg.norm(_fh)
-DC = np.array([CCx, CCy, K.CBASE - 165.0]) - _fh * 380.0          # under the front half of the base: the fade is seen in open sky
-for rank, si in enumerate(order):
-    s_ = src[si]
-    d = DC + np.array([cam.right[0], cam.right[1], 0]) * dest_u[rank]
-    rise = d[2] - s_[2]
-    P = K.bezier_pts(s_, s_ + (d - s_) * 0.30 + np.array([0, 0, rise * 0.14]), s_ + (d - s_) * 0.70 + np.array([0, 0, rise * 0.05]), d, 64)
-    paths.append(P)
-def build_paths(assign):
-    out = []
-    for rank, si in enumerate(order):
-        s_ = src[si]
-        d = DC + np.array([cam.right[0], cam.right[1], 0]) * dest_u[assign[rank]]
-        rise = d[2] - s_[2]
-        out.append(K.bezier_pts(s_, s_ + (d - s_) * 0.30 + np.array([0, 0, rise * 0.14]), s_ + (d - s_) * 0.70 + np.array([0, 0, rise * 0.05]), d, 64))
-    return out
+du_ = np.linspace(base_u0, base_u1, n_s + 1)
+_fwd_h = cam.fwd
+_zd = float(cam.cam(DC)[2])
 
 
-assign = list(range(n_s))
-for it in range(40):
-    paths = build_paths(assign)
-    bad = set()
-    for cc in (cam, CAMS[0], CAMS[-1]):
-        bad |= set(K.streams_crossings(cc, paths, cut=(0.0, 0.9)))
-    if not bad:
+def dest_world(u):
+    r = cam.ray(u, base_v + 30.0)
+    return cam.pos + r * (_zd / float(r @ cam.fwd))
+
+
+def straight(a, b_, n=64):
+    """a source's path: it lifts 45 m clear of the roofs first (a straight path from a low window skims the rooftops
+    and hides behind them), then runs on toward its place under the base"""
+    lift = a + np.array([0.0, 0.0, 45.0])
+    return K.bezier_pts(a, lift, lift + (b_ - lift) * 0.5, b_, n)
+
+
+ALLP = [None] * (n_s + 1)
+for rank, idx in enumerate(order_all):
+    s_ = her_s if idx == n_s else src[idx]
+    if idx == n_s:      # hers starts 25 m from the camera, above her roof: no lift (it would leave the frame's top)
+        d_ = dest_world(du_[rank])
+        ALLP[idx] = K.bezier_pts(s_, s_ + (d_ - s_) * 0.02 + np.array([0, 0, 2.0]), s_ + (d_ - s_) * 0.5, d_, 160)
+    else:
+        ALLP[idx] = straight(s_, dest_world(du_[rank]), 64)
+alive = list(range(n_s))
+print('XKEY', len(K.streams_crossings(cam, ALLP, cut=(0.0, 0.9))), 'XF1', len(K.streams_crossings(CAMS[0], ALLP, cut=(0.0, 0.9))), 'XF60', len(K.streams_crossings(CAMS[-1], ALLP, cut=(0.0, 0.9))), 'base', round(base_u0), round(base_u1), round(base_v), 'n', n_s)
+print('SRCPX', [(int(SU[k]), int(SV[k])) for k in order_all[:60:4]])
+for _ in range(200):
+    cnt = {}
+    for cc in CAMS[::6] + [CAMS[-1], cam]:
+        for (i, j) in K.streams_crossings(cc, [ALLP[k] for k in alive] + [ALLP[n_s]], cut=(0.0, 0.9)):
+            for q in (i, j):
+                if q < len(alive):
+                    cnt[alive[q]] = cnt.get(alive[q], 0) + 1
+    if not cnt:
         break
-    i, j = sorted(bad)[0]
-    assign[i], assign[j] = assign[j], assign[i]
-d_her = DC + np.array([cam.right[0], cam.right[1], 0]) * dest_u[-1]
-right_end2 = right_end + cam.right * em_m * 0.05
-rise_h = d_her[2] - right_end2[2]
-P_her = K.bezier_pts(right_end2, right_end2 + (d_her - right_end2) / 3 + np.array([0, 0, rise_h * 0.03]), right_end2 + (d_her - right_end2) * 2 / 3 + np.array([0, 0, rise_h * 0.015]), d_her, 160)
+    worst = max(cnt, key=lambda k: (cnt[k], -src_z[k]))
+    alive.remove(worst)
+paths = [ALLP[k] for k in alive]
+P_her = ALLP[n_s]
+src_z = src_z[alive]
+n_s = len(alive)
+order = np.arange(n_s)
 paths_all = paths + [P_her]
 cross = K.streams_crossings(cam, paths_all, cut=(0.0, 0.9))
-per = [22] * len(paths) + [46]
-spd = [0.055] * len(paths) + [0.035]
-spx = [2.6] * len(paths) + [3.4]
-lpx = [42.0] * len(paths) + [46.0]
-br = [0.85] * len(paths) + [1.0]
-ZF = (K.CBASE - 360.0, K.CBASE - 182.0)         # every token and thread is gone 170 m under the base (below the pouches)
+# the nine nearest sources are the heroes (brighter, wider); the rest carry the volume
+hero = set(np.argsort(src_z[order])[:9].tolist())
+per = [20 if r in hero else 16 for r in range(n_s)] + [90]
+warp = [1.6 if r in hero else 1.3 for r in range(n_s)] + [4.0]
+spd = [0.050] * n_s + [0.040]
+spx = [2.5 if r in hero else 1.8 for r in range(n_s)] + [2.6]
+lpx = [34.0 if r in hero else 26.0 for r in range(n_s)] + [36.0]
+br = [1.0 if r in hero else 0.72 for r in range(n_s)] + [1.0]
+ZF = (K.CBASE - 360.0, K.CBASE - 182.0)         # every token is gone 170 m under the base (a gap of sky under the cloud)
 tok, po = K.token_system('tokens', paths_all, per, co, cam.fpx, K.mat_token('tokm', A.PAL['honey_hi'], strength=5.0, haze_scale=5.0),
-                         spx=spx, lpx=lpx, spd=spd, br=br, fade=(0.97, 0.99), t0=KEY_T - F_KEY / K.FPS, zfade=ZF)
-smat = K.mat_stream('streamm', A.PAL['honey_hi'], strength=2.2, alpha=0.13)
-for i, P in enumerate(paths):
-    K.stream_thread(f'stream{i}', P, cam, 2.2, 2.0, smat, ZF)
-K.stream_thread('her_stream', P_her, cam, 7.0, 2.4, K.mat_stream('herstreamm', A.PAL['honey_hi'], strength=3.0, alpha=0.85), ZF, fin=0.002)
+                         spx=spx, lpx=lpx, spd=spd, br=br, fade=(0.97, 0.99), t0=KEY_T - F_KEY / K.FPS, zfade=ZF, warp=warp)
+th_ob = None
 
 D.bloom(threshold=0.9, size=7, glare='BLOOM', strength=0.55)
 t_build = time.time() - t_build
-info = dict(build_s=round(t_build, 1), spp=spp, n_buildings=len(blds), n_quay=len(quay), n_sources=n_s, crossings=cross,
+info = dict(build_s=round(t_build, 1), spp=spp, n_buildings=len(blds), n_quay=len(quay), n_sources=n_s, n_streams=n_s + 1, crossings=cross, text_margin_px=round(txt_margin, 1),
             text_em_px=round(float(D.em_px(cam, txt_loc, em_m)), 1), text_box=gbox)
 print('INFO', info)
 OUT = K.PROOF + '/renders'
@@ -370,4 +500,4 @@ elif MODE == 'move':
 elif MODE == 'typecrop':
     import ptype
     fr = [int(v) for v in sys.argv[3].split(',')] if len(sys.argv) > 3 else None
-    ptype.run_crops('kf02', sc, CAMS, [tob], txt_loc, em_m, ptype.bbox_of, frames=fr)
+    ptype.run_crops('kf02', sc, CAMS, [tob], txt_loc, em_m, ptype.bbox_of, frames=fr, tilt_deg=TILT)

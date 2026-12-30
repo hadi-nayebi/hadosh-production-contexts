@@ -49,17 +49,36 @@ LOOK_AG = dict(blib.LOOK_DUSK,
                keyvis=True, aovis=True, ao_samples=0)
 
 def alb_plaster2(b, co, p):
-    """the bible's plaster (dabs 0.1-0.35 m, mottling, rain-wash, tooth) plus a second, finer dab layer (3-10 cm, +-6 %)
-    so the wall keeps mid relief at 12 m (KF01, KF12) as well as at 50 m (KF02): the bible's texture rule, mid 3-8 %"""
-    col, height, bf = blib.alb_plaster(b, co, p)
+    """v2 (review-proof-v1 G2): the bible's plaster without its orange fleck and with half its fine grain.
+    The flecks were the brushed normal and the terminator jitter pushing single dabs of a wall that sits right at the
+    terminator (south face, key 15 deg off its plane) into the warm key: the plaster now takes no terminator jitter
+    and a weak bump (ALB below), so the wall stays in one soft shade. Grain: the 55/m tooth 2.8 -> 1.4 %, the fine
+    dab layer 7 -> 3.5 %. Carried instead by large soft value shifts: a sky-fill gradient up the wall (+-5 % over
+    the block's height, lighter under the cornice's sky) and broad 4-9 m washes (+-4 %), so the wall reads as soft
+    paint, not stains."""
+    base = b.rgb(p['c'])
+    bf = blib.brush_field(b, co, scale=p.get('bscale', 1.2), aniso=(1.0, 1.0, 3.0), seed=p.get('seed', 0.0))
+    col = blib.vary(b, base, bf, p.get('dab', 0.07))
+    mot = b.noise(co, 0.28, detail=2.0, rough=0.5)
+    col = blib.vary(b, col, mot, 0.05)
+    x, y, z = b.sep(co)
+    st = b.noise(b.comb(b.mul(b.add(x, y), 2.2), b.mul(z, 0.12), 0.0), 1.0, detail=2.0)
+    col = blib.vary(b, col, b.smooth(0.35, 0.75, st), 0.04)
+    gr = blib.grain_field(b, co, 55.0)
+    col = blib.vary(b, col, gr, 0.014)
     bf2 = blib.brush_field(b, co, scale=p.get('bscale2', 3.6), aniso=(1.0, 1.0, 2.2), seed=p.get('seed', 0.0) + 7.0, detail=2.0, fine=0.2)
-    col = blib.vary(b, col, bf2, p.get('dab2', 0.06))
-    return col, b.add(b.mul(height, 0.7), b.mul(bf2, 0.3)), bf
+    col = blib.vary(b, col, bf2, p.get('dab2', 0.035))
+    # large soft value shifts: the sky fill up the wall (z 0 -> 24 m) and broad washes
+    zg = b.clamp01(b.math('DIVIDE', z, 24.0))
+    col = blib.vary(b, col, zg, 0.05)
+    wash = b.noise(b.comb(b.mul(x, 1.0), b.mul(y, 1.0), b.mul(z, 0.6)), 0.16, detail=1.0, rough=0.4)
+    col = blib.vary(b, col, b.smooth(0.3, 0.7, wash), 0.04)
+    return col, b.add(b.mul(bf, 0.7), b.mul(bf2, 0.3)), bf
 
 
 blib.ALB['plaster2'] = alb_plaster2
 ALB = dict(
-    plaster=('plaster2', dict(c='#D2A383', bscale=1.1, dab=0.10, bscale2=3.6, dab2=0.07)),
+    plaster=('plaster2', dict(c='#D2A383', bscale=1.1, dab=0.07, bscale2=3.6, dab2=0.035, bump=0.06, brush_t=0.0)),
     rust=('stone', dict(c1='#C9B597', c2='#BCA88A', joint='#8E7E6C', bw=1.25, rh=0.55, dab=0.07)),
     stone=('stone', dict(c1='#D9C0A0', c2='#CDB494', joint='#B09A82', bw=0.9, rh=0.42, dab=0.06)),
     slate=('tile', dict(c1='#5E5C6A', c2='#6A6676', m='#4A4856', bw=0.30, rh=0.17)),
@@ -243,7 +262,9 @@ def build_block(mat_for):
     for k in range(0, 12, 2):
         x = AX[k]
         g = 'blk_rest'
-        st = parts(g, 'stone')
+        # v2: zinc-clad dormers (dark, the slate's material), as on a Paris mansard: pale stone dormers put bright
+        # shapes under KF02's caption, which stands on this roof (review-proof-v1 G6)
+        st = parts(g, 'slate')
         yd = Y0 + 0.75
         st.box(x - 0.75, x + 0.75, yd, Y0 + 2.4, mz0, 26.4, skip=('n',))
         sr = parts(g, 'slate')
@@ -330,6 +351,8 @@ def windows_mesh(recs, skip_open=True, name='blk_glass'):
         p0 = np.array([o['x0'], y, o['z0']]); du = np.array([o['x1'] - o['x0'], 0, 0]); dv = np.array([0, 0, o['z1'] - o['z0']])
         if o['kind'] == 'shop':
             on, warm = L.h(o['k'], 0, 2.2) < 0.6, 0.6
+        elif o['kind'] == 'dormer':
+            on, warm = False, 0.0                 # the attic is dark (no lit dormer under KF02's caption)
         else:
             on, warm = lit_state(o['k'], o['f'], 0.5 if o in recs['oriel'] else 0.0)
         glass(p0, du, dv, on, warm, int(L.h(o['k'], o['f'], 5.5) * 2))

@@ -267,7 +267,11 @@ def gn_tokens_group(name='tokens_gn'):
     co = N.new('GeometryNodeObjectInfo'); co.transform_space = 'ORIGINAL'; Lk(gi.outputs['Camera'], co.inputs['Object'])
     st = N.new('GeometryNodeInputSceneTime')
     tsec = m('ADD', st.outputs['Seconds'], gi.outputs['t0'])
-    f = m('FRACT', m('ADD', attr('phase'), m('MULTIPLY', tsec, attr('spd'))))
+    f0 = m('FRACT', m('ADD', attr('phase'), m('MULTIPLY', tsec, attr('spd'))))
+    # v2: a per-token ease along the path (f = f0 ** warp): a stream that starts near the camera and runs 3 km out to
+    # the cloud covers most of its screen length in its first few per cent; warp > 1 spends more of the token train
+    # (and slower travel) there, so the train reads on screen as an evenly spaced, rising stream
+    f = m('POWER', f0, attr('warp'))
     sc_ = N.new('GeometryNodeSampleCurve'); sc_.mode = 'FACTOR'; sc_.use_all_curves = False
     Lk(po.outputs['Geometry'], sc_.inputs['Curves'])
     Lk(f, sc_.inputs['Factor'])
@@ -277,7 +281,7 @@ def gn_tokens_group(name='tokens_gn'):
     Lk(gi.outputs['Geometry'], sp.inputs['Geometry']); Lk(sc_.outputs['Position'], sp.inputs['Position'])
     # envelope: in over the first 6 % of the path, out between fade0 and fade1 (before the base)
     e_in = N.new('ShaderNodeMapRange'); e_in.interpolation_type = 'SMOOTHSTEP'
-    Lk(f, e_in.inputs['Value']); e_in.inputs['From Min'].default_value = 0.0; e_in.inputs['From Max'].default_value = 0.06
+    Lk(f0, e_in.inputs['Value'])                       # in over the first 6 % of the token's time (not of the warped path); e_in.inputs['From Min'].default_value = 0.0; e_in.inputs['From Max'].default_value = 0.06
     e_out = N.new('ShaderNodeMapRange'); e_out.interpolation_type = 'SMOOTHSTEP'
     Lk(f, e_out.inputs['Value']); Lk(gi.outputs['fade0'], e_out.inputs['From Min']); Lk(gi.outputs['fade1'], e_out.inputs['From Max'])
     e_out.inputs['To Min'].default_value = 1.0; e_out.inputs['To Max'].default_value = 0.0
@@ -363,12 +367,12 @@ def paths_object(name, paths):
     return ob
 
 
-def token_system(name, paths, per_stream, cam_ob, fpx, mat, spx=2.2, lpx=16.0, spd=None, br=None, fade=(0.70, 0.90), t0=0.0, seed=0.0, zfade=(1.0e6, 1.1e6)):
+def token_system(name, paths, per_stream, cam_ob, fpx, mat, spx=2.2, lpx=16.0, spd=None, br=None, fade=(0.70, 0.90), t0=0.0, seed=0.0, zfade=(1.0e6, 1.1e6), warp=None):
     """tokens on the given world paths: per_stream[i] tokens on path i, evenly phased plus a fixed hash offset.
     spx, lpx: half-width and length in px (scalars or per stream); spd: path fraction per second per stream."""
     po = paths_object(name + '_paths', paths)
     so = streak_object()
-    P, CID, PH, SP, SX, LX, BR = [], [], [], [], [], [], []
+    P, CID, PH, SP, SX, LX, BR, WP = [], [], [], [], [], [], [], []
     for i, n in enumerate(per_stream):
         for k in range(n):
             P.append(paths[i][0]); CID.append(i)
@@ -377,8 +381,9 @@ def token_system(name, paths, per_stream, cam_ob, fpx, mat, spx=2.2, lpx=16.0, s
             SX.append((spx[i] if np.ndim(spx) else spx) * (0.85 + 0.3 * L.h(i, k, seed + 1.1)))
             LX.append((lpx[i] if np.ndim(lpx) else lpx) * (0.8 + 0.4 * L.h(i, k, seed + 2.2)))
             BR.append((br[i] if br is not None else 1.0) * (0.75 + 0.25 * L.h(i, k, seed + 4.4)))
+            WP.append(warp[i] if warp is not None else 1.0)
     ob = D.mesh(name, np.array(P), [], pattrs=None)
-    for nm, a in (('cid', CID), ('phase', PH), ('spd', SP), ('spx', SX), ('lpx', LX), ('br', BR)):
+    for nm, a in (('cid', CID), ('phase', PH), ('spd', SP), ('spx', SX), ('lpx', LX), ('br', BR), ('warp', WP)):
         D.set_pattr(ob, nm, np.array(a, np.float32))
     md = ob.modifiers.new('tokens', 'NODES')
     md.node_group = gn_tokens_group()
@@ -492,7 +497,7 @@ def mat_lamplit(name, alb_kind, p, lamps, amb=('#5A5070', 0.55), rim=None, ao=0.
     P = geo.outputs['Position']
     up = b.clamp01(b.add(0.6, b.mul(0.4, b.sep(Nn)[2])))
     acc = b.cscale(b.cmul(col, b.rgb(amb[0])), b.mul(amb[1], up))
-    for (lp, lc, k, r, wrap) in lamps:
+    for li, (lp, lc, k, r, wrap) in enumerate(lamps):
         Lv = b.vmath('SUBTRACT', b.vec(tuple(float(v) for v in lp)), P)
         d = b.vmath('LENGTH', Lv)
         Ln = b.vmath('NORMALIZE', Lv)
@@ -500,7 +505,11 @@ def mat_lamplit(name, alb_kind, p, lamps, amb=('#5A5070', 0.55), rim=None, ao=0.
         wr = b.clamp01(b.math('DIVIDE', b.add(ndl, wrap), 1.0 + wrap))
         q = b.math('DIVIDE', d, r)
         fall = b.math('DIVIDE', k, b.add(1.0, b.mul(q, q)))
-        acc = b.cadd(acc, b.cscale(b.cmul(col, b.rgb(lc)), b.mul(wr, fall)))
+        # v2 (G4): the lamp's cast shadow, ray-cast per vertex at build time (person_shadows: attribute 'ss<i>', the
+        # occluded share of a soft lamp); a part without the attribute reads 0 (no shadow)
+        ssa = b.attr(f'ss{li}', 'GEOMETRY').outputs['Fac']
+        vis = b.sub(1.0, b.mul(ssa, 0.85))
+        acc = b.cadd(acc, b.cscale(b.cmul(col, b.rgb(lc)), b.mul(b.mul(wr, fall), vis)))
     I = geo.outputs['Incoming']
     facing = b.math('ABSOLUTE', b.dot(Nn, I))
     if sheen:
@@ -569,6 +578,93 @@ def person_lit(key, pose, expr, origin, yaw, lamps, amb=('#5A5070', 0.55), rim=N
         ob.data.materials.clear()
         ob.data.materials.append(mats[part])
     return objs
+
+
+def person_shadows(objs, lamps, radii=None, samples=6, stop=0.06, skip=('eye', 'white', 'brow', 'mouth', 'inner', 'cheek', 'screen')):
+    """v2 (G4): cast shadows on a figure from its motivated lamps, ray-cast once per vertex against the whole scene
+    (nose on cheek, hair on forehead, a hand or phone on the face, the arm on the body): for lamp i, the share of
+    `samples` rays toward points on a soft disc round the lamp (radius radii[i]) that hit something before reaching
+    it (stopping `stop` m short, so the lamp's own emitter never shadows) -> point attribute 'ss<i>' (0 lit, 1 dark).
+    Points on the disc come from a fixed golden-angle spiral (no random numbers)."""
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    sc = bpy.context.scene
+    ga = math.pi * (3 - math.sqrt(5))
+    out = {}
+    for ob in objs:
+        if ob.type != 'MESH' or ob.name.rsplit('_', 1)[-1] in skip:
+            continue
+        me = ob.data
+        n = len(me.vertices)
+        if n == 0:
+            continue
+        M = np.array(ob.matrix_world)
+        V = np.empty(n * 3, np.float32); me.vertices.foreach_get('co', V); V = V.reshape(-1, 3)
+        Nn = np.empty(n * 3, np.float32); me.vertices.foreach_get('normal', Nn); Nn = Nn.reshape(-1, 3)
+        Vw = V @ M[:3, :3].T + M[:3, 3]
+        Nw = Nn @ M[:3, :3].T
+        Nw /= np.maximum(np.linalg.norm(Nw, axis=1, keepdims=True), 1e-9)
+        for li, lamp in enumerate(lamps):
+            lp = np.asarray(lamp[0], float)
+            rad = (radii[li] if radii else 0.04)
+            ss = np.zeros(n, np.float32)
+            for vi in range(n):
+                p0 = Vw[vi] + Nw[vi] * 0.0025
+                to = lp - p0
+                dist = float(np.linalg.norm(to))
+                if dist < 1e-4 or float(Nw[vi] @ to) <= 0.0:
+                    continue                                   # facing away: the wrap term already darkens it
+                w = to / dist
+                a = np.cross(w, (0.0, 0.0, 1.0)); a /= max(np.linalg.norm(a), 1e-9); bb = np.cross(w, a)
+                hits = 0
+                for k in range(samples):
+                    rr = rad * math.sqrt((k + 0.5) / samples); th = k * ga
+                    tgt = lp + a * rr * math.cos(th) + bb * rr * math.sin(th)
+                    dv = tgt - p0; dl = float(np.linalg.norm(dv))
+                    h = sc.ray_cast(dg, tuple(p0), tuple(dv / dl), distance=max(dl - stop, 1e-4))
+                    hits += 1 if h[0] else 0
+                ss[vi] = hits / samples
+            D.set_pattr(ob, f'ss{li}', ss)
+            out.setdefault(ob.name, []).append(float(ss.mean()))
+    return out
+
+
+def slim_bob(objs, origin, yaw_deg, keep=0.125, k=0.45):
+    """v2 (review: 'a lump on her left side, an earmuff'): her bob's side curtains pulled in toward the head --
+    every hair vertex further than `keep` m from the head's centre line, across the face, keeps only k of the excess
+    (both sides alike, so the bob stays symmetric and still frames the face)"""
+    bpy.context.view_layer.update()
+    hair = [o for o in objs if o.type == 'MESH' and o.name.endswith('_hair')]
+    eyes = [o for o in objs if o.type == 'MESH' and o.name.endswith('_eye')]
+    if not hair or not eyes:
+        return 0
+    E = np.array([o.matrix_world @ v.co for o in eyes for v in o.data.vertices])
+    xr = np.array([math.cos(math.radians(yaw_deg)), math.sin(math.radians(yaw_deg)), 0.0])
+    cnt = 0
+    for o in hair:
+        Mi = o.matrix_world.inverted()
+        P = np.array([o.matrix_world @ v.co for v in o.data.vertices])
+        c0 = float(np.mean(E @ xr))
+        dx = P @ xr - c0
+        ex = np.abs(dx) - keep
+        sel = ex > 0
+        P2 = P - np.outer(np.where(sel, np.sign(dx) * ex * (1 - k), 0.0), xr)
+        for i in np.where(sel)[0]:
+            o.data.vertices[i].co = Mi @ Vector(tuple(P2[i]))
+        cnt += int(sel.sum())
+    # the ears: skin vertices at ear height further out than the slimmed curtain are pulled inside it (an ear showing
+    # through the curtain read as the disc of a headphone)
+    ez = float(E[:, 2].mean())
+    for o in [o for o in objs if o.type == 'MESH' and o.name.endswith('_skin')]:
+        Mi = o.matrix_world.inverted()
+        P = np.array([o.matrix_world @ v.co for v in o.data.vertices])
+        dx = P @ xr - c0
+        band = (P[:, 2] > ez - 0.10) & (P[:, 2] < ez + 0.05) & (np.abs(dx) > keep - 0.022)
+        P2 = P - np.outer(np.where(band, np.sign(dx) * (np.abs(dx) - (keep - 0.022)), 0.0), xr)
+        for i in np.where(band)[0]:
+            o.data.vertices[i].co = Mi @ Vector(tuple(P2[i]))
+        cnt += int(band.sum())
+    return cnt
 
 
 # ======================================================================== checks

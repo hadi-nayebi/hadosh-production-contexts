@@ -1,0 +1,71 @@
+{
+ "P_KF02": {
+  "build_s": 12.9,
+  "spp": 24,
+  "n_buildings": 37533,
+  "n_quay": 67,
+  "n_sources": 9,
+  "crossings": [],
+  "text_em_px": 74.0,
+  "text_box": [
+   596,
+   743,
+   1323,
+   820
+  ],
+  "render": {
+   "cold": 13.7
+  }
+ },
+ "P_KF01": {
+  "build_s": 1.5,
+  "spp": 32,
+  "text_em_px": 70.0,
+  "text_box": [
+   687,
+   106,
+   1054,
+   247
+  ],
+  "render": {
+   "cold": 24.6
+  }
+ },
+ "P_KF12": {
+  "build_s": 1.9,
+  "spp": 32,
+  "text_em_px": 72.0,
+  "text_box": [
+   337,
+   301,
+   783,
+   376
+  ],
+  "phone_px": [
+   1306.5,
+   613.3
+  ],
+  "render": {
+   "cold": 21.1
+  }
+ },
+ "P_KF20": {
+  "build_s": 2.2,
+  "spp": 16,
+  "film_t": 76.4,
+  "n_lights": 92558,
+  "n_web_edges": 126,
+  "web_dropped": 0,
+  "cloud_px": [
+   1477,
+   637
+  ],
+  "cloud_width_px": 128.7,
+  "cloud_dist_km": 27.0,
+  "sea_fraction": 0.165,
+  "light_diam_px": 2.3,
+  "render": {
+   "cold": 15.1
+  }
+ }
+}

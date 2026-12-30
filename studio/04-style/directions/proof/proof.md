@@ -1,4 +1,4 @@
-# Direction A hybrid: proof of the seven lock conditions
+# Direction A hybrid: proof of the seven lock conditions (v2)
 
 ## Progress log (newest last; read this first after a cut)
 - 08:50 Read review-directions-v1 (whole), directions.md, the A scripts (a_common, a_kf02/12/20, dlib, dbuild, dlayout), c_wrap, bpeople3, blib, bbake, bshadow, sflib NB, keys3 cameras, script v8 and the v8 word timings. Plan below.
@@ -16,6 +16,72 @@
 - 10:50 Final stills, type crops on all 60 frames of KF01 and KF12, and the final 60-frame moving test (new bake, new move) rendered in one sequence.
 
 - 11:00 Moving test passed (15.3 s mean, 18.0 s max a frame); analysis, sheet, this document.
+
+
+## v2 progress log (review-proof-v1 fixes; newest last)
+- 05:20 Read review-proof-v1 whole. v1 renders, sheet and proof.md copied to `v1/`. Plan: cloud v3 first (G1), then the facade bake (G2), KF02, KF01, KF12, KF20, type crops with a new 16 px quiet-stage measure, then moving test 2 (KF20) alone on the CPU.
+- 05:30 Facade (G2): the orange flecks traced to the plaster sitting right at the painted terminator (south face, key 15 deg off its plane): the brushed bump and terminator jitter flipped single dabs into the warm key. Plaster now takes no jitter and a weak bump; fine grain halved (tooth 2.8 to 1.4 %, fine dabs 7 to 3.5 %); large soft value shifts added (a sky-fill gradient up the wall, 4-9 m washes). Rebaked (210 s).
+- 05:45 Cloud v3 (G1, `pcloud.py`): 7 masses, each a cauliflower of heads 0.36-0.62 of its radius (none under 112 m = 13 % of the width), skirts so the sides come down into the base, a baked Cycles AO for the crevices, painted dusk light from a key swung to the afterglow's side of the frame (the true sun backlit it from the city: the v1 putty), soft translucent edge, no rim. Six test renders to get there (putty, bear ears, columns, popcorn, cauliflower).
+- 06:00 KF02 (G5, G6): caption moved onto her block's mansard: no frame of the old camera fits a 74 px line on the slate, so a probe over 10 key positions chose (40, 25, 36), the line tilted -8 deg along the roof, the move slowed to 2.5 m/s. Dormers re-made zinc-clad (dark) with unlit attics, rebaked. Streams: sources = lit windows seen on the key and the last frame, 300 m or further, 3 per 18 px column; destinations by angle from a focal point over the base (non-crossing by construction), paths lift 45 m then run to the base; pairs still crossing on any 6th frame lose a stream. 30 streams + hers. Tokens: a per-token ease (warp) so the near part of each path carries its share of tokens; no threads. Her words: the same gold tokens from 40 px left of the "h" straight to the base.
+- 06:20 KF01 (G2-G4): 180 mm (head 286 px), aimed on the opening and room; lamp moved onto a side table behind her (seen right of her head, out of her thread's way); props in the lamp shader (lamp, side table, chair, desk, a framed print on the side wall); laptop lid silver and lamp-lit with a cool bezel glow, a keyboard glow and a cool pool on the desk; screen key 2.1 to 2.9; ray-cast cast shadows per vertex in the lamp shader (`pkit.person_shadows`); bob's side curtains slimmed (`pkit.slim_bob`); desk narrowed to end inside the opening; warm spill on the left reveal.
+- 06:30 KF12 (G2-G4): 135 mm framed on the French window with board shutters folded back each side (the words on the left one); the railing's top near the frame's bottom (skirt out of frame), balusters 20 % thinner and a mid value with a sky rim; a custom pose (near hand palm-down gripping the rail, elbow down); the breath starts 38 px off her lips and tapers in; phone light 0.9 to 2.4 and cooler; props lit (lamp, cupboard, books with spines, picture); rose-dusk tint on the facade.
+- 06:40 KF20 (rewritten): camera 3 km west and 4 km back, 30 mm, bearing 356.5 (stations at x 299 and 1710); act-3 blue sky with a muted horizon remnant; land and sea one mesh with the coast drawn in the shader from a signed distance (smooth); land median 44/255; sea a sky-coloured mirror; plumes 3.4x (2.6 km, radius to 980 m) lit from below; power lines run 220 m beside the roads as shortest-path trees from each station (none crossing, none over the cloud on screen); the lattice villages and the uniform farm scatter replaced by villages and farms along the roads; the cloud's moon shadow on the land under it; the web's wave and the towns' rise driven in the shader by a keyed wave front (75.85 s start, last town at 76.4).
+- 06:45 First full-size stills and type crops: KF01 3.59:1 (the side-table lamp lit the wall behind the words) and KF12 4.39:1 (the spill on the shutter) fail; fixes: the lamp's shade now sends 30 % of its light up the wall; KF12 spill 0.16 to 0.10 and the shutter darker. The cloud base still read as stacked plates from the street: v3.1 flattens every mass onto one floor.
+- 07:00 Cloud v3.2: heads no longer hang below their mass's waist and the skirts fill the waist (0.97 r at 0.30 r over the base), so the base is one flat floor with a scalloped outline. Final stills re-rendered (KF02, KF20 on v3.2); KF01, KF12, KF02 type crops on all 60 frames pass. The 16 px measure on KF02's tilted line first flagged glyph pixels its axis box clipped; it now masks the line's rotated band (1.36 em tall, 10 px end allowance).
+- 07:09 Moving test 2 (KF20, 60 frames, alone on the CPU): 11.98 s mean, 15.6 s max. Analysis, colour and wall checks, proof sheet, this document.
+
+## v2 result (review-proof-v1 fixes on the same four frames)
+Every fix the brief lists is landed and measured; the four frames, the 480 and 390 px views, the cloud at three sizes and
+moving test 2 are on `proof-sheet.jpg`. v1's renders, sheet, moving test and proof are in `v1/`.
+
+| Fix | What was done | Measured |
+|---|---|---|
+| 1 Cloud | `pcloud.py`: 7 masses, each a cauliflower of heads (none under r 112 m = 13 % of the 1.75 km width; the reviewer's floor is 8 %); skirts fill each mass's waist so the base is one flat floor; baked AO darkens crevices; painted key from the afterglow's side of the frame (24 deg up); soft translucent edge (30 % grazing band, slight lift, no sun-dependent rim). One cache, `bake/cloud_v3.npz`, used by KF02 and KF20 | KF02 600 px wide, KF20 112 px; reads as cumulus at 1080, 390 and 64 px on the sheet (my eye; see doubts) |
+| 2 Walls, rooms | fleck cause removed (plaster no longer flips into the warm key at the terminator); fine grain halved; sky-fill gradient and broad washes; KF01 reframed at 180 mm; KF12 at 135 mm with board shutters; KF01 props: lamp on a side table, chair, desk, laptop, framed print; KF12: standard lamp, cupboard, books with spines, picture, all in the lamp shader | flecks 257 to 0 per 10k px (KF01) and 225 to 0 (KF12); fine 1.92 to 0.80 % and 2.57 to 1.10 %; largest plain wall: KF01 right wall about 25 % of the width, KF12 left wall about 18 % |
+| 3 Figures | ray-cast cast shadows per vertex in the lamp shader (both lamps, soft discs); KF01 screen key 2.9 with a silver lid, cool bezel glow, keyboard glow and a cool pool on the desk; KF12 phone light 2.4; bob slimmed and ears tucked; desk 1.0 m (inside the opening); KF12 pose: near hand palm-down gripping the rail, elbow down; breath starts off the lips; the rail is cropped at its top, so no seat or skirt shows; no palm-out wave | KF01 head 286 px; KF12 breath starts 37.7 px off the lips |
+| 4 Streams | KF02: 31 streams from lit windows (300 m+, seen on the key and the last frame) plus hers; destinations ordered by angle round a focal point over the base, each path lifts 45 m then runs straight to the base; any pair still crossing on any 6th frame or the key or the last loses its weaker stream; tapered streaks with the bright head up, no threads, a per-token ease; her words: the same gold tokens leave 64 px left of the "h"; no hook. KF20: power lines are shortest-path trees along the roads, none crossing | 32 streams, crossings 0 on the key (and on the checked frames); KF20 11 lines, 0 crossings in plan, 1 dropped because it passed over the cloud on screen |
+| 5 Behind text | KF02's camera moved (40, 25, 36) after a 10-position probe so the line, tilted -8 deg along the roof, sits on the mansard on every frame (24 px inside the eave and ends); dormers zinc-clad, attics unlit; move 4 to 2.5 m/s. New measure in `pkit_measure`: no pixel over max(0.22, 2.5x the ring median) within 16 px of any glyph, plus the p99 ring ratio | near16 = 0 bright pixels on all 60 frames of KF01, KF02 and KF12 |
+| 6 KF20 | land median 44/255 (was 33); sea a sky-coloured mirror; stations at x 299 (16 % in) and 1710 (11 % in); plumes 2.6 km tall, radius to 980 m (3.4x), lit warm from below; power lines 220 m beside the roads; villages every 2.6-4.6 km on the roads, farms every 380-600 m beside them, the uniform scatter gone; coast from a signed distance in the shader (smooth); cloud's moon shadow on the land; flares full from "industrial"; the wave starts on "multiplied" (75.85 s) and reaches the last town at the key | sea 12.7 %; cloud 112 px; 1704 farm lights; wave 58.8 km/s |
+| 7 Colour, moving test 2 | KF01 warm room in a bluer wall (tint 0.84/0.88/1.04); KF02 bluer sky above the cloud; KF12 rose-dusk tint (act 2); KF20 act-3 blue night. Moving test: KF20 dolly in depth 420 m/s, 25 m/s down, film 75.40-77.37 s, 1080p, 180 deg blur, 16 spp, no denoiser | mean Lab b*: KF01 +0.5, KF02 -5.7, KF12 +1.9, KF20 -19.6 (v1 -2.3, -4.0, -1.1, -5.9); smallest pairwise Delta E 13.5 (v1 7.9). Moving test 11.98 s mean, 15.6 s max (25 s budget); sky 0.001 levels a frame; specks outside the wave 0.41 % mean, 1.87 % max step |
+
+**Type, every frame of each move** (crops at 32/32/24 spp, the reviewers' ring method):
+
+| Frame | Em | Ratio p95 | Ratio p99 | Halo min | Near 16 px | Title-safe |
+|---|---|---|---|---|---|---|
+| KF01 | 67.6-72.7 px | 5.73-5.76 | 5.38 | 1.01 | 0 | all |
+| KF02 (tilted -8 deg) | 71.5-83.5 px | 8.29-8.37 | 7.83 | 1.02 | 0 | all |
+| KF12 | 65.5-66.5 px | 5.08-5.10 | 4.77 | 0.90 | 0 | all |
+
+Renders: KF01 22.5 s (32 spp), KF02 13.7 s (24), KF12 19.3 s (32), KF20 11.6 s (16).
+
+**Moving test 2** (`frames/kf20/`, `renders/moving_test_kf20.json`, `renders/moving_test_kf20_720p.mp4` and `_1080p.mp4`):
+- 60 frames, mean 11.98 s, max 15.6 s, min 10.88 s a frame
+- the near-field speck energy rises smoothly from frame 21 to 27: that is the towns coming up behind the wave. Outside it the frame step is 0.41 % mean and 1.87 % max, so no shimmer
+- the far inland band triples from frame 40 to 48 (76.7-77.0 s): the far towns, beyond the web, come up after the key. The rise is monotone, but steep (38 % in one step at frame 41)
+
+**Self-scores (my own, not a review; full size, 480, 390):** KF01 6, KF02 6, KF12 6, KF20 5.5, a mean of 5.9. v1 had my 5.6 against the reviewer's 5.1, so expect the cold score to come in lower.
+
+**Honest doubts:**
+- **The cloud.** It now reads as a cauliflower cumulus to me. Two risks:
+  - its heads are evenly rounded balls and may read as "popcorn", the fault A had;
+  - from the street its flat base shows a scalloped outline that can still read as layered plates.
+
+  Its key is swung to bearing 205: the true sun would backlight it from the city. That is a painted choice the bible allows ("the cloud re-lit per act"), but it is not the scene's sun.
+- **Wall relief.** Halving the grain dropped mid relief to 1.0 % (KF01) and 1.6 % (KF12). That is under the bible's 3-8 % texture rule. The reviewer's G2 and the bible conflict; I followed the reviewer.
+- **KF02.** The caption had to tilt -8 deg to fit the roof, and the camera moved 12 m. Story-wise the line now floats over her roof, not at her window. The flow is a fan of far streams: 32 reads as many, but not as a torrent. The sky is about 45 % of the frame (graded, not a wall).
+- **KF01 and KF12.** The figures are still bpeople3 puppets.
+  - The bob's left curtain is still a large dark lobe, and a small pale ear knob shows in KF01.
+  - KF12's lamp is very bright and cut by the jamb. Her upper arm length is unchanged: bpeople3 fixes it, and I only re-posed the hand.
+  - KF12 reads warm-brown more than rose.
+- **KF20.**
+  - The lower half is empty dark land. With the scatter gone, only the roads carry lights.
+  - The plumes lit from below can read as torch beams.
+  - The station cores render as white pucks.
+  - Only 11 power lines survive (one dropped over the cloud).
+  - The far towns' rise after the key is steep in the moving test.
+- **Measures.** The 16 px measure is mine. Its first version miscounted on the tilted line until it masked the rotated band. Its threshold (L 0.22, or 2.5x the ring median) is a choice, not a rule from the bible.
+
+## v1 (kept for the record; superseded by v2 above)
 
 ## Plan (decided before building)
 - Frames: KF02, KF12, KF20 and **KF01** as the face frame (her at her window, typing; the laptop screen is the motivated key on her face). KF01 serves the proof better than KF26: it is her (the fixed bob design), it is the frame the client sees first, and its facade is the same designed block as KF02's foreground and KF12's wall, so one bake proves the skin on three frames.
@@ -134,4 +200,5 @@ Measured passes are not a finished look. My self-scores are **KF01 6, KF02 5.5, 
   - `kf01_type/`, `kf12_type/` (crops and `type.json`)
 - `bake/`: paint, shadow and AO maps, `blocks_baked.blend`, `cloud_v2.npz`, `bake_stats.json`
 - `P_KF01/02/12/20.blend`: 1-37 MB, no .blend1
-- `proof-sheet.jpg`
+- `proof-sheet.jpg` (v2)
+- v2 additions: `scripts/pcloud.py` (cloud v3), `scripts/panalyze20.py` (moving test 2), `scripts/pcolour.py`, `scripts/pwall.py`; `renders/colour_check.json`, `wall_check.json`, `cloud_box.json`, `moving_test_kf20*.{json,mp4}`; `frames/kf20/`; `bake/cloud_v3.npz`; `v1/` (v1 renders, sheet, moving test, proof)

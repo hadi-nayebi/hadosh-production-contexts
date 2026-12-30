@@ -11,7 +11,7 @@ import pkit as K
 D = K.D
 
 
-def run_crops(name, sc, cams, text_objs, txt_loc, em_m, bbox_of, pad=40, frames=None):
+def run_crops(name, sc, cams, text_objs, txt_loc, em_m, bbox_of, pad=40, frames=None, tilt_deg=None):
     fdir = f'{K.PROOF}/frames/{name}_type'
     os.makedirs(fdir, exist_ok=True)
     out = {}
@@ -29,8 +29,9 @@ def run_crops(name, sc, cams, text_objs, txt_loc, em_m, bbox_of, pad=40, frames=
         r.filepath = p
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
-        m = K.type_measure(p, box, offset=(x0, y0))
-        m.update(em_px=round(float(D.em_px(c, txt_loc, em_m)), 1), box=box, render_s=round(time.time() - t0, 1),
+        emp = round(float(D.em_px(c, txt_loc, em_m)), 1)
+        m = K.type_measure(p, box, offset=(x0, y0), tilt_deg=tilt_deg, em_px=emp)
+        m.update(em_px=emp, box=box, render_s=round(time.time() - t0, 1),
                  box_title_safe=bool(box[0] >= 96 and box[2] <= 1824 and box[1] >= 54 and box[3] <= 1026))
         out[f] = m
         print('TYPE', f, m, flush=True)

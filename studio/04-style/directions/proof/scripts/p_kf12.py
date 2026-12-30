@@ -26,10 +26,14 @@ sc = K.scene('P_KF12', spp=spp, glossy=1, transparent=12, pct=pct)
 y0 = float(G.HER_FACE_Y)
 FL = G.HER_FLOOR
 NX = F.AX[4]                                   # -4.5
-AIM = np.array([NX - 0.55, y0 - 0.2, FL + 1.52])
+# v2 (review-proof-v1 KF12): 135 mm, framed on the French window and the folded-back shutter at its left that
+# carries her words: wall under 30 % of the frame, the railing's top near the bottom edge (her skirt below it is out
+# of frame), her head larger
+AIM = np.array([NX - float(os.environ.get('K12AX', '0.42')), y0 - 0.2, FL + float(os.environ.get('K12AZ', '1.86'))])
 off = math.radians(21.0)
-KPOS = np.array([AIM[0] + 13.2 * math.sin(off), y0 - 13.2 * math.cos(off), FL + 1.75])
-LENS = 110.0
+KPOS = np.array([AIM[0] + 13.2 * math.sin(off), y0 - 13.2 * math.cos(off), FL + 1.95])
+LENS = float(os.environ.get('K12L', '135'))
+
 
 
 def cam_at(f):
@@ -52,16 +56,20 @@ CAMS = [cam_at(f) for f in range(1, NF + 1)]
 A.sky()
 
 # ---------------------------------------------------------------- the block (baked), glass, balconies
-F.load_baked(K.BAKE + '/blocks_baked.blend', haze={'blk_core': 20.0, 'blk_rest': 20.0}, tint={'blk_core': 0.70, 'blk_rest': 0.70})
+F.load_baked(K.BAKE + '/blocks_baked.blend', haze={'blk_core': 20.0, 'blk_rest': 20.0}, tint={'blk_core': (0.80, 0.62, 0.70, 1.0), 'blk_rest': (0.80, 0.62, 0.70, 1.0)})
 Mtmp = F.painted_mats()
 objs, recs = F.build_block(lambda n: Mtmp[n])
 for ob in objs.values():
     bpy.data.objects.remove(ob)
 F.windows_mesh(recs)
-F.balconies(A.mat_prelit('bslab', const='#5E5268', haze_scale=20), A.mat_prelit('brail', const='#1E1A28', haze_scale=20))
+# v2: the railing a mid value with a sky rim, its balusters 20 % thinner (they caged her in near-black)
+mrail = K.mat_lamplit('brail', 'flat', dict(c='#6A6280'), [], amb=('#9A94C0', 0.55), rim=((0.35, -0.9, 0.5), '#D0CCF0', 0.45), ao=0.0, haze=20.0)
+for o in F.balconies(A.mat_prelit('bslab', const='#5E5268', haze_scale=20), mrail):
+    if o.name.startswith('bbal') or o.name.startswith('bsbal'):
+        o.scale = (0.8, 0.8, 1.0)
 
 # ---------------------------------------------------------------- her room: warm, the standard lamp behind her
-LAMP = np.array([NX + 1.05, y0 + 2.9, FL + 1.62])
+LAMP = np.array([NX + 0.40, y0 + 1.30, FL + 1.62])     # v2: seen right of her head (it hid behind the jamb)
 LAMP_C = D.lin3('#FFC27A')
 
 
@@ -92,17 +100,32 @@ def room_box(name, xc, w, depth, z0, z1, lamps, amb):
     return D.mesh(name, np.array(RV), RF, mat=A.mat_prelit(name + '_m', haze_scale=20), pattrs={'col': np.array(RC, np.float32)})
 
 
+# v2 (G3): the room's props in the lamp shader (form and light): the standard lamp, a cupboard, a shelf of books with
+# spines, a framed picture; the colour script's rose dusk (act 2) on the facade outside
+LR12 = [(LAMP, '#FFC27A', 1.2, 1.3, 0.35)]
+
+
+def lit12(name, c, k_amb=0.32):
+    return K.mat_lamplit(name, 'flat', dict(c=c), LR12, amb=('#5A4458', k_amb), ao=0.0, haze=20.0)
+
+
 room_box('nb_room', NX, 4.3, 4.2, FL, FL + 3.3, [(LAMP, LAMP_C, 0.75, 1.2)], D.lin3('#2C2028'))
 B.lathe('lampshade', [(0.24, 0), (0.15, 0.30)], LAMP[0], LAMP[1], seg=20, mat=A.mat_glow('shade', '#FFD9A0', strength=2.4, haze=False), z0=LAMP[2] - 0.15)
-B.box('lampstem', (LAMP[0], LAMP[1], FL + 0.74), (0.03, 0.03, 1.48), mat=A.mat_prelit('stem', const='#2A2032', haze_scale=20))
-pm = A.mat_prelit('props', const='#4E3230', haze_scale=20)
-B.box('cupboard', (NX - 1.45, y0 + 3.85, FL + 1.0), (0.9, 0.6, 2.0), mat=pm)
-B.box('shelf', (NX - 0.3, y0 + 4.08, FL + 1.85), (1.2, 0.22, 0.03), mat=pm)
-for i in range(7):
+B.box('lampstem', (LAMP[0], LAMP[1], FL + 0.74), (0.03, 0.03, 1.48), mat=lit12('stem', '#3A3040'))
+B.box('cupboard', (NX - 1.45, y0 + 3.85, FL + 1.0), (0.9, 0.6, 2.0), mat=lit12('cupboard', '#7A5040'))
+B.box('cupdoor', (NX - 1.45 + 0.0, y0 + 3.54, FL + 1.05), (0.02, 0.01, 1.6), mat=lit12('cupdoor', '#4A3028'))
+B.box('shelf', (NX - 0.3, y0 + 4.08, FL + 1.85), (1.2, 0.22, 0.03), mat=lit12('shelf', '#7A5040'))
+for i in range(9):
     hb = 0.18 + 0.07 * L.h(i, 4.2)
-    col = ['#7A4A3A', '#4A5A6E', '#8A6A3A', '#6A3A4A', '#4A6A4A'][i % 5]
-    B.box('book', (NX - 0.75 + i * 0.12, y0 + 4.06, FL + 1.87 + hb / 2), (0.09, 0.16, hb), mat=A.mat_prelit('bk%d' % i, const=col, haze_scale=20))
-B.box('picture', (NX + 0.55, y0 + 4.17, FL + 1.55), (0.55, 0.03, 0.42), mat=A.mat_prelit('pic', const='#7A4A3C', haze_scale=20))
+    col = ['#9A5A44', '#4E6A8A', '#A88A4A', '#7A4A5E', '#5E7E5A'][i % 5]
+    xb = NX - 0.75 + i * 0.10
+    B.box('book', (xb, y0 + 4.06, FL + 1.87 + hb / 2), (0.08, 0.16, hb), mat=lit12('bk%d' % i, col))
+    B.box('spine', (xb, y0 + 3.975, FL + 1.87 + hb * 0.55), (0.082, 0.004, 0.025), mat=lit12('sp%d' % i, '#EAD8B2'))
+_rq = cam.ray(1480.0, 250.0)                                     # the picture where the upper back wall is seen
+PIC = cam.pos + _rq * ((y0 + 4.17 - cam.pos[1]) / _rq[1])
+B.box('picture', tuple(PIC), (0.55, 0.03, 0.42), mat=lit12('pic', '#6E4A3C'))
+B.box('picin', tuple(PIC + np.array([0, -0.02, 0])), (0.45, 0.02, 0.32), mat=lit12('picin', '#C8A07A'))
+B.box('picin2', tuple(PIC + np.array([0.03, -0.04, -0.05])), (0.25, 0.01, 0.14), mat=lit12('picin2', '#6A7E9A'))
 # the French window: its east leaf open inward (glass holding the lamp), frames in painted wood
 fm = A.mat_prelit('frame', const='#5E544E', haze_scale=20)
 x0w, x1w = NX - F.WW / 2, NX + F.WW / 2
@@ -115,46 +138,91 @@ D.mesh('leafg', np.array([[hx, hy, z0w + 0.05], [ex, ey, z0w + 0.05], [ex, ey, z
 for zz in (z0w + 0.05, z1w - 0.07, z0w + 1.0):
     B.box('lf', ((hx + ex) / 2, (hy + ey) / 2, zz), (abs(ex - hx) + 0.05, abs(ey - hy) + 0.05, 0.05), mat=fm)
 B.box('lfv', (ex, ey, (z0w + z1w) / 2), (0.05, 0.05, z1w - z0w), mat=fm)
-K.spill('spill', y0 - 0.135, (x0w, x1w, z0w, z1w), (NX - 3.5, NX + 3.0, FL - 0.4, FL + 4.0), '#FFB06A', 0.16, fall=0.45)
+K.spill('spill', y0 - 0.135, (x0w, x1w, z0w, z1w), (NX - 3.5, NX + 3.0, FL - 0.4, FL + 4.0), '#FFB06A', 0.10, fall=0.40)
+# v2: board shutters folded back against the wall each side of the French window (a designed wall, not a plain
+# plane): painted slate blue, four boards with faint grooves between them, a batten top and bottom; her words stand
+# on the left one (a quiet dark stage, 66 px em fits inside its boards)
+SKY_DIR = np.array([0.35, -0.9, 0.35])
+
+
+def shutter(name, xa, xb, za, zb, yf):
+    ms = K.mat_lamplit(name + '_m', 'flat', dict(c='#3C4560'), [], amb=('#9AA0C8', 0.40), rim=(tuple(SKY_DIR), '#C8C8EA', 0.12), ao=0.0, haze=20.0)
+    mg = K.mat_lamplit(name + '_g', 'flat', dict(c='#3A4258'), [], amb=('#9AA0C8', 0.40), ao=0.0, haze=20.0)
+    mb = K.mat_lamplit(name + '_b', 'flat', dict(c='#525C78'), [], amb=('#9AA0C8', 0.42), rim=(tuple(SKY_DIR), '#C8C8EA', 0.18), ao=0.0, haze=20.0)
+    B.box(name + '_board', ((xa + xb) / 2, yf - 0.02, (za + zb) / 2), (xb - xa, 0.03, zb - za), mat=ms)
+    for q in (1, 2, 3):
+        xg = xa + (xb - xa) * q / 4
+        B.box(name + '_groove', (xg, yf - 0.036, (za + zb) / 2), (0.008, 0.002, zb - za - 0.02), mat=mg)
+    for zc in (za + 0.12, zb - 0.12):
+        B.box(name + '_batten', ((xa + xb) / 2, yf - 0.045, zc), (xb - xa - 0.04, 0.02, 0.09), mat=mb)
+    return 4
+
+
+x0w_, x1w_ = NX - F.WW / 2, NX + F.WW / 2
+n_slats = shutter('shutL', x0w_ - 0.88, x0w_ - 0.04, FL + 0.02, FL + 2.75, y0 - 0.0)
+shutter('shutR', x1w_ + 0.04, x1w_ + 0.88, FL + 0.02, FL + 2.75, y0 - 0.0)
+
 
 # ---------------------------------------------------------------- the neighbour (lit face): sky fill, phone glow, warm rim
+# v2 (G4): her near hand grips the rail top, palm down and fingers curled over it (it lay palm-out, a wave); the hand
+# target closer to her shoulder so the elbow bends and the arm reads in proportion; the phone's cool light on her cheek
+# stronger and the cast shadows ray-cast (the hand and the phone on her face, the nose)
+import bpeople3 as BP3
+POSE12 = dict(BP3.POSES['phone'])
+POSE12.update(hands=((-0.52, -0.66, 3.10), POSE12['hands'][1]), hpole=((-0.5, 0.4, -2.2), POSE12['hpole'][1]),
+              palm=((0.0, 0.0, -1.0), (-1.0, 0.0, 0.0)), curl=((0.85, 0.55), (0.95, 0.85)), spread=(0.15, 0.3))
 HAT = np.array([NX + 0.10, y0 - 0.22, FL])
 YAW = 14.0
-objs_nb = K.person_lit('phone', 'phone', 'talk', tuple(HAT), YAW, [], tag='nb')        # first pass: find the phone
+objs_nb = K.person_lit('phone', POSE12, 'talk', tuple(HAT), YAW, [], tag='nb')        # first pass: find the phone
 ph = [o for o in objs_nb if o.name.endswith('_screen')]
+bpy.context.view_layer.update()
 dg = bpy.context.evaluated_depsgraph_get()
 pts = []
 for o in ph:
     me = o.evaluated_get(dg).to_mesh(); pts += [o.matrix_world @ v.co for v in me.vertices]; o.evaluated_get(dg).to_mesh_clear()
 PHONE = np.array(pts).mean(0) if pts else HAT + np.array([0.15, 0.0, 1.55])
-head = [o for o in objs_nb if o.name.endswith('_skin')]
 for o in objs_nb:
     bpy.data.objects.remove(o)
 SKY = HAT + np.array([2.0, -7.0, 2.5])            # the open sky over the street, in front of her (soft, cool)
-lamps_nb = [(SKY, '#B8B0D8', 2.3, 6.0, 0.6), (PHONE + np.array([0.0, 0.0, 0.0]), '#D6E6FA', 0.9, 0.09, 0.2), (LAMP, '#FFC27A', 1.2, 1.4, 0.3)]
-objs_nb = K.person_lit('phone', 'phone', 'talk', tuple(HAT), YAW, lamps_nb, amb=('#4A3E58', 0.30),
+fwn = np.array([math.sin(math.radians(YAW)), -math.cos(math.radians(YAW)), 0.0])
+PH_L = PHONE + fwn * 0.05                         # the phone's screen light, just in front of its lit edge
+lamps_nb = [(SKY, '#B8B0D8', 2.3, 6.0, 0.6), (PH_L, '#CFE2FF', 2.4, 0.10, 0.25), (LAMP, '#FFC27A', 1.2, 1.4, 0.3)]
+objs_nb = K.person_lit('phone', POSE12, 'talk', tuple(HAT), YAW, lamps_nb, amb=('#4A3E58', 0.30),
                        rim=((-0.25, 0.95, 0.25), '#FFC79A', 0.55), tag='nb', haze=20.0, screen_col='#E2EEFA')
+shad12 = K.person_shadows(objs_nb, lamps_nb, radii=[0.8, 0.02, 0.10], skip=('eye', 'white', 'brow', 'mouth', 'inner', 'cheek', 'screen', 'hair'))
 
-# ---------------------------------------------------------------- her voice: one thread from her mouth into the words
-txt_screen = (560.0, 330.0)                        # left third, over the wall at head height
+# ---------------------------------------------------------------- her voice: a breath off her lips that becomes the words
+# v2 (G4): the thread never starts inside the mouth: it begins 34 px in front of her lips (along her facing, on
+# screen), a tapered breath from nothing that thickens to the 8 px line within its first quarter, and rises into the
+# words over the left shutter
+_sc = np.array([x0w_ - 0.46, y0 - 0.05, FL + float(os.environ.get('K12TZ', '2.12'))])     # the left shutter's upper boards
+txt_screen = tuple(float(q) for q in cam.px(_sc)[:2])
 _r = cam.ray(*txt_screen)
 txt_loc = cam.pos + _r * ((y0 - 0.6 - cam.pos[1]) / _r[1])
-em_px = 72.0
+em_px = 66.0
 tob, em_m = B.text_aligned('words', 'Running late.', cam, txt_loc, em_px, D.mat_emit('cream', A.PAL['cream'], 1.0))
-mouth = PHONE + np.array([-0.02, -0.10, -0.04])
-# the mouth: front of the face (her facing direction) below the eyes
-fwn = np.array([math.sin(math.radians(YAW)), -math.cos(math.radians(YAW)), 0.0])
 hp = [o for o in objs_nb if o.name.endswith('_inner')]
+mouth = PHONE + np.array([-0.02, -0.10, -0.04])
 if hp:
     me = hp[0].evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
-    mouth = np.array([hp[0].matrix_world @ v.co for v in me.vertices]).mean(0) + fwn * 0.03
+    mouth = np.array([hp[0].matrix_world @ v.co for v in me.vertices]).mean(0)
     hp[0].evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh_clear()
-end = txt_loc + cam.right * em_m * 3.2 - cam.up * em_m * 0.75
-path = B.bezier(mouth, mouth + fwn * 0.35 + np.array([0, 0, 0.12]), end - cam.up * 0.35 + cam.right * 0.25, end, 70)
+# the start: on the ray from her lips forward-left (her facing, turned toward the words), 34 px away on screen
+dir0 = fwn * 0.75 - cam.right * 0.6 + np.array([0, 0, 0.15]); dir0 /= np.linalg.norm(dir0)
+m_px = np.array(cam.px(mouth)[:2])
+step = 0.01
+k = 1
+while np.linalg.norm(np.array(cam.px(mouth + dir0 * step * k)[:2]) - m_px) < 34.0 and k < 400:
+    k += 1
+start = mouth + dir0 * step * k
+end = txt_loc + cam.right * em_m * 1.6 - cam.up * em_m * 1.0
+path = B.bezier(start, start + dir0 * 0.25 + np.array([0, 0, 0.10]), end - cam.up * 0.30 + cam.right * 0.20, end, 80)
 tt = np.linspace(0, 1, len(path))
-th = K.tube_px('voice', path, cam, 8.0, A.mat_thread('voicem', A.PAL['honey_hi'], strength=3.0), taper=0.55 + 0.45 * np.clip(tt / 0.25, 0, 1))
-D.set_pattr(th, 't', np.repeat(0.25 + 0.75 * tt, 10))
+taper = np.clip(tt / 0.22, 0, 1) ** 0.8
+th = K.tube_px('voice', path, cam, 8.0, A.mat_thread('voicem', A.PAL['honey_hi'], strength=3.0), taper=np.maximum(taper, 0.05))
+D.set_pattr(th, 't', np.repeat(np.clip(tt / 0.30, 0, 1) * 0.75 + 0.25 * np.clip(tt / 0.05, 0, 1), 10))
 D.bloom(threshold=0.95, size=6, glare='BLOOM', strength=0.4)
+VOICE_START_PX = float(np.linalg.norm(np.array(cam.px(start)[:2]) - m_px))
 
 
 def bbox_of(obs, c):
@@ -170,7 +238,7 @@ def bbox_of(obs, c):
 
 
 info = dict(build_s=round(time.time() - t0, 1), spp=spp, text_em_px=round(float(D.em_px(cam, txt_loc, em_m)), 1), text_box=bbox_of([tob], cam),
-            phone_px=[round(float(v), 1) for v in cam.px(PHONE)[:2]])
+            phone_px=[round(float(v), 1) for v in cam.px(PHONE)[:2]], voice_start_px=round(VOICE_START_PX, 1), shadows=shad12, slats=n_slats)
 print('INFO', info)
 OUT = K.PROOF + '/renders'
 if MODE == 'still':
