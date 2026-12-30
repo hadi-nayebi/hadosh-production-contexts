@@ -1,5 +1,5 @@
 {
-  "objects": 1671,
+  "objects": 1829,
   "scenes": 1,
   "collections": 12,
   "cameras": 1,
@@ -24,17 +24,17 @@
   },
   "bad_drivers": [],
   "missing": [],
-  "seek_count": 78,
-  "seek_hash": "06608a5ccc2b2ab5c3d9826830e57725739a850cb38e35cfdb5f83dc990a49d2",
+  "seek_count": 89,
+  "seek_hash": "170a5976acd95856b51ac15eb12eee75a32981fc8385c013bfed4fe5bca0ffd3",
   "object_types": {
     "CAMERA": 1,
-    "EMPTY": 438,
-    "MESH": 677,
-    "CURVE": 308,
-    "FONT": 247
+    "EMPTY": 501,
+    "MESH": 712,
+    "CURVE": 343,
+    "FONT": 272
   },
   "exit": {
-    "scene_sha256": "3e82a2857debd22d0e85aee9c35bb573fb9545f4c035a279e64f66758fc5e940",
+    "scene_sha256": "4e1d92bac0e746885e73653bf896b6e91beba505b5a619560b0c7c737dad23c4",
     "chapter_frame": 11608,
     "program_frame": 21758,
     "next_program_frame": 21759,

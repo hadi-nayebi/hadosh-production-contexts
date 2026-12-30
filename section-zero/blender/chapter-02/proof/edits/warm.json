@@ -1,6 +1,6 @@
 {
- "scene": "e9794011879a185e6f47b8b701bce07badad574684d400a86776e3d2e5341bf5",
- "baseline": "e6ea57e73d7611d0febc16907d8f15fa881a7f6885d2dd9a23f3461ac65cec88",
+ "scene": "142944fe6c1572038c7d9134009c10bb8359f3a9fd8c18a910ed31e279c19372",
+ "baseline": "c402da107baae146c1a1b1de18efbb31de19caab60d51e2c299c1870058a672d",
  "settings": {
   "caption": {
    "start": 4182,
@@ -48,22 +48,22 @@
    4320,
    0,
    240,
-   0.276
+   0.19269
   ]
  ],
  "sound": {
   "codec": "aac",
   "samples_per_channel": 18572800,
-  "ignored_after_declared_duration": 128,
-  "first_changed": 3,
-  "last_changed": 18442161,
-  "changed_stereo_samples": 1201983,
-  "peak_error_s16": 312,
-  "peak_at": 3943036,
-  "root_mean_squared_error_s16": 1.3555866112993211,
-  "snr_db": 68.806
+  "ignored_after_declared_duration": 512,
+  "first_changed": 0,
+  "last_changed": 18572799,
+  "changed_stereo_samples": 18228715,
+  "peak_error_s16": 1180,
+  "peak_at": 15249918,
+  "root_mean_squared_error_s16": 24.59554318810793,
+  "snr_db": 43.645
  },
  "changed_packet_count": 161,
- "sha256": "62a3ed4832402fccd512248d8e0d0aafc2037a382b064549a0fca4b0d0f28963",
- "seconds": 16.0445
+ "sha256": "1fcc30cde05488c21b21d79c40235c7b57609f25f380e1776462988002679e2f",
+ "seconds": 15.7262
 }

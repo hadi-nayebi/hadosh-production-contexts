@@ -1,136 +1,28 @@
 {
- "stream": "SHA256=480c2340d7c6eb10a17c5b019f0138cdc59ace593c6153c0d9b3a61affe7dcba",
- "lossless_pts": 11608,
- "lossless_equal": true,
- "exact": {
-  "peak": 28820,
-  "rms": 3736.3321143518797,
-  "stereo": 0.9967803329160347,
-  "clipped": 0
- },
- "listening": {
-  "peak": 28820,
-  "rms": 3736.332121406199,
-  "stereo": 0.9967803116684264,
-  "clipped": 0
- },
- "chapter_one_discarded": 640,
- "chapter_two_discarded": 128,
- "lossless_joins": {
-  "incoming": [
-   8,
-   10
+ "video_stream": "SHA256=1e680d338461ddd6093677025fae6a27807c0c7ce65d3a136a54b9d77f5ac273",
+ "review_timestamps": 11608,
+ "alac_timestamps": 11608,
+ "start_mean_y_gap": 0.324541015625,
+ "end_mean_y_gap": 0.17381727430555555,
+ "entry_audio_step": [
+  78,
+  115
+ ],
+ "outgoing_audio_reference": "final 8000 samples compared with the prior approved Chapter 2 tail",
+ "tail_corr": 0.9997366641196243,
+ "internal_audio_steps": {
+  "2809": [
+   4,
+   6
   ],
-  "r8_in": [
-   16,
-   -2
+  "5155": [
+   -10,
+   0
   ],
-  "outgoing": [
-   2,
-   14
-  ],
-  "r8_out": [
-   2,
-   14
-  ],
-  "five_picture_correlations": [
-   0.9997551596213969,
-   1.0,
-   0.9999999999999998
-  ],
-  "internal": [
-   {
-    "frame": 2809,
-    "change": [
-     3,
-     7
-    ],
-    "r8_change": [
-     3,
-     7
-    ]
-   },
-   {
-    "frame": 5155,
-    "change": [
-     -8,
-     6
-    ],
-    "r8_change": [
-     -8,
-     6
-    ]
-   },
-   {
-    "frame": 8315,
-    "change": [
-     -6,
-     -4
-    ],
-    "r8_change": [
-     -6,
-     -4
-    ]
-   }
+  "8315": [
+   -4,
+   -4
   ]
  },
- "view_joins": {
-  "incoming": [
-   8,
-   10
-  ],
-  "r8_in": [
-   16,
-   -2
-  ],
-  "outgoing": [
-   2,
-   14
-  ],
-  "r8_out": [
-   2,
-   14
-  ],
-  "five_picture_correlations": [
-   0.9997551596213969,
-   0.9999990984513334,
-   0.9999999999999998
-  ],
-  "internal": [
-   {
-    "frame": 2809,
-    "change": [
-     3,
-     7
-    ],
-    "r8_change": [
-     3,
-     7
-    ]
-   },
-   {
-    "frame": 5155,
-    "change": [
-     -8,
-     6
-    ],
-    "r8_change": [
-     -8,
-     6
-    ]
-   },
-   {
-    "frame": 8315,
-    "change": [
-     -6,
-     -4
-    ],
-    "r8_change": [
-     -6,
-     -4
-    ]
-   }
-  ]
- },
- "clean_arrows_last_to_fresh_first_mae_y": 0.32391493055555554
+ "compact_scene_pcm": "SHA256=30da09c05b3e149031014f8246f056ed6916603992263d64c96a65378899d57f"
 }

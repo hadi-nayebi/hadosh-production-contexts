@@ -16,6 +16,10 @@ The new narration and music stems cover the full film. The narration follows the
 
 The fleet shares a dashed perpendicular at frame 1,770. Edit `normal.py` for its lettering, dash lengths and arrival. The wood comparison uses larger, brighter scores. Both interior maps draw on the established boats and concepts. Their layouts and score treatment are in `context_maps.py`. The five word families draw the pair plus eleven specific neighbors. Change labels and spatial coordinates in `families.json`, and change the short turn or cue controls in `families.py`. These are native curves and text. Rebuild after changing generator files and run `proof/review_maps.py` on the new scene.
 
+### Opening the smaller Drive copy
+
+`Direction-Chapter-02-Scene-R2.zip` contains the same shot, two design libraries, the layout helper and losslessly compressed sound. The audio is `sound/Continuous.flac` in that package. The full project uses the WAV. The two files decode to the same samples. Changing the sound path makes the compact Blender file a distinct binary. Use the full project for reproducible builds, typed changes and rendering. The respective stage checks are in `proof/stage.json` and `proof/portable-stage.json`.
+
 ## Ownership
 
 The top-level directory here is the chapter source root. The private code review is [production pull request 97](https://github.com/hadi-nayebi/hadosh-production-contexts/pull/97). This package also supplies the media, native scene, control records, proofs and checksums. The code review by itself lacks the larger resources.
@@ -90,3 +94,18 @@ blender -b -t 1 --factory-startup --disable-autoexec Working.blend --python-exit
 ```
 
 To retain a typed change in a native scene, merge the override into a copy of the complete chapter settings and run the builder with `--settings my-settings.json --out MyRevision.blend`. Keep temporary exposure holds in the revision request. Geometry, font or material changes outside the supported controls belong in the owning asset and source records. Arbitrary viewport edits do not round-trip automatically.
+
+## Check the two delivered movies
+
+With both movies in the directory immediately above the extracted source folder, this command checks their presentation times, shared video stream and separate audio payloads against the project. The full package includes the two original screenshot annotations in the proof folder.
+
+```sh
+python3 proof/inspect_delivery.py ../Direction-Chapter-02-Concept-Space-R2.mp4 ../Direction-Chapter-02-Lossless-Audio-R2.mp4
+```
+
+To check the new maps after a change, run both Blender scripts with a fresh output location for the receipts. The labels test checks bounds across the complete active intervals.
+
+```sh
+blender -b -t 1 --factory-startup --disable-autoexec Chapter-2.blend --python-exit-code 1 -P proof/review_maps.py -- ../maps-check.json
+blender -b -t 1 --factory-startup --disable-autoexec Chapter-2.blend --python-exit-code 1 -P proof/labels.py -- ../labels-check.json
+```

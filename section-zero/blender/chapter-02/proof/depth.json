@@ -1,5 +1,5 @@
 {
-  "scene_sha256": "e9794011879a185e6f47b8b701bce07badad574684d400a86776e3d2e5341bf5",
+  "scene_sha256": "142944fe6c1572038c7d9134009c10bb8359f3a9fd8c18a910ed31e279c19372",
   "blender": "4.3.2",
   "clip": [
     9.999999747378752e-05,
@@ -9,29 +9,29 @@
     35.0,
     329.5250244140625
   ],
-  "samples": 1179,
-  "integer_frames": 1053,
-  "stride": 15,
+  "samples": 995,
+  "integer_frames": 869,
+  "stride": 20,
   "guards": "Markers, focal and shift extrema, camera motion peaks, chapter beats. Quarter frames from -3 through +4 at 2808, 5154, 8314, 4489, 4895 and 11085.",
   "sign": "Positive scene depth along camera -Z. Each bound is [depth, frame, object].",
   "method": "Both view layers. Clip evaluated triangles to the four lateral planes before testing depth. Keep occluded surfaces, back faces and shader-masked geometry conservatively. Exclude hidden and zero object alpha as in project.py.",
   "limits": "Sampled times only. The test bounds geometry, not per-pixel opacity or z-fighting.",
   "counts": {
-    "triangles": 224976376,
-    "triangles_touching_view": 138767215,
-    "intersecting_objects": 63247,
-    "modified_samples": 2394,
-    "fully_outside": 3858,
-    "curve_or_font_sources": 16705,
-    "mesh_instances": 16693,
-    "crowd_samples": 145
+    "triangles": 187120167,
+    "triangles_touching_view": 116327754,
+    "intersecting_objects": 54157,
+    "modified_samples": 1985,
+    "fully_outside": 3323,
+    "curve_or_font_sources": 14398,
+    "mesh_instances": 14388,
+    "crowd_samples": 119
   },
   "sources": {
-    "MESH": 50412,
-    "CURVE": 12184,
-    "FONT": 4509
+    "MESH": 43092,
+    "CURVE": 10392,
+    "FONT": 3996
   },
-  "unique_mesh_names": 1217,
+  "unique_mesh_names": 1305,
   "ranges": [
     {
       "start": 1,
@@ -46,12 +46,12 @@
           "Name • boatness"
         ],
         "max": [
-          2.6662981993071404,
-          1246,
+          2.6569891510090358,
+          1241,
           "Origin grid | shared direction"
         ]
       },
-      "samples": 235
+      "samples": 189
     },
     {
       "start": 2809,
@@ -61,8 +61,8 @@
       ],
       "depth": {
         "min": [
-          0.07713780064483301,
-          4113,
+          0.0771187248866795,
+          4121,
           "Illustration | carrack 1084 gold"
         ],
         "max": [
@@ -71,7 +71,7 @@
           "Origin grid | common part"
         ]
       },
-      "samples": 307
+      "samples": 267
     },
     {
       "start": 5155,
@@ -91,7 +91,7 @@
           "arrow/concept.brick/head"
         ]
       },
-      "samples": 298
+      "samples": 247
     },
     {
       "start": 8315,
@@ -106,12 +106,12 @@
           "Type | end transport"
         ],
         "max": [
-          61.616587717497474,
-          11356,
+          61.574846958458835,
+          11341,
           "Origin grid | Language space"
         ]
       },
-      "samples": 339
+      "samples": 292
     }
   ],
   "by_type": {
@@ -122,8 +122,8 @@
         "Keystone | porcelain"
       ],
       "max": [
-        61.616587717497474,
-        11356,
+        61.574846958458835,
+        11341,
         "Origin grid | Language space"
       ]
     },
@@ -146,25 +146,25 @@
         "Type | word cottage"
       ],
       "max": [
-        44.491485792285616,
-        11356,
+        44.45486847481724,
+        11341,
         "Shade | common origin"
       ]
     },
     "crowd": {
       "min": [
-        0.21010180058151973,
-        9859,
+        0.21008706273769465,
+        9861,
         "ATLAS • Surface dots"
       ],
       "max": [
-        6.224270836650771,
-        10711,
+        6.224116284040596,
+        10710,
         "ATLAS • Surface dots"
       ]
     }
   },
   "plane_contacts": {},
-  "elapsed_s": 162.7,
-  "peak_rss_kib": 753196
+  "elapsed_s": 134.8,
+  "peak_rss_kib": 770992
 }

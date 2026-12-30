@@ -15,6 +15,8 @@ def verify(film=None):
     check(lock['scene']==edits.sha(root/'Chapter-2.blend'),'Scene version')
     check(lock['picture']==edits.picture_source(),'Source lock')
     check(lock['sound']==sound.wav_hash(root/'sound/Chapter2.wav'),'Mix version')
+    from proof.verify_revision import inspect
+    inspect()
     test=edits.read('proof/edits/tests.json')
     check((test['source'],test['scene'])==(lock['picture'],lock['scene']),'Edit proof')
     check(len(test['checks'])==8 and all(r['clean_matches_incremental'] and r['undo_matches_baseline'] and 'error' not in r for r in test['checks'].values()),'Edit results')
@@ -28,7 +30,7 @@ def verify(film=None):
         check((d['scenes'],d['cameras'],d['picture_strips'],d['bad_drivers'],d['missing'])==(1,1,0,[],[]),'Resources')
     check(edits.read('proof/film.json')['frame_csv_sha256']==edits.sha(root/'proof/film.csv'),'Picture report')
     if film:
-        check(edits.sha(film)==edits.read('proof/Direction-Chapter-02-Concept-Space-proof.json')['sha256'],'Viewing version')
+        check(edits.sha(film)==edits.read('proof/Direction-Chapter-02-Concept-Space-R2-proof.json')['sha256'],'Viewing version')
     print('Verified packet, scene, mix, raw frame ledger and recorded checks. See README for live Blender tests.')
 if __name__=='__main__':
     p=argparse.ArgumentParser()

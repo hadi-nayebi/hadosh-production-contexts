@@ -1,8 +1,8 @@
 {
- "approved_scene": "c4cd238130618d9d98750fe6b14ab6aeeacd708a5f04962d0a24511cdd67d472",
- "second_extraction": "e9794011879a185e6f47b8b701bce07badad574684d400a86776e3d2e5341bf5",
- "stage_hash": "06608a5ccc2b2ab5c3d9826830e57725739a850cb38e35cfdb5f83dc990a49d2",
- "reordered_seek_checks": 78,
+ "approved_scene": "142944fe6c1572038c7d9134009c10bb8359f3a9fd8c18a910ed31e279c19372",
+ "second_extraction": "4e1d92bac0e746885e73653bf896b6e91beba505b5a619560b0c7c737dad23c4",
+ "stage_hash": "170a5976acd95856b51ac15eb12eee75a32981fc8385c013bfed4fe5bca0ffd3",
+ "reordered_seek_checks": 89,
  "files": [
   ".building-Chapter-2.blend@",
   "animate.py",
@@ -22,7 +22,10 @@
   "camera/path.py",
   "camera/rail.json",
   "chapter.json",
+  "context_maps.py",
   "edits.py",
+  "families.json",
+  "families.py",
   "light.py",
   "motion",
   "motion/__init__.py",
@@ -33,6 +36,7 @@
   "motion/home_style.json",
   "motion/measurements.json",
   "motion/step_style.json",
+  "normal.py",
   "sound",
   "sound/Chapter2.wav",
   "sound/__init__.py",
@@ -48,146 +52,194 @@
   {
    "frame": 11532,
    "rgb": "b977b3e091c5afa1ae4c66b87bf0793a4db13434a06e1e3ee5296ff9f4c07f7e",
-   "render": 0.232054,
-   "elapsed": 3.01081
+   "render": 0.198025,
+   "elapsed": 3.05214
   },
   {
    "frame": 8640,
    "rgb": "b408fc97c508ef8cc8abad001be8a272efc3d93c6cc1d14516aed98cdf0d1bce",
-   "render": 1.061707,
-   "elapsed": 4.07447
+   "render": 0.696262,
+   "elapsed": 3.75009
   },
   {
    "frame": 2400,
    "rgb": "ae20a17d7c28a6f31dc8414661d665340ecda5a106d68f089170682c91c5d8ab",
-   "render": 0.167082,
-   "elapsed": 4.24358
+   "render": 0.117451,
+   "elapsed": 3.86941
   },
   {
    "frame": 2808,
    "rgb": "a578b8d9455111cd5da8dbc69dd726090499fbe40f19b516b1751901a9605507",
-   "render": 0.15013,
-   "elapsed": 4.39539
+   "render": 0.126038,
+   "elapsed": 3.99716
   },
   {
    "frame": 2809,
    "rgb": "a578b8d9455111cd5da8dbc69dd726090499fbe40f19b516b1751901a9605507",
-   "render": 0.115302,
-   "elapsed": 4.51236
+   "render": 0.087896,
+   "elapsed": 4.08669
   },
   {
    "frame": 4189,
    "rgb": "8aa70525c5d43ba3073dda8f2e8601aef3da14b673418a06bb5328803ba48d50",
-   "render": 0.088222,
-   "elapsed": 4.60231
+   "render": 0.087954,
+   "elapsed": 4.17636
   },
   {
    "frame": 5154,
    "rgb": "63caddd785254a3d045a3b2989829cd5a899473c1cb84fd7b937ae3116d46c89",
-   "render": 0.142275,
-   "elapsed": 4.74627
+   "render": 0.151492,
+   "elapsed": 4.33034
   },
   {
    "frame": 5155,
    "rgb": "9acb3caa2db261c32181c456ebd7572e38e59b1efc10cc3f548f7ac2bc35b31a",
-   "render": 0.122023,
-   "elapsed": 4.86994
+   "render": 0.0962,
+   "elapsed": 4.42819
   },
   {
    "frame": 6810,
-   "rgb": "dec935be8befbb6ace15d1bc92f660c4f212e30de3fb6d91311f5ed1446ac991",
-   "render": 0.165025,
-   "elapsed": 5.03662
+   "rgb": "c47628b59a708a1a4b2d7ad257a3ee50e7e6bcfe74a4320201d75479d3872baf",
+   "render": 0.117267,
+   "elapsed": 4.5472
   },
   {
    "frame": 8314,
    "rgb": "d2ae23acf061c46496c3714071d5462534dd575fe42e6e496d8d36da2eb2690f",
-   "render": 0.121565,
-   "elapsed": 5.15982
+   "render": 0.127099,
+   "elapsed": 4.67594
   },
   {
    "frame": 8315,
    "rgb": "d72c0ad637136adce2047a94317245dd6bfaa9765ebd1c42a8e0f0e6620acfa2",
-   "render": 0.111264,
-   "elapsed": 5.27274
+   "render": 0.113115,
+   "elapsed": 4.79078
   },
   {
    "frame": 1,
    "rgb": "3e8ac09447171b5badf4249900a7eaa00a750cd0db20c50405dfec27be0ff98f",
-   "render": 0.086674,
-   "elapsed": 5.36103
+   "render": 0.104204,
+   "elapsed": 4.89664
   },
   {
    "frame": 490,
    "rgb": "04b606ba513d5b22806a6ca66d414f6ef94621f63a7bc75297e18890fd957eb9",
-   "render": 0.499262,
-   "elapsed": 5.86211
+   "render": 0.349098,
+   "elapsed": 5.24763
   },
   {
    "frame": 1770,
-   "rgb": "4f728cbfd8d1b4e609d8825359fe1d798ad06d9a1bab47e58115e07c80f0052c",
-   "render": 0.153429,
-   "elapsed": 6.01721
+   "rgb": "6abbb4199b15df9134998a0b9f4596df340ceca4b0c7cae0d3bd9f1c4bdac9e0",
+   "render": 0.148812,
+   "elapsed": 5.39807
   },
   {
    "frame": 10815,
    "rgb": "126218c3f8131b0dc227023e74f566638d66a8cf4cd256b32b8a991ac00e46ae",
-   "render": 0.206867,
-   "elapsed": 6.22587
+   "render": 0.124512,
+   "elapsed": 5.52425
   },
   {
    "frame": 758,
    "rgb": "a7ff83813d07a2da981e72c4b71d93654aeb11c885c713289d7e1fcb66158d13",
-   "render": 0.086425,
-   "elapsed": 6.31406
+   "render": 0.083655,
+   "elapsed": 5.60977
   },
   {
    "frame": 8801,
    "rgb": "91ccbba0e4e3314faa4b84cd0897d6dc5527fcfd92ef6cac6e30d40a8d6fa1ca",
-   "render": 0.635364,
-   "elapsed": 6.95112
+   "render": 0.608252,
+   "elapsed": 6.21973
   },
   {
    "frame": 11170,
    "rgb": "43cfcb7b95f15efa1299f65d3e3184419d62303985ca518b8f074ea8cfbce210",
-   "render": 1.029205,
-   "elapsed": 7.98203
+   "render": 0.726998,
+   "elapsed": 6.94893
   },
   {
    "frame": 9291,
    "rgb": "1006c06fb99e3e3a9f0e7fec834e8f154a4687906cdd9e4348aa75f9d884c558",
-   "render": 0.334091,
-   "elapsed": 8.3178
+   "render": 0.240528,
+   "elapsed": 7.19112
   },
   {
    "frame": 10110,
-   "rgb": "8a17fa1c704e7dd5da4bd6e5b163bce950007632931a1463eda228b253c12056",
-   "render": 1.632653,
-   "elapsed": 9.95219
+   "rgb": "9c168a67b6612501c9c017f89b729f70d1eef6acca70f23b754b5f2cf1113270",
+   "render": 0.988158,
+   "elapsed": 8.18098
   },
   {
    "frame": 11439,
    "rgb": "29fa1e4dd974adef168f6544738f7a5805ebdb1f6ad550db9601cfff145e96a6",
-   "render": 0.153453,
-   "elapsed": 10.10751
+   "render": 0.118289,
+   "elapsed": 8.3009
   },
   {
    "frame": 11608,
    "rgb": "2dac214196d3ec32c3bf27cad0943ac5c46f6aba83e789854c820c70cb6fc619",
-   "render": 0.130934,
-   "elapsed": 10.24068
+   "render": 0.140843,
+   "elapsed": 8.44346
   },
   {
    "frame": 8314,
    "rgb": "d2ae23acf061c46496c3714071d5462534dd575fe42e6e496d8d36da2eb2690f",
-   "render": 0.133555,
-   "elapsed": 10.37588
+   "render": 0.100899,
+   "elapsed": 8.54607
   },
   {
    "frame": 490,
    "rgb": "04b606ba513d5b22806a6ca66d414f6ef94621f63a7bc75297e18890fd957eb9",
-   "render": 0.338154,
-   "elapsed": 10.71587
+   "render": 0.256239,
+   "elapsed": 8.80393
+  },
+  {
+   "frame": 6402,
+   "rgb": "9791a4f22d56d68457775a1c20c442cd17037df1cb535d558bc3241f67ff436a",
+   "render": 0.143222,
+   "elapsed": 8.94894
+  },
+  {
+   "frame": 9467,
+   "rgb": "23ef7b97b55a1ea7ea07d4ccf38aa6ffe59c8da29a81ca6743a422763789f655",
+   "render": 0.394406,
+   "elapsed": 9.34498
+  },
+  {
+   "frame": 9906,
+   "rgb": "c3d93a0849fb42b41da00e2c42c2ebe0f8f064f0e603173f6fa14e7437b8e0d0",
+   "render": 0.813525,
+   "elapsed": 10.16016
+  },
+  {
+   "frame": 9999,
+   "rgb": "5bec3eb3e7113869257cec3411257cc1d586112e63af1a81be4ad7f7491fc71b",
+   "render": 0.765006,
+   "elapsed": 10.92686
+  },
+  {
+   "frame": 10083,
+   "rgb": "b2603216c75c5d6d73307afe4befcd2520b2c26de5fa5435d0da7cff48d1a42f",
+   "render": 0.7505,
+   "elapsed": 11.67908
+  },
+  {
+   "frame": 10240,
+   "rgb": "200b823545e8df2c75e860d8b1ffbe6c90c349cdc7a3be65e8e4cffb2889645c",
+   "render": 1.067444,
+   "elapsed": 12.74852
+  },
+  {
+   "frame": 10520,
+   "rgb": "b298fa6ab8ee0154a04b91a81671536a03860930b6a94fbd4e72415814130a2a",
+   "render": 0.760826,
+   "elapsed": 13.51159
+  },
+  {
+   "frame": 1770,
+   "rgb": "6abbb4199b15df9134998a0b9f4596df340ceca4b0c7cae0d3bd9f1c4bdac9e0",
+   "render": 0.135777,
+   "elapsed": 13.6493
   }
  ]
 }
