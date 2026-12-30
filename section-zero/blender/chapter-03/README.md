@@ -1,6 +1,14 @@
 # Direction · Chapter 3
 
-Private **picture study 01**. This build keeps the R8 performance and tests the new path back to canoe. Hadi is reviewing the proposed Unit 10 speech. The picture rhythm is provisional. It will change against measured speech. No new dialogue has been generated.
+Private **picture study 01** and **writing review 02**. This build keeps the R8 performance and tests the new path back to canoe. Hadi is reviewing the proposed Unit 10 speech. The picture rhythm is provisional. It will change against measured speech. No new dialogue has been generated.
+
+## Writing review 02
+
+Hadi’s annotated opening supersedes the first read. Keep the ride on the boat bearing as the through line. Separate the original calculation from the two-token illustration. Remove the opening floating test. Carry the unnamed step through the grammar comparison and let the suffix explanation land only after reaching the common origin. Keep the dictionary question at the end.
+
+Use `review/Unit-10-picture-script.md` for narration paired with picture notes. The clean voice proposal in `review/Unit-10-proposed.txt` starts after R8. Run `python3 -B review/verify_read.py` before recording. This checks the two copies and the story order. Approval is still required.
+
+The Blender build below documents study 01. Its opening, timing, adjective sequence and order of arrival at the root predate the new read. The 15 revised beats deliberately carry no frame numbers. Retire those earlier timings when staging review 02. Car is a local example in the proposed view. Preserve the 500 permanent word IDs.
 
 ## Open or regenerate
 
@@ -24,7 +32,7 @@ The `film` renderer evaluates each frame. The `proof` renderer evaluates every t
 
 The stable identity for the carried yacht is `Yacht | traveller`. The inherited English concept is `Tip | boat`. The thirteen boat positions are a different group. Their source survey, color, orientation and one suffix distance are in `filmwork/fleet.json`. The mean is computed in world space. The teaching displacement is illustrative. It makes no prediction about a trained tokenizer. The boat shaft through the tangent grid derives from the same profile with 193 deformable sections. The two uses of sail have different usage IDs at the same grammar base. Change the word map in `filmwork/word_paths.json`. The root and return use each native path in both directions. The nearby canoe and kayak projection has an explicit reversible scale in `bundles.py`.
 
-The optical path and inherited exposure handoff live in `filmwork/journey.py`. Change the camera controls there. Keep the inherited connection sample and all quaternion signs continuous. Edit the bilingual pair in `filmwork/unit9-build/spec/orbit.json`. The spoken proposal and the ten provisional picture intervals are in `review/`. The source text for recording is `Unit-10-proposed.txt` only after approval. Keep labels and recording directions outside that file.
+The optical path and inherited exposure handoff live in `filmwork/journey.py`. Change the camera controls there. Keep the inherited connection sample and all quaternion signs continuous. Edit the bilingual pair in `filmwork/unit9-build/spec/orbit.json`. The revised spoken proposal and fifteen paired story beats are in `review/`. The source text for recording is `Unit-10-proposed.txt` only after approval. Keep labels and recording directions outside that file.
 
 ## Clock and limits
 
