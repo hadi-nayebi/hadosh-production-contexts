@@ -6,6 +6,14 @@ Hadi’s Chapter 2 review governs each revision. Deliver the playable review pri
 
 Each bent teaching map has thirteen bearings, a short, sharp turn at its own hub, and three or five named examples at the teaching moment. Keep the feature pair legible. Reuse its real word family, the shared heads and established colors. Make projection and perpendicular guides dashed, mark the common perpendicular when introduced, and inspect the gaps, label clearance and membership on rendered frames. Do not add observations to measured sets to reach a graphic count.
 
+## First concept map
+
+Keep one recording script containing only words people should hear. Keep visual instructions, alternate takes, calculations and timecodes separate. Check the spoken export against the cut by ear, including proper names. A clean cue list can still contain stage directions.
+
+When editing a sequence, protect the setup of a later question. Listen across the cuts with the picture hidden. The houseboat leads to house. From the full dwelling center to the center of a material group is a step the viewer can explain. Recall the houseboat again before asking where the cutter leads. Give patrol, sport and transport their own evidence and time to land. Reuse the corresponding boat art and colors. Separate chosen word associations from physical claims. Test each changed cue against the current rendered action.
+
+Keep adjacent seams and the music clock fixed in a local revision. Check the full exported soundtrack against the continuous bed plus narration, and compare independent readings on identical pictures. Record changes in the chapter source folder and the private Google Doc. Treat a reading under review separately from a locked version.
+
 # Quadrillions film
 
 This branch builds the November Unit One film from the supplied Google Drive production batch. Use a cloud workspace and the GitHub connection. Hadi's personal laptop is outside this workflow. Keep remote commands noninteractive and bounded. Record an executable checkpoint on this branch after verifying each major increment so another session can resume.
