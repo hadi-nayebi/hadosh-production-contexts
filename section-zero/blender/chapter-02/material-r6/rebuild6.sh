@@ -8,6 +8,8 @@ python -B mix6.py
 bash study6.sh
 
 bash verify6.sh
+blender -b -t 1 --factory-startup --disable-autoexec final6/Chapter-2.blend --python-exit-code 1 -P motioncheck6.py
+blender -b -t 1 --factory-startup --disable-autoexec --python-exit-code 1 -P scope6.py
 python - <<'PY'
 from pathlib import Path as P
 import hashlib,json

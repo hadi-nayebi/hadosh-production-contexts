@@ -38,9 +38,26 @@ def reset():
    if o.name.startswith('Word light ') and fc and fc.range()[1]>8250:continue
    if o.name.startswith('Type | word ') and o.name[12:] not in D.HOMES:continue
    R.disable(o)
+   if o.name.startswith('Home pin '):visible(o,[(4553,4893)])
  for k in ['shaft','head']:
   x=O['arrow/step.wood/'+k]
   R.alpha(x,[(253.25,0.),(266.49,0.),(266.98,1.),(267.14,1.)])
+def camera_window(k,fs,x):
+ # Preserve all inherited Bezier handles exactly. A linear rebuild of the
+ # entire curve would alter the untouched sections between their keys.
+ for j,v in enumerate(np.asarray(x).T):
+  original=curve(cam,k,j)
+  prev=[];nxt=[]
+  for key in original.keyframe_points:
+   f=key.co.x
+   if fs[0]<=f<=fs[-1]:continue
+   r=[f,key.co.y]
+   if key.interpolation=='BEZIER':r.extend([*key.handle_left,*key.handle_right])
+   elif key.interpolation=='CONSTANT':r.append(0)
+   else:assert key.interpolation=='LINEAR'
+   (prev if f<fs[0] else nxt).append(r)
+  R.remove(cam,k,j)
+  channel(cam,k,j,prev+list(zip(fs,v))+nxt)
 def orbit():
  global Qs,Ps
  fs=np.arange(F(165.4),F(258.5)+1)
@@ -62,7 +79,7 @@ def orbit():
   dist=oldOff.length*(1-mix)+r*mix
   pos=V(H)+(q@(first.inverted()@oldOff.normalized()).lerp(baseQ.inverted()@baseP,mix).normalized())*dist
   Ps.append(tuple(pos) if mix>0 else op[i]);Qs.append(tuple(q) if mix>0 else oq[i]);prev=q
- apply(cam,'location',fs,Ps);apply(cam,'rotation_quaternion',fs,Qs)
+ camera_window('location',fs,Ps);camera_window('rotation_quaternion',fs,Qs)
 def directions():
  fs=np.arange(4893,8231);t=(fs-1)/30
  gain=.02+.98*smooth(t,(4893-1)/30,(4965-1)/30)
