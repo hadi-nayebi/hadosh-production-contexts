@@ -1,0 +1,633 @@
+{
+  "movie": "Direction-Chapter-02-Concept-Space-R5.mp4",
+  "movie_sha256": "4f051c9a847af5b831c4ad6e88248fdca9ac6da0bdacfa9db7ee3d0b33843856",
+  "scene_sha256": "3f7cd5ef300827a76e561f879b50d29aa8ef2d06291fe80b4cd776ef4d91d8dd",
+  "cue_sha256": "646da385b3494c9c4b8b11dc3df50fd0a603e524294b6a6d314e99be89082296",
+  "duration_seconds": 434.1333333333333,
+  "all_timestamps_checked": true,
+  "pictures": 13024,
+  "frame_rate": 30,
+  "cue_count": 89,
+  "max_consecutive_picture_differences": [
+    [
+      12065,
+      8.7894
+    ],
+    [
+      12064,
+      8.7878
+    ],
+    [
+      12063,
+      8.7696
+    ],
+    [
+      12061,
+      8.7556
+    ],
+    [
+      12066,
+      8.7549
+    ],
+    [
+      12062,
+      8.7225
+    ],
+    [
+      12067,
+      8.7125
+    ],
+    [
+      12060,
+      8.7047
+    ],
+    [
+      12057,
+      8.7007
+    ],
+    [
+      12058,
+      8.6924
+    ],
+    [
+      12068,
+      8.6851
+    ],
+    [
+      12059,
+      8.6802
+    ]
+  ],
+  "consecutive_differences_at_render_boundaries": [
+    [
+      356,
+      0.3858
+    ],
+    [
+      711,
+      0.0939
+    ],
+    [
+      1066,
+      0.3844
+    ],
+    [
+      1421,
+      0.2044
+    ],
+    [
+      1776,
+      0.1791
+    ],
+    [
+      2131,
+      1.0326
+    ],
+    [
+      2486,
+      0.1556
+    ],
+    [
+      2841,
+      1.3832
+    ],
+    [
+      3196,
+      0.7881
+    ],
+    [
+      3551,
+      0.6404
+    ],
+    [
+      3906,
+      0.3954
+    ],
+    [
+      4261,
+      1.0353
+    ],
+    [
+      4616,
+      0.9166
+    ],
+    [
+      4971,
+      1.0696
+    ],
+    [
+      5326,
+      0.4003
+    ],
+    [
+      5626,
+      4.4731
+    ],
+    [
+      5927,
+      0.4998
+    ],
+    [
+      6227,
+      0.5539
+    ],
+    [
+      6528,
+      0.3298
+    ],
+    [
+      6828,
+      0.2816
+    ],
+    [
+      7129,
+      0.3639
+    ],
+    [
+      7429,
+      0.3161
+    ],
+    [
+      7730,
+      0.3922
+    ],
+    [
+      8030,
+      1.3901
+    ],
+    [
+      8331,
+      0.3329
+    ],
+    [
+      8801,
+      0.3476
+    ],
+    [
+      9271,
+      1.4636
+    ],
+    [
+      9741,
+      0.2487
+    ],
+    [
+      10211,
+      0.7766
+    ],
+    [
+      10681,
+      0.5303
+    ],
+    [
+      11151,
+      1.1748
+    ],
+    [
+      11621,
+      0.4523
+    ],
+    [
+      11856,
+      0.4939
+    ],
+    [
+      12091,
+      5.1605
+    ],
+    [
+      12561,
+      0.2329
+    ]
+  ],
+  "quietest_runs": [
+    {
+      "first": 1780,
+      "last": 1872,
+      "seconds": 3.066666666666667
+    },
+    {
+      "first": 12941,
+      "last": 13007,
+      "seconds": 2.2
+    },
+    {
+      "first": 3724,
+      "last": 3787,
+      "seconds": 2.1
+    },
+    {
+      "first": 4761,
+      "last": 4819,
+      "seconds": 1.9333333333333333
+    },
+    {
+      "first": 1466,
+      "last": 1522,
+      "seconds": 1.8666666666666667
+    },
+    {
+      "first": 3403,
+      "last": 3444,
+      "seconds": 1.3666666666666667
+    },
+    {
+      "first": 1735,
+      "last": 1775,
+      "seconds": 1.3333333333333333
+    },
+    {
+      "first": 1276,
+      "last": 1315,
+      "seconds": 1.3
+    },
+    {
+      "first": 1316,
+      "last": 1353,
+      "seconds": 1.2333333333333334
+    },
+    {
+      "first": 6548,
+      "last": 6582,
+      "seconds": 1.1333333333333333
+    },
+    {
+      "first": 9525,
+      "last": 9554,
+      "seconds": 0.9666666666666667
+    },
+    {
+      "first": 5807,
+      "last": 5834,
+      "seconds": 0.9
+    }
+  ],
+  "contact_sheet_cues": [
+    {
+      "name": "B049/01",
+      "frame": 38
+    },
+    {
+      "name": "B049/02",
+      "frame": 124
+    },
+    {
+      "name": "B049/03",
+      "frame": 213
+    },
+    {
+      "name": "B050/01",
+      "frame": 296
+    },
+    {
+      "name": "B050/02",
+      "frame": 393
+    },
+    {
+      "name": "B051/01",
+      "frame": 503
+    },
+    {
+      "name": "B051/02",
+      "frame": 595
+    },
+    {
+      "name": "B051/03",
+      "frame": 688
+    },
+    {
+      "name": "fourth",
+      "frame": 860
+    },
+    {
+      "name": "B052.1/01",
+      "frame": 998
+    },
+    {
+      "name": "B052.1/02",
+      "frame": 1131
+    },
+    {
+      "name": "B052.1/03",
+      "frame": 1186
+    },
+    {
+      "name": "B052.1/04",
+      "frame": 1243
+    },
+    {
+      "name": "B053/01",
+      "frame": 1337
+    },
+    {
+      "name": "B053.1/01",
+      "frame": 1417
+    },
+    {
+      "name": "B053.1/02",
+      "frame": 1486
+    },
+    {
+      "name": "B053.1/03",
+      "frame": 1588
+    },
+    {
+      "name": "B053.1/04",
+      "frame": 1687
+    },
+    {
+      "name": "elbow",
+      "frame": 1777
+    },
+    {
+      "name": "B053.1/06",
+      "frame": 1864
+    },
+    {
+      "name": "B053.1/07",
+      "frame": 1960
+    },
+    {
+      "name": "B054/01",
+      "frame": 2114
+    },
+    {
+      "name": "B054/02",
+      "frame": 2232
+    },
+    {
+      "name": "middle",
+      "frame": 2357
+    },
+    {
+      "name": "B055/03",
+      "frame": 2489
+    },
+    {
+      "name": "B056/01",
+      "frame": 2604
+    },
+    {
+      "name": "B056/02",
+      "frame": 2727
+    },
+    {
+      "name": "B057/01",
+      "frame": 2839
+    },
+    {
+      "name": "B057/02",
+      "frame": 2918
+    },
+    {
+      "name": "B058/01",
+      "frame": 3025
+    },
+    {
+      "name": "B058/02",
+      "frame": 3081
+    },
+    {
+      "name": "B058/03",
+      "frame": 3150
+    },
+    {
+      "name": "B059/01",
+      "frame": 3273
+    },
+    {
+      "name": "B059/02",
+      "frame": 3355
+    },
+    {
+      "name": "B059.1/01",
+      "frame": 3425
+    },
+    {
+      "name": "B059.1/02",
+      "frame": 3460
+    },
+    {
+      "name": "B059.1/03",
+      "frame": 3507
+    },
+    {
+      "name": "B060/01",
+      "frame": 3566
+    },
+    {
+      "name": "B060/02",
+      "frame": 3616
+    },
+    {
+      "name": "B060/03",
+      "frame": 3677
+    },
+    {
+      "name": "clues",
+      "frame": 3786
+    },
+    {
+      "name": "B061/01",
+      "frame": 3888
+    },
+    {
+      "name": "B061/02",
+      "frame": 3964
+    },
+    {
+      "name": "B061/03",
+      "frame": 4076
+    },
+    {
+      "name": "R3/nearby",
+      "frame": 4203
+    },
+    {
+      "name": "R3/asked",
+      "frame": 4343
+    },
+    {
+      "name": "clue",
+      "frame": 4538
+    },
+    {
+      "name": "longhouse",
+      "frame": 4747
+    },
+    {
+      "name": "route",
+      "frame": 4990
+    },
+    {
+      "name": "B066",
+      "frame": 5242
+    },
+    {
+      "name": "B066.1",
+      "frame": 5356
+    },
+    {
+      "name": "B066.2",
+      "frame": 5466
+    },
+    {
+      "name": "setup",
+      "frame": 5644
+    },
+    {
+      "name": "speed",
+      "frame": 5829
+    },
+    {
+      "name": "weigh",
+      "frame": 5981
+    },
+    {
+      "name": "up",
+      "frame": 6154
+    },
+    {
+      "name": "limit",
+      "frame": 6320
+    },
+    {
+      "name": "other",
+      "frame": 6488
+    },
+    {
+      "name": "together",
+      "frame": 6634
+    },
+    {
+      "name": "four",
+      "frame": 6780
+    },
+    {
+      "name": "find",
+      "frame": 6979
+    },
+    {
+      "name": "case1",
+      "frame": 7191
+    },
+    {
+      "name": "avg",
+      "frame": 7415
+    },
+    {
+      "name": "relative",
+      "frame": 7656
+    },
+    {
+      "name": "repeat",
+      "frame": 7890
+    },
+    {
+      "name": "test",
+      "frame": 8141
+    },
+    {
+      "name": "recall",
+      "frame": 8344
+    },
+    {
+      "name": "patrol",
+      "frame": 8477
+    },
+    {
+      "name": "race",
+      "frame": 8623
+    },
+    {
+      "name": "carry",
+      "frame": 8785
+    },
+    {
+      "name": "R3/other3",
+      "frame": 8986
+    },
+    {
+      "name": "sort",
+      "frame": 9215
+    },
+    {
+      "name": "R3/words",
+      "frame": 9426
+    },
+    {
+      "name": "R3/final",
+      "frame": 9616
+    },
+    {
+      "name": "B079.1/01",
+      "frame": 9796
+    },
+    {
+      "name": "B079.2/01",
+      "frame": 9953
+    },
+    {
+      "name": "B079.3/01",
+      "frame": 10290
+    },
+    {
+      "name": "B079.4/01",
+      "frame": 10619
+    },
+    {
+      "name": "look",
+      "frame": 10831
+    },
+    {
+      "name": "maps",
+      "frame": 11049
+    },
+    {
+      "name": "B080/01",
+      "frame": 11193
+    },
+    {
+      "name": "B080.1/01",
+      "frame": 11374
+    },
+    {
+      "name": "gender",
+      "frame": 11591
+    },
+    {
+      "name": "plural",
+      "frame": 11812
+    },
+    {
+      "name": "back",
+      "frame": 12037
+    },
+    {
+      "name": "B082.5/01",
+      "frame": 12211
+    },
+    {
+      "name": "B082.6/01",
+      "frame": 12412
+    },
+    {
+      "name": "whole",
+      "frame": 12688
+    },
+    {
+      "name": "english",
+      "frame": 12883
+    }
+  ],
+  "stereo_sample_rate": 48000,
+  "samples_per_channel": 20838400,
+  "pcm_stem_check": true,
+  "pcm_sha256": "02f80b972f61002ad05e6e688f378a7cb65d557193f314abaaf8aba602a8dc60",
+  "audio_packets": 20351,
+  "padding_after_presentation": 0,
+  "minimum_one_second_correlation": 0.9991319550801542,
+  "minimum_correlation_time": 368.0,
+  "non_silent_intervals": 435,
+  "aac_to_master_correlation": 0.9998467958291481
+}
