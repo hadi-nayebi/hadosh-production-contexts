@@ -40,6 +40,12 @@ This supersedes the R4 staged height and area exercise for the house landing. On
 
 Write for a first-time listener aged 15 to 25. Ask what the homes have in common, why any single home is a poor stand-in for the group, and what the step from house to brick house adds. If a listener needs the drawing to supply an answer, rewrite before recording. If the picture calls for a second explanation, simplify the picture. Keep the example conditional on the chosen homes and clues. Check the new passage in context and compare both picture and sound outside the edit to the prior master. Keep original camera interpolation and handles beyond local keys. Verify inherited controls on every exterior frame with scope6.py. A cached picture can match even when a new render of the editable scene would drift. Freshly render samples from both sides of the edit and check those against the film receipts as well.
 
+### Review after R6 · What the arrow means
+
+Before changing the recording, distinguish the names in the neighborhood from the particular buildings chosen to illustrate them. A building name alone cannot specify a wall. Average positions, never properties absent from the calculation. Show the whole set when it is the reference. Reveal each center after the relevant dots arrive. Keep a destination such as “brick house” on its point and the change such as “brick” on the connecting arrow. Check that every label is closer to its own visible target than to any competing one.
+
+Make the comparison useful to the viewer before describing another example. If the audience guesses a hidden wall, withhold all answer cues including highlights, swatches and color. Verify the direction and candidate in the underlying coordinates and through the actual camera. Withholding a label from the viewer is not withholding the measurements from the map. Treat it as a clue within this drawing. Close the question before returning to the boats. Judge the passage on what a first-time viewer can infer, separately from render integrity.
+
 # Quadrillions film
 
 This branch builds the November Unit One film from the supplied Google Drive production batch. Use a cloud workspace and the GitHub connection. Hadi's personal laptop is outside this workflow. Keep remote commands noninteractive and bounded. Record an executable checkpoint on this branch after verifying each major increment so another session can resume.
