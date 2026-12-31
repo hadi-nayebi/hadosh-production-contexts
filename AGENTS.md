@@ -28,6 +28,12 @@ Keep brainstorming in the design record. Before a take, separate the explanation
 
 Run the R4 fixture and geometry checks after any replot. Confirm the paired homes coincide on the first two measurements, the added offset is normal to that plane, and the group centers and outgoing steps match the actual tips through the turn. Keep at least one plausible failure case. Mark a transfer to another family as a question until tested in a common representation. Document any calibration of the presentation separately from the inference. Require a separate spoken export with no rating exercise or camera notes.
 
+### Listening and picture together · R5
+
+Before commissioning a take, read the entire proposed passage with the diagram hidden. Write the one idea the audience can explain afterward for each former unit. Check exactly which inference would be missing if one sentence were removed. A character asking a question does not supply an explanation. Give the listener time to anticipate the reveal. Show independent evidence before disclosing the answer in speech, labels, texture or color. Keep the reason for averaging in the narration. The separate visual job is to show what varies, what is shared, and what remains uncertain.
+
+Review the spoken argument again after recording and after assembly. If it gives away a discovery, skips a causal link, assumes the conclusion or turns a chosen model into a universal rule, repair and repeat before delivery. Never substitute codec, geometry or synchronization checks for these passes. Do not send an option that still has a known repairable weakness. Hadi decides the editorial lock.
+
 # Quadrillions film
 
 This branch builds the November Unit One film from the supplied Google Drive production batch. Use a cloud workspace and the GitHub connection. Hadi's personal laptop is outside this workflow. Keep remote commands noninteractive and bounded. Record an executable checkpoint on this branch after verifying each major increment so another session can resume.
