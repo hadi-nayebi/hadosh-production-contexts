@@ -1,0 +1,36 @@
+{
+ "id": 28,
+ "t": 109.0,
+ "line": "32",
+ "fam": "office",
+ "spp": 32,
+ "build_s": 20.0,
+ "render_s": 10.7,
+ "text": [
+  {
+   "core_L": 0.011,
+   "ring_p95_L": 0.158,
+   "ratio": 3.91,
+   "ratio_p99": null,
+   "near16_bright_px": 0,
+   "halo_ratio": 0.98,
+   "ink_box": [
+    463,
+    749,
+    1405,
+    905
+   ],
+   "title_safe": true,
+   "dark": true,
+   "label": "She poured coffee into her cup (dark)",
+   "em_px": 69.5,
+   "box": [
+    463,
+    749,
+    1406,
+    906
+   ],
+   "dark_method": "dark text: ring median / darkest third of the glyph mask (hand strokes 3-5 px: no eroded core)"
+  }
+ ]
+}

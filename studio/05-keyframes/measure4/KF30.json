@@ -1,0 +1,57 @@
+{
+ "id": 30,
+ "t": 118.4,
+ "line": "34",
+ "fam": "city",
+ "spp": 24,
+ "cloud41": {
+  "outer_share": 0.176,
+  "lobe_radius_px": [
+   88.7,
+   166.9,
+   306.3
+  ],
+  "band_px": 20.0
+ },
+ "place": {
+  "u": 1299,
+  "v": 166,
+  "probe_p95": 0.231,
+  "probe_max": 0.238,
+  "est_ratio": 3.24
+ },
+ "streams": {
+  "n": 1,
+  "crossings": 0,
+  "min_gap_px": null
+ },
+ "build_s": 15.3,
+ "render_s": 8.3,
+ "text": [
+  {
+   "core_L": 0.919,
+   "ring_p95_L": 0.234,
+   "ratio": 3.41,
+   "near16_bright_px": 0,
+   "near16_max_L": 0.242,
+   "near16_thr": 0.533,
+   "ratio_p99": 3.37,
+   "halo_ratio": 1.0,
+   "ink_box": [
+    1250,
+    113,
+    1347,
+    224
+   ],
+   "title_safe": true,
+   "label": "T",
+   "em_px": 160.0,
+   "box": [
+    1250,
+    113,
+    1348,
+    226
+   ]
+  }
+ ]
+}

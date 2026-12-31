@@ -1,0 +1,907 @@
+{
+ "1": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.045,
+  "text": [],
+  "streams": {
+   "n": 1,
+   "crossings": 0
+  },
+  "build_s": 6.2,
+  "render_s": 20.6
+ },
+ "2": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.004,
+  "text": [
+   {
+    "label": "hamburger near me?",
+    "em": 74.0,
+    "ratio": 8.47,
+    "p99": 8.27,
+    "halo": 1.02,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": true
+   }
+  ],
+  "streams": {
+   "n": 2,
+   "crossings": 0,
+   "min_gap_px": 125.1
+  },
+  "place": {
+   "u": 1456,
+   "v": 906,
+   "probe_p95": 0.14,
+   "probe_max": 0.193,
+   "est_ratio": 4.79
+  },
+  "build_s": 19.0,
+  "render_s": 9.4
+ },
+ "3": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.001,
+  "text": [
+   {
+    "label": "ham",
+    "em": 92.0,
+    "ratio": 5.06,
+    "p99": 3.91,
+    "halo": 1.02,
+    "bright16": 4,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   },
+   {
+    "label": "bur",
+    "em": 92.0,
+    "ratio": 6.08,
+    "p99": 5.83,
+    "halo": 0.94,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": true
+   },
+   {
+    "label": "ger",
+    "em": 92.0,
+    "ratio": 4.3,
+    "p99": 4.3,
+    "halo": 1.6,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   },
+   {
+    "label": "near",
+    "em": 92.0,
+    "ratio": 4.37,
+    "p99": 4.32,
+    "halo": 0.92,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   },
+   {
+    "label": "me",
+    "em": 92.0,
+    "ratio": 4.42,
+    "p99": 4.33,
+    "halo": 1.58,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   },
+   {
+    "label": "?",
+    "em": 92.0,
+    "ratio": 4.41,
+    "p99": 4.4,
+    "halo": 1.58,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   }
+  ],
+  "streams": {
+   "n": 7,
+   "crossings": 0,
+   "min_gap_px": 19.5
+  },
+  "place": {
+   "u": 1008,
+   "v": 952,
+   "probe_p95": 0.17,
+   "probe_max": 0.96,
+   "est_ratio": 4.14
+  },
+  "build_s": 18.5,
+  "render_s": 11.0
+ },
+ "4": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.033,
+  "text": [],
+  "streams": {
+   "n": 1,
+   "crossings": 0,
+   "min_gap_px": null
+  },
+  "build_s": 18.5,
+  "render_s": 21.1
+ },
+ "5": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.013,
+  "text": [],
+  "cloud2024_px": [
+   599,
+   504,
+   721,
+   588
+  ],
+  "build_s": 16.5,
+  "render_s": 21.4
+ },
+ "6": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.002,
+  "text": [],
+  "streams": {
+   "n": 1,
+   "crossings": 0,
+   "min_gap_px": null
+  },
+  "build_s": 16.2,
+  "render_s": 28.6
+ },
+ "7": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.003,
+  "text": [],
+  "streams": {
+   "n": 1,
+   "crossings": 0,
+   "min_gap_px": null
+  },
+  "build_s": 15.0,
+  "render_s": 8.8
+ },
+ "8": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.0,
+  "text": [],
+  "rows": {
+   "n": 10.67,
+   "row_h_m": 108.4
+  },
+  "build_s": 15.1,
+  "render_s": 10.0
+ },
+ "9": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.008,
+  "text": [],
+  "build_s": 12.9,
+  "render_s": 10.9
+ },
+ "10": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.014,
+  "text": [],
+  "streams": {
+   "n": 2,
+   "crossings": 0,
+   "min_gap_px": 284.7
+  },
+  "build_s": 14.4,
+  "render_s": 16.3
+ },
+ "11": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.022,
+  "text": [
+   {
+    "label": "Quay Diner",
+    "em": 68.0,
+    "ratio": 6.22,
+    "p99": 4.34,
+    "halo": 1.02,
+    "bright16": 73,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   },
+   {
+    "label": "400 m",
+    "em": 68.0,
+    "ratio": 8.72,
+    "p99": 8.63,
+    "halo": 1.02,
+    "bright16": 80,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   }
+  ],
+  "streams": {
+   "n": 1,
+   "crossings": 0
+  },
+  "place": null,
+  "build_s": 20.4,
+  "render_s": 19.6
+ },
+ "12": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.044,
+  "text": [
+   {
+    "label": "Running",
+    "em": 66.0,
+    "ratio": 7.09,
+    "p99": 6.6,
+    "halo": 1.0,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": true
+   },
+   {
+    "label": "late.",
+    "em": 66.0,
+    "ratio": 9.86,
+    "p99": 9.81,
+    "halo": 1.05,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": true
+   }
+  ],
+  "streams": {
+   "n": 1,
+   "crossings": 0
+  },
+  "place": {
+   "u": 610,
+   "v": 237,
+   "probe_p95": 0.086,
+   "probe_max": 0.11,
+   "est_ratio": 6.68
+  },
+  "build_s": 20.0,
+  "render_s": 18.4
+ },
+ "13": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.045,
+  "text": [
+   {
+    "label": "12-month",
+    "em": 64.0,
+    "ratio": 10.03,
+    "p99": 9.99,
+    "halo": 1.0,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": true
+   },
+   {
+    "label": "lease,",
+    "em": 64.0,
+    "ratio": 8.94,
+    "p99": 8.93,
+    "halo": 1.02,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": true
+   },
+   {
+    "label": "60 days'",
+    "em": 64.0,
+    "ratio": 7.36,
+    "p99": 7.11,
+    "halo": 1.01,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": true
+   },
+   {
+    "label": "notice",
+    "em": 64.0,
+    "ratio": 3.9,
+    "p99": 3.45,
+    "halo": 1.07,
+    "bright16": 679,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   }
+  ],
+  "streams": {
+   "n": 3,
+   "crossings": 0
+  },
+  "place": {
+   "u": 581,
+   "v": 174,
+   "probe_p95": 0.045,
+   "probe_max": 0.059,
+   "est_ratio": 9.62
+  },
+  "build_s": 19.2,
+  "render_s": 19.1
+ },
+ "14": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.033,
+  "text": [
+   {
+    "label": "I arrive",
+    "em": 64.0,
+    "ratio": 10.63,
+    "p99": 10.37,
+    "halo": 0.99,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": true
+   },
+   {
+    "label": "on",
+    "em": 64.0,
+    "ratio": 10.52,
+    "p99": 10.48,
+    "halo": 1.01,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": true
+   },
+   {
+    "label": "Tuesday.",
+    "em": 64.0,
+    "ratio": 6.04,
+    "p99": 0.92,
+    "halo": 0.95,
+    "bright16": 251,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   },
+   {
+    "label": "Llego el martes. (recognition)",
+    "em": 50.0,
+    "ratio": 3.91,
+    "p99": 3.86,
+    "halo": 1.11,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": false,
+    "ok": true
+   }
+  ],
+  "streams": {
+   "n": 1,
+   "crossings": 0
+  },
+  "place": {
+   "u": 1442,
+   "v": 133,
+   "probe_p95": 0.04,
+   "probe_max": 0.043,
+   "est_ratio": 10.08
+  },
+  "build_s": 9.6,
+  "render_s": 16.4
+ },
+ "15": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.005,
+  "text": [],
+  "speech_streams": {
+   "n": 6,
+   "crossings": 0,
+   "min_gap_px": 23.9
+  },
+  "words": 6,
+  "build_s": 14.5,
+  "render_s": 14.9
+ },
+ "16": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.004,
+  "text": [],
+  "delta": {
+   "branches": 3
+  },
+  "build_s": 15.6,
+  "render_s": 10.4
+ },
+ "17": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.009,
+  "text": [],
+  "streams": {
+   "n": 2,
+   "crossings": 0,
+   "min_gap_px": 309.3
+  },
+  "build_s": 17.2,
+  "render_s": 23.2
+ },
+ "18": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.0,
+  "text": [],
+  "streams": {
+   "n": 1,
+   "crossings": 0,
+   "min_gap_px": null
+  },
+  "build_s": 19.5,
+  "render_s": 9.4
+ },
+ "19": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.087,
+  "text": [],
+  "build_s": 13.4
+ },
+ "20": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.169,
+  "text": [],
+  "build_s": 13.3
+ },
+ "21": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.108,
+  "text": [],
+  "build_s": 13.5
+ },
+ "22": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.083,
+  "text": [],
+  "streams": {
+   "n": 2,
+   "crossings": 0,
+   "min_gap_px": 163.9
+  },
+  "build_s": 15.2,
+  "render_s": 21.5
+ },
+ "23": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.592,
+  "text": [],
+  "build_s": 4.5,
+  "render_s": 9.1
+ },
+ "24": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.767,
+  "text": [
+   {
+    "label": "Attention Is All You Need (printed, recognition) (dark)",
+    "em": 26.6,
+    "ratio": 2.54,
+    "p99": null,
+    "halo": 1.0,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": false,
+    "ok": true
+   }
+  ],
+  "title_em_px": 26.6,
+  "build_s": 18.6,
+  "render_s": 24.5
+ },
+ "25": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.2,
+  "text": [
+   {
+    "label": "Le chat est sur le tapis. (dark)",
+    "em": 47.6,
+    "ratio": 4.09,
+    "p99": null,
+    "halo": 1.0,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   },
+   {
+    "label": "Die Katze ist auf der Matte. (dark)",
+    "em": 47.3,
+    "ratio": 4.1,
+    "p99": null,
+    "halo": 1.0,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   },
+   {
+    "label": "The cat is on the mat. (dark)",
+    "em": 47.0,
+    "ratio": 3.27,
+    "p99": null,
+    "halo": 1.0,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   }
+  ],
+  "build_s": 18.5,
+  "render_s": 12.6
+ },
+ "26": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.386,
+  "text": [
+   {
+    "label": "She poured coffee into her (dark)",
+    "em": 65.4,
+    "ratio": 3.97,
+    "p99": null,
+    "halo": 1.0,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   },
+   {
+    "label": "cup (dark)",
+    "em": 93.5,
+    "ratio": 4.48,
+    "p99": null,
+    "halo": 1.0,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   }
+  ],
+  "build_s": 18.5,
+  "render_s": 12.6
+ },
+ "27": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.355,
+  "text": [
+   {
+    "label": "attention (dark)",
+    "em": 63.6,
+    "ratio": 4.09,
+    "p99": null,
+    "halo": 1.0,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   }
+  ],
+  "build_s": 18.1,
+  "render_s": 13.7
+ },
+ "28": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.36,
+  "text": [
+   {
+    "label": "She poured coffee into her cup (dark)",
+    "em": 69.5,
+    "ratio": 3.91,
+    "p99": null,
+    "halo": 0.98,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   }
+  ],
+  "build_s": 20.0,
+  "render_s": 10.7
+ },
+ "29": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.169,
+  "text": [],
+  "streams": {
+   "n": 6,
+   "crossings": 1
+  },
+  "build_s": 26.9,
+  "render_s": 11.9
+ },
+ "30": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.086,
+  "text": [
+   {
+    "label": "T",
+    "em": 160.0,
+    "ratio": 3.41,
+    "p99": 3.37,
+    "halo": 1.0,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   }
+  ],
+  "streams": {
+   "n": 1,
+   "crossings": 0,
+   "min_gap_px": null
+  },
+  "place": {
+   "u": 1299,
+   "v": 166,
+   "probe_p95": 0.231,
+   "probe_max": 0.238,
+   "est_ratio": 3.24
+  },
+  "build_s": 15.3,
+  "render_s": 8.3
+ },
+ "31": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.129,
+  "text": [],
+  "streams": {
+   "n": 3,
+   "crossings": 0,
+   "min_gap_px": 79.5
+  },
+  "build_s": 13.2,
+  "render_s": 10.9
+ },
+ "32": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.183,
+  "text": [],
+  "streams": {
+   "n": 4,
+   "crossings": 0,
+   "min_gap_px": 33.9
+  },
+  "build_s": 14.8,
+  "render_s": 14.6
+ },
+ "33": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.024,
+  "text": [],
+  "streams": {
+   "n": 1,
+   "crossings": 0,
+   "min_gap_px": null
+  },
+  "build_s": 14.1,
+  "render_s": 27.1
+ },
+ "34": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.075,
+  "text": [
+   {
+    "label": "Bus 12",
+    "em": 66.0,
+    "ratio": 8.78,
+    "p99": 8.52,
+    "halo": 1.0,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": true
+   },
+   {
+    "label": "at 7:40.",
+    "em": 66.0,
+    "ratio": 6.02,
+    "p99": 5.41,
+    "halo": 0.91,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": true
+   }
+  ],
+  "streams": {
+   "n": 1,
+   "crossings": 0
+  },
+  "place": {
+   "u": 896,
+   "v": 194,
+   "probe_p95": 0.061,
+   "probe_max": 0.065,
+   "est_ratio": 8.2
+  },
+  "build_s": 26.3,
+  "render_s": 15.9
+ },
+ "35": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.112,
+  "text": [
+   {
+    "label": "river",
+    "em": 96.0,
+    "ratio": 11.0,
+    "p99": 10.95,
+    "halo": 1.01,
+    "bright16": 0,
+    "title_safe": true,
+    "must_read": true,
+    "ok": true
+   }
+  ],
+  "streams": {
+   "n": 1,
+   "crossings": 0
+  },
+  "place": {
+   "u": 723,
+   "v": 196,
+   "probe_p95": 0.036,
+   "probe_max": 0.039,
+   "est_ratio": 10.58
+  },
+  "build_s": 10.5,
+  "render_s": 17.5
+ },
+ "36": {
+  "size": [
+   1920,
+   1080
+  ],
+  "plain_share": 0.076,
+  "text": [
+   {
+    "label": "river",
+    "em": 112.0,
+    "ratio": 6.79,
+    "p99": 5.12,
+    "halo": 1.0,
+    "bright16": 3,
+    "title_safe": true,
+    "must_read": true,
+    "ok": false
+   }
+  ],
+  "place": {
+   "u": 308,
+   "v": 619,
+   "probe_p95": 0.092,
+   "probe_max": 0.17,
+   "est_ratio": 6.39
+  },
+  "build_s": 15.0,
+  "render_s": 21.5
+ }
+}

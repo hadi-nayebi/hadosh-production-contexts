@@ -1,0 +1,61 @@
+{
+ "id": 26,
+ "t": 100.0,
+ "line": "30",
+ "fam": "office",
+ "spp": 32,
+ "build_s": 18.5,
+ "render_s": 12.6,
+ "text": [
+  {
+   "core_L": 0.011,
+   "ring_p95_L": 0.161,
+   "ratio": 3.97,
+   "ratio_p99": null,
+   "near16_bright_px": 0,
+   "halo_ratio": 1.0,
+   "ink_box": [
+    447,
+    480,
+    1125,
+    557
+   ],
+   "title_safe": true,
+   "dark": true,
+   "label": "She poured coffee into her (dark)",
+   "em_px": 65.4,
+   "box": [
+    447,
+    480,
+    1126,
+    558
+   ],
+   "dark_method": "dark text: ring median / darkest third of the glyph mask (hand strokes 3-5 px: no eroded core)"
+  },
+  {
+   "core_L": 0.011,
+   "ring_p95_L": 0.076,
+   "ratio": 4.48,
+   "ratio_p99": null,
+   "near16_bright_px": 0,
+   "halo_ratio": 1.0,
+   "ink_box": [
+    1168,
+    578,
+    1281,
+    581
+   ],
+   "title_safe": true,
+   "dark": true,
+   "label": "cup (dark)",
+   "em_px": 93.5,
+   "box": [
+    1168,
+    496,
+    1301,
+    582
+   ],
+   "dark_method": "dark text: ring median / darkest third of the glyph mask (hand strokes 3-5 px: no eroded core)"
+  }
+ ]
+}

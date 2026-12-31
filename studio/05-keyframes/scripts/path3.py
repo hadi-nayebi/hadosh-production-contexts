@@ -19,13 +19,45 @@ from scipy.interpolate import PchipInterpolator
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import keys3
+import importlib
+# R4: --keys <module> measures another key table (keys4: the round-4 camera pass). With keys4 the cloud's points are
+# the proof's one cloud (bake/cloud_v4.npz, the same mesh, size and place in every frame), absent in the 2017 frames
+KEYMOD = importlib.import_module(sys.argv[sys.argv.index('--keys') + 1]) if '--keys' in sys.argv else keys3
+R4 = KEYMOD is not keys3
 PTS = np.load(os.path.join(HERE, '..', 'points.npz'))
 # region-scale ground: a sparse grid (sea and land read alike to the measure) out to 120 km, plus the city's points
 gx = np.linspace(-120000, 120000, 241)
 GX, GY = np.meshgrid(gx, gx)
 REGION = np.stack([GX.ravel(), GY.ravel(), np.zeros(GX.size)], 1)
 NO_DECK = set(range(22, 32))
-HERO = np.load(os.path.join(HERE, '..', 'bake', 'hero_cloud.npz'))['pts']
+HERO = np.load(os.path.join(HERE, '..', 'bake', 'hero_cloud.npz'))['pts'] if not R4 else \
+    np.load('/home/claude/q4/wt/studio/04-style/directions/proof/bake/cloud_v4.npz')['V']
+NO_CLOUD4 = set(range(23, 30))
+# R4: the 2017 office as built in round 4 (r4office.py): room x -1358..-1349.5, y -8..-0.9, floor 7.0, ceiling 9.9,
+# sampled by area at 0.2 m, plus the reader's desk top and page (z 7.76) and the house's south front (the lane side)
+def _office4():
+    P = []
+    a = np.arange
+    for x in a(-1358.0, -1349.5, 0.2):
+        for z in a(7.0, 9.9, 0.2):
+            P += [(x, -0.9, z)]
+        for y in a(-8.0, -0.9, 0.2):
+            P += [(x, y, 7.0), (x, y, 9.9)]
+    for y in a(-8.0, -0.9, 0.2):
+        for z in a(7.0, 9.9, 0.2):
+            P += [(-1358.0, y, z), (-1349.5, y, z)]
+    for x in a(-1352.5, -1352.0, 0.01):         # the printout he holds (0.21 x 0.30 m, tilted 45 deg)
+        for k in a(0.0, 0.30, 0.01):
+            P += [(x + 0.25 - k * 0.6, -7.2, 7.85 + k * 0.7)]
+    for x in a(-1353.5, -1350.0, 0.1):           # the window desk and the floor near him
+        for y in a(-7.7, -6.0, 0.1):
+            P += [(x, y, 7.76)]
+    for x in a(-1363.0, -1337.0, 0.25):
+        for z in a(0.0, 14.2, 0.25):
+            if not (7.9 < z < 9.4 and (-1355.7 < x < -1354.5 or -1352.1 < x < -1350.9)):
+                P += [(x, -8.0, z)]
+    return np.array(P)
+OFFICE4 = _office4()
 # her block's south facade sampled by area (0.5 m), not by vertex: a flat facade has few vertices, so the room keys'
 # nearest surface (the facade 12-13 m off) went unmeasured once the 85 mm lens cropped the layout rooms' points out
 _fx, _fz = np.meshgrid(np.arange(-26.0, 29.0, 0.5), np.arange(0.0, 24.4, 0.5))
@@ -37,7 +69,10 @@ STRICT = '--loose' not in sys.argv
 
 def points_for(ids, region=True):
     g = [PTS['city']] + ([REGION] if region else [])
-    if not (set(ids) <= NO_DECK):
+    if R4:
+        if not (set(ids) <= NO_CLOUD4):
+            g.append(HERO)
+    elif not (set(ids) <= NO_DECK):
         # Revision 8.4: Acts 1-3 (keys up to KF30) see the hero cloud (its baked mesh's points), Act 4 the deck
         g.append(HERO if max(ids) <= 30 else PTS['deck'])
     if set(ids) & ROOMS:
@@ -45,7 +80,7 @@ def points_for(ids, region=True):
     if set(ids) & (ROOMS | {2, 10, 15, 33, 36}):
         g.append(FACADE)
     if set(ids) & OFFICE:
-        g.append(PTS['office'])
+        g.append(OFFICE4 if R4 else PTS['office'])
     return np.concatenate(g)
 
 
@@ -193,4 +228,4 @@ def run2(keys, verbose=True):
 
 
 if __name__ == '__main__':
-    run2(keys3.KEYS)
+    run2(KEYMOD.KEYS)

@@ -1,0 +1,37 @@
+{
+ "id": 24,
+ "t": 91.2,
+ "line": "28",
+ "fam": "office",
+ "spp": 32,
+ "title_em_px": 26.6,
+ "build_s": 18.6,
+ "render_s": 24.5,
+ "text": [
+  {
+   "core_L": 0.018,
+   "ring_p95_L": 0.121,
+   "ratio": 2.54,
+   "ratio_p99": null,
+   "near16_bright_px": 0,
+   "halo_ratio": 1.0,
+   "ink_box": [
+    698,
+    213,
+    898,
+    353
+   ],
+   "title_safe": true,
+   "dark": true,
+   "label": "Attention Is All You Need (printed, recognition) (dark)",
+   "em_px": 26.6,
+   "box": [
+    698,
+    212,
+    900,
+    355
+   ],
+   "dark_method": "dark text: ring median / darkest third of the glyph mask (hand strokes 3-5 px: no eroded core)"
+  }
+ ]
+}

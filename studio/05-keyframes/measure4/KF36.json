@@ -1,0 +1,52 @@
+{
+ "id": 36,
+ "t": 141.6,
+ "line": "40",
+ "fam": "city",
+ "spp": 24,
+ "cloud41": {
+  "outer_share": 0.22,
+  "lobe_radius_px": [
+   53.7,
+   94.0,
+   155.4
+  ],
+  "band_px": 20.0
+ },
+ "place": {
+  "u": 308,
+  "v": 619,
+  "probe_p95": 0.092,
+  "probe_max": 0.17,
+  "est_ratio": 6.39
+ },
+ "build_s": 15.0,
+ "render_s": 21.5,
+ "text": [
+  {
+   "core_L": 0.919,
+   "ring_p95_L": 0.093,
+   "ratio": 6.79,
+   "near16_bright_px": 3,
+   "near16_max_L": 0.229,
+   "near16_thr": 0.22,
+   "ratio_p99": 5.12,
+   "halo_ratio": 1.0,
+   "ink_box": [
+    182,
+    577,
+    435,
+    661
+   ],
+   "title_safe": true,
+   "label": "river",
+   "em_px": 112.0,
+   "box": [
+    182,
+    576,
+    436,
+    662
+   ]
+  }
+ ]
+}

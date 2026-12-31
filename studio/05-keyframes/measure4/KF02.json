@@ -1,0 +1,58 @@
+{
+ "id": 2,
+ "t": 5.6,
+ "line": "2",
+ "fam": "city",
+ "spp": 24,
+ "cloud41": {
+  "outer_share": 0.288,
+  "lobe_radius_px": [
+   46.0,
+   80.6,
+   132.9
+  ],
+  "band_px": 20.0
+ },
+ "line_depth_m": 29.3,
+ "place": {
+  "u": 1456,
+  "v": 906,
+  "probe_p95": 0.14,
+  "probe_max": 0.193,
+  "est_ratio": 4.79
+ },
+ "streams": {
+  "n": 2,
+  "crossings": 0,
+  "min_gap_px": 125.1
+ },
+ "build_s": 19.0,
+ "render_s": 9.4,
+ "text": [
+  {
+   "core_L": 0.918,
+   "ring_p95_L": 0.064,
+   "ratio": 8.47,
+   "near16_bright_px": 0,
+   "near16_max_L": 0.15,
+   "near16_thr": 0.22,
+   "ratio_p99": 8.27,
+   "halo_ratio": 1.02,
+   "ink_box": [
+    1091,
+    840,
+    1816,
+    969
+   ],
+   "title_safe": true,
+   "label": "hamburger near me?",
+   "em_px": 74.0,
+   "box": [
+    1091,
+    839,
+    1818,
+    970
+   ]
+  }
+ ]
+}

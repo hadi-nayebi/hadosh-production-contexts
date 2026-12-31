@@ -1,0 +1,24 @@
+{
+ "id": 17,
+ "t": 64.0,
+ "line": "22",
+ "fam": "sea",
+ "spp": 24,
+ "cloud41": {
+  "outer_share": 0.33,
+  "lobe_radius_px": [
+   41.5,
+   71.1,
+   115.4
+  ],
+  "band_px": 20.0
+ },
+ "streams": {
+  "n": 2,
+  "crossings": 0,
+  "min_gap_px": 309.3
+ },
+ "build_s": 17.2,
+ "render_s": 23.2,
+ "text": []
+}

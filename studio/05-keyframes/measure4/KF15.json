@@ -1,0 +1,25 @@
+{
+ "id": 15,
+ "t": 55.8,
+ "line": "18-19",
+ "fam": "city",
+ "spp": 24,
+ "cloud41": {
+  "outer_share": 0.252,
+  "lobe_radius_px": [
+   66.9,
+   117.1,
+   192.8
+  ],
+  "band_px": 20.0
+ },
+ "words": 6,
+ "speech_streams": {
+  "n": 6,
+  "crossings": 0,
+  "min_gap_px": 23.9
+ },
+ "build_s": 14.5,
+ "render_s": 14.9,
+ "text": []
+}

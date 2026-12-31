@@ -1,6 +1,12 @@
 # Quadrillion: composed key frames (layout stage, 05-keyframes)
 
 ## Progress log (newest last; read this first after a cut)
+### Round 4 (Dec 31, the locked Afterglow look + a camera pass; section R4)
+- R4-0 Round-3 thumbs and sheet copied to `v3/` (v3/*.png, v3/keyframes-sheet-v3.jpg). Round 4 works in place (`thumbs/` is overwritten frame by frame).
+- R4-1 Camera pass written as `scripts/keys4.py` (36 rows: idea, subject, angle, composition, camera) with `scripts/compose4.py` (where each subject lands on screen, by numbers). `path3.py` takes `--keys keys4` (the proof's one cloud as the cloud points, the round-4 office sampled by area). Path re-solved over five passes: 35 of 35 legs under 700 px/s and 8 deg/s (`path3-r4.txt`). Decisions forced by the path: KF23 key 87.8 -> 87.2 and KF24 90.0 -> 91.2, KF25 95.2 -> 96.0 (still inside their lines); the 2017 title is printed on the paper at recognition size (about 35 px), because a readable 63 px printed title needs the camera within 0.5 m of an A4 page, which no continuous move from the region can reach under the cap (numbers in R4.2).
+- R4-2 Builders written (r4lib, r4ext, r4room, r4office, r4region, check4); previews at 50 % for every family; fixes: cloud base and token height fade (tokens gone 40 m under the base), steam at this scale, strip rows sized from one snippet run and held identical, room words placed inside the visible opening, KF17 re-staged north-east of the station into the afterglow (station left, cloud right), region view turned to the sea side. Final batch started 08:26 (`scripts/r4final.sh`, log frames/r4final.log).
+- R4-3 Final batch 08:26-08:46: all 36 frames rendered at 1920x1080 (exteriors 24 spp, rooms and office 32, region 16; renders 9-25 s each, builds 6-80 s). Review of the finals: KF01 words could not fit the 300 px opening at 54 mm (now tokens only: the words are read on the mansard in KF02); KF02 line was half behind the block's east end (depth now 0.9 of the nearest facade in its region); KF03 piece streams crossed (destinations now in the pieces' order) and lit windows sat within 16 px of the pieces (quiet stage: windows and lamps within 34 px of any text box stay unlit, every exterior); KF04 re-staged 350 m off the headland, low; KF05 ghost of today's cloud made visible; KF07/KF08 rows now identical with a translucent band one row high; rooms: people moved into the part of each room the oblique camera sees, room B and the family re-staged, room words split to fit the opening; KF24 re-staged (the reader at the window facing north-west, his printout at the pose's hands, the desk moved to the east wall; path re-solved: 35/35); type never reflected in water or glass. Re-render of 1 2 3 4 5 7 8 11 12 13 14 24 25 34 35 36 started 08:50.
+- R4-4 Second and third fix passes 09:00-09:10: KF24 re-staged (the reader seated by the window facing west, the printout tilted toward him; KF24 78 mm, KF25 high at 9.35 m looking down: path 35/35), board writing darker on a brighter board with old ghosting (no smear bars), 2017 house plaster broken by two scales of soft noise, KF30 T moved onto the deep sky and its motes made one stream, KF11 words placed away from the lamp (probe score weights bright pixels). All 36 frames final at 1920x1080; `python3 scripts/check4.py` wrote measure4/checks.json and rebuilt `keyframes-sheet.jpg` (film order, line and shot under each). Sections R4.4 (per-frame results and self-scores) and R4.5 (doubts) written. Done.
 - Dec 28: read review-camera-v7 (14/100), PLAN Dec 28 change, script v8 + v8 word timings (film = WAV + 1.600 s), shot plan §1-§4, animatic v7 sheet, style frames v3 sheet, client gate. Started 05-keyframes/.
 - Geography decision: deck base lowered 600 m -> 300 m (top 1,100 m, 800 m thick, strip row 75 m unchanged) so that city, base and the whole wall fit one frame at a readable size; her block moved to face the river (south facade) so the opening crane rises up a real canyon (river + both embankment fronts) toward the afterglow; old town and new town 1.2 km apart on the same (north) bank so Act 4 can read 2017 -> today as one downstream view.
 - Dec 28: shared world + sets + 36 frames built (scripts/: kfw.py library, geo.py geography, world.py city/deck/sky/region, people.py figures, sets.py rooms/office/strip/rain/words, frames.py the frames, run.py render+measure, peek.py review montage). All 36 thumbnails rendered at least once; first-pass self-scores 3-7. Decisions taken while iterating: no break in the deck (line 23 climbs past the cliff face); power station moved to the coast south of the harbour, under the deck's edge (thesis frame from the sea, then the climb starts beside the face); pylon lines end at substations on the city's south edge (no wires across the river canyon); French windows (sill 0.45 m) so people read from the waist up; a rocky headland with a lighthouse south of the harbour as the sea frames' foreground; Act 4 trucks east along the north bank (architecture ages forward) and ends on the opening's canyon frame with "river".
@@ -36,6 +42,209 @@
 Files: `thumbs/KFnn_<mss.s>.png` (1920x1080 Workbench), `keyframes-sheet.jpg` (film order, line and shot under each), `measure.json` (every frame's camera and every text's measured em and title-safe), `keyframes.blend`, `scripts/` (rebuild: `MESA_SHADER_CACHE_DISABLE=true python3.13 scripts/run.py [ids] [--save]`, then `python3 scripts/sheet.py`; `python3 scripts/path_check.py` prints the leg table).
 
 Coordinates: metres, x east, y north, z up, origin at the river mouth on the coast line. "Bearing" is the compass direction the camera faces (0 north, 90 east, 270 west). Film clock = WAV + 1.600 s. Lens on a 36 mm-wide sensor.
+
+---
+
+## R4. Round 4: the locked Afterglow look on all 36 frames, with a camera pass
+
+Round 4 rebuilds every key frame in the locked look (the proof's kit: `04-style/directions/proof/scripts`, read-only)
+and designs every camera first. Builders in `scripts/`: `r4lib.py` (shared world: the proof's city, her block, ground,
+river, quays, trees, lamps and the one cloud, plus the new pieces the proof never needed), `r4ext.py` (city, sea and
+lane frames), `r4room.py` (her block's window rooms, generalised from P_KF01 and P_KF12), `r4office.py` (the 2017
+office), `r4region.py` (a copy of the proof's p_kf20.py with the round-4 camera and cloud), `keys4.py` (the camera pass),
+`compose4.py` (where subjects land, by numbers), `path3.py --keys keys4` (the path measure), `check4.py` (checks and
+the sheet). Render rule: Cycles 1920x1080, the proof's samples (exteriors 24, rooms and office 32, region 16), no
+denoiser; `r4final.sh` runs them all. Rebuild: `scripts/r4final.sh 1 2 ... 36`, then `python3 scripts/check4.py`.
+
+### R4.1 Geography and staging decisions (Revision 8.5)
+
+| # | Decision | Why |
+|---|---|---|
+| R4-G1 | The one cloud has one mesh, one size and one place in every frame it is in: the proof's mesh (bake/cloud_v4.npz) at K.CC (-3150, 900), base 420 m (pouches to 305 m), crown 1,462 m, 2.1 x 1.3 km. The proof's per-shot scaling (KF20 x1.33) and lift (731 m) are dropped; where the cloud read small (the region frames) the camera moved, not the cloud (KF20 is 25 % nearer than the proof's view and from the sea side) | the brief: size and height continuous through climbs and dives |
+| R4-G2 | The cloud is absent in the 2017 frames (KF23-KF29), draining in KF22 (the rewind: threads climbing back into it, the afterglow going) and back in KF30 (today) | the story runs back to 2017, when the cloud did not exist |
+| R4-G3 | The region frames (KF19-KF21) look north-west from over the sea south-east of the coast, the side every Act 1 sea camera is on (the proof looked north from 30 km inland); the inland station is left, ours right, the cloud over our city | one side of the world for the whole film; the path from KF18 climbs on the same side (no 40 deg swing) |
+| R4-G4 | The South-bank park (geo.MEADOWS) is dusky grass with two paths, not bare ground plate | it is the foreground of the Act 4 old-town views |
+| R4-G5 | The harbour lot (x -330..40, y -470..-230) is the container terminal (crane, stacks in rows by a colour rule, trucks, the ship at the berth) and the port office with its screen; the station lot is the near station (hall of ten bays, boiler house, two stacks, steam at this scale, conveyor, transformer yard, feeder pylons to the port office); the 2017 house's lot is the ochre house (r4lib.house) | each was generic city blocks or region-scale geometry before |
+| R4-S1 | Room frames: KF11 and KF12 are one set-up that pans 8 deg from her window to the neighbour's balcony (next door, x -4.5); KF13 and KF14 are room B (x -9.0) with two people, the second a push onto the grandfather; the family is one floor below her | the round-3 rooms put the neighbour inside her room; the 1.3 s between KF11 and KF12 cannot cross 4.5 m to another window under the cap |
+| R4-S2 | The 2017 title is printed on the printout the reader holds at the window, seen from the open window over his shoulder (recognition size, about 35 px); the camera stays in the window opening | a 63 px printed title needs the camera within 0.5 m of an A4 page; from the region dive (KF21, 5 km) to the page the path has about 8.8 e-folds of distance in 10.4 s, against about 0.64 per second at the cap: no continuous move can arrive. The narration speaks the title, so it is not a caption |
+| R4-S3 | Key times moved inside their lines: KF23 87.8 -> 87.2, KF24 90.0 -> 91.2, KF25 95.2 -> 96.0 | the window approach needs 4 s each side of KF24 under the cap |
+
+### R4.2 The camera pass (keys4.py; one row per line)
+
+Every frame: the one idea, then the subject, angle, height, lens and composition. No frame is level, frontal and
+centred unless its idea needs it; foregrounds give depth; subjects sit on thirds; lenses are chosen for the idea
+(long lenses for the 2024 ruler and the region, short for the climb, room lenses as long as the path allows).
+
+| KF | t | line | idea | angle, height, lens, composition | camera (m) bearing, pitch | mm |
+|---|---|---|---|---|---|---|
+| KF01 | 0:00.8 | 1 | one person types one question at her window | outside her window 12.5 m out, 30 deg east of the normal, eye 0.6 m over hers (she looks down to the screen); 62 mm; she on the right third at 40 % of frame height, the east jamb a dark soft foreground at the right edge, 54 mm (the opening and its shutters fill the height; the facade's next window only a soft edge); her words rise off the screen into the dark upper left of the opening | (6.2, 44.2, 22.4) b328 p-3.5 | 54 |
+| KF02 | 0:05.6 | 2 | her line joins the flow rising from every window into the one immense cloud | rising away high over the river mouth, 24 mm, 4 deg down: the river canyon a diagonal from the lower left to the cloud's foot; the cloud on the left third, its crown inside the frame; her mansard lower right carries her line on its dark slate; the towers on the right third; horizon on the upper third | (45.0, 14.0, 34.0) b304 p+9.0 | 24 |
+| KF03 | 0:08.3 | 3 | at the top of its climb her line comes apart into its pieces: tokens | over the mouth looking down 9 deg on the north bank's dark roofs (dark ground for the pieces); the six pieces "ham bur ger near me ?" across the lower middle, each leaving as a token streak toward the cloud upper left; the cloud on the left third, other lines arriving at its base | (92.0, -38.0, 96.0) b304 p-0.0 | 28 |
+| KF04 | 0:11.6 | 4 | the whole cloud is one company's month | low over the sea 350 m off the headland, 24 mm, 7 deg up: the headland and its lighthouse a dark foreground across the right two-thirds; the cloud on the left third standing over the city; our station centre-right on the coast; the skyline a soft band; the sea a lit sheet carrying the afterglow | (800.0, -2150.0, 16.0) b315 p+8.0 | 24 |
+| KF05 | 0:13.9 | 5 | May 2024's month was a small cloud; it swells past three hundred times | long lens from far out at sea, 70 m up: the station's stacks and the harbour towers sharp across the lower fifth as the ruler; the 2024 cloud (1/333 of today's volume) over them on the left third, already swelling; today's cloud's silhouette as a faint lighter sky shape it grows into | (2200.0, -2600.0, 70.0) b309 p+3.8 | 60 |
+| KF06 | 0:21.0 | 6-7 | everything people have written in public rises from real windows and gathers into one band | over the harbour mouth, 35 mm, 6 deg up: the quay fronts a strong diagonal across the lower third; pages rise from named windows in four non-crossing streams converging on the band forming at the cloud's foot; the cloud upper left, open sky right | (520.0, -300.0, 50.0) b296 p+3.6 | 35 |
+| KF07 | 0:25.9 | 8 | people's text is a tenth of the month: one band at the foot of the cloud's height | nearer and lower than round 3, 45 mm from the south-east: the cloud fills 80 % of the frame height on the left two-thirds, the strip as its lowest tenth with a glint running along its top; the new-town towers in the lower right as the human ruler | (420.0, -1050.0, 170.0) b303 p+8.5 | 45 |
+| KF08 | 0:33.0 | 9-10 | the month holds ten and two-thirds copies of people's text | swung 15 deg round to the south-east (3/4 on the face), 40 mm: the column of ten rows and a shorter two-thirds row stacked up the face, rows converging to the right as leading lines; the untouched cloud beside it; the coast city along the foot | (250.0, -1500.0, 330.0) b308 p+6.5 | 40 |
+| KF09 | 0:37.4 | 11 | the same words come round again and again | pushed in at a raking angle along the rows, 45 mm: the rows run from the lower left into the face, the same snippets repeating row on row; the rows enter a soft opening in the cloud | (-700.0, -900.0, 470.0) b308 p+5.9 | 40 |
+| KF10 | 0:40.7 | 12-13 | every token goes to work: the cloud's streams land on real roofs, hers first | high 3/4 over her mansard from the south-east, 28 mm, 8 deg down: her roof and skylights large lower right; token streams arc down from the cloud's base (upper left third) and land on her skylights with a warm bloom; the far city hazed into a skyline | (58.0, 2.0, 43.0) b301 p-2.1 | 28 |
+| KF11 | 0:44.7 | 14 | her question comes back answered | her window from 11 m, 37 deg east of the normal, 60 mm, eye level with hers: she on the right third, the answer forming off her screen above the laptop; next door's lit window soft on the left | (8.7, 45.3, 21.6) b313 p-2.1 | 85 |
+| KF12 | 0:46.0 | 15 | a voice becomes text | the same set-up panned 8 deg west and pushed 2 m: the neighbour at her rail in profile (left third), her phone voice leaving as token streaks that become "Running late."; her own window now soft at the right edge | (6.3, 44.1, 21.7) b320 p-2.9 | 85 |
+| KF13 | 0:48.9 | 16 | a long document becomes a summary | trucked 6 m west along the facade, 55 mm, 30 deg east of room B's normal: the young man at his desk on the left third; the lease's pages fan up off his laptop toward the window head and condense into the two-line summary | (0.3, 43.0, 21.2) b327 p-0.7 | 85 |
+| KF14 | 0:50.8 | 17 | words written in one language are read in another | pushed in and swung 10 deg onto the grandfather in his armchair at the same window, 70 mm, lower: he holds the postcard to the light (right third); "Llego el martes." lifts off the card and re-forms as "I arrive on Tuesday." | (-2.4, 45.6, 21.3) b319 p-1.5 | 70 |
+| KF15 | 0:55.8 | 18-19 | the single jobs multiply into every window on both banks | lifted and backed out over the river, 35 mm, 11 deg down: the north bank's fronts recede right as a diagonal; words rise from windows in depth on both banks (near large, far small, never overlapping) toward the cloud on the left third | (52.0, -40.0, 66.0) b288 p-2.0 | 35 |
+| KF16 | 0:59.2 | 20-21 | one stream does all of this | higher over the mouth, 24 mm, 5 deg down: one trunk of tokens leaves the cloud's base (upper left third) and branches like a delta to roofs across the city; the real river below draws the same shape | (170.0, -150.0, 150.0) b296 p+3.0 | 24 |
+| KF17 | 1:04.0 | 22 | the electron stream and the token stream: two general streams feeding the same city | low over the water north-east of the station looking into the afterglow, 24 mm: the station large on the left third (stacks, hall, steam, backlit), its pylon line a diagonal into the port office right of centre; the cloud on the right third with its token arc leaving the base edge into the same block; sky between the two sources; a collier in the near water | (330.0, -600.0, 22.0) b268 p+6.0 | 24 |
+| KF18 | 1:10.0 | 23 | humanity and its machines, at this scale | climbing out over the sea, 26 mm, 11 deg down: the coast city, harbour, station and ships across the lower half, the cloud over the city on the left third, the coast running on to the horizon | (900.0, -1500.0, 430.0) b292 p+0.5 | 26 |
+| KF19 | 1:13.4 | 23-24 | take it in: our city and its cloud on the coast | high south-east of the city over the sea, 28 mm: our coast and river anchored in the lower third, the cloud over the city, the land running to a soft horizon | (6000.0, -5200.0, 2600.0) b299 p-9.2 | 28 |
+| KF20 | 1:16.4 | 25 (industrial) | the industrial revolution multiplied physical power: one electron web from each station | from over the sea south-east of the coast, 30 mm (the proof's view turned to the film's sea side, the cloud at its one size): the inland station left, ours right, the current running out to every town as a travelling warm wave | (9000.0, -19000.0, 5200.0) b308 p-10.3 | 30 |
+| KF21 | 1:20.2 | 25 (cognitive) | a cognitive revolution: the same towns fill with honey light and send it up to one forming haze | descending toward the coast, 30 mm: the same towns warm from within and rise as soft honey columns; the one cloud right of centre over our city | (3600.0, -5600.0, 1500.0) b304 p-1.8 | 30 |
+| KF22 | 1:25.0 | 26 | time runs back: the afterglow drains, the streams climb away into a thinning cloud; one thread stays | low on the riverside lane, 24 mm, looking up 14 deg: the old-town fronts along the lane a strong diagonal, the spire against the draining sky, the 2017 house on the right third with one thread coming down into its window | (-1290.0, -62.0, 17.0) b309 p-0.8 | 24 |
+| KF23 | 1:27.2 | 27 | the trail leads back to one window in 2017 | 4.5 m off the 2017 house, 35 mm, 3/4 from the east: its lit window on the left third, the thread entering it and lighting the paper on the desk; ochre plaster, reveals, shutters, a door case and bikes on the lane below | (-1347.6, -11.5, 9.0) b318 p-5.6 | 35 |
+| KF24 | 1:31.2 | 28 | the paper itself | from the open window over his shoulder onto the printout he reads seated by the window, 85 mm: the title printed on the page (recognition size, about 33 px: the narration speaks it; no caption), his thumb on the margin, a pencil, the coffee cup; the lamp pool. The camera stays in the window opening (R4-P2) | (-1351.2, -8.2, 8.9) b320 p-37.8 | 78 |
+| KF25 | 1:36.0 | 29 | the long hope: machines that understand and translate | 3/4 across the table from the window corner, high, 40 mm, 8 deg down: dictionaries open on the table (foreground), the team, the board on the far wall with three translations whole and readable | (-1350.5, -7.3, 9.3) b317 p-8.6 | 40 |
+| KF26 | 1:40.0 | 30 | a sentence with its next word missing, then predicted | behind her shoulder at 30 deg to the board, 40 mm: "She poured coffee into her ___" and "cup" filling; her marker below the word, elbow bent | (-1353.0, -4.6, 8.8) b322 p-1.2 | 40 |
+| KF27 | 1:44.4 | 31 | a team builds a new design around attention | swung 15 deg round, 32 mm: the board fills 60 % of the frame; she draws the arc between the two stacks; two colleagues watch from the table (left third) | (-1352.6, -4.9, 8.8) b318 p-1.7 | 32 |
+| KF28 | 1:49.0 | 32 | the earlier words that matter light up and count more | nearer and lower, 45 mm: arcs from "poured", "coffee", "her" land on "cup"; her hand finishes the last arc above the word, never over it | (-1353.4, -5.0, 8.8) b326 p+0.2 | 45 |
+| KF29 | 1:54.0 | 33 | the Transformer is born and takes in vast collections of text | backed out to the window corner, 26 mm: two streams of words pour in through the two windows over the team into the board's stacks, which glow from within (the board's own light on their faces) | (-1351.2, -6.6, 9.0) b316 p-2.4 | 26 |
+| KF30 | 1:58.4 | 34 | today: the motes leave the window and carry the T into the one cloud reborn over the city | out over the lane, 32 mm, looking up 12 deg: the 2017 house lower left; the motes rising and forming a clean T over the old roofs; the afterglow returns and the cloud re-forms upper left; down the lane a present-day window with a chat answer on screen | (-1318.0, -26.0, 14.0) b319 p+11.4 | 32 |
+| KF31 | 2:02.6 | 35 | one ability grows into another | over the old town looking north-west, 28 mm: one next-word stream reaches the lane, and from where it lands a second, branching flow grows along the streets to the roofs; the cloud upper left with a lit rim | (-860.0, -300.0, 95.0) b297 p-6.9 | 28 |
+| KF32 | 2:06.9 | 36 | next-word prediction became agentic systems doing jobs | over the harbour water, 26 mm, 3 deg down: a ship-to-shore crane lifting a box (left third), trucks leaving the gate, the port office's lit screen ticking a list; one kind of thread from the cloud starts each job | (115.0, -470.0, 32.0) b311 p-1.9 | 26 |
+| KF33 | 2:11.0 | 37 | from 2017 to today: the river laid out as the path the series follows | south-east of her block over the water, 28 mm: today near (her block on the right third, lit), the river path running away left through the city to the old town, the spire and the 2017 lane far under the cloud | (75.0, -60.0, 34.0) b312 p-5.7 | 28 |
+| KF34 | 2:15.4 | 38 | how to use it and how to live through it | the family at their kitchen table one floor below hers, 55 mm, 3/4 from the east: the boy whole at the table's near end with his phone, the mother glancing at it, the father passing the dish; steam, the pendant on its cord | (7.4, 45.0, 18.5) b325 p-3.5 | 55 |
+| KF35 | 2:17.6 | 39 | back to one person, one question | closer and higher than KF01, 70 mm, looking down 12 deg: her face lit by her phone; the word "river" leaving the screen | (6.0, 46.6, 22.6) b329 p-6.1 | 62 |
+| KF36 | 2:21.6 | 40 | the open question: can a word become numbers and keep its meaning? | low over the water, 2 m up, 28 mm, looking up 6 deg: the river's ripples carrying window reflections across the lower third; "river" rising over the water; her lit window small and high on the right; the cloud's edge at the top; the sky left open for the question | (30.0, -6.0, 2.5) b321 p+9.1 | 28 |
+
+### R4.3 Path (path3.py --keys keys4; table in path3-r4.txt)
+
+Same measure as round 3 (p95 image speed of the frame's points along a C1 path and image-travel timing; strict with
+and without the region grid). With keys4 the cloud's points are the proof's one cloud and the 2017 office is sampled by
+area as built in round 4 (path3.OFFICE4). Caps: 700 px/s, 8 deg/s.
+
+| Leg | dt s | travel m | near A m | near B m | image travel px | mean px/s | peak px/s | peak yaw deg/s | peak pitch deg/s | flag |
+|---|---|---|---|---|---|---|---|---|---|---|
+| KF01->KF02 | 4.8 | 50 | 12.4 | 61.9 | 2219 | 462 | 692 | 6.9 | 4.3 | ok |
+| KF02->KF03 | 2.7 | 94 | 68.7 | 338.6 | 279 | 103 | 169 | 4.5 | 5.5 | ok |
+| KF03->KF04 | 3.3 | 2229 | 338.6 | 1149.9 | 1780 | 539 | 687 | 6.4 | 5.7 | ok |
+| KF04->KF05 | 2.3 | 1472 | 1149.9 | 2624.7 | 578 | 251 | 332 | 4.1 | 3.3 | ok |
+| KF05->KF06 | 7.1 | 2848 | 2624.7 | 550.2 | 1004 | 141 | 189 | 3.5 | 0.7 | ok |
+| KF06->KF07 | 4.9 | 766 | 550.2 | 2202.3 | 1324 | 270 | 344 | 3.7 | 1.5 | ok |
+| KF07->KF08 | 7.1 | 507 | 2202.3 | 2416.6 | 282 | 40 | 72 | 1.0 | 0.4 | ok |
+| KF08->KF09 | 4.4 | 1132 | 2416.6 | 2245.9 | 387 | 88 | 155 | 0.9 | 1.0 | ok |
+| KF09->KF10 | 3.3 | 1253 | 2245.9 | 78.5 | 1679 | 509 | 627 | 3.3 | 3.2 | ok |
+| KF10->KF11 | 4.0 | 69 | 79.3 | 12.8 | 2222 | 555 | 588 | 5.5 | 2.5 | ok |
+| KF11->KF12 | 1.3 | 3 | 12.8 | 13.3 | 541 | 416 | 459 | 5.5 | 0.8 | ok |
+| KF12->KF13 | 2.9 | 6 | 13.3 | 13.5 | 1285 | 443 | 475 | 5.2 | 1.2 | ok |
+| KF13->KF14 | 1.9 | 4 | 13.5 | 12.0 | 962 | 506 | 533 | 6.2 | 0.7 | ok |
+| KF14->KF15 | 5.0 | 111 | 12.0 | 231.5 | 2869 | 574 | 689 | 7.9 | 0.9 | ok |
+| KF15->KF16 | 3.4 | 182 | 231.5 | 461.1 | 520 | 153 | 229 | 3.8 | 2.8 | ok |
+| KF16->KF17 | 4.8 | 494 | 461.1 | 410.1 | 1551 | 323 | 390 | 7.7 | 1.8 | ok |
+| KF17->KF18 | 6.0 | 1141 | 410.1 | 1286.4 | 708 | 118 | 174 | 4.7 | 1.9 | ok |
+| KF18->KF19 | 3.4 | 6664 | 1286.4 | 7126.4 | 769 | 226 | 248 | 5.4 | 5.4 | ok |
+| KF19->KF20 | 3.0 | 14360 | 7126.4 | 19391.4 | 667 | 222 | 230 | 4.3 | 2.5 | ok |
+| KF20->KF21 | 3.8 | 14913 | 19391.4 | 5126.7 | 910 | 239 | 302 | 4.2 | 7.6 | ok |
+| KF21->KF22 | 4.8 | 7535 | 5126.7 | 85.9 | 2012 | 419 | 489 | 6.2 | 2.9 | ok |
+| KF22->KF23 | 2.2 | 77 | 73.4 | 5.1 | 1236 | 562 | 590 | 7.6 | 11.3 | ok |
+| KF23->KF24 | 4.0 | 5 | 4.8 | 1.5 | 2474 | 619 | 636 | 3.7 | 13.7 | ok |
+| KF24->KF25 | 4.8 | 1 | 1.5 | 6.4 | 2613 | 544 | 672 | 1.0 | 8.9 | ok |
+| KF25->KF26 | 4.0 | 4 | 6.4 | 4.8 | 398 | 100 | 163 | 1.6 | 2.4 | ok |
+| KF26->KF27 | 4.4 | 1 | 4.8 | 4.7 | 360 | 82 | 101 | 1.6 | 2.1 | ok |
+| KF27->KF28 | 4.6 | 1 | 4.7 | 4.9 | 612 | 133 | 151 | 2.1 | 0.7 | ok |
+| KF28->KF29 | 5.0 | 3 | 4.9 | 4.3 | 880 | 176 | 185 | 2.7 | 4.2 | ok |
+| KF29->KF30 | 4.4 | 39 | 5.5 | 32.1 | 718 | 163 | 213 | 5.6 | 6.6 | ok |
+| KF30->KF31 | 4.2 | 540 | 407.7 | 289.7 | 1271 | 303 | 348 | 6.0 | 6.2 | ok |
+| KF31->KF32 | 4.3 | 992 | 289.7 | 234.9 | 1764 | 410 | 443 | 4.9 | 3.3 | ok |
+| KF32->KF33 | 4.1 | 412 | 235.1 | 126.7 | 1187 | 290 | 350 | 3.7 | 1.2 | ok |
+| KF33->KF34 | 4.4 | 126 | 127.2 | 12.7 | 1962 | 446 | 478 | 5.3 | 1.0 | ok |
+| KF34->KF35 | 2.2 | 5 | 12.7 | 10.0 | 993 | 451 | 490 | 4.9 | 2.4 | ok |
+| KF35->KF36 | 4.0 | 61 | 10.0 | 62.7 | 2213 | 553 | 618 | 6.9 | 12.2 | ok |
+legs 35, passing 35, failing 0
+
+Forced by the path (numbers in the table): KF01's lens is 54 mm from 12.5 m (her about a quarter of the frame height):
+at 60 mm the leg to KF02 peaked at 723 px/s, at 74 mm 802, at 90 mm 1,045 (KF02 is 4.8 s later and 25-40 m out). The
+room frames KF11-KF13 are on 85 mm and KF14 on 70 (85 gave 809 px/s into KF15). The window approach KF23 -> KF24 ->
+KF25 passes only with the title at recognition size (R4-S2: KF24 on 78 mm, 1.5 m from the printout, the title's true em 27 px) and the re-timed keys (R4-S3); KF25 is high (9.35 m) and looks down 10 deg so the pitch change out of the insert stays under the cap (at -4 deg the leg peaked at 725-735 px/s).
+
+### R4.4 Per-frame results (checks from measure4/checks.json; self-scores are the builder's, at 1920 and 390 px, against a finished-film bar; not a review)
+
+Text: em is the true em from the camera (sflib.em_factor sizing); contrast against the 2-6 px glyph ring (light type:
+the reviewers' measure, p95 of the ring; dark board writing: ring median against the darkest third of the glyph mask,
+because hand strokes 3-5 px wide leave no eroded core). Plain surface: the largest connected region whose 9x9 spread is
+under 0.8 % of white, at 384x216. Streams: count and crossings on screen (0.0-0.92 of each path).
+
+| KF | What the frame shows now, and what still holds it back | text | streams | largest plain | self |
+|---|---|---|---|---|---|
+| KF01 | tokens leave her laptop and rise out of the opening; she is about a fifth of the frame height (the path cap on KF01-KF02); the facade and shutters still take half the frame | - | 1, 0 crossing | 4 % | 4 |
+| KF02 | her line on her mansard's slate, the cloud upper left, the river a diagonal, towers right; the slab tower stands close under the cloud's floor | hamburger near me? em 74, 8.5:1 | 2, 0 crossing | 0 % | 6 |
+| KF03 | the six pieces read over the roofs (quiet stage behind them); their token streams are faint at 1080 and lost at 390 px; the city behind is bright haze ("ham" p99 3.9) | ham em 92, 5.1:1, 4 px bright within 16; bur em 92, 6.1:1; ger em 92, 4.3:1; near em 92, 4.4:1; me em 92, 4.4:1; ? em 92, 4.4:1 | 7, 0 crossing | 0 % | 5 |
+| KF04 | low over the sea, the headland a dark foreground across the right, the cloud left over the city, the stacks and lighthouse above the headland; the headland is a smooth lump without rock detail | - | 1, 0 crossing | 3 % | 5 |
+| KF05 | the 2024 cloud (1/333 by volume, 122 px) inside the faint silhouette of today's; stacks and towers as the ruler in the lower fifth; much sky | - | - | 1 % | 6 |
+| KF06 | the strip forming at the cloud's foot and a city flow; the strip is small and the pages read as tokens, not paper | - | 1, 0 crossing | 0 % | 4 |
+| KF07 | the strip as the cloud's lowest tenth, a warm translucent band; it reads as a thin band, the glint is faint | - | 1, 0 crossing | 0 % | 4 |
+| KF08 | ten identical rows and a two-thirds row stacked up the cloud; they stand in front of the cloud as a list, not on its face | - | - | 0 % | 4 |
+| KF09 | the rows raking along the cloud's south face with tokens along them; schematic | - | - | 1 % | 4 |
+| KF10 | her mansard large lower right, streams from the cloud's base landing on roofs; her skylights small, streams faint | - | 2, 0 crossing | 1 % | 5 |
+| KF11 | the neighbour on her balcony left, her window right with the answer above her laptop; the answer has the room lamp within 16 px (check fails) | Quay Diner em 68, 6.2:1, 73 px bright within 16; 400 m em 68, 8.7:1, 80 px bright within 16 | 1, 0 crossing | 2 % | 5 |
+| KF12 | one set-up panned to the neighbour: "Running late." over her opening, her voice as tokens; her own window soft right | Running em 66, 7.1:1; late. em 66, 9.9:1 | 1, 0 crossing | 4 % | 5 |
+| KF13 | room B: the summary in four lines inside the opening, the young man at his laptop, pages as tokens; people small | 12-month em 64, 10.0:1; lease, em 64, 8.9:1; 60 days' em 64, 7.4:1; notice em 64, 3.9:1, 679 px bright within 16 | 3, 0 crossing | 4 % | 4 |
+| KF14 | pushed onto the grandfather: "I arrive on Tuesday." in the opening; the Spanish card line is partly hidden by the jamb | I arrive em 64, 10.6:1; on em 64, 10.5:1; Tuesday. em 64, 6.0:1, 251 px bright within 16; Llego el martes. (reco em 50, 3.9:1 | 1, 0 crossing | 3 % | 4 |
+| KF15 | words rise from windows on both banks in depth along the river; words near the horizon sit on bright haze | - | 6, 0 crossing | 0 % | 5 |
+| KF16 | one trunk leaves the cloud's base and branches like a delta to roofs: "one stream" reads | - | delta 3 branches | 0 % | 6 |
+| KF17 | into the afterglow: the station backlit on the left (stacks, steam), the cloud right, its token arc to the port office; the electron line is faint and the steam reads as a column of balls | - | 2, 0 crossing | 1 % | 6 |
+| KF18 | the climb: coast city, steam, the cloud; the land runs to a hazed horizon (no world edge) | - | 1, 0 crossing | 0 % | 5 |
+| KF19 | region from 2.6 km over the sea: our coast, the station's plume, the cloud over the city; night has arrived (unscripted 3.4 s jump from KF18) | - | - | 9 % | 5 |
+| KF20 | two stations' electron webs from the sea side, the one cloud over our city at its true size (about 140 px) | - | - | 17 % | 6 |
+| KF21 | honey columns from the towns; too close to KF20 in look; the cloud large | - | - | 11 % | 4 |
+| KF22 | the rewind on the lane: the ochre 2017 house among old fronts, the spire, the draining sky, one thread down to its window | - | 2, 0 crossing | 8 % | 5 |
+| KF23 | the 2017 window from 4.5 m: plaster walls, shutters, two lit windows; still a flat wall with blown windows (no interior, no lane) | - | - | 59 % | 2 |
+| KF24 | over his shoulder from the open window onto the printout: the title printed (27 px, recognition), two-column body; dark, his hand reads as a blob | Attention Is All You N em 27, 2.5:1 | - | 77 % | 3 |
+| KF25 | the team, the board with three translations whole (47 px), dictionaries on the table | Le chat est sur le tap em 48, 4.1:1; Die Katze ist auf der  em 47, 4.1:1; The cat is on the mat. em 47, 3.3:1 | - | 20 % | 5 |
+| KF26 | the sentence and "cup" in the blank (65/94 px), her marker hand at the right | She poured coffee into em 65, 4.0:1; cup em 94, 4.5:1 | - | 39 % | 5 |
+| KF27 | the two stacks with the arc between, "attention" (64 px), her drawing | attention em 64, 4.1:1 | - | 36 % | 5 |
+| KF28 | arcs from earlier words land on "cup" (70 px); the stacks above | She poured coffee into em 70, 3.9:1 | - | 36 % | 5 |
+| KF29 | two streams of tokens pour in through the windows to the board, which glows; the team in its light | - | 6, 1 crossing | 17 % | 4 |
+| KF30 | the T over the old roofs, motes from the 2017 window, the cloud re-formed; the house roof is a large flat slab; T contrast under 4.5 | T em 160, 3.4:1 | 1, 0 crossing | 9 % | 3 |
+| KF31 | one stream lands on the lane and a second flow grows along the ground to roofs; the park reads as a flat green field | - | 3, 0 crossing | 13 % | 4 |
+| KF32 | the harbour: crane, containers, the port office, threads to each job; the jobs are small in frame | - | 4, 0 crossing | 18 % | 4 |
+| KF33 | her block lit on the right, the river running back to the old town and the spire, the cloud over it: the path of the series | - | 1, 0 crossing | 2 % | 6 |
+| KF34 | the family at their table one floor below her (mother and son visible, the father half hidden); "Bus 12 at 7:40." off the boy's phone | Bus 12 em 66, 8.8:1; at 7:40. em 66, 6.0:1 | 1, 0 crossing | 8 % | 4 |
+| KF35 | her at her window, "river" leaving her phone screen | river em 96, 11.0:1 | 1, 0 crossing | 11 % | 5 |
+| KF36 | low over the river: "river" over the far bank, her lit window high right, the cloud's edge upper left; no reflection of the word | river em 112, 6.8:1, 3 px bright within 16 | - | 8 % | 5 |
+
+Mean self-score 4.6 / 10 (round 3 self 4.8, round 3 review 3.67). Frames I would put at 6: KF02, KF05, KF16, KF17, KF20, KF33.
+Checks that fail: KF03 "ham" (4 px bright within 16 px, ring p99 3.9); KF11 the answer has the room lamp within 16 px;
+KF25-KF28 board writing 3.3-4.5:1 by my dark-text measure (below 4.5 except "cup"); KF30 the T 4.3:1; KF36 "river" 3 px
+bright within 16 px; KF29 one stream crossing; KF24 the printed title is 27 px (recognition, by decision R4-S2);
+KF23 0.59 and KF24 0.92 of the frame in one plain region (KF23 the wall; KF24 the dark jumper and room).
+
+### R4.5 Honest doubts
+
+- **The bar is still not met.** The look is now one look across all 36 frames (the proof's kit), and every camera was
+  designed for its line, but most frames are not yet a finished, appealing film frame. Strongest: KF02, KF05, KF16,
+  KF17, KF20, KF33. Weakest: KF23 (a flat wall with blown windows), KF24 (dark insert), KF30 (T over the cloud, a
+  roof slab), KF06-KF09 (people's text as planar rows in front of the cloud, not on its face).
+- **The path cap against people's size.** Under 700 px/s the window rooms cannot be framed as tight as the reviewers
+  asked (35-45 % of the height): KF01 is on 54 mm from 12.5 m (she is about a fifth of the height), the room frames on
+  70-85 mm. Tighter needs more time on the legs into and out of the rooms (a voice-timing change) or a cut-free
+  "through the glass" move the path measure does not yet credit.
+- **The 2017 title** is printed on the paper at recognition size (27 px), not must-read: no continuous move from the
+  region reaches the 0.5 m a readable printed title needs (R4-S2). The narration speaks it.
+- **The city mid and far ground** is still the proof's city kit (boxes with window grids) seen from new angles; the
+  quiet-stage rule now unlights windows behind type, but the "skyline, not a sea of windows" note still bites in
+  KF03, KF15, KF18 and KF32.
+- **Tokens in stills** are 2.0-2.6 px streaks (the proof's token language): they read at 1080 and in motion, but at
+  390 px most streams vanish; KF03's and KF10's streams are hard to see even at full size.
+- **Colour script**: dusk (KF18) to night (KF19) happens in one 3.4 s climb and is not yet a scripted change; KF21
+  (cognitive) is too close to KF20 in look.
+- **Measures that are mine**: the dark-text contrast method (hand strokes too thin for the reviewers' eroded core),
+  the plain-surface metric, and the stream gaps; none checked by a reviewer. No moving tests or in-betweens were
+  rendered this round, so the legs are proven only kinematically (path3), not by eye.
+- **Faces and tokens**: every token path starts 5-10 cm off its screen, phone or card and rises away from the face
+  (by construction); this was not measured on the renders as the proof measured KF12.
+- **Not rebuilt**: no .blend was saved this round (each frame is rebuilt by its script in 6-80 s); `keyframes.blend`
+  and `measure.json` are round 2's, round 3's record is `measure3/`, round 4's is `measure4/` and the scripts.
+- **Kit use**: no proof kit script was modified. `r4region.py` is a copy of the proof's `p_kf20.py` (changes listed
+  in its header); `r4lib.py` re-implements P_KF02's city, ground, river, quay, tree and lamp sections as functions
+  (same rules, camera-agnostic) and calls pkit, pfacade, ptowers, pcloud, pregion and pfigure read-only.
 
 ---
 

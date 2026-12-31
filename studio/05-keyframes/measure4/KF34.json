@@ -1,0 +1,72 @@
+{
+ "id": 34,
+ "t": 135.4,
+ "line": "38",
+ "fam": "room",
+ "spp": 32,
+ "place": {
+  "u": 896,
+  "v": 194,
+  "probe_p95": 0.061,
+  "probe_max": 0.065,
+  "est_ratio": 8.2
+ },
+ "streams": {
+  "n": 1,
+  "crossings": 0
+ },
+ "build_s": 26.3,
+ "render_s": 15.9,
+ "text": [
+  {
+   "core_L": 0.91,
+   "ring_p95_L": 0.059,
+   "ratio": 8.78,
+   "near16_bright_px": 0,
+   "near16_max_L": 0.067,
+   "near16_thr": 0.22,
+   "ratio_p99": 8.52,
+   "halo_ratio": 1.0,
+   "ink_box": [
+    803,
+    171,
+    988,
+    218
+   ],
+   "title_safe": true,
+   "label": "Bus 12",
+   "em_px": 66.0,
+   "box": [
+    803,
+    170,
+    990,
+    220
+   ]
+  },
+  {
+   "core_L": 0.91,
+   "ring_p95_L": 0.109,
+   "ratio": 6.02,
+   "near16_bright_px": 0,
+   "near16_max_L": 0.157,
+   "near16_thr": 0.22,
+   "ratio_p99": 5.41,
+   "halo_ratio": 0.91,
+   "ink_box": [
+    789,
+    253,
+    1001,
+    300
+   ],
+   "title_safe": true,
+   "label": "at 7:40.",
+   "em_px": 66.0,
+   "box": [
+    788,
+    252,
+    1003,
+    302
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": 33,
+ "t": 131.0,
+ "line": "37",
+ "fam": "city",
+ "spp": 24,
+ "cloud41": {
+  "outer_share": 0.256,
+  "lobe_radius_px": [
+   53.1,
+   92.8,
+   152.7
+  ],
+  "band_px": 20.0
+ },
+ "streams": {
+  "n": 1,
+  "crossings": 0,
+  "min_gap_px": null
+ },
+ "build_s": 14.1,
+ "render_s": 27.1,
+ "text": []
+}

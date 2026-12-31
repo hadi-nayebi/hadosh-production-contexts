@@ -1,0 +1,24 @@
+{
+ "id": 32,
+ "t": 126.9,
+ "line": "36",
+ "fam": "harbour",
+ "spp": 24,
+ "cloud41": {
+  "outer_share": 0.304,
+  "lobe_radius_px": [
+   47.6,
+   82.2,
+   134.7
+  ],
+  "band_px": 20.0
+ },
+ "streams": {
+  "n": 4,
+  "crossings": 0,
+  "min_gap_px": 33.9
+ },
+ "build_s": 14.8,
+ "render_s": 14.6,
+ "text": []
+}

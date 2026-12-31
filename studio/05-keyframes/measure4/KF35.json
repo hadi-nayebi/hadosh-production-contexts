@@ -1,0 +1,47 @@
+{
+ "id": 35,
+ "t": 137.6,
+ "line": "39",
+ "fam": "room",
+ "spp": 32,
+ "place": {
+  "u": 723,
+  "v": 196,
+  "probe_p95": 0.036,
+  "probe_max": 0.039,
+  "est_ratio": 10.58
+ },
+ "streams": {
+  "n": 1,
+  "crossings": 0
+ },
+ "build_s": 10.5,
+ "render_s": 17.5,
+ "text": [
+  {
+   "core_L": 0.91,
+   "ring_p95_L": 0.037,
+   "ratio": 11.0,
+   "near16_bright_px": 0,
+   "near16_max_L": 0.039,
+   "near16_thr": 0.22,
+   "ratio_p99": 10.95,
+   "halo_ratio": 1.01,
+   "ink_box": [
+    615,
+    159,
+    832,
+    231
+   ],
+   "title_safe": true,
+   "label": "river",
+   "em_px": 96.0,
+   "box": [
+    615,
+    159,
+    833,
+    233
+   ]
+  }
+ ]
+}

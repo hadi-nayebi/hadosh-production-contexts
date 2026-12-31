@@ -1,0 +1,66 @@
+{
+ "id": 11,
+ "t": 44.7,
+ "line": "14",
+ "fam": "room",
+ "spp": 32,
+ "place": null,
+ "streams": {
+  "n": 1,
+  "crossings": 0
+ },
+ "build_s": 20.4,
+ "render_s": 19.6,
+ "text": [
+  {
+   "core_L": 0.91,
+   "ring_p95_L": 0.104,
+   "ratio": 6.22,
+   "near16_bright_px": 73,
+   "near16_max_L": 1.0,
+   "near16_thr": 0.22,
+   "ratio_p99": 4.34,
+   "halo_ratio": 1.02,
+   "ink_box": [
+    1189,
+    210,
+    1548,
+    278
+   ],
+   "title_safe": true,
+   "label": "Quay Diner",
+   "em_px": 68.0,
+   "box": [
+    1189,
+    209,
+    1555,
+    279
+   ]
+  },
+  {
+   "core_L": 0.91,
+   "ring_p95_L": 0.06,
+   "ratio": 8.72,
+   "near16_bright_px": 80,
+   "near16_max_L": 1.0,
+   "near16_thr": 0.22,
+   "ratio_p99": 8.63,
+   "halo_ratio": 1.02,
+   "ink_box": [
+    1270,
+    296,
+    1469,
+    345
+   ],
+   "title_safe": true,
+   "label": "400 m",
+   "em_px": 68.0,
+   "box": [
+    1270,
+    295,
+    1471,
+    346
+   ]
+  }
+ ]
+}

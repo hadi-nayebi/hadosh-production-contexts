@@ -1,0 +1,122 @@
+{
+ "id": 13,
+ "t": 48.9,
+ "line": "16",
+ "fam": "room",
+ "spp": 32,
+ "place": {
+  "u": 581,
+  "v": 174,
+  "probe_p95": 0.045,
+  "probe_max": 0.059,
+  "est_ratio": 9.62
+ },
+ "streams": {
+  "n": 3,
+  "crossings": 0
+ },
+ "build_s": 19.2,
+ "render_s": 19.1,
+ "text": [
+  {
+   "core_L": 0.91,
+   "ring_p95_L": 0.046,
+   "ratio": 10.03,
+   "near16_bright_px": 0,
+   "near16_max_L": 0.064,
+   "near16_thr": 0.22,
+   "ratio_p99": 9.99,
+   "halo_ratio": 1.0,
+   "ink_box": [
+    437,
+    149,
+    724,
+    197
+   ],
+   "title_safe": true,
+   "label": "12-month",
+   "em_px": 64.0,
+   "box": [
+    436,
+    148,
+    725,
+    198
+   ]
+  },
+  {
+   "core_L": 0.91,
+   "ring_p95_L": 0.057,
+   "ratio": 8.94,
+   "near16_bright_px": 0,
+   "near16_max_L": 0.061,
+   "near16_thr": 0.22,
+   "ratio_p99": 8.93,
+   "halo_ratio": 1.02,
+   "ink_box": [
+    498,
+    228,
+    661,
+    287
+   ],
+   "title_safe": true,
+   "label": "lease,",
+   "em_px": 64.0,
+   "box": [
+    498,
+    227,
+    663,
+    289
+   ]
+  },
+  {
+   "core_L": 0.91,
+   "ring_p95_L": 0.08,
+   "ratio": 7.36,
+   "near16_bright_px": 0,
+   "near16_max_L": 0.097,
+   "near16_thr": 0.22,
+   "ratio_p99": 7.11,
+   "halo_ratio": 1.01,
+   "ink_box": [
+    462,
+    307,
+    699,
+    372
+   ],
+   "title_safe": true,
+   "label": "60 days'",
+   "em_px": 64.0,
+   "box": [
+    462,
+    307,
+    700,
+    373
+   ]
+  },
+  {
+   "core_L": 0.912,
+   "ring_p95_L": 0.196,
+   "ratio": 3.9,
+   "near16_bright_px": 679,
+   "near16_max_L": 1.0,
+   "near16_thr": 0.316,
+   "ratio_p99": 3.45,
+   "halo_ratio": 1.07,
+   "ink_box": [
+    488,
+    387,
+    673,
+    435
+   ],
+   "title_safe": true,
+   "label": "notice",
+   "em_px": 64.0,
+   "box": [
+    487,
+    387,
+    675,
+    437
+   ]
+  }
+ ]
+}

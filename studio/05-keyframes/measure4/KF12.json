@@ -1,0 +1,72 @@
+{
+ "id": 12,
+ "t": 46.0,
+ "line": "15",
+ "fam": "room",
+ "spp": 32,
+ "place": {
+  "u": 610,
+  "v": 237,
+  "probe_p95": 0.086,
+  "probe_max": 0.11,
+  "est_ratio": 6.68
+ },
+ "streams": {
+  "n": 1,
+  "crossings": 0
+ },
+ "build_s": 20.0,
+ "render_s": 18.4,
+ "text": [
+  {
+   "core_L": 0.91,
+   "ring_p95_L": 0.085,
+   "ratio": 7.09,
+   "near16_bright_px": 0,
+   "near16_max_L": 0.188,
+   "near16_thr": 0.22,
+   "ratio_p99": 6.6,
+   "halo_ratio": 1.0,
+   "ink_box": [
+    480,
+    212,
+    744,
+    278
+   ],
+   "title_safe": true,
+   "label": "Running",
+   "em_px": 66.0,
+   "box": [
+    480,
+    211,
+    745,
+    279
+   ]
+  },
+  {
+   "core_L": 0.91,
+   "ring_p95_L": 0.047,
+   "ratio": 9.86,
+   "near16_bright_px": 0,
+   "near16_max_L": 0.053,
+   "near16_thr": 0.22,
+   "ratio_p99": 9.81,
+   "halo_ratio": 1.05,
+   "ink_box": [
+    545,
+    293,
+    672,
+    343
+   ],
+   "title_safe": true,
+   "label": "late.",
+   "em_px": 66.0,
+   "box": [
+    545,
+    292,
+    673,
+    344
+   ]
+  }
+ ]
+}

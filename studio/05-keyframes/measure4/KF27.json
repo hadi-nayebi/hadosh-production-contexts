@@ -1,0 +1,36 @@
+{
+ "id": 27,
+ "t": 104.4,
+ "line": "31",
+ "fam": "office",
+ "spp": 32,
+ "build_s": 18.1,
+ "render_s": 13.7,
+ "text": [
+  {
+   "core_L": 0.011,
+   "ring_p95_L": 0.185,
+   "ratio": 4.09,
+   "ratio_p99": null,
+   "near16_bright_px": 0,
+   "halo_ratio": 1.0,
+   "ink_box": [
+    853,
+    355,
+    1056,
+    406
+   ],
+   "title_safe": true,
+   "dark": true,
+   "label": "attention (dark)",
+   "em_px": 63.6,
+   "box": [
+    852,
+    354,
+    1057,
+    407
+   ],
+   "dark_method": "dark text: ring median / darkest third of the glyph mask (hand strokes 3-5 px: no eroded core)"
+  }
+ ]
+}

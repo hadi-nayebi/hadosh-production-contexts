@@ -1,0 +1,122 @@
+{
+ "id": 14,
+ "t": 50.8,
+ "line": "17",
+ "fam": "room",
+ "spp": 32,
+ "place": {
+  "u": 1442,
+  "v": 133,
+  "probe_p95": 0.04,
+  "probe_max": 0.043,
+  "est_ratio": 10.08
+ },
+ "streams": {
+  "n": 1,
+  "crossings": 0
+ },
+ "build_s": 9.6,
+ "render_s": 16.4,
+ "text": [
+  {
+   "core_L": 0.91,
+   "ring_p95_L": 0.04,
+   "ratio": 10.63,
+   "near16_bright_px": 0,
+   "near16_max_L": 0.045,
+   "near16_thr": 0.22,
+   "ratio_p99": 10.37,
+   "halo_ratio": 0.99,
+   "ink_box": [
+    1334,
+    109,
+    1549,
+    156
+   ],
+   "title_safe": true,
+   "label": "I arrive",
+   "em_px": 64.0,
+   "box": [
+    1334,
+    108,
+    1551,
+    158
+   ]
+  },
+  {
+   "core_L": 0.91,
+   "ring_p95_L": 0.041,
+   "ratio": 10.52,
+   "near16_bright_px": 0,
+   "near16_max_L": 0.044,
+   "near16_thr": 0.22,
+   "ratio_p99": 10.48,
+   "halo_ratio": 1.01,
+   "ink_box": [
+    1405,
+    203,
+    1477,
+    236
+   ],
+   "title_safe": true,
+   "label": "on",
+   "em_px": 64.0,
+   "box": [
+    1405,
+    202,
+    1479,
+    237
+   ]
+  },
+  {
+   "core_L": 0.91,
+   "ring_p95_L": 0.109,
+   "ratio": 6.04,
+   "near16_bright_px": 251,
+   "near16_max_L": 1.0,
+   "near16_thr": 0.22,
+   "ratio_p99": 0.92,
+   "halo_ratio": 0.95,
+   "ink_box": [
+    1309,
+    267,
+    1571,
+    332
+   ],
+   "title_safe": true,
+   "label": "Tuesday.",
+   "em_px": 64.0,
+   "box": [
+    1309,
+    266,
+    1572,
+    333
+   ]
+  },
+  {
+   "core_L": 0.91,
+   "ring_p95_L": 0.196,
+   "ratio": 3.91,
+   "near16_bright_px": 0,
+   "near16_max_L": 0.203,
+   "near16_thr": 0.419,
+   "ratio_p99": 3.86,
+   "halo_ratio": 1.11,
+   "ink_box": [
+    1199,
+    394,
+    1337,
+    426
+   ],
+   "title_safe": true,
+   "label": "Llego el martes. (recognition)",
+   "em_px": 50.0,
+   "box": [
+    969,
+    387,
+    1339,
+    440
+   ]
+  }
+ ]
+}

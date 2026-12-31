@@ -1,0 +1,55 @@
+{
+ "build_s": 13.5,
+ "spp": 16,
+ "film_t": 80.2,
+ "n_lights": 201,
+ "n_farms": 0,
+ "n_lines": 15,
+ "lines_dropped_cloud": 0,
+ "lines_dropped_cross": 0,
+ "wave_v": 21952,
+ "stations_px": [
+  [
+   1484,
+   876
+  ],
+  [
+   268,
+   567
+  ]
+ ],
+ "cloud_width_px": 303.7,
+ "cloud_base_px": 702.6,
+ "cloud_lift_m": 0,
+ "city_top_v": 708.1,
+ "cloud41": {
+  "outer_share": 0.215,
+  "lobe_radius_px": [
+   22.8,
+   36.8,
+   54.3
+  ],
+  "band_px": 5.0
+ },
+ "cloud_shadow_px": [
+  1224,
+  736
+ ],
+ "n_points_v4": 27108,
+ "n_points": 201,
+ "n_pools": 251,
+ "sea_fraction": 0.106,
+ "light_diam_px": 2.3,
+ "film_t_minus_linear": [],
+ "render": {
+  "cold": 14.0
+ },
+ "id": 21,
+ "t": 80.2,
+ "line": "25 (cognitive)",
+ "fam": "region",
+ "cloud_px": [
+  304
+ ],
+ "text": []
+}

@@ -1,0 +1,86 @@
+{
+ "id": 25,
+ "t": 96.0,
+ "line": "29",
+ "fam": "office",
+ "spp": 32,
+ "build_s": 18.5,
+ "render_s": 12.6,
+ "text": [
+  {
+   "core_L": 0.011,
+   "ring_p95_L": 0.161,
+   "ratio": 4.09,
+   "ratio_p99": null,
+   "near16_bright_px": 0,
+   "halo_ratio": 1.0,
+   "ink_box": [
+    764,
+    270,
+    1216,
+    340
+   ],
+   "title_safe": true,
+   "dark": true,
+   "label": "Le chat est sur le tapis. (dark)",
+   "em_px": 47.6,
+   "box": [
+    764,
+    270,
+    1218,
+    342
+   ],
+   "dark_method": "dark text: ring median / darkest third of the glyph mask (hand strokes 3-5 px: no eroded core)"
+  },
+  {
+   "core_L": 0.025,
+   "ring_p95_L": 0.158,
+   "ratio": 4.1,
+   "ratio_p99": null,
+   "near16_bright_px": 0,
+   "halo_ratio": 1.0,
+   "ink_box": [
+    765,
+    360,
+    1336,
+    443
+   ],
+   "title_safe": true,
+   "dark": true,
+   "label": "Die Katze ist auf der Matte. (dark)",
+   "em_px": 47.3,
+   "box": [
+    765,
+    360,
+    1337,
+    444
+   ],
+   "dark_method": "dark text: ring median / darkest third of the glyph mask (hand strokes 3-5 px: no eroded core)"
+  },
+  {
+   "core_L": 0.03,
+   "ring_p95_L": 0.155,
+   "ratio": 3.27,
+   "ratio_p99": null,
+   "near16_bright_px": 0,
+   "halo_ratio": 1.0,
+   "ink_box": [
+    767,
+    453,
+    1172,
+    535
+   ],
+   "title_safe": true,
+   "dark": true,
+   "label": "The cat is on the mat. (dark)",
+   "em_px": 47.0,
+   "box": [
+    766,
+    453,
+    1173,
+    536
+   ],
+   "dark_method": "dark text: ring median / darkest third of the glyph mask (hand strokes 3-5 px: no eroded core)"
+  }
+ ]
+}

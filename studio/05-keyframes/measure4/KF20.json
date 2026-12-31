@@ -1,0 +1,55 @@
+{
+ "build_s": 13.3,
+ "spp": 16,
+ "film_t": 76.4,
+ "n_lights": 1764,
+ "n_farms": 0,
+ "n_lines": 15,
+ "lines_dropped_cloud": 0,
+ "lines_dropped_cross": 0,
+ "wave_v": 21952,
+ "stations_px": [
+  [
+   1685,
+   686
+  ],
+  [
+   672,
+   455
+  ]
+ ],
+ "cloud_width_px": 144.2,
+ "cloud_base_px": 613.5,
+ "cloud_lift_m": 0,
+ "city_top_v": 603.3,
+ "cloud41": {
+  "outer_share": 0.293,
+  "lobe_radius_px": [
+   8.9,
+   14.5,
+   21.5
+  ],
+  "band_px": 5.0
+ },
+ "cloud_shadow_px": [
+  1526,
+  621
+ ],
+ "n_points_v4": 44587,
+ "n_points": 1764,
+ "n_pools": 253,
+ "sea_fraction": 0.245,
+ "light_diam_px": 2.3,
+ "film_t_minus_linear": [],
+ "render": {
+  "cold": 20.3
+ },
+ "id": 20,
+ "t": 76.4,
+ "line": "25 (industrial)",
+ "fam": "region",
+ "cloud_px": [
+  144
+ ],
+ "text": []
+}

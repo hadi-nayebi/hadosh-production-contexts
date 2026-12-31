@@ -10,6 +10,9 @@ The board artist draws from section 6 and the section 4 rows. The layout team bl
 
 ---
 
+## Revision 8.5 (key frames round 4, Dec 31): the camera pass in the locked look
+The one cloud keeps one mesh, size and place in every frame it is in (K.CC, base 420 m; no per-shot scale or lift); it is absent in 2017 (KF23-KF29), draining in KF22, back in KF30. The region frames (KF19-KF21) look north-west from over the sea (the Act 1 side). KF11-KF12 pan from her window to the neighbour's balcony next door; KF13-KF14 are room B with two people; the 2017 title is printed on the reader's printout (recognition size; the narration speaks it), seen from the open window. Key times KF23 87.2, KF24 91.2, KF25 96.0 (inside their lines). Cameras and reasons: 05-keyframes/keyframes.md R4, scripts/keys4.py.
+
 ## Revision 8.4 (key frames round 3, Dec 29): one hero cloud in Acts 1-3; her design fixed
 
 | # | What changed | Why |
