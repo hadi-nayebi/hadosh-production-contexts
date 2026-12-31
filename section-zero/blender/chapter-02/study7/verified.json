@@ -1,0 +1,67 @@
+{
+  "seconds": 46,
+  "frames": 1380,
+  "camera": "Inherited R6",
+  "audio": "silent study",
+  "study": "79ea053744a5e462bca1a455682ac84cfac1eafb87ba0e15327e071bed372171",
+  "base": "0af6f19d22288b28ba143c62c2ac5d4c5c55f829e8a0b94ac23e79ae72bb77f7",
+  "film": "67e01e17c89b5e616250fe87d75c351069e76220fde13c485ab2cff829b8b001",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "matching_decoded_parts": true,
+  "first_last": [
+    5881,
+    7260
+  ],
+  "min_sample_mansion_separation_px": 73.58315024514776,
+  "example": {
+    "input": {
+      "closest": [
+        [
+          1.0600202154531422,
+          "mansion"
+        ],
+        [
+          2.3580963826611776,
+          "fortress"
+        ]
+      ],
+      "closest_in_direction": [
+        [
+          10.99607685751557,
+          "mansion"
+        ],
+        [
+          105.99882387701804,
+          "fortress"
+        ]
+      ],
+      "change_degrees": 3.844936257420945
+    },
+    "space": {
+      "closest": [
+        [
+          0.03213352947932084,
+          "mansion"
+        ],
+        [
+          0.05980233378539694,
+          "hut"
+        ]
+      ],
+      "closest_in_direction": [
+        [
+          9.957963357262516,
+          "mansion"
+        ],
+        [
+          104.20967832600704,
+          "hut"
+        ]
+      ],
+      "change_degrees": 3.672302503390183
+    }
+  },
+  "limits": "The viewer has not seen the fourth wall. All twelve wall measurements were already used in arranging the original example. This is a reading exercise, not validation on new data."
+}
