@@ -1,0 +1,99 @@
+{
+  "baseline": {
+    "movie_sha256": "4f051c9a847af5b831c4ad6e88248fdca9ac6da0bdacfa9db7ee3d0b33843856",
+    "rgb_manifest_sha256": "b745ca548bd95322db53738b38ac7c3135e948a1a02712eefe8cebeb2883461a",
+    "master_sha256": "6938f7a81fc3e35232c6e29832a56aecd57389e047d3197ec7330f0652ba9830",
+    "cue_sha256": "646da385b3494c9c4b8b11dc3df50fd0a603e524294b6a6d314e99be89082296"
+  },
+  "candidate": {
+    "movie_sha256": "5d4c13d82b764ae5b6011766b00522f35dfac421a9c4ff24c84de8671392c602",
+    "rgb_manifest_sha256": "306013d520673bd2702588b62d0f138a0b61e7447cae884090154cd78a418d5e",
+    "master_sha256": "e7b66b97d3588308bdfad8297708c6b760e94fa0d0c3412d8d04e6d9856c8aab",
+    "cue_sha256": "06fadf7c6457ddb08a70a1e56bb2f7a99f1f5ae88333c19d6ae270335cd69110"
+  },
+  "frames": 13024,
+  "fps": 30,
+  "sample_rate": 48000,
+  "audio_interval_s": [
+    171.5,
+    276.3
+  ],
+  "audio_samples_half_open": [
+    8232000,
+    13262400
+  ],
+  "exterior_frames_inclusive": [
+    [
+      1,
+      4615
+    ],
+    [
+      8331,
+      13024
+    ]
+  ],
+  "strict_audio": true,
+  "preferred_pcm_start_sample": 8856000,
+  "cues": {
+    "unchanged_before": 49,
+    "unchanged_after": 23,
+    "unchanged_through_184_5": true,
+    "old_inside": 17,
+    "new_inside": 18,
+    "inside_changed": true
+  },
+  "pcm": {
+    "Bed": {
+      "identical_outside": true,
+      "unchanged_through_184_5": true,
+      "changed_sample_frames": 0,
+      "first_changed": null,
+      "last_changed": null,
+      "channels": 2,
+      "samples_per_channel": 20838400,
+      "exact_exterior_per_channel": 15808000,
+      "all_equal": true,
+      "full_pcm_sha256": "76797bd414571664cf47bfbb65197fce5932c07db975ef2a2539741318e7aa77"
+    },
+    "Voice": {
+      "identical_outside": true,
+      "unchanged_through_184_5": true,
+      "changed_sample_frames": 3711926,
+      "first_changed": 8876338,
+      "last_changed": 12792541,
+      "channels": 1,
+      "samples_per_channel": 20838400,
+      "exact_exterior_per_channel": 15808000
+    },
+    "Chapter": {
+      "identical_outside": true,
+      "unchanged_through_184_5": true,
+      "changed_sample_frames": 3711926,
+      "first_changed": 8876338,
+      "last_changed": 12792541,
+      "channels": 2,
+      "samples_per_channel": 20838400,
+      "exact_exterior_per_channel": 15808000
+    }
+  },
+  "rgb": {
+    "first_changed": 4894,
+    "last_changed": 8223,
+    "changed_frames": 3330,
+    "identical_frames": 9694,
+    "identical_outside_4616_to_8330": true,
+    "identical_exterior_count": 9309,
+    "identical_outside_4801_to_8287": true
+  },
+  "decoded_yuv": {
+    "first_changed": 4883,
+    "last_changed": 8279,
+    "changed_frames": 3397,
+    "identical_frames": 9627,
+    "identical_outside_4616_to_8330": true,
+    "identical_exterior_count": 9309,
+    "identical_outside_4801_to_8287": true
+  },
+  "comparison": "All native 1280x720 YUV420 samples decoded, exact equality on three planes",
+  "scope": "The PCM test covers the three lossless stems. AAC is assessed in movie.json."
+}

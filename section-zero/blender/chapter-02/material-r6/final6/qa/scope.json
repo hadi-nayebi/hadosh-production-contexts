@@ -1,0 +1,3565 @@
+{
+  "scenes_sha256": [
+    "3f7cd5ef300827a76e561f879b50d29aa8ef2d06291fe80b4cd776ef4d91d8dd",
+    "0af6f19d22288b28ba143c62c2ac5d4c5c55f829e8a0b94ac23e79ae72bb77f7"
+  ],
+  "inherited_home_range": [
+    4894,
+    8229
+  ],
+  "inherited_objects": 2117,
+  "new_drawings_checked": 298,
+  "outer_frames_checked_for_controls": 9688,
+  "outer_frames_checked_in_cache": 9688,
+  "evidence": "Native visibility curves, inherited object and data action signatures, camera and wood step samples. No re-render. Where available, cached bitstreams and RGB receipts outside the range are also checked.",
+  "render_boundary_receipts": {
+    "4616": {
+      "last": 4970,
+      "first_changed": 4894,
+      "last_changed": 4970,
+      "different": 77
+    },
+    "8030": {
+      "last": 8330,
+      "first_changed": 8030,
+      "last_changed": 8223,
+      "different": 194
+    }
+  },
+  "camera_and_wood_control_changes": {
+    "('Camera • Concept Space', 'object', 'location', 0)": [
+      [
+        4964,
+        7752
+      ],
+      [
+        7758,
+        7758
+      ],
+      [
+        7795,
+        7795
+      ]
+    ],
+    "('Camera • Concept Space', 'object', 'location', 1)": [
+      [
+        4964,
+        7751
+      ],
+      [
+        7762,
+        7763
+      ],
+      [
+        7774,
+        7775
+      ],
+      [
+        7786,
+        7786
+      ],
+      [
+        7798,
+        7798
+      ]
+    ],
+    "('Camera • Concept Space', 'object', 'location', 2)": [
+      [
+        4964,
+        7754
+      ],
+      [
+        7760,
+        7762
+      ],
+      [
+        7767,
+        7768
+      ],
+      [
+        7774,
+        7775
+      ],
+      [
+        7782,
+        7782
+      ],
+      [
+        7789,
+        7789
+      ],
+      [
+        7796,
+        7796
+      ],
+      [
+        7803,
+        7803
+      ]
+    ],
+    "('Camera • Concept Space', 'object', 'rotation_quaternion', 0)": [
+      [
+        4964,
+        7755
+      ],
+      [
+        7758,
+        7758
+      ],
+      [
+        7800,
+        7800
+      ]
+    ],
+    "('Camera • Concept Space', 'object', 'rotation_quaternion', 1)": [
+      [
+        4964,
+        7755
+      ],
+      [
+        7760,
+        7760
+      ],
+      [
+        7769,
+        7769
+      ],
+      [
+        7778,
+        7778
+      ],
+      [
+        7788,
+        7788
+      ]
+    ],
+    "('Camera • Concept Space', 'object', 'rotation_quaternion', 2)": [
+      [
+        4964,
+        7754
+      ],
+      [
+        7758,
+        7758
+      ],
+      [
+        7760,
+        7760
+      ],
+      [
+        7763,
+        7763
+      ],
+      [
+        7765,
+        7765
+      ],
+      [
+        7770,
+        7770
+      ],
+      [
+        7772,
+        7772
+      ],
+      [
+        7775,
+        7775
+      ],
+      [
+        7777,
+        7777
+      ],
+      [
+        7782,
+        7782
+      ],
+      [
+        7787,
+        7787
+      ],
+      [
+        7792,
+        7792
+      ],
+      [
+        7799,
+        7799
+      ],
+      [
+        7804,
+        7804
+      ]
+    ],
+    "('Camera • Concept Space', 'object', 'rotation_quaternion', 3)": [
+      [
+        4964,
+        7752
+      ],
+      [
+        7754,
+        7754
+      ],
+      [
+        7758,
+        7758
+      ],
+      [
+        7764,
+        7764
+      ],
+      [
+        7770,
+        7770
+      ],
+      [
+        7781,
+        7781
+      ],
+      [
+        7787,
+        7787
+      ],
+      [
+        7804,
+        7804
+      ]
+    ],
+    "('arrow/step.wood/head', 'object', 'color', 3)": [
+      [
+        7601,
+        8014
+      ]
+    ],
+    "('arrow/step.wood/shaft', 'object', 'color', 3)": [
+      [
+        7601,
+        8014
+      ]
+    ]
+  },
+  "prior_exposure_changes": {
+    "Evidence | brick | broad": {
+      "r5_render": [
+        [
+          7885,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | brick | end": {
+      "r5_render": [
+        [
+          7885,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | brick | label": {
+      "r5_render": [
+        [
+          7885,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | brick | light": {
+      "r5_render": [
+        [
+          7885,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | brick | mortar": {
+      "r5_render": [
+        [
+          7885,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | brick | outline": {
+      "r5_render": [
+        [
+          7885,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | brick | recess": {
+      "r5_render": [
+        [
+          7885,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | brick | texture": {
+      "r5_render": [
+        [
+          7885,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | brick | upper": {
+      "r5_render": [
+        [
+          7885,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | stone | broad": {
+      "r5_render": [
+        [
+          7781,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | stone | end": {
+      "r5_render": [
+        [
+          7781,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | stone | label": {
+      "r5_render": [
+        [
+          7781,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | stone | light": {
+      "r5_render": [
+        [
+          7781,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | stone | mortar": {
+      "r5_render": [
+        [
+          7781,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | stone | outline": {
+      "r5_render": [
+        [
+          7781,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | stone | recess": {
+      "r5_render": [
+        [
+          7781,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | stone | texture": {
+      "r5_render": [
+        [
+          7781,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | stone | upper": {
+      "r5_render": [
+        [
+          7781,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | wood | broad": {
+      "r5_render": [
+        [
+          7050,
+          7768
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | wood | end": {
+      "r5_render": [
+        [
+          7050,
+          7768
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | wood | light": {
+      "r5_render": [
+        [
+          7050,
+          7768
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | wood | outline": {
+      "r5_render": [
+        [
+          7050,
+          7768
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | wood | texture": {
+      "r5_render": [
+        [
+          7050,
+          7768
+        ]
+      ],
+      "r6_render": []
+    },
+    "Evidence | wood | upper": {
+      "r5_render": [
+        [
+          7050,
+          7768
+        ]
+      ],
+      "r6_render": []
+    },
+    "Farther neighbor": {
+      "r5_render": [
+        [
+          5414,
+          5499
+        ]
+      ],
+      "r6_render": []
+    },
+    "Hearth in cave 0": {
+      "r5_render": [
+        [
+          5473,
+          5522
+        ]
+      ],
+      "r6_render": []
+    },
+    "Hearth in cave 1": {
+      "r5_render": [
+        [
+          5473,
+          5522
+        ]
+      ],
+      "r6_render": []
+    },
+    "Hearth in cave 2": {
+      "r5_render": [
+        [
+          5473,
+          5522
+        ]
+      ],
+      "r6_render": []
+    },
+    "Hearth in cave 3": {
+      "r5_render": [
+        [
+          5473,
+          5522
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 00 | detail": {
+      "r5_render": [
+        [
+          4961,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 00 | gold": {
+      "r5_render": [
+        [
+          4961,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 00 | line": {
+      "r5_render": [
+        [
+          4961,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 00 | rim": {
+      "r5_render": [
+        [
+          4961,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 01 | detail": {
+      "r5_render": [
+        [
+          4962,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 01 | gold": {
+      "r5_render": [
+        [
+          4962,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 01 | line": {
+      "r5_render": [
+        [
+          4962,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 01 | rim": {
+      "r5_render": [
+        [
+          4962,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 02 | detail": {
+      "r5_render": [
+        [
+          4961,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 02 | gold": {
+      "r5_render": [
+        [
+          4961,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 02 | line": {
+      "r5_render": [
+        [
+          4961,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 02 | rim": {
+      "r5_render": [
+        [
+          4961,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 03 | detail": {
+      "r5_render": [
+        [
+          4977,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 03 | gold": {
+      "r5_render": [
+        [
+          4977,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 03 | line": {
+      "r5_render": [
+        [
+          4977,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 03 | rim": {
+      "r5_render": [
+        [
+          4977,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 04 | detail": {
+      "r5_render": [
+        [
+          4965,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 04 | gold": {
+      "r5_render": [
+        [
+          4965,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 04 | line": {
+      "r5_render": [
+        [
+          4965,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 04 | rim": {
+      "r5_render": [
+        [
+          4965,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 05 | detail": {
+      "r5_render": [
+        [
+          5030,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 05 | gold": {
+      "r5_render": [
+        [
+          5030,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 05 | line": {
+      "r5_render": [
+        [
+          5030,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 05 | rim": {
+      "r5_render": [
+        [
+          5030,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 06 | detail": {
+      "r5_render": [
+        [
+          5026,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 06 | gold": {
+      "r5_render": [
+        [
+          5026,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 06 | line": {
+      "r5_render": [
+        [
+          5026,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 06 | rim": {
+      "r5_render": [
+        [
+          5026,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 07 | detail": {
+      "r5_render": [
+        [
+          5028,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 07 | gold": {
+      "r5_render": [
+        [
+          5028,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 07 | line": {
+      "r5_render": [
+        [
+          5028,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 07 | rim": {
+      "r5_render": [
+        [
+          5028,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 08 | detail": {
+      "r5_render": [
+        [
+          4965,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 08 | gold": {
+      "r5_render": [
+        [
+          4965,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 08 | line": {
+      "r5_render": [
+        [
+          4965,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 08 | rim": {
+      "r5_render": [
+        [
+          4965,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 09 | detail": {
+      "r5_render": [
+        [
+          4992,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 09 | gold": {
+      "r5_render": [
+        [
+          4992,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 09 | line": {
+      "r5_render": [
+        [
+          4992,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 09 | rim": {
+      "r5_render": [
+        [
+          4992,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 10 | detail": {
+      "r5_render": [
+        [
+          4978,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 10 | gold": {
+      "r5_render": [
+        [
+          4978,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 10 | line": {
+      "r5_render": [
+        [
+          4978,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 10 | rim": {
+      "r5_render": [
+        [
+          4978,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 11 | detail": {
+      "r5_render": [
+        [
+          4964,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 11 | gold": {
+      "r5_render": [
+        [
+          4964,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 11 | line": {
+      "r5_render": [
+        [
+          4964,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home 11 | rim": {
+      "r5_render": [
+        [
+          4964,
+          8082
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home pin 00": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 00 • core": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 01": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 01 • core": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 02": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 02 • core": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 03": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 03 • core": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 04": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 04 • core": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 05": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 05 • core": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 06": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 06 • core": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 07": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 07 • core": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 08": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 08 • core": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 09": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 09 • core": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 10": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 10 • core": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 11": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home pin 11 • core": {
+      "r5_render": [
+        [
+          4553,
+          5154
+        ]
+      ],
+      "r6_render": [
+        [
+          4553,
+          4893
+        ]
+      ]
+    },
+    "Home tie 00": {
+      "r5_render": [
+        [
+          5048,
+          5154
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home tie 01": {
+      "r5_render": [
+        [
+          5048,
+          5154
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home tie 02": {
+      "r5_render": [
+        [
+          5048,
+          5154
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home tie 03": {
+      "r5_render": [
+        [
+          5048,
+          5154
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home tie 04": {
+      "r5_render": [
+        [
+          5048,
+          5154
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home tie 05": {
+      "r5_render": [
+        [
+          5048,
+          5154
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home tie 06": {
+      "r5_render": [
+        [
+          5048,
+          5154
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home tie 07": {
+      "r5_render": [
+        [
+          5048,
+          5154
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home tie 08": {
+      "r5_render": [
+        [
+          5048,
+          5154
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home tie 09": {
+      "r5_render": [
+        [
+          5048,
+          5154
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home tie 10": {
+      "r5_render": [
+        [
+          5048,
+          5154
+        ]
+      ],
+      "r6_render": []
+    },
+    "Home tie 11": {
+      "r5_render": [
+        [
+          5048,
+          5154
+        ]
+      ],
+      "r6_render": []
+    },
+    "Matched dimensions 0": {
+      "r5_render": [
+        [
+          5702,
+          6144
+        ]
+      ],
+      "r6_render": []
+    },
+    "Matched dimensions 1": {
+      "r5_render": [
+        [
+          5747,
+          6144
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | DENSITY": {
+      "r5_render": [
+        [
+          6071,
+          6729
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | FLOOR AREA": {
+      "r5_render": [
+        [
+          5679,
+          6452
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | HEAT FLOW": {
+      "r5_render": [
+        [
+          6456,
+          6729
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | HEIGHT": {
+      "r5_render": [
+        [
+          5678,
+          6509
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | JOINTS": {
+      "r5_render": [
+        [
+          6512,
+          6729
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | around brick center": {
+      "r5_render": [
+        [
+          7951,
+          8008
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | around castle source": {
+      "r5_render": [
+        [
+          7790,
+          7881
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | around kind bungalow": {
+      "r5_render": [
+        [
+          6764,
+          7468
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | around kind cabin": {
+      "r5_render": [
+        [
+          6800,
+          7468
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | around kind cottage": {
+      "r5_render": [
+        [
+          6832,
+          7468
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | around kind hut": {
+      "r5_render": [
+        [
+          6735,
+          7468
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | around mean of 12": {
+      "r5_render": [
+        [
+          7543,
+          8034
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | around mean of 4": {
+      "r5_render": [
+        [
+          7423,
+          7761
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | around pair cabin": {
+      "r5_render": [
+        [
+          5689,
+          6259
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | around pair villa": {
+      "r5_render": [
+        [
+          5699,
+          6259
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | around stone center": {
+      "r5_render": [
+        [
+          7877,
+          8008
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | around villa source": {
+      "r5_render": [
+        [
+          7910,
+          7954
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | average bungalow": {
+      "r5_render": [
+        [
+          7304,
+          7526
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | average cabin": {
+      "r5_render": [
+        [
+          7304,
+          7526
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | average castle": {
+      "r5_render": [
+        [
+          7838,
+          7891
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | average cave": {
+      "r5_render": [
+        [
+          7838,
+          7891
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | average cottage": {
+      "r5_render": [
+        [
+          7304,
+          7526
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | average fortress": {
+      "r5_render": [
+        [
+          7838,
+          7891
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | average high-rise": {
+      "r5_render": [
+        [
+          7930,
+          7964
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | average hut": {
+      "r5_render": [
+        [
+          7304,
+          7526
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | average mansion": {
+      "r5_render": [
+        [
+          7930,
+          7964
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | average of 12": {
+      "r5_render": [
+        [
+          7545,
+          8024
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | average of 4": {
+      "r5_render": [
+        [
+          7482,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | average palace": {
+      "r5_render": [
+        [
+          7838,
+          7891
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | average townhouse": {
+      "r5_render": [
+        [
+          7930,
+          7964
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | average villa": {
+      "r5_render": [
+        [
+          7930,
+          7964
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | brick step head": {
+      "r5_render": [
+        [
+          7934,
+          8008
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | brick step shaft": {
+      "r5_render": [
+        [
+          7934,
+          8008
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | bungalow wall broad": {
+      "r5_render": [
+        [
+          6880,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | bungalow wall end": {
+      "r5_render": [
+        [
+          6880,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | bungalow wall light": {
+      "r5_render": [
+        [
+          6880,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | bungalow wall outline": {
+      "r5_render": [
+        [
+          6880,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | bungalow wall texture": {
+      "r5_render": [
+        [
+          6880,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | bungalow wall upper": {
+      "r5_render": [
+        [
+          6880,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | bungalow.001": {
+      "r5_render": [
+        [
+          6764,
+          7316
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | cabin": {
+      "r5_render": [
+        [
+          5689,
+          6258
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | cabin wall broad": {
+      "r5_render": [
+        [
+          6914,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | cabin wall end": {
+      "r5_render": [
+        [
+          6914,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | cabin wall light": {
+      "r5_render": [
+        [
+          6914,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | cabin wall outline": {
+      "r5_render": [
+        [
+          6914,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | cabin wall texture": {
+      "r5_render": [
+        [
+          6914,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | cabin wall upper": {
+      "r5_render": [
+        [
+          6914,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | cabin.001": {
+      "r5_render": [
+        [
+          6800,
+          7316
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | castle.001": {
+      "r5_render": [
+        [
+          7790,
+          8008
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | center Material | mean of 12": {
+      "r5_render": [
+        [
+          7554,
+          8051
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | center Mean of words | wood": {
+      "r5_render": [
+        [
+          7495,
+          8016
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | cottage wall broad": {
+      "r5_render": [
+        [
+          6897,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | cottage wall end": {
+      "r5_render": [
+        [
+          6897,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | cottage wall light": {
+      "r5_render": [
+        [
+          6897,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | cottage wall outline": {
+      "r5_render": [
+        [
+          6897,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | cottage wall texture": {
+      "r5_render": [
+        [
+          6897,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | cottage wall upper": {
+      "r5_render": [
+        [
+          6897,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | cottage.001": {
+      "r5_render": [
+        [
+          6832,
+          7316
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | hut": {
+      "r5_render": [
+        [
+          6735,
+          7316
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | hut wall broad": {
+      "r5_render": [
+        [
+          6863,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | hut wall end": {
+      "r5_render": [
+        [
+          6863,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | hut wall light": {
+      "r5_render": [
+        [
+          6863,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | hut wall outline": {
+      "r5_render": [
+        [
+          6863,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | hut wall texture": {
+      "r5_render": [
+        [
+          6863,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | hut wall upper": {
+      "r5_render": [
+        [
+          6863,
+          7067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | lead cabin": {
+      "r5_render": [
+        [
+          5699,
+          6258
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | lead villa": {
+      "r5_render": [
+        [
+          5699,
+          6258
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | stone step head": {
+      "r5_render": [
+        [
+          7842,
+          8008
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | stone step shaft": {
+      "r5_render": [
+        [
+          7842,
+          8008
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | villa": {
+      "r5_render": [
+        [
+          5699,
+          6258
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | villa.001": {
+      "r5_render": [
+        [
+          7910,
+          8008
+        ]
+      ],
+      "r6_render": []
+    },
+    "Material | wood": {
+      "r5_render": [
+        [
+          7050,
+          7819
+        ]
+      ],
+      "r6_render": []
+    },
+    "Mean light | wood": {
+      "r5_render": [
+        [
+          7801,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Mean light | wood shine 0": {
+      "r5_render": [
+        [
+          7759,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Mean light | wood shine 1": {
+      "r5_render": [
+        [
+          7759,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Mean light | wood shine 2": {
+      "r5_render": [
+        [
+          7759,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Mean light | wood shine 3": {
+      "r5_render": [
+        [
+          7759,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Mean mark | wood": {
+      "r5_render": [
+        [
+          7752,
+          8003
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | broad": {
+      "r5_render": [
+        [
+          5921,
+          6592
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | end": {
+      "r5_render": [
+        [
+          5921,
+          6592
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | label": {
+      "r5_render": [
+        [
+          5921,
+          6592
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | mortar": {
+      "r5_render": [
+        [
+          6518,
+          6592
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | outline": {
+      "r5_render": [
+        [
+          5921,
+          6592
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | recess": {
+      "r5_render": [
+        [
+          6516,
+          6592
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | upper": {
+      "r5_render": [
+        [
+          5921,
+          6592
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 0.00": {
+      "r5_render": [
+        [
+          6459,
+          6490
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 0.01": {
+      "r5_render": [
+        [
+          6461,
+          6492
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 0.02": {
+      "r5_render": [
+        [
+          6463,
+          6494
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 0.03": {
+      "r5_render": [
+        [
+          6466,
+          6496
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 0.04": {
+      "r5_render": [
+        [
+          6468,
+          6498
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 0.05": {
+      "r5_render": [
+        [
+          6470,
+          6501
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 0.06": {
+      "r5_render": [
+        [
+          6472,
+          6503
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 0.07": {
+      "r5_render": [
+        [
+          6474,
+          6505
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 0.08": {
+      "r5_render": [
+        [
+          6477,
+          6507
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 0.09": {
+      "r5_render": [
+        [
+          6479,
+          6509
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 0.10": {
+      "r5_render": [
+        [
+          6481,
+          6511
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 0.11": {
+      "r5_render": [
+        [
+          6483,
+          6514
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 1.00": {
+      "r5_render": [
+        [
+          6459,
+          6490
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 1.01": {
+      "r5_render": [
+        [
+          6461,
+          6492
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 1.02": {
+      "r5_render": [
+        [
+          6463,
+          6494
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 1.03": {
+      "r5_render": [
+        [
+          6466,
+          6496
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 1.04": {
+      "r5_render": [
+        [
+          6468,
+          6498
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 1.05": {
+      "r5_render": [
+        [
+          6470,
+          6501
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 1.06": {
+      "r5_render": [
+        [
+          6472,
+          6503
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 1.07": {
+      "r5_render": [
+        [
+          6474,
+          6505
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 1.08": {
+      "r5_render": [
+        [
+          6477,
+          6507
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 1.09": {
+      "r5_render": [
+        [
+          6479,
+          6509
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 1.10": {
+      "r5_render": [
+        [
+          6481,
+          6511
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 1.11": {
+      "r5_render": [
+        [
+          6483,
+          6514
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | brick | warmth 2.00": {
+      "r5_render": [
+        [
+          6484,
+          6515
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | broad": {
+      "r5_render": [
+        [
+          6263,
+          6592
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | end": {
+      "r5_render": [
+        [
+          6263,
+          6592
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | mortar": {
+      "r5_render": [
+        [
+          6518,
+          6592
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | outline": {
+      "r5_render": [
+        [
+          6263,
+          6592
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | recess": {
+      "r5_render": [
+        [
+          6516,
+          6592
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | upper": {
+      "r5_render": [
+        [
+          6263,
+          6592
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 0.00": {
+      "r5_render": [
+        [
+          6459,
+          6490
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 0.01": {
+      "r5_render": [
+        [
+          6461,
+          6492
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 0.02": {
+      "r5_render": [
+        [
+          6463,
+          6494
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 0.03": {
+      "r5_render": [
+        [
+          6466,
+          6496
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 0.04": {
+      "r5_render": [
+        [
+          6468,
+          6498
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 0.05": {
+      "r5_render": [
+        [
+          6470,
+          6501
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 0.06": {
+      "r5_render": [
+        [
+          6472,
+          6503
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 0.07": {
+      "r5_render": [
+        [
+          6474,
+          6505
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 0.08": {
+      "r5_render": [
+        [
+          6477,
+          6507
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 0.09": {
+      "r5_render": [
+        [
+          6479,
+          6509
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 0.10": {
+      "r5_render": [
+        [
+          6481,
+          6511
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 0.11": {
+      "r5_render": [
+        [
+          6483,
+          6514
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 1.00": {
+      "r5_render": [
+        [
+          6459,
+          6490
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 1.01": {
+      "r5_render": [
+        [
+          6461,
+          6492
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 1.02": {
+      "r5_render": [
+        [
+          6463,
+          6494
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 1.03": {
+      "r5_render": [
+        [
+          6466,
+          6496
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 1.04": {
+      "r5_render": [
+        [
+          6468,
+          6498
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 1.05": {
+      "r5_render": [
+        [
+          6470,
+          6501
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 1.06": {
+      "r5_render": [
+        [
+          6472,
+          6503
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 1.07": {
+      "r5_render": [
+        [
+          6474,
+          6505
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 1.08": {
+      "r5_render": [
+        [
+          6477,
+          6507
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 1.09": {
+      "r5_render": [
+        [
+          6479,
+          6509
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 1.10": {
+      "r5_render": [
+        [
+          6481,
+          6511
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 1.11": {
+      "r5_render": [
+        [
+          6483,
+          6514
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | stone | warmth 2.00": {
+      "r5_render": [
+        [
+          6484,
+          6515
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | wood | broad": {
+      "r5_render": [
+        [
+          5921,
+          6264
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | wood | end": {
+      "r5_render": [
+        [
+          5921,
+          6264
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | wood | label": {
+      "r5_render": [
+        [
+          5921,
+          6264
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | wood | outline": {
+      "r5_render": [
+        [
+          5921,
+          6264
+        ]
+      ],
+      "r6_render": []
+    },
+    "Sample | wood | upper": {
+      "r5_render": [
+        [
+          5921,
+          6264
+        ]
+      ],
+      "r6_render": []
+    },
+    "Type | word bungalow": {
+      "r5_render": [
+        [
+          5496,
+          5575
+        ],
+        [
+          5634,
+          8067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Type | word cabin": {
+      "r5_render": [
+        [
+          5235,
+          5575
+        ],
+        [
+          5634,
+          8067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Type | word castle": {
+      "r5_render": [
+        [
+          5458,
+          5575
+        ],
+        [
+          5634,
+          8067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Type | word cave": {
+      "r5_render": [
+        [
+          5332,
+          5581
+        ],
+        [
+          5634,
+          8067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Type | word cottage": {
+      "r5_render": [
+        [
+          5259,
+          5575
+        ],
+        [
+          5634,
+          8067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Type | word fortress": {
+      "r5_render": [
+        [
+          5475,
+          5575
+        ],
+        [
+          5634,
+          8067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Type | word high-rise": {
+      "r5_render": [
+        [
+          5505,
+          5581
+        ],
+        [
+          5634,
+          8067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Type | word hut": {
+      "r5_render": [
+        [
+          5500,
+          5575
+        ],
+        [
+          5634,
+          8067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Type | word mansion": {
+      "r5_render": [
+        [
+          5282,
+          5575
+        ],
+        [
+          5634,
+          8067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Type | word palace": {
+      "r5_render": [
+        [
+          5467,
+          5575
+        ],
+        [
+          5634,
+          8067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Type | word townhouse": {
+      "r5_render": [
+        [
+          5500,
+          5575
+        ],
+        [
+          5634,
+          8067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Type | word villa": {
+      "r5_render": [
+        [
+          5479,
+          5575
+        ],
+        [
+          5634,
+          8067
+        ]
+      ],
+      "r6_render": []
+    },
+    "Wood displacement Home 00": {
+      "r5_render": [
+        [
+          6141,
+          6601
+        ]
+      ],
+      "r6_render": []
+    },
+    "Wood displacement Home 01": {
+      "r5_render": [
+        [
+          6141,
+          6601
+        ]
+      ],
+      "r6_render": []
+    },
+    "Wood displacement Home 02": {
+      "r5_render": [
+        [
+          6141,
+          6601
+        ]
+      ],
+      "r6_render": []
+    },
+    "Wood displacement Home 03": {
+      "r5_render": [
+        [
+          6141,
+          6601
+        ]
+      ],
+      "r6_render": []
+    },
+    "Wood displacement Home 04": {
+      "r5_render": [
+        [
+          6141,
+          6601
+        ]
+      ],
+      "r6_render": []
+    },
+    "Wood displacement Home 05": {
+      "r5_render": [
+        [
+          6141,
+          6601
+        ]
+      ],
+      "r6_render": []
+    },
+    "Wood displacement Home 06": {
+      "r5_render": [
+        [
+          6141,
+          6601
+        ]
+      ],
+      "r6_render": []
+    },
+    "Wood displacement Home 07": {
+      "r5_render": [
+        [
+          6141,
+          6601
+        ]
+      ],
+      "r6_render": []
+    },
+    "Wood displacement Home 08": {
+      "r5_render": [
+        [
+          6141,
+          6601
+        ]
+      ],
+      "r6_render": []
+    },
+    "Wood displacement Home 09": {
+      "r5_render": [
+        [
+          6141,
+          6601
+        ]
+      ],
+      "r6_render": []
+    },
+    "Wood displacement Home 10": {
+      "r5_render": [
+        [
+          6141,
+          6601
+        ]
+      ],
+      "r6_render": []
+    },
+    "Wood displacement Home 11": {
+      "r5_render": [
+        [
+          6141,
+          6601
+        ]
+      ],
+      "r6_render": []
+    },
+    "Wood stem -1": {
+      "r5_render": [
+        [
+          6058,
+          6732
+        ]
+      ],
+      "r6_render": []
+    },
+    "Wood stem 1": {
+      "r5_render": [
+        [
+          6058,
+          6732
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 1 6.47": {
+      "r5_render": [
+        [
+          5336,
+          5375
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 1 6.47 shine 0": {
+      "r5_render": [
+        [
+          5328,
+          5375
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 1 6.47 shine 1": {
+      "r5_render": [
+        [
+          5328,
+          5375
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 1 6.47 shine 2": {
+      "r5_render": [
+        [
+          5328,
+          5375
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 1 6.47 shine 3": {
+      "r5_render": [
+        [
+          5328,
+          5375
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 3 13.11": {
+      "r5_render": [
+        [
+          5532,
+          5542
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 3 13.11 shine 0": {
+      "r5_render": [
+        [
+          5528,
+          5542
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 3 13.11 shine 1": {
+      "r5_render": [
+        [
+          5528,
+          5542
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 3 13.11 shine 2": {
+      "r5_render": [
+        [
+          5528,
+          5542
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 3 13.11 shine 3": {
+      "r5_render": [
+        [
+          5528,
+          5542
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 6 3.9": {
+      "r5_render": [
+        [
+          5259,
+          5297
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 6 3.9 shine 0": {
+      "r5_render": [
+        [
+          5250,
+          5297
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 6 3.9 shine 1": {
+      "r5_render": [
+        [
+          5250,
+          5297
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 6 3.9 shine 2": {
+      "r5_render": [
+        [
+          5250,
+          5297
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 6 3.9 shine 3": {
+      "r5_render": [
+        [
+          5250,
+          5297
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 7 3.17": {
+      "r5_render": [
+        [
+          5237,
+          5276
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 7 3.17 shine 0": {
+      "r5_render": [
+        [
+          5229,
+          5276
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 7 3.17 shine 1": {
+      "r5_render": [
+        [
+          5229,
+          5276
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 7 3.17 shine 2": {
+      "r5_render": [
+        [
+          5229,
+          5276
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 7 3.17 shine 3": {
+      "r5_render": [
+        [
+          5229,
+          5276
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 8 14.15": {
+      "r5_render": [
+        [
+          5540,
+          5550
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 8 14.15 shine 0": {
+      "r5_render": [
+        [
+          5539,
+          5550
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 8 14.15 shine 1": {
+      "r5_render": [
+        [
+          5539,
+          5550
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 8 14.15 shine 2": {
+      "r5_render": [
+        [
+          5539,
+          5550
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 8 14.15 shine 3": {
+      "r5_render": [
+        [
+          5539,
+          5550
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 8 4.7": {
+      "r5_render": [
+        [
+          5282,
+          5323
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 8 4.7 shine 0": {
+      "r5_render": [
+        [
+          5275,
+          5323
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 8 4.7 shine 1": {
+      "r5_render": [
+        [
+          5275,
+          5323
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 8 4.7 shine 2": {
+      "r5_render": [
+        [
+          5275,
+          5323
+        ]
+      ],
+      "r6_render": []
+    },
+    "Word light 8 4.7 shine 3": {
+      "r5_render": [
+        [
+          5275,
+          5323
+        ]
+      ],
+      "r6_render": []
+    }
+  },
+  "other_changed_controls": {
+    "Camera • Concept Space": [
+      "object.location",
+      "object.rotation_quaternion"
+    ],
+    "arrow/home.bungalow/bend": [
+      "data.splines[0].bezier_points[0].co",
+      "data.splines[0].bezier_points[0].handle_right",
+      "data.splines[0].bezier_points[1].co",
+      "data.splines[0].bezier_points[1].handle_left",
+      "data.splines[0].bezier_points[1].handle_right",
+      "data.splines[0].bezier_points[2].co",
+      "data.splines[0].bezier_points[2].handle_left",
+      "data.splines[0].bezier_points[2].handle_right",
+      "data.splines[0].bezier_points[3].co",
+      "data.splines[0].bezier_points[3].handle_left"
+    ],
+    "arrow/home.bungalow/head": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.bungalow/shaft": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.cabin/bend": [
+      "data.splines[0].bezier_points[0].co",
+      "data.splines[0].bezier_points[0].handle_right",
+      "data.splines[0].bezier_points[1].co",
+      "data.splines[0].bezier_points[1].handle_left",
+      "data.splines[0].bezier_points[1].handle_right",
+      "data.splines[0].bezier_points[2].co",
+      "data.splines[0].bezier_points[2].handle_left",
+      "data.splines[0].bezier_points[2].handle_right",
+      "data.splines[0].bezier_points[3].co",
+      "data.splines[0].bezier_points[3].handle_left"
+    ],
+    "arrow/home.cabin/head": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.cabin/shaft": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.castle/bend": [
+      "data.splines[0].bezier_points[0].co",
+      "data.splines[0].bezier_points[0].handle_right",
+      "data.splines[0].bezier_points[1].co",
+      "data.splines[0].bezier_points[1].handle_left",
+      "data.splines[0].bezier_points[1].handle_right",
+      "data.splines[0].bezier_points[2].co",
+      "data.splines[0].bezier_points[2].handle_left",
+      "data.splines[0].bezier_points[2].handle_right",
+      "data.splines[0].bezier_points[3].co",
+      "data.splines[0].bezier_points[3].handle_left"
+    ],
+    "arrow/home.castle/head": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.castle/shaft": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.cave/bend": [
+      "data.splines[0].bezier_points[0].co",
+      "data.splines[0].bezier_points[0].handle_right",
+      "data.splines[0].bezier_points[1].co",
+      "data.splines[0].bezier_points[1].handle_left",
+      "data.splines[0].bezier_points[1].handle_right",
+      "data.splines[0].bezier_points[2].co",
+      "data.splines[0].bezier_points[2].handle_left",
+      "data.splines[0].bezier_points[2].handle_right",
+      "data.splines[0].bezier_points[3].co",
+      "data.splines[0].bezier_points[3].handle_left"
+    ],
+    "arrow/home.cave/head": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.cave/shaft": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.cottage/bend": [
+      "data.splines[0].bezier_points[0].co",
+      "data.splines[0].bezier_points[0].handle_right",
+      "data.splines[0].bezier_points[1].co",
+      "data.splines[0].bezier_points[1].handle_left",
+      "data.splines[0].bezier_points[1].handle_right",
+      "data.splines[0].bezier_points[2].co",
+      "data.splines[0].bezier_points[2].handle_left",
+      "data.splines[0].bezier_points[2].handle_right",
+      "data.splines[0].bezier_points[3].co",
+      "data.splines[0].bezier_points[3].handle_left"
+    ],
+    "arrow/home.cottage/head": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.cottage/shaft": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.fortress/bend": [
+      "data.splines[0].bezier_points[0].co",
+      "data.splines[0].bezier_points[0].handle_right",
+      "data.splines[0].bezier_points[1].co",
+      "data.splines[0].bezier_points[1].handle_left",
+      "data.splines[0].bezier_points[1].handle_right",
+      "data.splines[0].bezier_points[2].co",
+      "data.splines[0].bezier_points[2].handle_left",
+      "data.splines[0].bezier_points[2].handle_right",
+      "data.splines[0].bezier_points[3].co",
+      "data.splines[0].bezier_points[3].handle_left"
+    ],
+    "arrow/home.fortress/head": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.fortress/shaft": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.high-rise/bend": [
+      "data.splines[0].bezier_points[0].co",
+      "data.splines[0].bezier_points[0].handle_right",
+      "data.splines[0].bezier_points[1].co",
+      "data.splines[0].bezier_points[1].handle_left",
+      "data.splines[0].bezier_points[1].handle_right",
+      "data.splines[0].bezier_points[2].co",
+      "data.splines[0].bezier_points[2].handle_left",
+      "data.splines[0].bezier_points[2].handle_right",
+      "data.splines[0].bezier_points[3].co",
+      "data.splines[0].bezier_points[3].handle_left"
+    ],
+    "arrow/home.high-rise/head": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.high-rise/shaft": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.hut/bend": [
+      "data.splines[0].bezier_points[0].co",
+      "data.splines[0].bezier_points[0].handle_right",
+      "data.splines[0].bezier_points[1].co",
+      "data.splines[0].bezier_points[1].handle_left",
+      "data.splines[0].bezier_points[1].handle_right",
+      "data.splines[0].bezier_points[2].co",
+      "data.splines[0].bezier_points[2].handle_left",
+      "data.splines[0].bezier_points[2].handle_right",
+      "data.splines[0].bezier_points[3].co",
+      "data.splines[0].bezier_points[3].handle_left"
+    ],
+    "arrow/home.hut/head": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.hut/shaft": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.mansion/bend": [
+      "data.splines[0].bezier_points[0].co",
+      "data.splines[0].bezier_points[0].handle_right",
+      "data.splines[0].bezier_points[1].co",
+      "data.splines[0].bezier_points[1].handle_left",
+      "data.splines[0].bezier_points[1].handle_right",
+      "data.splines[0].bezier_points[2].co",
+      "data.splines[0].bezier_points[2].handle_left",
+      "data.splines[0].bezier_points[2].handle_right",
+      "data.splines[0].bezier_points[3].co",
+      "data.splines[0].bezier_points[3].handle_left"
+    ],
+    "arrow/home.mansion/head": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.mansion/shaft": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.palace/bend": [
+      "data.splines[0].bezier_points[0].co",
+      "data.splines[0].bezier_points[0].handle_right",
+      "data.splines[0].bezier_points[1].co",
+      "data.splines[0].bezier_points[1].handle_left",
+      "data.splines[0].bezier_points[1].handle_right",
+      "data.splines[0].bezier_points[2].co",
+      "data.splines[0].bezier_points[2].handle_left",
+      "data.splines[0].bezier_points[2].handle_right",
+      "data.splines[0].bezier_points[3].co",
+      "data.splines[0].bezier_points[3].handle_left"
+    ],
+    "arrow/home.palace/head": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.palace/shaft": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.townhouse/bend": [
+      "data.splines[0].bezier_points[0].co",
+      "data.splines[0].bezier_points[0].handle_right",
+      "data.splines[0].bezier_points[1].co",
+      "data.splines[0].bezier_points[1].handle_left",
+      "data.splines[0].bezier_points[1].handle_right",
+      "data.splines[0].bezier_points[2].co",
+      "data.splines[0].bezier_points[2].handle_left",
+      "data.splines[0].bezier_points[2].handle_right",
+      "data.splines[0].bezier_points[3].co",
+      "data.splines[0].bezier_points[3].handle_left"
+    ],
+    "arrow/home.townhouse/head": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.townhouse/shaft": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.villa/bend": [
+      "data.splines[0].bezier_points[0].co",
+      "data.splines[0].bezier_points[0].handle_right",
+      "data.splines[0].bezier_points[1].co",
+      "data.splines[0].bezier_points[1].handle_left",
+      "data.splines[0].bezier_points[1].handle_right",
+      "data.splines[0].bezier_points[2].co",
+      "data.splines[0].bezier_points[2].handle_left",
+      "data.splines[0].bezier_points[2].handle_right",
+      "data.splines[0].bezier_points[3].co",
+      "data.splines[0].bezier_points[3].handle_left"
+    ],
+    "arrow/home.villa/head": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/home.villa/shaft": [
+      "object.color",
+      "object.location",
+      "object.rotation_quaternion",
+      "object.scale"
+    ],
+    "arrow/step.wood/head": [
+      "object.color"
+    ],
+    "arrow/step.wood/shaft": [
+      "object.color"
+    ]
+  },
+  "issues": []
+}
