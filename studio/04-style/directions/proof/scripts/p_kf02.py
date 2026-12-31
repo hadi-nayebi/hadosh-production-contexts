@@ -268,7 +268,10 @@ K.person_lit('her', 'typing', 'focused', tuple(HER_AT), HER_YAW, lamps_her, amb=
 
 # ---------------------------------------------------------------- the one cloud (v3, G1)
 import pcloud as PC
-cl, H, CAO = PC.dusk_cloud()
+# v4.1 (review-proof-v4 item 2): every lobe's edge soft in the surface (a 20 px band from each lobe's own screen radius,
+# no compositor feather), backlit by the low sun behind the city (warm lower rim, cool top, floor lifted)
+CL_BAND = float(os.environ.get('K2BAND', '20'))
+cl, H, CAO, CL41 = PC.cloud41('cloud', cam.pos, cam.fpx, CL_BAND, cam=cam)
 
 # ---------------------------------------------------------------- her line on the dark mansard (G6), her tokens, the flow (G5)
 # The line faces the camera (the type rule), so its plane runs obliquely to her facade: it stands in the air in front
@@ -485,6 +488,38 @@ for _ in range(200):
         break
     worst = max(cnt, key=lambda k: (cnt[k] + (0 if k < n_hero else 1), -src_z[k]))      # v3: on a tie a far stream goes before a mid-ground hero
     alive.remove(worst)
+# v4.1 (review-proof-v4 KF02 fix 3, carried from v3: "a firework spray"; "rain" under the base): streams thinned so each
+# one reads as its own path: a stream is kept only if, on the key frame, its screen path (to 90 % of its length, where
+# its tokens fade) stays at least FAN_GAP px from every stream already kept (heroes first, then by distance), and if it
+# does not run within FAN_VERT deg of vertical over its last third (the straight dashes under the base)
+FAN_GAP = float(os.environ.get('K2FANGAP', '12'))
+FAN_VERT = float(os.environ.get('K2FANVERT', '14'))
+FAN_A, FAN_B = (float(q) for q in os.environ.get('K2FANAB', '0.10,0.80').split(','))
+N_FAN_V4 = len(alive)
+
+
+def _scr(P, a=0.0, b=0.9):
+    q = P[int(len(P) * a): int(len(P) * b)]
+    u_, v_, _ = cam.px(q)
+    return np.stack([u_, v_], 1)
+
+
+_kept = []
+for k in sorted(alive, key=lambda k: (0 if k < n_hero else 1, src_z[k])):
+    S_ = _scr(ALLP[k])
+    dv_ = S_[-1] - S_[0]
+    tail = S_[int(len(S_) * 0.67):]; dt_ = tail[-1] - tail[0]
+    if min(abs(math.degrees(math.atan2(dv_[0], -dv_[1]))), abs(math.degrees(math.atan2(dt_[0], -dt_[1])))) < FAN_VERT:
+        continue
+    # the gap is measured along the stream's open run (10-80 % of its length): at its window two sources may sit close,
+    # and at the base every stream converges by design
+    Sm = _scr(ALLP[k], FAN_A, FAN_B)
+    if all(np.sqrt(((Sm[:, None, :] - _scr(ALLP[j], FAN_A, FAN_B)[None, :, :]) ** 2).sum(-1)).min() >= FAN_GAP for j in _kept + [n_s]):
+        _kept.append(k)
+alive = sorted(_kept)
+print('FAN', N_FAN_V4, '->', len(alive))
+if os.environ.get('K2DRY'):
+    sys.exit(0)
 paths = [ALLP[k] for k in alive]
 P_her = ALLP[n_s]
 src_z = src_z[alive]
@@ -495,7 +530,7 @@ cross = K.streams_crossings(cam, paths_all, cut=(0.0, 0.9))
 # the mid-ground sources are the heroes (brighter, wider, even phases so their windows pulse with each token); the
 # rest carry the volume. v3: her words ride their own system in the crowd's streak shape, 1.4x brighter
 hero = set(r for r, k in enumerate(alive) if k < n_hero)
-per = [20 if r in hero else 16 for r in range(n_s)]
+per = [24 if r in hero else 20 for r in range(n_s)]   # v4.1: fewer streams (fan rule), a few more tokens on each
 warp = [1.5 if r in hero else 1.3 for r in range(n_s)]
 spd = [0.050] * n_s
 spx = [2.5 if r in hero else 1.8 for r in range(n_s)]
@@ -525,7 +560,7 @@ for j, r in enumerate(sorted(hero)):
 th_ob = None
 
 D.bloom(threshold=0.9, size=7, glare='BLOOM', strength=0.55)
-K.feather_cloud([cl], 15.0)             # v4 (item 5): sigma 8 measured a 5-7 px 10-90 % edge (pedge.py); 15 for the 10-20 px asked
+pass  # v4.1: no compositor feather (was K.feather_cloud([cl], 15.0))             # v4 (item 5): sigma 8 measured a 5-7 px 10-90 % edge (pedge.py); 15 for the 10-20 px asked
 t_build = time.time() - t_build
 # v3: the sky between the cloud's floor and any roof under it, per 8 px column of the cloud's width (geometry)
 _CV = np.array([cl.matrix_world @ v.co for v in cl.data.vertices])
@@ -547,7 +582,7 @@ for u_ in np.arange(_cu.min(), _cu.max(), 8.0):
     if m_.any() and r_.any():
         gaps.append(float(_rv[r_].min() - _cv[m_].max()))
 CLOUD_ROOF_GAP = round(min(gaps), 1) if gaps else None
-info = dict(cloud_roof_gap_px=CLOUD_ROOF_GAP, build_s=round(t_build, 1), spp=spp, n_buildings=len(blds), n_quay=len(quay), n_sources=n_s, n_streams=n_s + 1, crossings=cross, text_margin_px=round(txt_margin, 1),
+info = dict(cloud41=CL41, fan_streams=[N_FAN_V4, len(alive)], cloud_roof_gap_px=CLOUD_ROOF_GAP, build_s=round(t_build, 1), spp=spp, n_buildings=len(blds), n_quay=len(quay), n_sources=n_s, n_streams=n_s + 1, crossings=cross, text_margin_px=round(txt_margin, 1),
             text_em_px=round(float(D.em_px(cam, txt_loc, em_m)), 1), text_box=gbox)
 print('INFO', info)
 OUT = K.PROOF + '/renders'

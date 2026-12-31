@@ -195,7 +195,8 @@ fwn = np.array([math.sin(math.radians(YAW)), -math.cos(math.radians(YAW)), 0.0])
 PH_L = PHONE + fwn * 0.05                         # the phone's screen light, just in front of its lit edge
 lamps_nb = [(SKY, '#B8B0D8', 2.3, 6.0, 0.6), (PH_L, '#CFE2FF', 2.4, 0.10, 0.25), (LAMP, '#FFC27A', 1.2, 1.4, 0.3)]
 objs_nb = K.person_lit('phone', POSE12, 'talk', tuple(HAT), YAW, lamps_nb, amb=('#4A3E58', 0.30),
-                       rim=((-0.25, 0.95, 0.25), '#FFC79A', 0.55), tag='nb', haze=20.0, screen_col='#E2EEFA')
+                       rim=((-0.25, 0.95, 0.25), '#FFC79A', 0.55), tag='nb', haze=20.0, screen_col='#E2EEFA',
+                       part_rim={'hair': (tuple((LAMP - (HAT + np.array([0.0, 0.0, 1.55]))) / np.linalg.norm(LAMP - (HAT + np.array([0.0, 0.0, 1.55])))), '#FFC490', float(os.environ.get('K12HRIM', '2.0')))})
 shad12 = K.person_shadows(objs_nb, lamps_nb, radii=[0.8, 0.02, 0.10], skip=('eye', 'white', 'brow', 'mouth', 'inner', 'cheek', 'screen', 'hair'))
 
 # ---------------------------------------------------------------- her voice: a breath off her lips that becomes the words
@@ -228,11 +229,19 @@ m_px = np.array(cam.px(mouth)[:2])
 z_m = float(cam.cam(mouth)[2]); z_t = float(cam.cam(txt_loc)[2])
 end = txt_loc + cam.right * em_m * 0.9 - cam.up * em_m * 1.55
 e_px = np.array(cam.px(end)[:2])
-S0 = m_px + np.array([-14.0, 2.0]); S1 = m_px + np.array([-64.0, 0.0]); S2 = S1 + np.array([-110.0, -30.0])
-S3 = e_px + np.array([60.0, 140.0])
-tt_ = np.linspace(0, 1, 90)[:, None]
-pa = np.concatenate([S0 + (S1 - S0) * np.linspace(0, 1, 14)[:, None],
-                     ((1 - tt_) ** 3) * S1 + 3 * ((1 - tt_) ** 2) * tt_ * S2 + 3 * (1 - tt_) * tt_ ** 2 * S3 + tt_ ** 3 * e_px])
+# v4.1 (review-proof-v4 KF12 fix 1/2, item 3: "a cigarette in her mouth"; "a straight diagonal, no sound wave"): the
+# path starts VOICE_GAP px clear of her lips (84 px: clear of her cheek's outline too, not only of the lips; a token is born with a 13 px tail),
+# leaves level and dips a little, then sweeps up in one gentle arc into the words (a thrown-voice curve: the chord's
+# sag is measured, ARC_SAG); no small wave (tokens 60 px apart cannot draw a 26 px wave: it read as nothing)
+VOICE_GAP = float(os.environ.get('K12GAP', '84'))
+S0 = m_px + np.array([-VOICE_GAP, 4.0])
+S1 = S0 + np.array([-230.0, 46.0])
+S2 = e_px + np.array([70.0, 250.0])
+tt_ = np.linspace(0, 1, 120)[:, None]
+pa = ((1 - tt_) ** 3) * S0 + 3 * ((1 - tt_) ** 2) * tt_ * S1 + 3 * (1 - tt_) * tt_ ** 2 * S2 + tt_ ** 3 * e_px
+_ch = e_px - S0; _chn = np.array([-_ch[1], _ch[0]]) / np.linalg.norm(_ch)
+ARC_SAG = dict(chord_px=round(float(np.linalg.norm(_ch)), 1), sag_px=round(float(np.abs((pa - S0) @ _chn).max()), 1))
+ARC_SAG['sag_ratio'] = round(ARC_SAG['sag_px'] / ARC_SAG['chord_px'], 3)
 # v4 (review-proof-v3 KF12 fix 1: "a laser beam from her mouth"): her voice leaves as a gentle wave over its first 80 px
 # (sound: 3 swings of 6 px, dying out), then straightens into the rise; resampled evenly along its screen length
 _d = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pa, axis=0).T))])
@@ -240,7 +249,7 @@ _su = np.linspace(0, _d[-1], 140)
 pa = np.stack([np.interp(_su, _d, pa[:, 0]), np.interp(_su, _d, pa[:, 1])], 1)
 _tg = np.gradient(pa, axis=0); _tg /= np.linalg.norm(_tg, axis=1, keepdims=True)
 _nr = np.stack([-_tg[:, 1], _tg[:, 0]], 1)
-_wv = 6.0 * np.sin(_su / 26.0 * 2 * math.pi) * np.clip(1.0 - _su / 80.0, 0, 1)
+_wv = 0.0 * _su                                     # v4.1: the small wave dropped (the arc carries the voice)
 pa = pa + _nr * _wv[:, None]
 zz = z_m + (z_t - z_m) * np.clip((_su - 50.0) / (_su[-1] - 50.0), 0, 1) ** 1.5
 path = np.array([cam.pos + cam.ray(float(u), float(v)) * (z / float(cam.ray(float(u), float(v)) @ cam.fwd)) for (u, v), z in zip(pa, zz)])
@@ -253,6 +262,44 @@ tok12, _ = K.token_system('voice_tokens', [path], [16], co, cam.fpx, K.mat_token
                           fin=0.08, gin=0.10)
 D.bloom(threshold=0.95, size=6, glare='BLOOM', strength=0.4)
 VOICE_START_PX = float(np.linalg.norm(np.array(cam.px(start)[:2]) - m_px))
+
+
+def token_lip_clear():
+    """v4.1 (item 3): on every frame, the screen distance from any visible token vertex (envelope w > 0.02) to the
+    nearest lip vertex (her 'mouth' and 'inner' parts), with each frame's own camera; and to the face (skin) outline"""
+    lips = [o for o in objs_nb if o.type == 'MESH' and o.name.rsplit('_', 1)[-1] in ('mouth', 'inner')]
+    skin = [o for o in objs_nb if o.type == 'MESH' and o.name.rsplit('_', 1)[-1] in ('skin', 'nose', 'cheek')]
+    LW = np.array([o.matrix_world @ v.co for o in lips for v in o.data.vertices])
+    SW = np.array([o.matrix_world @ v.co for o in skin for v in o.data.vertices])
+    res = []
+    for f in range(1, NF + 1):
+        sc.frame_set(f)
+        dg = bpy.context.evaluated_depsgraph_get()
+        te = tok12.evaluated_get(dg); me = te.to_mesh()
+        n = len(me.vertices)
+        if n == 0:
+            te.to_mesh_clear(); res.append(None); continue
+        P = np.empty(n * 3, np.float32); me.vertices.foreach_get('co', P); P = P.reshape(-1, 3)
+        Mw = np.array(te.matrix_world); P = P @ Mw[:3, :3].T + Mw[:3, 3]
+        w = np.empty(n, np.float32); me.attributes['w'].data.foreach_get('value', w)
+        te.to_mesh_clear()
+        P = P[w > 0.02]
+        c = CAMS[f - 1]
+        if len(P) == 0:
+            res.append(None); continue
+        tu, tv, _ = c.px(P); lu, lv, _ = c.px(LW); su_, sv_, _ = c.px(SW)
+        T_ = np.stack([tu, tv], 1); Lp = np.stack([lu, lv], 1); Sp = np.stack([su_, sv_], 1)
+        dl = np.sqrt(((T_[:, None, :] - Lp[None, :, :]) ** 2).sum(-1)).min()
+        ds = np.sqrt(((T_[:, None, :] - Sp[None, :, :]) ** 2).sum(-1)).min()
+        res.append((round(float(dl), 1), round(float(ds), 1)))
+    sc.frame_set(F_KEY)
+    ok = [r for r in res if r]
+    return dict(key_lip_px=res[F_KEY - 1][0] if res[F_KEY - 1] else None, key_face_px=res[F_KEY - 1][1] if res[F_KEY - 1] else None,
+                min_lip_px_60=min(r[0] for r in ok), min_face_px_60=min(r[1] for r in ok))
+
+
+TOK_CLEAR = token_lip_clear()
+print('TOKCLEAR', TOK_CLEAR, 'ARC', ARC_SAG)
 HEAD_PX = None
 
 
@@ -274,7 +321,7 @@ _P = _P[_P[:, 2] > HAT[2] + 1.18]
 _hu, _hv, _ = cam.px(_P)
 _lp = cam.px(np.array([[LAMP[0] + 0.17 * math.cos(a), LAMP[1] + 0.17 * math.sin(a), LAMP[2] - 0.12] for a in np.linspace(0, 2 * math.pi, 24)]))
 _jamb = cam.px(np.array([x1w, y0 + 0.0, LAMP[2]]))
-info = dict(head_px=round(float(_hv.max() - _hv.min()), 1), lamp_clear_of_jamb_px=round(float(_jamb[0] - _lp[0].max()), 1), build_s=round(time.time() - t0, 1), spp=spp, text_em_px=round(float(D.em_px(cam, txt_loc, em_m)), 1), text_box=bbox_of(TXT, cam),
+info = dict(token_clear=TOK_CLEAR, voice_arc=ARC_SAG, head_px=round(float(_hv.max() - _hv.min()), 1), lamp_clear_of_jamb_px=round(float(_jamb[0] - _lp[0].max()), 1), build_s=round(time.time() - t0, 1), spp=spp, text_em_px=round(float(D.em_px(cam, txt_loc, em_m)), 1), text_box=bbox_of(TXT, cam),
             phone_px=[round(float(v), 1) for v in cam.px(PHONE)[:2]], voice_start_px=round(VOICE_START_PX, 1), shadows=shad12, slats=n_slats)
 print('INFO', info)
 OUT = K.PROOF + '/renders'

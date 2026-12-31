@@ -1,0 +1,68 @@
+{
+ "KF01_right_flank (review patch; now the folded shutter)": {
+  "patch": [
+   1470,
+   80,
+   1900,
+   900
+  ],
+  "fine_pct": 3.02,
+  "mid_pct": 2.15,
+  "flecks_per_10k": 77.1
+ },
+ "KF01_left_stone_surround": {
+  "patch": [
+   175,
+   60,
+   390,
+   760
+  ],
+  "fine_pct": 2.08,
+  "mid_pct": 4.4,
+  "flecks_per_10k": 83.7
+ },
+ "KF01_right_stone_surround": {
+  "patch": [
+   1315,
+   60,
+   1430,
+   760
+  ],
+  "fine_pct": 1.52,
+  "mid_pct": 2.49,
+  "flecks_per_10k": 1.0
+ },
+ "KF12_left_flank (review patch; now the shutter and the words)": {
+  "patch": [
+   20,
+   80,
+   320,
+   1000
+  ],
+  "fine_pct": 10.84,
+  "mid_pct": 14.75,
+  "flecks_per_10k": 202.2
+ },
+ "KF12_pilaster_plaster (under the thread)": {
+  "patch": [
+   575,
+   620,
+   690,
+   980
+  ],
+  "fine_pct": 1.98,
+  "mid_pct": 3.29,
+  "flecks_per_10k": 0.0
+ },
+ "KF12_right_wall_plaster": {
+  "patch": [
+   1845,
+   300,
+   1915,
+   880
+  ],
+  "fine_pct": 1.53,
+  "mid_pct": 2.08,
+  "flecks_per_10k": 0.0
+ }
+}

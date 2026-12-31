@@ -569,6 +569,17 @@ def spill(name, plane_y, rect, extent, col, k, fall=0.55, normal_sign=-1.0, res=
 
 
 # ======================================================================== the figure (condition 1)
+def lamp_hex_desat(h, sat):
+    """v4.1 (review-proof-v4 item 1): a lamp colour pulled toward the grey of its own luminance (linear light), keeping
+    `sat` of its chroma: on skin a cool screen adds brightness and only a slight cool cast, never a blue-grey face"""
+    c = np.array(sflib.lin(h)[:3], float)
+    l = float(c @ np.array([0.2126, 0.7152, 0.0722]))
+    c = l + (c - l) * sat
+    c = np.clip(c, 0.0, 1.0)
+    s = np.where(c <= 0.0031308, c * 12.92, 1.055 * np.power(c, 1 / 2.4) - 0.055)
+    return '#%02X%02X%02X' % tuple(int(round(float(v) * 255)) for v in s)
+
+
 def mat_lamplit(name, alb_kind, p, lamps, amb=('#5A5070', 0.55), rim=None, ao=0.35, haze=20.0, sheen=0.0, emit_add=None, grain=None):
     """C's material values lit by motivated lamps evaluated in the shader (pre-lit: no light sampling, no noise).
     lamps: [(pos (3,), hex colour, intensity, falloff radius m, wrap)]; amb: (hex, k) the set's soft fill, stronger
@@ -580,6 +591,10 @@ def mat_lamplit(name, alb_kind, p, lamps, amb=('#5A5070', 0.55), rim=None, ao=0.
     co = tc.outputs['Object']
     if alb_kind == 'flat':
         col = b.rgb(p['c'])
+    elif alb_kind == 'skin41':
+        # v4.1 (review-proof-v4 item 1: "skin dabs read as blemishes"): blib's skin with the dab contrast halved
+        # (0.04 -> 0.02) and no fine layer
+        col = blib.vary(b, b.rgb(p['c']), blib.brush_field(b, co, scale=p.get('bscale', 10.0), aniso=(1.0, 1.0, 1.4), seed=p.get('seed', 0.0), fine=0.0), p.get('dab', SKIN_DAB))
     else:
         col, height, bf = blib.ALB[alb_kind](b, co, p)
     if grain:
@@ -629,7 +644,15 @@ def mat_lamplit(name, alb_kind, p, lamps, amb=('#5A5070', 0.55), rim=None, ao=0.
     return m
 
 
-def person_lit(key, pose, expr, origin, yaw, lamps, amb=('#5A5070', 0.55), rim=None, tag=None, haze=20.0, screen_col=None):
+SKIN_PARTS = ('skin', 'nose', 'cheek')
+SKIN_LAMP_SAT = float(os.environ.get('PSKINSAT', '0.5'))
+SKIN_DAB = float(os.environ.get('PSKINDAB', '0.015'))  # v4.1: the skin's dab contrast (blib 0.04)
+SKIN_AO = float(os.environ.get('PSKINAO', '0.22'))    # v4.1: contact AO on skin 0.35 -> 0.22 (dark smudges round brows and nose)
+SKIN_SS_SMOOTH = int(os.environ.get('PSKINSM', '10'))
+SKIN_SS_SAMPLES = int(os.environ.get('PSKINSS', '16'))
+
+
+def person_lit(key, pose, expr, origin, yaw, lamps, amb=('#5A5070', 0.55), rim=None, tag=None, haze=20.0, screen_col=None, part_rim=None):
     """a bpeople3 figure (geometry and design unchanged, incl. her fixed bob) re-shaded with mat_lamplit per part.
     The catch-lights and the prop's screen stay emissive."""
     import blib
@@ -643,8 +666,8 @@ def person_lit(key, pose, expr, origin, yaw, lamps, amb=('#5A5070', 0.55), rim=N
     hair_top = max(_hz) if _hz else origin[2] + spec['H']
     skin = sflib.mix_hex(spec['skin'], '#E49A7C', 0.16)     # proof v3: a warmer skin albedo (v2's face read grey-white under the screen)
     parts = dict(
-        skin=('skin', dict(c=skin, space='OBJECT', bscale=10.0), 0.0),
-        nose=('skin', dict(c=skin, space='OBJECT', bscale=10.0), 0.0),
+        skin=('skin41', dict(c=skin, space='OBJECT', bscale=10.0), 0.0),
+        nose=('skin41', dict(c=skin, space='OBJECT', bscale=10.0), 0.0),
         hair=('hair2', dict(c=spec['hair'], space='OBJECT', sheen_z=hair_top - 0.075, sheen_w=spec['H'] * 0.016,
                             sheen_c=BP3.blib_lighter(spec['hair']), lock_scale=6.0), 0.15),
         top=('cloth2', dict(c=spec['top'], space='OBJECT', fold_scale=2.4, fold=0.05), 0.3),
@@ -675,8 +698,16 @@ def person_lit(key, pose, expr, origin, yaw, lamps, amb=('#5A5070', 0.55), rim=N
             continue
         if part not in mats:
             kind, p, sh = parts[part]
-            mats[part] = mat_lamplit(f'{key}_{part}_lit', kind, p, lamps, amb=amb, rim=rim, haze=haze, sheen=sh,
-                                     ao=0.0 if part in ('eye', 'brow', 'mouth', 'inner') else 0.35)
+            _lm = lamps
+            if part in SKIN_PARTS:
+                # v4.1 (review-proof-v4 item 1): on skin, each lamp keeps SKIN_LAMP_SAT of its chroma (a cool screen
+                # lights the face without turning it grey-lilac: lit cheek R > G > B, B/R 0.72-0.80 on KF01)
+                _lm = [(lp, lamp_hex_desat(lc, SKIN_LAMP_SAT), k, r, wr) for (lp, lc, k, r, wr) in lamps]
+            # v4.1 (review-proof-v4 KF12 fix 3: "her head sinks into the wardrobe"): a part may carry its own rim
+            # (part_rim: {part: (direction toward the light, hex, k)}), e.g. the lamp's warm rim on dark hair
+            _rim = (part_rim or {}).get(part, rim)
+            mats[part] = mat_lamplit(f'{key}_{part}_lit', kind, p, _lm, amb=amb, rim=_rim, haze=haze, sheen=sh,
+                                     ao=0.0 if part in ('eye', 'brow', 'mouth', 'inner') else (SKIN_AO if part in SKIN_PARTS else 0.35))
         ob.data.materials.clear()
         ob.data.materials.append(mats[part])
     return objs
@@ -719,13 +750,25 @@ def person_shadows(objs, lamps, radii=None, samples=6, stop=0.06, skip=('eye', '
                 w = to / dist
                 a = np.cross(w, (0.0, 0.0, 1.0)); a /= max(np.linalg.norm(a), 1e-9); bb = np.cross(w, a)
                 hits = 0
-                for k in range(samples):
-                    rr = rad * math.sqrt((k + 0.5) / samples); th = k * ga
+                ns_ = SKIN_SS_SAMPLES if ob.name.rsplit('_', 1)[-1] in SKIN_PARTS else samples
+                for k in range(ns_):
+                    rr = rad * math.sqrt((k + 0.5) / ns_); th = k * ga
                     tgt = lp + a * rr * math.cos(th) + bb * rr * math.sin(th)
                     dv = tgt - p0; dl = float(np.linalg.norm(dv))
                     h = sc.ray_cast(dg, tuple(p0), tuple(dv / dl), distance=max(dl - stop, 1e-4))
                     hits += 1 if h[0] else 0
-                ss[vi] = hits / samples
+                ss[vi] = hits / ns_
+            if ob.name.rsplit('_', 1)[-1] in SKIN_PARTS and SKIN_SS_SMOOTH > 0:
+                # v4.1 (review-proof-v4 item 1: "blotches on the face"): the per-vertex shadow share is a 6-ray estimate
+                # (steps of 1/6), and those steps interpolated over the face mesh read as blotches; smoothed over the
+                # mesh's edges (uniform Laplacian, SKIN_SS_SMOOTH passes), so a shadow keeps its place but loses the
+                # sampling mottle
+                E = np.empty(len(me.edges) * 2, np.int32); me.edges.foreach_get('vertices', E); E = E.reshape(-1, 2)
+                deg = np.bincount(E.ravel(), minlength=n).astype(np.float32)
+                for _ in range(SKIN_SS_SMOOTH):
+                    acc_ = np.zeros(n, np.float32)
+                    np.add.at(acc_, E[:, 0], ss[E[:, 1]]); np.add.at(acc_, E[:, 1], ss[E[:, 0]])
+                    ss = np.where(deg > 0, 0.5 * ss + 0.5 * acc_ / np.maximum(deg, 1), ss)
             D.set_pattr(ob, f'ss{li}', ss)
             out.setdefault(ob.name, []).append(float(ss.mean()))
     return out

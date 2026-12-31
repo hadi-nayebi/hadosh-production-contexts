@@ -1,0 +1,13 @@
+{
+ "note": "far band 6-70 px under the horizon, small-point energy, step over the previous frame; x600-1300 leaves out the left plume, whose 16-spp grain enters the band in the dive",
+ "all": {
+  "max_step": 0.269,
+  "at": 50,
+  "min_step": -0.114
+ },
+ "x600-1300": {
+  "max_step": 0.328,
+  "at": 50,
+  "min_step": -0.094
+ }
+}
