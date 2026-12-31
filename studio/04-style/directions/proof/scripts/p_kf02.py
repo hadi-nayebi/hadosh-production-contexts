@@ -128,7 +128,14 @@ TOWER_MOVE[2] = (float(cam.pos[0] + _rr[0] * _tg), float(cam.pos[1] + _rr[1] * _
 T.build(cam, A.mat_prelit('towers'), A.mat_prelit('twin', strength=2.2, haze_scale=1.6), moved=TOWER_MOVE)
 
 # ---------------------------------------------------------------- her block and the quay neighbours (baked skin)
-F.load_baked(K.BAKE + '/blocks_baked.blend', tint={'quay': 0.42})
+# v4 (review-proof-v3 KF02 fix 3: "a photo-textured building in a cartoon"): the near block's paint maps mixed 40 % toward
+# a 9-texel blur of themselves in this shot (brick, joints and small window detail lose 40 % of their contrast; the large
+# value shapes stay), so the block sits in the towers' toy-painterly language
+# v4 (12-31): the softening alone did not move the brick's 1.5-6 px texture (0.40: 0-11 %; 0.75: none, and it ghosted
+# the window recesses): the speckle is the render-time skin's mid dabs (10/m, faded only past 170 m: 1-2 px at this
+# block's 60-120 m). Here the dabs fade out by 60 m (K2SKF) and the paint maps go 0.55 toward their blur
+_K2SKF = tuple(float(v) for v in os.environ.get('K2SKF', '30,60').split(','))
+F.load_baked(K.BAKE + '/blocks_baked.blend', tint={'quay': 0.42}, soften={'blk_core': 0.55, 'blk_rest': 0.55}, skin=dict(mid_fade=_K2SKF))
 Mtmp = F.painted_mats()
 objs, recs = F.build_block(lambda n: Mtmp[n])
 for ob in objs.values():
@@ -178,29 +185,42 @@ TS = np.array(TS)
 TS = TS[B.frustum_keep(cam, TS[:, :3], 0.2, 4000)]
 tv, tf, tc = [], [], []
 uvs = [(th, ph) for th in np.linspace(0, math.pi, 7) for ph in np.linspace(0, 2 * math.pi, 11)[:-1]]
-for (x, y, z, r) in TS:
-    o = len(tv)
-    for (th, ph) in uvs:
-        n = np.array([math.sin(th) * math.cos(ph), math.sin(th) * math.sin(ph), math.cos(th)])
-        # a lumpy crown (three soft lobes by the hash), not a ball
-        # v2: a varied crown (two lobe frequencies and a per-tree scale by the hash, not one boulder shape) with a
-        # lighter sky-lit top and a warm rim on the side toward the afterglow
-        # v3 (review-proof-v2 KF02 fix 5: "grey boulders"): three crown shapes by the hash (a round lime, a columnar
-        # poplar, a broad plane), a lighter value (+15 L), a sky-lit top and a warm afterglow rim on the sun side
-        typ = int(L.h(x, y, 7.0) * 2.999)
-        sxy, sz_ = ((1.0, 0.85), (0.72, 1.30), (1.18, 0.68))[typ]
-        ks = 0.85 + 0.30 * L.h(x, y, 4.0)
-        lob = (3, 2, 5)[typ]
-        rr = r * ks * (1.0 + 0.14 * math.sin(lob * ph + L.h(x, y, 1.0) * 6) * math.sin(th) + 0.08 * math.sin((lob + 2) * ph + L.h(x, y, 2.0) * 6) * math.sin(2 * th))
-        tv.append((x + rr * sxy * n[0], y + rr * sxy * n[1], z + rr * sz_ * n[2]))
-        lt = max(0.0, float(n @ S)) ** 1.1
-        c_ = D.lin3('#5C6680') * (0.85 + 0.25 * n[2]) + (D.lin3('#9C9CBE') - D.lin3('#5C6680')) * max(0.0, n[2]) ** 2 * 0.60
-        tc.append(c_ * (1 - lt) + D.lin3('#F2B48E') * lt)
-    for i in range(6):
-        for j in range(10):
-            a = o + i * 10 + j; b_ = o + i * 10 + (j + 1) % 10
-            tf.append([a, a + 10, b_ + 10, b_])
+# v4 (review-proof-v3 KF02 fix 4: "rocks on the quay"): every street tree is a dark trunk and a crown of three clustered
+# soft lobes (one high, two lower and to the sides, set by the tree's hash), its crown a dusky green (not blue-grey),
+# lit from above by the sky and warm on the side toward the afterglow; three crown shapes kept (lime, poplar, plane)
+TRV, TRF, TRC = [], [], []
+for ti_, (x, y, z, r) in enumerate(TS):
+    typ = int(L.h(x, y, 7.0) * 2.999)
+    sxy, sz_ = ((1.0, 0.85), (0.72, 1.30), (1.18, 0.68))[typ]
+    ks = 0.85 + 0.30 * L.h(x, y, 4.0)
+    if ti_ % 2 == 0:                                      # the trunk (one per tree: TS holds two crowns per tree)
+        zb, zt_ = 3.0, z - r * ks * sz_ * 0.55
+        o = len(TRV)
+        for zz_ in (zb, zt_):
+            for q in range(6):
+                a_ = 2 * math.pi * q / 6
+                rr_ = 0.26 if zz_ == zb else 0.18
+                TRV.append((x + rr_ * math.cos(a_), y + rr_ * math.sin(a_), zz_)); TRC.append(D.lin3('#2E2630') * (1.0 if zz_ == zb else 1.25))
+        for q in range(6):
+            TRF.append([o + q, o + (q + 1) % 6, o + 6 + (q + 1) % 6, o + 6 + q])
+    ang0 = L.h(x, y, 3.0) * 2 * math.pi
+    lobes = [(0.0, 0.0, 0.28, 0.78)] + [(0.46 * math.cos(ang0 + k * 2.4), 0.46 * math.sin(ang0 + k * 2.4), -0.10, 0.66) for k in range(2)]
+    for (lx, ly, lz, lr) in lobes:
+        cx_, cy_, cz_ = x + lx * r * sxy, y + ly * r * sxy, z + lz * r * sz_
+        o = len(tv)
+        for (th, ph) in uvs:
+            n = np.array([math.sin(th) * math.cos(ph), math.sin(th) * math.sin(ph), math.cos(th)])
+            rr = r * ks * lr * (1.0 + 0.10 * math.sin(3 * ph + L.h(x, y, lx) * 6) * math.sin(th))
+            tv.append((cx_ + rr * sxy * n[0], cy_ + rr * sxy * n[1], cz_ + rr * sz_ * n[2]))
+            lt = max(0.0, float(n @ S)) ** 1.1
+            c_ = D.lin3('#3E4A46') * (0.80 + 0.30 * n[2]) + (D.lin3('#7C8A84') - D.lin3('#3E4A46')) * max(0.0, n[2]) ** 2 * 0.55
+            tc.append(c_ * (1 - lt) + D.lin3('#E8A47E') * lt)
+        for i in range(6):
+            for j in range(10):
+                a = o + i * 10 + j; b_ = o + i * 10 + (j + 1) % 10
+                tf.append([a, a + 10, b_ + 10, b_])
 D.mesh('trees', np.array(tv), tf, mat=A.mat_prelit('trees'), pattrs={'col': np.array(tc)}, smooth=True)
+D.mesh('trunks', np.array(TRV), TRF, mat=A.mat_prelit('trunks'), pattrs={'col': np.array(TRC, np.float32)})
 LP = np.array(LP)
 LP = LP[B.frustum_keep(cam, LP, 0.2, 3000)]
 dl = np.linalg.norm(LP - cam.pos, axis=1)
@@ -505,6 +525,7 @@ for j, r in enumerate(sorted(hero)):
 th_ob = None
 
 D.bloom(threshold=0.9, size=7, glare='BLOOM', strength=0.55)
+K.feather_cloud([cl], 15.0)             # v4 (item 5): sigma 8 measured a 5-7 px 10-90 % edge (pedge.py); 15 for the 10-20 px asked
 t_build = time.time() - t_build
 # v3: the sky between the cloud's floor and any roof under it, per 8 px column of the cloud's width (geometry)
 _CV = np.array([cl.matrix_world @ v.co for v in cl.data.vertices])

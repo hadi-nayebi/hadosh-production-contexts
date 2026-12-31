@@ -522,7 +522,17 @@ def skin_layer(N, Lk, col_socket, sk=None):
     return mul.outputs[0]
 
 
-def baked_mat(name, img_path, haze_scale=1.0, rim_k=0.35, tint=1.0, skin=None):
+def soft_copy(img_path, radius=9.0):
+    """proof v4: a blurred copy of a paint map (cached beside it), for softening a baked block's texture per shot"""
+    import os
+    from PIL import Image, ImageFilter
+    out = img_path.replace('_paint.png', f'_paint_soft{int(radius)}.png')
+    if not os.path.exists(out):
+        Image.open(img_path).convert('RGB').filter(ImageFilter.GaussianBlur(radius)).save(out)
+    return out
+
+
+def baked_mat(name, img_path, haze_scale=1.0, rim_k=0.35, tint=1.0, skin=None, soften=0.0):
     """one paint-map lookup (UV 'lm'), the sun's rim on silhouettes facing away from the low sun (view dependent, so
     not in the bake), and A's haze; proof v3: the render-time skin layer (skin_layer) over the paint"""
     import os
@@ -534,8 +544,17 @@ def baked_mat(name, img_path, haze_scale=1.0, rim_k=0.35, tint=1.0, skin=None):
     img.colorspace_settings.name = 'sRGB'
     t.image = img
     Lk(uv.outputs[0], t.inputs['Vector'])
+    src = t.outputs['Color']
+    if soften:
+        ts = N.new('ShaderNodeTexImage'); ts.interpolation = 'Linear'
+        sp_ = soft_copy(img_path)
+        ims = bpy.data.images.get(os.path.basename(sp_)) or bpy.data.images.load(sp_, check_existing=True)
+        ims.colorspace_settings.name = 'sRGB'; ts.image = ims
+        Lk(uv.outputs[0], ts.inputs['Vector'])
+        sm_ = N.new('ShaderNodeMix'); sm_.data_type = 'RGBA'; sm_.inputs[0].default_value = soften
+        Lk(src, sm_.inputs[6]); Lk(ts.outputs['Color'], sm_.inputs[7]); src = sm_.outputs[2]
     tn = N.new('ShaderNodeMix'); tn.data_type = 'RGBA'; tn.blend_type = 'MULTIPLY'; tn.inputs[0].default_value = 1.0
-    Lk(t.outputs['Color'], tn.inputs[6]); tn.inputs[7].default_value = (tint, tint * 0.97, tint, 1.0) if not isinstance(tint, tuple) else tint
+    Lk(src, tn.inputs[6]); tn.inputs[7].default_value = (tint, tint * 0.97, tint, 1.0) if not isinstance(tint, tuple) else tint
     hz = N.new('ShaderNodeGroup'); hz.node_tree = A.haze_group(); hz.inputs['Scale'].default_value = haze_scale
     Lk(skin_layer(N, Lk, tn.outputs[2], skin) if skin is not False else tn.outputs[2], hz.inputs['Color'])
     e = N.new('ShaderNodeEmission'); Lk(hz.outputs[0], e.inputs['Color'])
@@ -543,7 +562,7 @@ def baked_mat(name, img_path, haze_scale=1.0, rim_k=0.35, tint=1.0, skin=None):
     return m
 
 
-def load_baked(lib_path, haze=None, tint=None, skin=None):
+def load_baked(lib_path, haze=None, tint=None, skin=None, soften=None):
     """append the baked groups (meshes with their 'lm' UVs) from the bake library; give each its baked material"""
     import os
     with bpy.data.libraries.load(lib_path, link=False) as (src, dst):
@@ -554,7 +573,7 @@ def load_baked(lib_path, haze=None, tint=None, skin=None):
             continue
         bpy.context.scene.collection.objects.link(ob)
         p = f'{K.BAKE}/{ob.name}_paint.png'
-        m = baked_mat(f'{ob.name}__baked', p, haze_scale=(haze or {}).get(ob.name, 1.0), tint=(tint or {}).get(ob.name, 1.0), skin=skin)
+        m = baked_mat(f'{ob.name}__baked', p, haze_scale=(haze or {}).get(ob.name, 1.0), tint=(tint or {}).get(ob.name, 1.0), skin=skin, soften=(soften or {}).get(ob.name, 0.0))
         ob.data.materials.clear(); ob.data.materials.append(m)
         out[ob.name] = ob
     return out

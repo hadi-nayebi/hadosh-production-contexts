@@ -1,0 +1,21 @@
+{
+ "KF01_lampshade_peak_rgb": [
+  232,
+  200,
+  145
+ ],
+ "KF12_lampshade_peak_rgb": [
+  235,
+  194,
+  142
+ ],
+ "KF20_cloud_floor_to_city_glow_px": {
+  "min": 2,
+  "median": 11.0,
+  "columns": 78
+ },
+ "KF20_cloud_floor_to_land_edge_px_unused": {
+  "min": 80,
+  "median": 80.0
+ }
+}

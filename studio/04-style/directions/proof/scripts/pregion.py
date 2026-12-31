@@ -193,8 +193,35 @@ def ellipsoid_mesh(C, Rr, seg=14, rings=9):
 # each a smooth polyline, widening downstream, catching the sky
 TRIBS = [
     [(-40.0, -6.0), (-35.0, -9.5), (-30.5, -11.0), (-26.0, -13.5), (-22.0, -17.0), (-19.0, -21.5), (-17.5, -26.0)],
-    [(-9.0, -12.0), (-8.0, -15.5), (-6.5, -18.0), (-6.0, -21.0), (-4.2, -24.0), (-2.5, -26.5)],
 ]
+# proof v4 (review-proof-v3 KF20 fix 3: "a stray blue stroke"): v3's second stream began in open land at full width and
+# ran out of frame (no source, no mouth). It is replaced by the Brook, a stated river through the near land the region
+# keys look across: it rises in the hills south-west of the inland station (a spring: width 0), gathers eastward, south
+# of the towns, and widens to 420 m at its mouth on the open coast north of the south-coast town; it holds the sky's
+# value (lighter than the land), so the lower frame has one broad, readable shape with a source and a mouth
+BROOK = [(-21.5, -15.5), (-19.0, -14.3), (-16.4, -12.9), (-13.4, -12.4), (-10.6, -11.5), (-7.8, -10.6), (-5.2, -9.7), (-3.3, -9.3), (-1.6, -9.15)]
+
+
+def brook_polyline(n=420):
+    """the Brook's centreline (n,2) in metres, source to mouth, and its half-width (n,) in metres: 0 at the spring,
+    easing up to 425 m (850 m wide, its estuary) at the mouth"""
+    from scipy.interpolate import CubicSpline
+    P = np.array(BROOK, float) * 1000.0
+    t = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))]); t /= t[-1]
+    cs = CubicSpline(t, P, axis=0)
+    tt = np.linspace(0, 1, n)
+    C = cs(tt)
+    # meanders: two lateral swings of unrelated wavelength (3.3 km at 300 m and 1.45 km at 160 m), so the bends vary in
+    # size and spacing like a river's (one sine reads as a drawn snake); easing in from the spring and out toward the
+    # estuary; never a road or a power line
+    tg = np.gradient(C, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True)
+    nr = np.stack([-tg[:, 1], tg[:, 0]], 1)
+    arc = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(C, axis=0).T))])
+    sw = 300.0 * np.sin(arc / 3300.0 * 2 * np.pi + 0.4) + 160.0 * np.sin(arc / 1450.0 * 2 * np.pi + 1.9)
+    C = C + nr * (sw * np.clip((1.0 - tt) / 0.22, 0, 1) * np.clip(tt / 0.12, 0, 1))[:, None]
+    hw = 45.0 + 380.0 * tt ** 1.5
+    hw *= np.clip(tt / 0.06, 0, 1) ** 0.7                 # the spring: from nothing over its first 6 %
+    return C, hw
 
 
 def trib_polylines():

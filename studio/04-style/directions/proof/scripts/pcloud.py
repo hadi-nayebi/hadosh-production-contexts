@@ -127,7 +127,7 @@ def soft_normals(V, Nn, H, k=6.0, w_mesh=0.45):
     return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-6)
 
 
-def dusk_colours(V, Nn, H, AO, sun, lit='#FFEAD0', warm='#EE9A88', shade='#625890', crev='#2E2856', base='#3A3062',
+def dusk_colours(V, Nn, H, AO, sun, lit='#FFEAD0', warm='#EE9A88', shade='#6E6496', crev='#7A5C86', base='#3A3062',
                  sky='#C8C4E6'):
     """per-vertex dusk light (linear): the sky fill from above makes the crown light and the base dark (value by
     height and by up-facing), the low sun warms the heads that face it (a wrapped Lambert on each head's own normal),
@@ -140,10 +140,12 @@ def dusk_colours(V, Nn, H, AO, sun, lit='#FFEAD0', warm='#EE9A88', shade='#62589
     col = col + (D.lin3(sky) - D.lin3(shade))[None] * (up ** 3 * (0.3 + 0.7 * hgt) * 0.55)[:, None]
     # the key: a painted terminator (narrow band), each head lit on its own round form
     ndl = n @ sun
-    x = np.clip((ndl + 0.12) / 0.45, 0, 1); lam = x * x * (3 - 2 * x)
-    col = col * (1 - lam[:, None]) + D.lin3(lit)[None] * lam[:, None] * (0.85 + 0.25 * hgt[:, None])
-    term = np.exp(-((ndl + 0.02) / 0.13) ** 2) * (0.35 + 0.65 * hgt)
-    col = col + (D.lin3(warm) - col) * (term * 0.45)[:, None]
+    # proof v4 (review-proof-v3 fix 2 / item 5: "a clay or meringue sculpture"): the terminator twice as broad (a matte,
+    # vapour turn, no narrow band that reads as a glossy highlight), the lit side a step lower and the warm band weaker
+    x = np.clip((ndl + 0.30) / 0.90, 0, 1); lam = x * x * (3 - 2 * x)
+    col = col * (1 - lam[:, None]) + D.lin3(lit)[None] * lam[:, None] * (0.80 + 0.18 * hgt[:, None])
+    term = np.exp(-((ndl + 0.02) / 0.26) ** 2) * (0.35 + 0.65 * hgt)
+    col = col + (D.lin3(warm) - col) * (term * 0.28)[:, None]
     down = np.clip(-Nn[:, 2], 0, 1) ** 2
     # v4: the floor graded lighter toward the afterglow (the low sun's side, bearing 255) and its pouches' rims lifted by
     # the sky they turn toward, so the underside reads as soft pouches, not one dark disc
@@ -151,15 +153,20 @@ def dusk_colours(V, Nn, H, AO, sun, lit='#FFEAD0', warm='#EE9A88', shade='#62589
     tow = np.clip(((V[:, 0] - K.CC[0]) * sxy[0] + (V[:, 1] - K.CC[1]) * sxy[1]) / (850.0 * K.CS), -1, 1)
     fl = D.lin3(base)[None] * (1.0 + 0.55 * np.clip(tow, 0, 1)[:, None] - 0.12 * np.clip(-tow, 0, 1)[:, None])
     col = col * (1 - down[:, None]) + fl * down[:, None]
+    # proof v4: the crevices at most 25 % darker than the lobes round them (v3: down to 45 %, dark purple), and tinted
+    # a warm violet (light scattered inside the cloud), not a near-black purple
     occ = np.clip((AO - 0.30) / 0.65, 0, 1)
-    col = col * (0.45 + 0.55 * occ)[:, None] + (D.lin3(crev) * 0.5)[None] * ((1 - occ) * 0.4)[:, None]
+    col = col * (0.75 + 0.25 * occ)[:, None]
+    col = col + (D.lin3(crev) - col) * ((1 - occ) * 0.18)[:, None]
     return col.astype(np.float32)
 
 
-def mat_cloud(name, edge=0.34, edge_col='#F4E6EE', edge_k=0.30, haze_scale=9.0, haze=True):
-    """emission of the baked col; at the silhouette a soft translucent edge: over a broad grazing band the colour lifts
-    a little toward edge_col (light through thin cloud) and the surface turns transparent (no hard outline, no
-    specular-looking rim: nothing depends on the sun's direction here); the base is never see-through"""
+def mat_cloud(name, edge=0.40, edge_col='#F4E6EE', edge_k=0.0, haze_scale=9.0, haze=True):
+    """emission of the baked col; at the silhouette a soft translucent edge: over a broad grazing band the surface turns
+    transparent (no hard outline); the base is never see-through.
+    proof v4 (item 5): the rim lift off (edge_k 0: v3's lift toward a pale edge colour at grazing angles read as a
+    sheen); the band 0.40 (a wider band only gave 3-5 px on screen and drew dark arcs where inner lobes thinned): the
+    10-20 px soft edge is set in pixels in the compositor (pkit.feather_cloud)"""
     m = bpy.data.materials.new(name)
     nt = D.nodes(m); N = nt.nodes; Lk = nt.links.new
     at = N.new('ShaderNodeAttribute'); at.attribute_name = 'col'

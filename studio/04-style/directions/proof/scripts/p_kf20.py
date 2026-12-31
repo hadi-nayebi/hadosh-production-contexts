@@ -30,7 +30,7 @@ pct = int(sys.argv[2]) if len(sys.argv) > 2 else 100
 spp = int(sys.argv[3]) if len(sys.argv) > 3 else 16
 TF = float(sys.argv[4]) if (len(sys.argv) > 4 and MODE == 'still') else 76.4
 t0 = time.time()
-sc = K.scene('P_KF20', spp=spp, glossy=1, transparent=8, pct=pct, blur=(MODE == 'move'))
+sc = K.scene('P_KF20', spp=spp, glossy=1, transparent=48, pct=pct, blur=(MODE == 'move'))   # v4: 48 (8 ran out inside the overlapping puffs: the plume's hard dark top)
 NF, F_KEY = 60, 31
 T_KEY = 76.4
 
@@ -63,6 +63,23 @@ sc.frame_start, sc.frame_end = 1, NF
 if MODE == 'control':
     # v3: the wave's timing measured apart from the move: the key camera held, film time animated (frames/kf20_control)
     sc.render.use_motion_blur = False
+def action_fcurves(idb):
+    """v4 (12-31): an ID's F-curves under Blender 5's layered actions (layers > strips > channel bags), or the old list"""
+    ad = idb.animation_data
+    if ad is None or ad.action is None:
+        return []
+    act = ad.action
+    if hasattr(act, 'fcurves'):
+        return list(act.fcurves)
+    out = []
+    for lay in act.layers:
+        for st in lay.strips:
+            for cb in st.channelbags:
+                out += list(cb.fcurves)
+    return out
+
+
+FILM_T_CHECK = []
 if MODE == 'move':
     for f in range(1, NF + 1):
         c = CAMS[f - 1]
@@ -70,6 +87,10 @@ if MODE == 'move':
         co.matrix_world = Matrix(((R[0], U[0], -Fw[0], p[0]), (R[1], U[1], -Fw[1], p[1]), (R[2], U[2], -Fw[2], p[2]), (0, 0, 0, 1)))
         co.keyframe_insert('location', frame=f); co.keyframe_insert('rotation_euler', frame=f)
         co.data.lens = c.lens; co.data.keyframe_insert('lens', frame=f)
+    # v4 (12-31): the camera's curves run on past frames 1 and 60 (linear), so the 180 deg blur of the first and last
+    # frames sees the move on both sides (held keys there gave half-length blur: the end frames' lights sharper)
+    for fc in action_fcurves(co) + action_fcurves(co.data):
+        fc.extrapolation = 'LINEAR'
     sc.frame_set(F_KEY)
 R_EFF = 4.0 * L.R_EARTH            # the drop at four earth radii: the horizon reads flat, as from a few km up
 
@@ -94,10 +115,31 @@ R_, AZ = np.meshgrid(rs, az, indexing='ij')
 X = CP[0] + R_ * np.sin(AZ); Y = CP[1] + R_ * np.cos(AZ)
 
 
+# v4 (review-proof-v3 KF20 fix 5: "far coast jagged, near bay smooth"): the open coast drawn with the same smooth hand as
+# the bay: dlayout's coastline low-passed along its length with a Gaussian whose width grows with distance up the coast
+# (150 m by our city, where the stations and towns sit on it; 4.5 km 45 km north, 8 km from 70 km: seen at 3-5 deg the
+# y axis is foreshortened 20-50x, so any headland under ~20 km long draws as a horizontal spike), so its far teeth (1-2 km
+# wiggles foreshortened into sawtooth at 60-120 km) become the long, soft headlands the near bay has
+# (low-passing a sum of sines is exact: each term's amplitude times exp(-0.5 (sigma / wavelength)^2)), so the numpy
+# field here and the shader's field (mat_land_sea, evaluated per pixel from the world position: no mesh steps at any
+# distance) are the same coast
+_SIG_K = ([0.0, 12000.0, 30000.0, 45000.0, 70000.0, 150000.0], [150.0, 600.0, 2000.0, 4500.0, 8000.0, 16000.0])
+_CT = ((2600.0, 9000.0, 0.3, 6000.0), (1200.0, 3100.0, 1.1, 2500.0), (380.0, 900.0, 2.0, 1200.0))
+
+
+def coast_x_s(y):
+    y = np.asarray(y, float)
+    sg = np.interp(y, *_SIG_K)
+    out = 40.0
+    for (amp, lam, ph, env) in _CT:
+        out = out + amp * np.sin(y / lam + ph) * (1 - np.exp(-(y / env) ** 2)) * np.exp(-0.5 * (sg / lam) ** 2)
+    return out
+
+
 def coast_sd(x, y):
     """a signed distance-like field (m), positive at sea: the open coast and the northern bay (dlayout's rules)"""
     x, y = np.asarray(x, float), np.asarray(y, float)
-    s_open = x - L.coast_x(y)
+    s_open = x - coast_x_s(y)
     sy = 8000.0 + np.maximum(0, -x + 40) * math.tan(math.radians(22)) + 900 * np.sin(x / 5200.0)
     ny = 34000.0 + 3000 * np.sin(x / 9000.0) - np.maximum(0, -x - 4000) * 0.45
     xin = -17000 + 2500 * np.sin(y / 4000.0)
@@ -112,7 +154,14 @@ def ground_z(x, y):
 
 SD = coast_sd(X, Y)
 Zt = L.terrain(X, Y)
-Z = np.where(SD > 0, 0.5, ground_z(X, Y)) - curv(X, Y)
+# v4: on the mesh the land eases to the sea over max(600 m, 1.4 % of the distance) (at 80 km the mesh's rings are ~1 km
+# apart: a 600 m ease fell between two rings, so hills stood on the shore and their ring-stepped sides drew the far coast
+# as horizontal teeth against the sea behind)
+# and past 35 km the hills are lowered (to 15 % by 85 km): seen at 3-5 deg, every coastal hill stood up against the sea
+# behind it as a horizontal finger (their relief is lost in the haze there anyway)
+_ease = np.maximum(600.0, 0.03 * R_)
+_flat = np.clip(1.0 - (R_ - 35000.0) / 50000.0, 0.15, 1.0)
+Z = np.where(SD > 0, 0.5, np.maximum(Zt * _flat * np.clip(-SD / _ease, 0, 1), 1.0)) - curv(X, Y)
 nr, na = X.shape
 V = np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1)
 idx = np.arange(nr * na).reshape(nr, na)
@@ -137,6 +186,12 @@ col = land[None] * (1 - mlit.ravel()[:, None]) + land_lit[None] * mlit.ravel()[:
 vn = L.value_noise(X, Y, 4200.0, 2.0) * 0.6 + L.value_noise(X, Y, 1300.0, 3.0) * 0.4
 fields = np.floor(L.value_noise(X, Y, 1100.0, 5.0) * 5.0) / 5.0
 col = col * (0.80 + 0.40 * vn.ravel()[:, None]) * (0.93 + 0.14 * fields.ravel()[:, None])
+# v4 (review-proof-v3 KF20 fix 3: "a navy screen with dots" at 390 px): the near land (the lower 40 % of the frame, 7-22
+# km out) lifted by a soft moonlit grade, about 2.5 levels at the frame's foot easing to none by 26 km, and its relief
+# and fields given more of that light, so the lower half reads as moonlit country at phone size
+_near = np.clip((26000.0 - R_) / 17000.0, 0, 1); _near = (_near * _near * (3 - 2 * _near)).ravel()
+_NL = float(os.environ.get('K20NL', '1.9'))      # v4 (12-31): 0.95 lifted the lower 40 % by 7 levels only (luma 43 -> 50, still a navy field at 390 px); 1.9 + a stronger moonlit floor
+col = col * (1.0 + _NL * _near[:, None] * (0.75 + 0.5 * mlit.ravel()[:, None]) * (0.9 + 0.2 * fields.ravel()[:, None])) + D.lin3('#262C52')[None] * (0.60 * _near)[:, None]
 # the cloud's moon shadow on the land (it shows the cloud hangs in the air: the gap between its base and its shadow)
 CVm, CTm, CHm, CAOm = PC.mesh_arrays()
 CLOUD_LIFT = float(os.environ.get('K20LIFT', '1400'))     # v3: 1400 m: its floor clears both the city's glow and the far coast's edge behind it (1000 m sat on that edge)
@@ -146,9 +201,9 @@ sh_xy = foot[:, :2] - moon[None, :2] * tt_[:, None]
 sh_c = sh_xy.mean(0)
 sh_r = float(np.percentile(np.linalg.norm(sh_xy - sh_c, axis=1), 92))
 dsh = np.hypot(X.ravel() - sh_c[0], Y.ravel() - sh_c[1]) / sh_r
-shadow = np.clip((1.25 - dsh) / 0.5, 0, 1)
+shadow = np.clip((1.75 - dsh) / 1.5, 0, 1)          # v4: the moon shadow's soft edge 3x wider and lighter (v3: a dark blob)
 shadow = shadow * shadow * (3 - 2 * shadow)
-col = col * (1 - 0.45 * shadow[:, None])
+col = col * (1 - 0.28 * shadow[:, None])
 sdv = SD.ravel().astype(np.float32)
 
 
@@ -166,9 +221,49 @@ def mat_land_sea(name):
     inv = N.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; Lk(lw.outputs['Fresnel'], inv.inputs[1])
     mm = N.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = 0.45; Lk(inv.outputs[0], mm.inputs[0])
     mw = N.new('ShaderNodeMixShader'); Lk(mm.outputs[0], mw.inputs[0]); Lk(gl.outputs[0], mw.inputs[1]); Lk(ew.outputs[0], mw.inputs[2])
-    asd = N.new('ShaderNodeAttribute'); asd.attribute_name = 'sd'
+    # v4: the coast field evaluated per pixel from the world position (the same formula as coast_sd: dlayout's coast,
+    # low-passed by distance up the coast, and the bay), so the coastline is smooth at every distance (v3 read the field
+    # interpolated on the polar mesh: far away its rings 0.5-1 km apart drew the coast as horizontal teeth)
+    geo = N.new('ShaderNodeNewGeometry'); sxyz = N.new('ShaderNodeSeparateXYZ'); Lk(geo.outputs['Position'], sxyz.inputs[0])
+    px_, py_ = sxyz.outputs['X'], sxyz.outputs['Y']
+
+    def M(op, a_, b_=None):
+        n_ = N.new('ShaderNodeMath'); n_.operation = op
+        for i_, v_ in enumerate((a_, b_)):
+            if v_ is None:
+                continue
+            if isinstance(v_, (int, float)):
+                n_.inputs[i_].default_value = float(v_)
+            else:
+                Lk(v_, n_.inputs[i_])
+        return n_.outputs[0]
+
+    def MR(v_, a0, a1, b0, b1):
+        n_ = N.new('ShaderNodeMapRange'); n_.clamp = True
+        Lk(v_, n_.inputs[0]); n_.inputs[1].default_value = a0; n_.inputs[2].default_value = a1; n_.inputs[3].default_value = b0; n_.inputs[4].default_value = b1
+        return n_.outputs[0]
+    ks, vs = _SIG_K
+    sg = vs[0]
+    for i_ in range(len(ks) - 1):
+        sg = M('ADD', MR(py_, ks[i_], ks[i_ + 1], 0.0, vs[i_ + 1] - vs[i_]), sg)
+    cx = 40.0
+    for (amp, lam, ph, env) in _CT:
+        sn = M('SINE', M('ADD', M('DIVIDE', py_, lam), ph))
+        q1 = M('DIVIDE', py_, env); q2 = M('DIVIDE', sg, lam)
+        en = M('SUBTRACT', 1.0, M('EXPONENT', M('MULTIPLY', -1.0, M('MULTIPLY', q1, q1))))
+        at_ = M('EXPONENT', M('MULTIPLY', -0.5, M('MULTIPLY', q2, q2)))
+        cx = M('ADD', M('MULTIPLY', M('MULTIPLY', M('MULTIPLY', sn, en), at_), amp), cx)
+    s_open = M('SUBTRACT', px_, cx)
+    sy_ = M('ADD', M('ADD', 8000.0, M('MULTIPLY', M('MAXIMUM', M('ADD', M('MULTIPLY', px_, -1.0), 40.0), 0.0), math.tan(math.radians(22)))), M('MULTIPLY', M('SINE', M('DIVIDE', px_, 5200.0)), 900.0))
+    ny_ = M('SUBTRACT', M('ADD', 34000.0, M('MULTIPLY', M('SINE', M('DIVIDE', px_, 9000.0)), 3000.0)), M('MULTIPLY', M('MAXIMUM', M('SUBTRACT', M('MULTIPLY', px_, -1.0), 4000.0), 0.0), 0.45))
+    xin_ = M('ADD', -17000.0, M('MULTIPLY', M('SINE', M('DIVIDE', py_, 4000.0)), 2500.0))
+    s_bay = M('MINIMUM', M('MINIMUM', M('SUBTRACT', py_, sy_), M('SUBTRACT', ny_, py_)), M('SUBTRACT', px_, xin_))
+    sdv_ = M('MAXIMUM', s_open, s_bay)
     st = N.new('ShaderNodeMapRange'); st.interpolation_type = 'SMOOTHSTEP'; st.inputs[1].default_value = -12.0; st.inputs[2].default_value = 12.0
-    Lk(asd.outputs['Fac'], st.inputs[0])
+    Lk(sdv_, st.inputs[0])
+    if os.environ.get('K20DIAG'):
+        el = N.new('ShaderNodeEmission'); el.inputs['Color'].default_value = (0, 1, 0, 1)
+        mw = N.new('ShaderNodeEmission'); mw.inputs['Color'].default_value = (1, 0, 0, 1)
     mx = N.new('ShaderNodeMixShader'); Lk(st.outputs[0], mx.inputs[0]); Lk(el.outputs[0], mx.inputs[1]); Lk(mw.outputs[0], mx.inputs[2])
     o = N.new('ShaderNodeOutputMaterial'); Lk(mx.outputs[0], o.inputs['Surface'])
     return m
@@ -218,6 +313,47 @@ for P_ in PR.trib_polylines():
         RFt.append([a, a + 2, a + 3, a + 1])
 D.mesh('rivers', np.array(RVt), RFt, mat=A.mat_water('riverw', tint='#3A4278', rough=0.12, mix_e=0.45))
 
+
+def mat_brook(name):
+    """v4: the Brook holds the sky: an emission a step lighter than the moonlit land (the night sky it mirrors at this
+    angle), lighter still toward its mouth, its banks soft (alpha falls over the outer 35 % of its width: no hard edge)"""
+    m = bpy.data.materials.new(name)
+    nt = D.nodes(m); N_ = nt.nodes; Lk = nt.links.new
+    av = N_.new('ShaderNodeAttribute'); av.attribute_name = 'v'
+    at = N_.new('ShaderNodeAttribute'); at.attribute_name = 't'
+    c0 = N_.new('ShaderNodeMix'); c0.data_type = 'RGBA'; Lk(at.outputs['Fac'], c0.inputs[0])
+    c0.inputs[6].default_value = D.lin('#3E4678'); c0.inputs[7].default_value = D.lin('#5A6494')
+    hz = N_.new('ShaderNodeGroup'); hz.node_tree = bpy.data.node_groups['A_Haze']; Lk(c0.outputs[2], hz.inputs['Color'])
+    e = N_.new('ShaderNodeEmission'); Lk(hz.outputs[0], e.inputs['Color'])
+    ab = N_.new('ShaderNodeMath'); ab.operation = 'ABSOLUTE'; Lk(av.outputs['Fac'], ab.inputs[0])
+    fe = N_.new('ShaderNodeMapRange'); fe.interpolation_type = 'SMOOTHSTEP'; fe.inputs[1].default_value = 0.65; fe.inputs[2].default_value = 1.0
+    fe.inputs[3].default_value = 1.0; fe.inputs[4].default_value = 0.0; Lk(ab.outputs[0], fe.inputs[0])
+    tr = N_.new('ShaderNodeBsdfTransparent')
+    mx = N_.new('ShaderNodeMixShader'); Lk(fe.outputs[0], mx.inputs[0]); Lk(tr.outputs[0], mx.inputs[1]); Lk(e.outputs[0], mx.inputs[2])
+    o = N_.new('ShaderNodeOutputMaterial'); Lk(mx.outputs[0], o.inputs['Surface'])
+    return m
+
+
+BRK, BHW = PR.brook_polyline()
+_lb = coast_sd(BRK[:, 0], BRK[:, 1]) < 40.0
+BRK, BHW = BRK[_lb], BHW[_lb]
+_tb = np.stack([np.gradient(BRK[:, 0]), np.gradient(BRK[:, 1])], 1); _tb /= np.linalg.norm(_tb, axis=1, keepdims=True)
+_nb = np.stack([-_tb[:, 1], _tb[:, 0]], 1)
+_db = np.hypot(BRK[:, 0] - CP[0], BRK[:, 1] - CP[1])
+_wb = np.maximum(BHW, np.where(BHW > 1.0, _db * 0.9 / cam.fpx, 0.0))     # never under ~2 px wide once it has begun
+_zb = ground_z(BRK[:, 0], BRK[:, 1]) - curv(BRK[:, 0], BRK[:, 1]) + 3.5
+BV_, BF_, BVa, BTa = [], [], [], []
+_nv = 5
+for k in range(len(BRK)):
+    for j in range(_nv):
+        vv_ = -1.0 + 2.0 * j / (_nv - 1)
+        BV_.append((BRK[k, 0] + _nb[k, 0] * _wb[k] * vv_, BRK[k, 1] + _nb[k, 1] * _wb[k] * vv_, _zb[k])); BVa.append(vv_); BTa.append(k / (len(BRK) - 1))
+for k in range(len(BRK) - 1):
+    for j in range(_nv - 1):
+        a = k * _nv + j
+        BF_.append([a, a + 1, a + _nv + 1, a + _nv])
+D.mesh('brook', np.array(BV_), BF_, mat=mat_brook('brookm'), pattrs={'v': np.array(BVa, np.float32), 't': np.array(BTa, np.float32)})
+
 # ---------------------------------------------------------------- towns, roads, the road graph
 T = L.towns()
 TP = np.array([(t[0], t[1]) for t in T]); TS = np.array([t[2] for t in T])
@@ -231,71 +367,118 @@ ST_ALL = STATIONS + [(float(L.coast_x(-31000.0)) - 2600.0, -33500.0)]      # the
 T_IND, T_MUL0, T_MUL1 = 74.63, 75.85, 76.37
 owner = np.argmin(np.stack([np.hypot(TP[:, 0] - sx, TP[:, 1] - sy) for (sx, sy) in ST_ALL], 1), 1)
 
-# the power lines: from each station a short line to its nearest town, then a shortest-path tree over the roads to the
-# towns it feeds (its cell); each line runs 220 m beside its road (the road's lamps and the line stay apart, and it
-# curves as the road does); a line that would cross another, or pass over the cloud on screen, is left out, never bent
+# v4 (review-proof-v3 KF20 fix 2: "a line between two power plants: where does the power go?"): the power leaves each
+# station as a star of transmission lines, one to each of its nearest towns (in its own cell, at least 28 deg apart, at
+# most six, within 20 km; toward the other station only to 0.45 of the distance between them, so the two webs never
+# meet), each ending at its town's edge with a taper; from each of those towns one hop further along a road, outward
+# only (the far town farther from the station and within 40 deg of the line's bearing): the web branches out from the
+# stations and every line ends in a town, never at the other station
 adj = {}
 for ei, (a, b, pts) in enumerate(EDG):
     ln = float(np.sum(np.hypot(*np.diff(pts, axis=0).T)))
     adj.setdefault(a, []).append((b, ei, ln)); adj.setdefault(b, []).append((a, ei, ln))
-lines = []                      # (polyline (n,2), net distance at each point (n,), station)
+lines = []                      # (polyline (n,2), net distance at each point (n,), station, share of the line (n,))
+SEP = float(np.hypot(STATIONS[0][0] - STATIONS[1][0], STATIONS[0][1] - STATIONS[1][1]))
+PARENT = []                     # v4: a hop's star line (a hop whose star line is dropped goes too)
+STAR = {}
 for si, (sx, sy) in enumerate(STATIONS):
-    cell = set(np.where(owner == si)[0].tolist())
-    dd_ = np.hypot(TP[:, 0] - sx, TP[:, 1] - sy) + np.where(np.isin(np.arange(len(TP)), list(cell)), 0, 1e9)
-    t0_ = int(np.argmin(dd_))
-    d0 = float(np.hypot(TP[t0_, 0] - sx, TP[t0_, 1] - sy))
-    ns = max(4, int(d0 / 250))
-    spur = np.stack([np.linspace(sx, TP[t0_, 0], ns), np.linspace(sy, TP[t0_, 1], ns)], 1)
-    keep_s = np.hypot(spur[:, 0] - TP[t0_, 0], spur[:, 1] - TP[t0_, 1]) > 500
-    if keep_s.sum() >= 2:
-        lines.append((spur[keep_s], np.linspace(0, d0, ns)[keep_s], si))
-    dist_ = {t0_: d0}; prev = {}
-    hq = [(d0, t0_)]
-    while hq:
-        d, u = heapq.heappop(hq)
-        if d > dist_.get(u, 1e18) or d > 70000:
+    ox_, oy_ = STATIONS[1 - si]
+    to_o = math.atan2(oy_ - sy, ox_ - sx)
+    cand = []
+    for ti in np.where(owner == si)[0]:
+        dx_, dy_ = TP[ti, 0] - sx, TP[ti, 1] - sy
+        d_ = math.hypot(dx_, dy_)
+        if TS[ti] < 0.12 or d_ < 2500.0:
             continue
-        for (v, ei, ln) in adj.get(u, []):
-            if v not in cell or TS[v] < 0.18:
+        ang = math.atan2(dy_, dx_)
+        toward = abs((ang - to_o + math.pi) % (2 * math.pi) - math.pi) < math.radians(35)
+        if d_ > (0.45 * SEP if toward else 20000.0):
+            continue
+        cand.append((d_ / (0.6 + TS[ti]), ti, ang, d_))
+    acc = []
+    for (_, ti, ang, d_) in sorted(cand):
+        if len(acc) >= 6:
+            break
+        if all(abs((ang - a2 + math.pi) % (2 * math.pi) - math.pi) >= math.radians(28) for (_, a2, _) in acc):
+            acc.append((ti, ang, d_))
+    STAR[si] = acc
+    for k, (ti, ang, d_) in enumerate(acc):
+        dvec = np.array([math.cos(ang), math.sin(ang)]); nvec = np.array([-dvec[1], dvec[0]])
+        L1 = d_ - (500.0 + 900.0 * TS[ti])
+        ns = max(8, int(L1 / 220.0))
+        u_ = np.linspace(0.0, 1.0, ns)
+        bow = 0.035 * L1 * np.sin(math.pi * u_)          # a gentle sag, bowed to whichever side keeps it over land
+        Pa = np.array([sx, sy])[None] + dvec[None] * (u_ * L1)[:, None] + nvec[None] * bow[:, None]
+        Pb = np.array([sx, sy])[None] + dvec[None] * (u_ * L1)[:, None] - nvec[None] * bow[:, None]
+        P = Pa if coast_sd(Pa[:, 0], Pa[:, 1]).max() <= coast_sd(Pb[:, 0], Pb[:, 1]).max() else Pb
+        P = P[u_ * L1 > 380.0]                                                        # starts at the yard's edge
+        seg = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))]) + 380.0
+        lines.append((P, seg, si, seg / seg[-1]))
+        PARENT.append(-1); pidx = len(lines) - 1
+        # one hop on from that town, outward along a road
+        for (v, ei, ln) in adj.get(int(ti), []):
+            if owner[v] != si or TS[v] < 0.12 or any(v == t2 for (t2, _, _) in acc):
                 continue
-            nd = d + ln
-            if nd < dist_.get(v, 1e18):
-                dist_[v] = nd; prev[v] = (u, ei); heapq.heappush(hq, (nd, v))
-    for v, (u, ei) in sorted(prev.items()):
-        a, b, pts = EDG[ei]
-        P = pts if a == u else pts[::-1]
-        seg = np.hypot(*np.diff(P, axis=0).T)
-        cum = np.concatenate([[0], np.cumsum(seg)])
-        tg = np.gradient(P, axis=0); tg /= np.maximum(np.linalg.norm(tg, axis=1, keepdims=True), 1e-9)
-        offv = np.stack([-tg[:, 1], tg[:, 0]], 1) * 220.0
-        keep = (cum > 600) & (cum < cum[-1] - 600)          # the line meets the town's edge, not its centre
-        if keep.sum() < 3:
-            continue
-        lines.append(((P + offv)[keep], dist_[u] + cum[keep], si))
+            dv_ = math.hypot(TP[v, 0] - sx, TP[v, 1] - sy)
+            av_ = math.atan2(TP[v, 1] - sy, TP[v, 0] - sx)
+            if dv_ < d_ + 1500.0 or abs((av_ - ang + math.pi) % (2 * math.pi) - math.pi) > math.radians(40):
+                continue
+            a, b, pts = EDG[ei]
+            Pp = pts if a == ti else pts[::-1]
+            sg = np.hypot(*np.diff(Pp, axis=0).T); cum = np.concatenate([[0], np.cumsum(sg)])
+            tg = np.gradient(Pp, axis=0); tg /= np.maximum(np.linalg.norm(tg, axis=1, keepdims=True), 1e-9)
+            offv = np.stack([-tg[:, 1], tg[:, 0]], 1) * 220.0
+            keep = (cum > 700) & (cum < cum[-1] - (500.0 + 900.0 * TS[v]))
+            if keep.sum() < 3:
+                continue
+            c2 = cum[keep] - cum[keep][0]
+            lines.append(((Pp + offv)[keep], seg[-1] + 700.0 + c2, si, c2 / c2[-1]))
+            PARENT.append(pidx)
 CVk = CVm + np.array([0, 0, -float(curv(K.CC[0], K.CC[1]))])
 keepL = []
 n_drop_cloud = n_drop_cross = 0
-for i, (P, nd, si) in enumerate(lines):
-    z = ground_z(P[:, 0], P[:, 1]) - curv(P[:, 0], P[:, 1]) + 40.0
-    over = False
-    for c in (CAMS[0], cam, CAMS[-1]):
-        cu_, cv_, _ = c.px(CVk)
-        u, v, zc = c.px(np.concatenate([P, z[:, None]], 1))
-        if np.any((u > cu_.min() - 10) & (u < cu_.max() + 10) & (v > cv_.min() - 10) & (v < cv_.max() + 14) & (zc > 0)):
-            over = True
-    if over:
-        n_drop_cloud += 1
+# v4: no line is dropped for passing behind the cloud on screen (the lines lie on the ground, the cloud floats 1.8 km
+# over it and simply hides them); v3's rule left our station with one line
+for i, (P, nd, si, sh_) in enumerate(lines):
+    if PARENT[i] >= 0 and PARENT[i] not in keepL:
+        n_drop_cross += 1
         continue
     if any(K.seg_cross(P, lines[j][0]) for j in keepL):
         n_drop_cross += 1
         continue
     keepL.append(i)
 lines = [lines[i] for i in keepL]
-MAXND = max(float(nd.max()) for (P, nd, si) in lines)
+MAXND = max(float(nd.max()) for (P, nd, si, sh_) in lines)
+if MODE == 'plan':
+    # v4: a plan dump (no render): the lines, towns, roads, stations, tributaries and the key camera's footprint
+    _cf = []
+    for (u_, v_) in ((0, 1080), (1920, 1080), (1920, 300), (0, 300)):
+        r_ = cam.ray(float(u_), float(v_)); t_ = -cam.pos[2] / min(r_[2], -1e-3); _cf.append([float(cam.pos[0] + r_[0] * t_), float(cam.pos[1] + r_[1] * t_)])
+    json.dump(dict(lines=[dict(P=P.tolist(), nd=nd.tolist(), si=int(si)) for (P, nd, si, sh_) in lines], towns=TP.tolist(), ts=TS.tolist(),
+                   roads=[p_.tolist() for (p_, s_) in RD], stations=STATIONS, owner=owner.tolist(), tribs=[t_.tolist() for t_ in PR.trib_polylines()],
+                   foot=_cf, cam=CP.tolist(), px_coast=[np.stack(cam.px(np.stack([coast_x_s(np.array([yy_]))[0] * np.ones(1), np.array([yy_]), np.array([-float(curv(coast_x_s(np.array([yy_]))[0], yy_))])], 1)), 1)[0].tolist() for yy_ in np.arange(-20000.0, 300000.0, 250.0)], raw_coast=[np.stack(cam.px(np.stack([L.coast_x(np.array([yy_])), np.array([yy_]), np.array([-float(curv(float(L.coast_x(np.array([yy_]))[0]), yy_))])], 1)), 1)[0].tolist() for yy_ in np.arange(-20000.0, 300000.0, 250.0)], px_towns=np.stack(cam.px(np.concatenate([TP, (ground_z(TP[:, 0], TP[:, 1]) - curv(TP[:, 0], TP[:, 1]))[:, None]], 1)), 1).tolist(),
+                   px_lines=[np.stack(cam.px(np.concatenate([P, (ground_z(P[:, 0], P[:, 1]) - curv(P[:, 0], P[:, 1]) + 40.0)[:, None]], 1))[:2], 1).tolist() for (P, nd, si, sh_) in lines],
+                   px_tribs=[np.stack(cam.px(np.concatenate([t_, (ground_z(t_[:, 0], t_[:, 1]) - curv(t_[:, 0], t_[:, 1]))[:, None]], 1))[:2], 1).tolist() for t_ in PR.trib_polylines()]),
+              open('/tmp/pf/kf20_plan.json', 'w'))
+    for (u_, v_) in ((1200, 340), (1150, 322), (1280, 380), (1205, 346)):
+        r_ = cam.ray(float(u_), float(v_))
+        lo, hi = 1000.0, 600000.0
+        for _ in range(60):
+            mid = 0.5 * (lo + hi); q_ = cam.pos + r_ * mid
+            if q_[2] > -curv(q_[0], q_[1]):
+                lo = mid
+            else:
+                hi = mid
+        q_ = cam.pos + r_ * lo
+        dg_ = bpy.context.evaluated_depsgraph_get()
+        hit_ = bpy.context.scene.ray_cast(dg_, tuple(float(c_) for c_ in cam.pos), tuple(float(c_) for c_ in r_), distance=7e5)
+        print('HIT', hit_[0], [round(c_) for c_ in hit_[1]], hit_[4].name if hit_[4] else None, round(float(coast_sd(hit_[1][0], hit_[1][1]))) if hit_[0] else None)
+        print('PIX', u_, v_, [round(float(c_)) for c_ in q_], 'sd', round(float(coast_sd(q_[0], q_[1]))), 'cxs', round(float(coast_x_s(q_[1]))), 'raw', round(float(L.coast_x(q_[1]))))
+    print('PLAN dumped'); sys.exit(0)
 # v3 (moving test 3 / review-proof-v2 section 7): the wave leaves the stations at the onset of "multiplied" (75.85) and
 # its front runs out along the lines for 0.95 s (28 frames) to the farthest town, a bright leading edge on each line,
 # the towns coming up in order of their distance as it passes; the far towns beyond the web rise later (below)
-T_WAVE = 0.95                 # v3b: 0.95 s (0.62 measured 7-11 frames of visible travel on the held camera)
+T_WAVE = float(os.environ.get('K20TW', '1.10'))   # v4 (12-31, after the linear film time fix): 1.70 s gave a true 0.92 s front (~28 frames); 1.10 for ~17. Earlier (Bezier time, compressed): 1.50 s measured 16 frames, 1.70 18. v4: the web's farthest point (23 km) in 1.50 s: 0.80 s measured a 10-frame front, 1.35 s 15 frames (pixels' first-on times 10-90 %, held camera); 1.50 s for 16-17
 WAVE_V = MAXND / T_WAVE
 
 
@@ -307,12 +490,14 @@ def film_value(mat, name='T'):
         for f in (1, NF):
             vn_.outputs[0].default_value = film_t(f)
             vn_.outputs[0].keyframe_insert('default_value', frame=f)
-        try:
-            for fc in mat.node_tree.animation_data.action.fcurves:
-                for kp in fc.keyframe_points:
-                    kp.interpolation = 'LINEAR'
-        except Exception:
-            pass
+        # v4 (12-31): Blender 5's layered actions have no action.fcurves: v3's try/except here failed silently and the
+        # film time ran on the default Bezier between frames 1 and 60 (a smoothstep: 1.5x fast mid-clip), so every move
+        # and control pass before 12-31 showed the wave compressed in frames. Now set through the channel bags, checked
+        for fc in action_fcurves(mat.node_tree):
+            for kp in fc.keyframe_points:
+                kp.interpolation = 'LINEAR'
+            fc.extrapolation = 'LINEAR'
+            FILM_T_CHECK.append([round(fc.evaluate(f) - film_t(f), 5) for f in (1, 16, 31, 46, 60)])
     else:
         vn_.outputs[0].default_value = TF
     return vn_.outputs[0]
@@ -341,8 +526,14 @@ def mat_wave_line(name):
     al = N_.new('ShaderNodeMath'); al.operation = 'MULTIPLY_ADD'; al.use_clamp = True; al.inputs[1].default_value = 0.6; al.inputs[2].default_value = 0.40
     Lk(lit.outputs[0], al.inputs[0])
     al2 = N_.new('ShaderNodeMath'); al2.operation = 'ADD'; al2.use_clamp = True; Lk(al.outputs[0], al2.inputs[0]); Lk(edge.outputs[0], al2.inputs[1])
+    # v4: each line ends at its town with a taper (alpha falls over the line's last 22 %): the line goes into the town's
+    # lights, it does not stop at a point or run on to another station
+    ash = N_.new('ShaderNodeAttribute'); ash.attribute_name = 'sh'
+    fe = N_.new('ShaderNodeMapRange'); fe.interpolation_type = 'SMOOTHSTEP'; fe.inputs[1].default_value = 0.78; fe.inputs[2].default_value = 1.0
+    fe.inputs[3].default_value = 1.0; fe.inputs[4].default_value = 0.0; Lk(ash.outputs['Fac'], fe.inputs[0])
+    al3 = N_.new('ShaderNodeMath'); al3.operation = 'MULTIPLY'; Lk(al2.outputs[0], al3.inputs[0]); Lk(fe.outputs[0], al3.inputs[1])
     tr = N_.new('ShaderNodeBsdfTransparent')
-    mx = N_.new('ShaderNodeMixShader'); Lk(al2.outputs[0], mx.inputs[0]); Lk(tr.outputs[0], mx.inputs[1]); Lk(e.outputs[0], mx.inputs[2])
+    mx = N_.new('ShaderNodeMixShader'); Lk(al3.outputs[0], mx.inputs[0]); Lk(tr.outputs[0], mx.inputs[1]); Lk(e.outputs[0], mx.inputs[2])
     o = N_.new('ShaderNodeOutputMaterial'); Lk(mx.outputs[0], o.inputs['Surface'])
     return m
 
@@ -365,9 +556,9 @@ for si, (sx, sy) in enumerate(STATIONS):
     PR.ribbon(f'rail{si}', np.stack([xs, ys, zz], 1), cam, 1.5, mrail)
     RAIL_L.append(np.stack([xs, ys, zz], 1))
 mw = mat_wave_line('web')
-for li, (P, nd, si) in enumerate(lines):
+for li, (P, nd, si, sh_) in enumerate(lines):
     zz = ground_z(P[:, 0], P[:, 1]) - curv(P[:, 0], P[:, 1]) + 40.0
-    PR.ribbon(f'web{li}', np.concatenate([P, zz[:, None]], 1), cam, 2.0, mw, attrs={'tr': T_MUL0 + nd / WAVE_V})
+    PR.ribbon(f'web{li}', np.concatenate([P, zz[:, None]], 1), cam, 2.6 - 0.8 * sh_, mw, attrs={'tr': T_MUL0 + nd / WAVE_V, 'sh': sh_})   # v4: 2.6 px at the station to 1.8 px into the town
 
 
 # ---------------------------------------------------------------- the stations: hot cores, red-tipped stacks, plumes lit from below
@@ -468,7 +659,11 @@ for si, (sx, sy) in enumerate(STATIONS):
                 below = max(0.0, -nz)
                 lit_b = (1 - h) ** 1.6
                 PC_.append(D.lin3('#FFD8B0') * (lit_b * (0.35 + 0.85 * below)) + D.lin3('#8E96C0') * ((0.22 + 0.40 * max(nz, 0.0)) * (0.55 + 0.45 * h)))
-                PA.append(float(np.clip(0.85 - 0.55 * h, 0.15, 1.0)))
+                # v4 (item 1: "a cut-off plume"): the steam thins to nothing at its top: alpha falls with the puff's
+                # place in the column (zero at the last puff) and with height inside the top puffs (no edge anywhere)
+                hv_ = float(np.clip(h + 0.10 * max(nz, 0.0) * h, 0.0, 1.0))
+                fade_ = 1.0 - (lambda x: x * x * (3 - 2 * x))(float(np.clip((hv_ - 0.40) / 0.60, 0.0, 1.0)))
+                PA.append(float(np.clip(0.85 - 0.40 * h, 0.15, 1.0)) * fade_)
         ST_INFO.append(si)
     for p_ in wins:
         SP.append(p_); SW.append(1.0); SC.append(D.lin3('#FFD49A'))
@@ -545,7 +740,7 @@ colp = np.where(warm[:, None], D.lin3('#FFD7A0')[None], D.lin3('#D6E6FF')[None])
 ours = np.hypot(P3[:, 0] + 700, P3[:, 1] - 200) < 4200
 colp = np.where(ours[:, None], D.lin3('#FFE6C4')[None], colp)
 dshl = np.hypot(P3[:, 0] - sh_c[0], P3[:, 1] - sh_c[1]) / sh_r
-Wt = Wt * (1 - 0.35 * np.clip((1.25 - dshl) / 0.5, 0, 1))          # the cloud's moon shadow dims the lights under it
+Wt = Wt * (1 - 0.22 * np.clip((1.75 - dshl) / 1.5, 0, 1))          # the cloud's moon shadow dims the lights under it
 own = np.argmin(np.stack([np.hypot(P2[:, 0] - sx, P2[:, 1] - sy) for (sx, sy) in STATIONS], 1), 1)
 dn = np.hypot(P2[:, 0] - np.array(STATIONS)[own, 0], P2[:, 1] - np.array(STATIONS)[own, 1]) * 1.15
 Wt = np.where(Kd == 2, Wt * 1.5, np.where(Kd == 1, Wt * 1.7, Wt))
@@ -559,13 +754,15 @@ Wt = np.where(Kd == 2, Wt * 1.5, np.where(Kd == 1, Wt * 1.7, Wt))
 # (inside "multiplied humanity's physical power", which ends 77.84); each light rises over 0.08 s inside the web and
 # 0.30 s beyond it, so the far band's total climbs smoothly in order of distance
 tr_ = T_MUL0 + dn / WAVE_V
-td_ = np.full(len(dn), 0.08)
+td_ = np.full(len(dn), 0.20)          # v4: each light inside the web rises over 6 frames (v3 0.08 s: the near road towns popped in 3 frames)
 far_ = dn > MAXND
 if far_.any():
     dmax = float(dn[far_].max())
     q_ = (dn[far_] - MAXND) / max(dmax - MAXND, 1.0)
-    tr_[far_] = T_MUL0 + T_WAVE + (77.40 - T_MUL0 - T_WAVE) * q_ ** 0.8
-    td_[far_] = 0.30
+    # v4: the far front overlaps the web's last 30 % and runs on to 77.70 (inside "power,", ends 77.84), each far light
+    # rising over 0.45 s, so the far band climbs over ~25 frames with no frame-to-frame step
+    tr_[far_] = T_MUL0 + 0.70 * T_WAVE + (77.70 - T_MUL0 - 0.70 * T_WAVE) * q_ ** 0.8
+    td_[far_] = 0.45
 tr_ = np.where(ours, -1.0e6, tr_)
 
 
@@ -594,20 +791,24 @@ LIGHT_TR = (tr_, td_, far_)
 # sky between its floor and the city's glow), a moonlit rim on its edge, its moon shadow on the land (computed with the
 # lift)
 off = np.array([0.0, 0.0, -float(curv(K.CC[0], K.CC[1])) + CLOUD_LIFT])
-cl, H, CAO = PC.cloud_object(PC.mat_cloud('cloudn', edge=0.34, edge_col='#C8D0F4', edge_k=0.55, haze_scale=1.0), offset=off)
+# v4 (item 5 + review-proof-v3 KF20 fix 4: "a sticker cloud"): the KF02 skin (no rim lift, no sheen), its edge feathered
+# in the compositor (pkit.feather_cloud, after the bloom below), a cooler moonlit body at lower
+# contrast (moonlight 0.75 of v3's, the shade lifted, crevices at most 25 % darker), so it sits in the night
+cl, H, CAO = PC.cloud_object(PC.mat_cloud('cloudn', edge=0.40, edge_k=0.0, haze_scale=1.0), offset=off)
 CV, CT, CN = D.mesh_arrays(cl)
 Vl = CV - off
 nsoft = PC.soft_normals(Vl, CN, H[H[:, 4] < 2])
 hgt = np.clip((Vl[:, 2] - K.CBASE) / 900.0, 0, 1)
 lam = np.clip((nsoft @ moon + 0.25) / 1.25, 0, 1) ** 1.3
-body = D.lin3('#262848')[None] * (1 - hgt[:, None]) + D.lin3('#424676')[None] * hgt[:, None]
-body = body + D.lin3('#C8D0F0')[None] * (lam * 1.15)[:, None]
+body = D.lin3('#30345A')[None] * (1 - hgt[:, None]) + D.lin3('#464C7E')[None] * hgt[:, None]
+body = body + D.lin3('#A8B0D8')[None] * (lam * 0.75)[:, None]
 occ = np.clip((CAO - 0.30) / 0.65, 0, 1)
-body = body * (0.55 + 0.45 * occ)[:, None]
+body = body * (0.75 + 0.25 * occ)[:, None]
 down = np.clip(-CN[:, 2], 0, 1) ** 2
-body = body * (1 - down[:, None]) + D.lin3('#181A34')[None] * down[:, None]
+body = body * (1 - down[:, None]) + D.lin3('#262A4C')[None] * down[:, None]
 D.set_pattr(cl, 'col', body.astype(np.float32))
 D.bloom(threshold=0.6, size=7, glare='BLOOM', strength=0.8)
+K.feather_cloud([cl], 5.0)              # v4 (item 5): sigma 3 measured 1-3.5 px (pedge.py); 5 for a 4-5 px band, KF02's 10-20 px in proportion to the width (113 vs ~650 px)
 
 
 def sea_fraction(c, step=8):
@@ -633,6 +834,7 @@ info = dict(build_s=round(time.time() - t0, 1), spp=spp, film_t=TF, n_lights=int
             lines_dropped_cloud=n_drop_cloud, lines_dropped_cross=n_drop_cross, wave_v=round(WAVE_V), stations_px=st_px,
             cloud_width_px=round(float(uu.max() - uu.min()), 1), cloud_base_px=round(float(vv_.max()), 1),
             cloud_shadow_px=[round(float(sh_u)), round(float(sh_v))], sea_fraction=round(sea_fraction(cam), 3), light_diam_px=2.3)
+info['film_t_minus_linear'] = FILM_T_CHECK[:3]
 print('INFO', info)
 OUT = K.PROOF + '/renders'
 if MODE == 'still':
@@ -652,7 +854,7 @@ elif MODE == 'move':
                          stations_px=[[round(float(q), 1) for q in c.px(np.array([sx, sy, 100.0]))[:2]] for (sx, sy) in STATIONS],
                          cloud_px=[round(float(q), 1) for q in c.px(np.array([K.CC[0], K.CC[1], K.CBASE + CLOUD_LIFT]))[:2]])
                     for f, c in enumerate(CAMS, 1)]
-    info['wave'] = dict(T_MUL0=T_MUL0, T_WAVE=T_WAVE, MAXND=MAXND, n_far=int(LIGHT_TR[2].sum()), far_rise=[T_MUL0 + T_WAVE, 77.40 + 0.30])
+    info['wave'] = dict(T_MUL0=T_MUL0, T_WAVE=T_WAVE, MAXND=MAXND, n_far=int(LIGHT_TR[2].sum()), far_rise=[T_MUL0 + 0.70 * T_WAVE, 77.70 + 0.45])
     json.dump(info, open(f'{fdir}/build.json', 'w'), indent=1, default=float)
     for f in range(fr[0], fr[1] + 1):
         sc.frame_set(f)

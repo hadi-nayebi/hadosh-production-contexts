@@ -57,6 +57,12 @@ def scene(name, spp=24, glossy=1, transparent=12, blur=False, pct=100):
         sc.cycles.motion_blur_position = 'CENTER'
     except Exception:
         pass
+    if os.environ.get('PTEST') and os.environ.get('PBORDER'):
+        # v4: a test crop (x0,y0,x1,y1 in 1080p pixels) for test renders only (they go to /tmp/pf)
+        x0, y0, x1, y1 = [float(v) for v in os.environ['PBORDER'].split(',')]
+        sc.render.use_border = True; sc.render.use_crop_to_border = True
+        sc.render.border_min_x, sc.render.border_max_x = x0 / 1920.0, x1 / 1920.0
+        sc.render.border_min_y, sc.render.border_max_y = 1 - y1 / 1080.0, 1 - y0 / 1080.0
     return sc
 
 
@@ -223,6 +229,78 @@ def cloud_dusk_colours(ob, H):
 
 
 # ======================================================================== tokens (condition 4)
+def feather_cloud(objs, sigma_px, index=7, bg_r=36.0):
+    """proof v4 (review-proof-v3 item 5: "a soft 10-20 px edge"): the one cloud's silhouette feathered in the compositor,
+    so the edge width is set in pixels whatever the cloud's size or the camera. The cloud's object-index mask is blurred
+    (Gaussian, sigma_px) and remapped (0 up to the outline, 1 about 1.3 sigma inside); inside that band the
+    frame is mixed toward an estimate of what lies behind the cloud there: the frame with the cloud masked out, blurred
+    over bg_r px and renormalised by the blurred mask (normalised convolution: the sky and sea round the cloud carried
+    in under its edge). One render, one view layer; before the bloom. The edge's 10-90 % ramp lies wholly inside the
+    outline (no halo outside it). Tried and dropped: transparency by facing (3-5 px on KF02's 600 px cloud), a pushed-out
+    shell (rings, a ghost skin), a second view layer without the cloud (doubled the render time: the scene syncs twice)."""
+    sc = bpy.context.scene
+    for o in objs:
+        o.pass_index = index
+    main = sc.view_layers[0]
+    main.use_pass_object_index = True
+    ng = sc.compositing_node_group
+    N_ = ng.nodes; Lk = ng.links.new
+    k_ = sc.render.resolution_percentage / 100.0
+    rl = [n for n in N_ if n.type == 'R_LAYERS'][0]
+    gl = [n for n in N_ if n.type == 'GLARE']
+    idm = N_.new('CompositorNodeIDMask')
+    idm.inputs['Index'].default_value = index; idm.inputs['Anti-Alias'].default_value = True
+    Lk(rl.outputs['Object Index'], idm.inputs[0])
+
+    def blur(sock, r):
+        bl = N_.new('CompositorNodeBlur')
+        bl.inputs['Size'].default_value = (r * k_, r * k_)
+        bl.inputs['Type'].default_value = 'Gaussian'
+        Lk(sock, bl.inputs[0])
+        return bl.outputs[0]
+
+    def math(op, a_, b_=None, clamp=False):
+        n_ = N_.new('ShaderNodeMath'); n_.operation = op; n_.use_clamp = clamp
+        for i_, v_ in enumerate((a_, b_)):
+            if v_ is None:
+                continue
+            if isinstance(v_, (int, float)):
+                n_.inputs[i_].default_value = float(v_)
+            else:
+                Lk(v_, n_.inputs[i_])
+        return n_.outputs[0]
+
+    def mixc(fac, a_, b_, blend='MIX'):
+        n_ = N_.new('ShaderNodeMix'); n_.data_type = 'RGBA'; n_.blend_type = blend
+        if isinstance(fac, (int, float)):
+            n_.inputs['Factor'].default_value = float(fac)
+        else:
+            Lk(fac, n_.inputs['Factor'])
+        Lk(a_, n_.inputs[6]); Lk(b_, n_.inputs[7])
+        return n_.outputs[2]
+    inv = math('SUBTRACT', 1.0, idm.outputs[0])
+    # Blender 5.3's Gaussian blur: Size is the kernel radius in pixels (sigma about a third of it)
+    prem = mixc(1.0, rl.outputs['Image'], math('ADD', inv, 0.0), 'MULTIPLY')
+    num = blur(prem, bg_r)
+    den = math('MAXIMUM', blur(inv, bg_r), 1e-3)
+    bgest = mixc(1.0, num, den, 'DIVIDE')
+    # B = the blurred mask; the band's weight reaches 1 a little outside the outline (3 B, clamped) so the outline's own
+    # anti-aliased pixels (the body's light edge) go wholly to the estimate (no thin light contour), and the body
+    # returns between B 0.5 and 0.9 (the ramp lies inside the outline)
+    Bm = blur(idm.outputs[0], 3.0 * sigma_px)
+    mul = math('MULTIPLY', Bm, 3.0, clamp=True)
+    rampn = N_.new('ShaderNodeMath'); rampn.operation = 'MULTIPLY_ADD'; rampn.use_clamp = True
+    Lk(Bm, rampn.inputs[0]); rampn.inputs[1].default_value = 2.5; rampn.inputs[2].default_value = -1.25
+    f_ = math('SUBTRACT', 1.0, math('MULTIPLY', math('SUBTRACT', 1.0, rampn.outputs[0]), mul), clamp=True)
+    out = mixc(f_, bgest, rl.outputs['Image'])
+    if gl:
+        Lk(out, gl[0].inputs['Image'])
+    else:
+        go = [n for n in N_ if n.type == 'GROUP_OUTPUT'][0]
+        Lk(out, go.inputs[0])
+    return ng
+
+
 def gn_tokens_group(name='tokens_gn'):
     """Geometry Nodes: seed points (attributes cid, phase, spd, spx, lpx, br) are moved along their stream's curve by
     scene time (Sample Curve, by length), sized in pixels from the camera's distance (screen-steady size, world-steady
@@ -244,6 +322,11 @@ def gn_tokens_group(name='tokens_gn'):
     s = I.new_socket('t0', in_out='INPUT', socket_type='NodeSocketFloat'); s.default_value = 0.0
     s = I.new_socket('zf0', in_out='INPUT', socket_type='NodeSocketFloat'); s.default_value = 1.0e6
     s = I.new_socket('zf1', in_out='INPUT', socket_type='NodeSocketFloat'); s.default_value = 1.1e6
+    # proof v4 (one token language): the fade-in length at the source (share of the token's time) and a size ramp over
+    # the first share of the path (gin), so a token is born small and faint at a mouth or a screen and grows into the
+    # crowd's streak; KF02's defaults (0.03, instant) are unchanged
+    s = I.new_socket('fin', in_out='INPUT', socket_type='NodeSocketFloat'); s.default_value = 0.03
+    s = I.new_socket('gin', in_out='INPUT', socket_type='NodeSocketFloat'); s.default_value = 0.0001
     I.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
     N = ng.nodes; Lk = ng.links.new
     gi = N.new('NodeGroupInput'); go = N.new('NodeGroupOutput')
@@ -284,7 +367,7 @@ def gn_tokens_group(name='tokens_gn'):
     Lk(f0, e_in.inputs['Value'])                       # in over the first 3 % of the token's time (not of the warped path)
     # proof v3: v2 left these two settings inside the comment above, so every token faded in over its WHOLE trip and was
     # near-invisible at its source (the review's "sources invisible"); a token is now full a moment after it leaves
-    e_in.inputs['From Min'].default_value = 0.0; e_in.inputs['From Max'].default_value = 0.03
+    e_in.inputs['From Min'].default_value = 0.0; Lk(gi.outputs['fin'], e_in.inputs['From Max'])
     e_out = N.new('ShaderNodeMapRange'); e_out.interpolation_type = 'SMOOTHSTEP'
     Lk(f, e_out.inputs['Value']); Lk(gi.outputs['fade0'], e_out.inputs['From Min']); Lk(gi.outputs['fade1'], e_out.inputs['From Max'])
     e_out.inputs['To Min'].default_value = 1.0; e_out.inputs['To Max'].default_value = 0.0
@@ -299,7 +382,10 @@ def gn_tokens_group(name='tokens_gn'):
     # size in metres from the pixel size at this distance
     pos = N.new('GeometryNodeInputPosition')
     dv = N.new('ShaderNodeVectorMath'); dv.operation = 'DISTANCE'; Lk(pos.outputs[0], dv.inputs[0]); Lk(co.outputs['Location'], dv.inputs[1])
-    k = m('DIVIDE', dv.outputs['Value'], gi.outputs['fpx'])
+    grow = N.new('ShaderNodeMapRange'); grow.clamp = True
+    Lk(f, grow.inputs['Value']); grow.inputs['From Min'].default_value = 0.0; Lk(gi.outputs['gin'], grow.inputs['From Max'])
+    grow.inputs['To Min'].default_value = 0.30; grow.inputs['To Max'].default_value = 1.0
+    k = m('MULTIPLY', m('DIVIDE', dv.outputs['Value'], gi.outputs['fpx']), grow.outputs['Result'])
     sxy = m('MULTIPLY', k, attr('spx'))
     sz = m('MULTIPLY', k, attr('lpx'))
     cmb = N.new('ShaderNodeCombineXYZ'); Lk(sxy, cmb.inputs[0]); Lk(sxy, cmb.inputs[1]); Lk(sz, cmb.inputs[2])
@@ -370,7 +456,7 @@ def paths_object(name, paths):
     return ob
 
 
-def token_system(name, paths, per_stream, cam_ob, fpx, mat, spx=2.2, lpx=16.0, spd=None, br=None, fade=(0.70, 0.90), t0=0.0, seed=0.0, zfade=(1.0e6, 1.1e6), warp=None, even=None):
+def token_system(name, paths, per_stream, cam_ob, fpx, mat, spx=2.2, lpx=16.0, spd=None, br=None, fade=(0.70, 0.90), t0=0.0, seed=0.0, zfade=(1.0e6, 1.1e6), warp=None, even=None, fin=0.03, gin=0.0001):
     """tokens on the given world paths: per_stream[i] tokens on path i, evenly phased plus a fixed hash offset.
     spx, lpx: half-width and length in px (scalars or per stream); spd: path fraction per second per stream."""
     po = paths_object(name + '_paths', paths)
@@ -398,7 +484,8 @@ def token_system(name, paths, per_stream, cam_ob, fpx, mat, spx=2.2, lpx=16.0, s
         except AttributeError:
             md[ids[nm]] = v
     for nm, v in (('Paths', po), ('Streak', so), ('Camera', cam_ob), ('Material', mat), ('fpx', float(fpx)),
-                  ('fade0', float(fade[0])), ('fade1', float(fade[1])), ('t0', float(t0)), ('zf0', float(zfade[0])), ('zf1', float(zfade[1]))):
+                  ('fade0', float(fade[0])), ('fade1', float(fade[1])), ('t0', float(t0)), ('zf0', float(zfade[0])), ('zf1', float(zfade[1])),
+                  ('fin', float(fin)), ('gin', float(gin))):
         setin(nm, v)
     ob.data.materials.append(mat)
     return ob, po
@@ -744,7 +831,9 @@ def _quadbox(name, P, mat):
 
 
 def shutter_leaf(name, xa, xb, za, zb, yf, col='#5E6E80', amb=('#9AA0C8', 0.42), sky=(0.35, -0.9, 0.35), lamps=(),
-                 n_boards=5, joint=0.016, haze=20.0, brace_up=True):
+                 n_boards=5, joint=0.016, haze=20.0, brace_up=True, style='boards'):
+    if style == 'louvre':
+        return louvre_leaf(name, xa, xb, za, zb, yf, col=col, amb=amb, sky=sky, lamps=lamps, haze=haze)
     """a board shutter folded back flat on a wall (wall plane y = yf, facing -y), its inside face toward us:
     n vertical boards (value steps of a fixed hash, +-4 %), dark joints between them on a darker backing, two ledges and
     a diagonal brace (the ledge-and-brace Z) standing 2.2 cm proud, their top edges catching the sky. One painted colour
@@ -775,6 +864,40 @@ def shutter_leaf(name, xa, xb, za, zb, yf, col='#5E6E80', amb=('#9AA0C8', 0.42),
     return out
 
 
+def louvre_leaf(name, xa, xb, za, zb, yf, col='#7E7482', amb=('#B4AED4', 0.62), sky=(0.35, -0.9, 0.35), lamps=(), haze=20.0,
+                pitch=0.060, stile=0.075, rail=0.095, tilt=34.0):
+    """proof v4 (review-proof-v3 KF01 fix 4: "she is in a barn"): a city-apartment shutter (persienne) folded back flat on
+    the wall (plane y = yf, facing -y): a painted frame of two stiles and three rails (top, middle, bottom), and between
+    them fixed louvre slats every 6 cm, each tilted 34 deg so its top face catches the sky (a light line) and its
+    underside falls in shade (a dark line): the even light/dark rhythm reads as louvres at any size. Painted in one mid,
+    slightly warm colour in the shot's light (mat_lamplit, pre-lit); the gaps show a dark backing. No ledge-and-brace Z."""
+    rim = (tuple(sky), '#D0CCEA', 0.18)
+    mfr = mat_lamplit(f'{name}_fr', 'flat', dict(c=col), list(lamps), amb=amb, rim=rim, ao=0.0, haze=haze, grain=(0.10, 160.0, 0.18, 9.0))
+    msl = mat_lamplit(f'{name}_sl', 'flat', dict(c=sflib.mix_hex(col, '#FFFFFF', 0.04)), list(lamps), amb=amb, rim=(tuple(sky), '#E2DEF6', 0.30), ao=0.0, haze=haze)
+    mback = mat_lamplit(f'{name}_back', 'flat', dict(c=sflib.mix_hex(col, '#0A0610', 0.78)), [], amb=amb, ao=0.0, haze=haze)
+    out = [B.box(f'{name}_backing', ((xa + xb) / 2, yf - 0.004, (za + zb) / 2), (xb - xa, 0.006, zb - za), mat=mback)]
+    yfr = yf - 0.022
+    for (x0, x1) in ((xa, xa + stile), (xb - stile, xb)):
+        out.append(B.box(f'{name}_stile', ((x0 + x1) / 2, yfr, (za + zb) / 2), (x1 - x0, 0.034, zb - za), mat=mfr))
+    zm = za + (zb - za) * 0.42
+    rails = [(za, za + rail), (zm - rail / 2, zm + rail / 2), (zb - rail, zb)]
+    for (z0, z1) in rails:
+        out.append(B.box(f'{name}_rail', ((xa + xb) / 2, yfr, (z0 + z1) / 2), (xb - xa - 2 * stile + 0.002, 0.034, z1 - z0), mat=mfr))
+    xi0, xi1 = xa + stile, xb - stile
+    ta = math.radians(tilt)
+    for (z0, z1) in ((rails[0][1], rails[1][0]), (rails[1][1], rails[2][0])):
+        n = max(1, int((z1 - z0) / pitch))
+        for k in range(n):
+            zc = z0 + (k + 0.5) * (z1 - z0) / n
+            # the slat: a thin plate (7 mm) tilted so its top face looks up and out toward the sky; corners in B.box's
+            # order in the right-handed frame u (along the slat), v (up the plate, toward the wall), w = u x v
+            u_ = np.array([1.0, 0.0, 0.0]); v_ = np.array([0.0, math.sin(ta), math.cos(ta)]); w_ = np.cross(u_, v_)
+            c_ = np.array([(xi0 + xi1) / 2, yfr, zc]); hu_, hv_, hw_ = (xi1 - xi0) / 2, pitch * 0.62, 0.0035
+            P = [c_ + su * hu_ * u_ + sv * hv_ * v_ + sw * hw_ * w_ for sw in (-1, 1) for (su, sv) in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+            out.append(_quadbox(f'{name}_slat', P, msl))
+    return out
+
+
 def painting_png(path, w=640, h=480):
     """a soft, low-contrast painted landscape for the rooms' framed pictures (no blockout grey rectangle): a warm sky,
     two bands of blue hills, a pale sea and a meadow, each band's edge a gentle curve, laid in with soft horizontal
@@ -789,9 +912,12 @@ def painting_png(path, w=640, h=480):
     bands = [(0.42, 0.06, 3.1, '#A9A6BE'), (0.52, 0.05, 5.3, '#8E8EAE'), (0.60, 0.015, 9.0, '#C9CCD8'), (0.70, 0.04, 2.3, '#9AA486'), (0.84, 0.03, 4.1, '#7E8A6E')]
     for (y0, a, f, c) in bands:
         edge = y0 + a * np.sin(xx * f * 2 + y0 * 9) + a * 0.4 * np.sin(xx * f * 5.3 + 1.7)
-        m = np.clip((yy - edge) / 0.012, 0, 1)[..., None]
+        m = np.clip((yy - edge) / (6.0 / h), 0, 1)[..., None]
         img = img * (1 - m) + hx(c)[None, None] * m
-    stroke = 0.04 * np.sin(yy * 140 + np.sin(xx * 9) * 2.0) + 0.025 * np.sin(xx * 60 + yy * 23)
+    # proof v4 (review-proof-v3 fix 3: "the picture is wobbling"): v3's weave (a 21-texel sine at 4 %, then minified
+    # 2.5-3x on screen with no mip map) aliased into ripple bands. Now one broad brush drift: period 160 texels (about
+    # 55-70 px on screen in KF01 and KF12, never under 4 px) at 0.6 % amplitude, and the band edges a 6-texel soft step
+    stroke = 0.006 * np.sin(yy * h / 160.0 * 2 * math.pi + np.sin(xx * 3.0) * 1.2)
     img = img * (1 + stroke[..., None])
     Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(path)
     return path
@@ -809,7 +935,7 @@ def picture(name, centre, axis, w, h, lit_mat, k_light, frame_d=0.035, depth=0.0
     else:
         fr = B.box(name + '_frame', tuple(c), (w, depth, h), mat=lit_mat)
         V = [c + np.array([u * w / 2 * (1 - frame_d * 2 / w) * (-s), s * (depth / 2 + 0.002), v_ * h / 2 * (1 - frame_d * 2 / h)]) for (u, v_) in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-    img_p = painting_png(BAKE + '/art_landscape.png')
+    img_p = painting_png(BAKE + '/art_landscape_v4.png')
     m = bpy.data.materials.new(name + '_canvas'); nt = D.nodes(m); N = nt.nodes; Lk = nt.links.new
     tc = N.new('ShaderNodeTexCoord'); ti = N.new('ShaderNodeTexImage'); ti.image = bpy.data.images.load(img_p, check_existing=True)
     Lk(tc.outputs['UV'], ti.inputs['Vector'])

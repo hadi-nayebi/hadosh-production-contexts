@@ -72,7 +72,16 @@ _tt = (y0 + 1.45 - cam.pos[1]) / _r[1]
 _hp = cam.pos + _r * _tt
 HER_AT = np.array([_hp[0], y0 + 1.45, FL]); HER_YAW = 6.0          # v3: turned 10 deg toward the window (both eyes read)
 fw = np.array([math.sin(math.radians(HER_YAW)), -math.cos(math.radians(HER_YAW)), 0.0])
-SCREEN = HER_AT + fw * 0.70 + np.array([0, 0, 1.00])       # the laptop's screen (its lid 0.76 m in front of her)
+# v4 (review-proof-v3 KF01 fix 1: "the laptop reads backwards"): the screen's light comes from the lit screen itself:
+# the lid's centre, 3 cm out on her side (v3 placed it 0.70 m in front of her at 1.0 m, beside the lid)
+import pfigure as _PFs
+_hu = 1.66 / 5.0
+_c6, _s6 = math.cos(math.radians(HER_YAW)), math.sin(math.radians(HER_YAW))
+_Rz6 = np.array([[_c6, -_s6, 0], [_s6, _c6, 0], [0, 0, 1]])
+_q6 = np.array([0, 0.30, 1.0]); _q6 /= np.linalg.norm(_q6)
+_lid6 = HER_AT + _Rz6 @ (np.array([0, -1.95 * _hu, 2.55 * _hu]) + np.array([0, -0.36 * _hu, 0.025 * _hu]) + _q6 * (_PFs.LAP_H / 2) * _hu)
+_ln6 = _Rz6 @ np.array([0, -_q6[2], _q6[1]])
+SCREEN = _lid6 - _ln6 * 0.03
 DLAMP = HER_AT + np.array([-1.0, 1.8, 1.25])              # the lamp's bulb, on a side table 1.8 m behind her (v2: seen right of her head, so her words' thread rises clear of it)
 DLAMP_C = D.lin3('#FFC27A')
 
@@ -128,8 +137,12 @@ K.chair('chair', HER_AT - fw * 0.02, HER_YAW, lit('chairw', '#6A4434'), lit('cha
 lb = DLAMP + np.array([0.15, -0.05, -1.18])
 B.box('lbase', (lb[0], lb[1], FL + 0.82), (0.16, 0.16, 0.03), mat=lit('lb', '#3A3A44'))
 B.box('sidetable', (lb[0], lb[1], FL + 0.40), (0.45, 0.45, 0.80), mat=lit('sidetable', '#6A4636'))
-B.tube('larm', np.array([[lb[0], lb[1], FL + 0.82], [lb[0] - 0.05, lb[1], FL + 1.15], DLAMP + np.array([0.0, 0.0, 0.08])]), 0.012, lit('la', '#3A3A44'), seg=6)
+B.tube('larm', np.array([[lb[0], lb[1], FL + 0.82], [lb[0] - 0.05, lb[1], FL + 1.15], DLAMP + np.array([0.0, 0.0, -0.02])]), 0.012, lit('la', '#3A3A44'), seg=6)   # v4: ends inside the shade (v3 poked out of its top)
 B.lathe('lshade', [(0.13, 0), (0.05, 0.13)], DLAMP[0], DLAMP[1], seg=18, mat=A.mat_glow('lshade', '#FFDCA0', strength=0.80, haze=False), z0=DLAMP[2] - 0.05)   # v3: peak under 240 (v2 clipped white)
+# v4 (review-proof-v3 KF01 fix 6: "a dark cap that reads as a lid"): the shade's top is open: a disc of warm light at its
+# opening (the bulb seen through it), slightly lighter than the shade itself
+D.mesh('lshade_top', np.array([DLAMP + np.array([0.049 * math.cos(a), 0.049 * math.sin(a), 0.081]) for a in np.linspace(0, 2 * math.pi, 18, endpoint=False)]),
+       [list(range(18))], mat=A.mat_glow('lshade_top', '#FFE6BC', strength=0.95, haze=False))
 _rim = [DLAMP + np.array([0.132 * math.cos(a), 0.132 * math.sin(a), -0.05]) for a in np.linspace(0, 2 * math.pi, 25)]
 B.tube('lrim', np.array(_rim), 0.007, lit('lrim', '#B8864E'), seg=6)                 # v3: the shade's bound rim
 # a framed print, seen left of her words above the laptop (placed by its screen point at the key, on whichever wall
@@ -176,12 +189,16 @@ B.box('lfl', (-ox1 + 0.03, y0 + F.RD + 0.02, (G.HER_SILL + G.HER_HEAD) / 2), (0.
 # outside the stone surround (pkit.shutter_leaf: boards, joints, ledges and brace), painted grey-blue, in the dusk
 # sky's fill with the room's spill over them; a zinc downpipe with collars beyond the right one
 SKYD = (0.25, -0.9, 0.45)
+# v4 (review-proof-v3 KF01 fix 4: "she is in a barn", "fog over the sides"): city-apartment louvred shutters (pkit
+# louvre_leaf), each leaf half the window's width (0.62 m: together about 35 % of the frame, v3 45 %), painted a mid,
+# slightly warm grey-mauve that sits in the dusk (v3: a pale cool grey lit 1.15x by the sky: washed out)
+SH_W = 0.62
 for side in (-1, 1):
-    xa_, xb_ = sorted((side * (ox1 + 0.18), side * (ox1 + 0.18 + 0.84)))
-    K.shutter_leaf(f'shut{"LR"[side > 0]}', xa_, xb_, G.HER_SILL - 0.02, G.HER_HEAD + 0.02, y0, col='#8494AC', amb=('#C8C2E2', 1.15), sky=SKYD,
-                   lamps=[(np.array([side * 0.3, y0 - 0.8, G.HER_HEAD - 0.6]), '#FFB27A', 0.18, 1.2, 0.5)], brace_up=(side > 0))
+    xa_, xb_ = sorted((side * (ox1 + 0.18), side * (ox1 + 0.18 + SH_W)))
+    K.shutter_leaf(f'shut{"LR"[side > 0]}', xa_, xb_, G.HER_SILL - 0.02, G.HER_HEAD + 0.02, y0, col='#8A7A84', amb=('#B8B0D2', 0.78), sky=SKYD,
+                   lamps=[(np.array([side * 0.3, y0 - 0.8, G.HER_HEAD - 0.6]), '#FFB27A', 0.18, 1.2, 0.5)], style='louvre')
 mzinc = K.mat_lamplit('zinc', 'flat', dict(c='#6A6E80'), [], amb=('#A8A4C8', 0.55), rim=(SKYD, '#E6E2FF', 0.40), ao=0.0, haze=20.0)
-XP = ox1 + 0.18 + 0.84 + 0.34
+XP = ox1 + 0.18 + SH_W + 0.34
 B.tube('downpipe', np.array([[XP, y0 - 0.10, FL - 3.0], [XP, y0 - 0.10, FL + 3.2]]), 0.055, mzinc, seg=16)
 for zc in np.arange(FL - 2.4, FL + 3.0, 1.05):
     B.tube('collar', np.array([[XP, y0 - 0.10, zc - 0.03], [XP, y0 - 0.10, zc + 0.03]]), 0.068, mzinc, seg=16)
@@ -191,9 +208,18 @@ for zc in np.arange(FL - 2.4, FL + 3.0, 1.05):
 # v2 (G4): the screen is her key, stronger and cooler, and visibly so on her face, hands and the desk; both lamps cast
 # shadows on her (ray-cast per vertex: nose, hair on the forehead, the arm on the body); her bob's side curtains
 # pulled in (the 'earmuff' lump)
-lamps_her = [(SCREEN, '#DDE6F8', 2.7, 0.45, 0.15), (DLAMP, '#FFC27A', 1.15, 0.9, 0.35)]   # v3: the screen a near-white key (warm skin reads)
+# v4: the screen a cool key (pale blue, not near-white) from the lid's centre, strong enough at her face (0.42 m) to read
+# as screen light: about 1.5x the lamp's on her front; the lamp stays the warm rim from behind
+lamps_her = [(SCREEN, '#AEC6F4', 4.0, 0.40, 0.20), (DLAMP, '#FFC27A', 1.15, 0.9, 0.35)]
 import pfigure as _PF0
 POSE01 = dict(_PF0.POSES['typing'], head=(16, -12, 0))      # v3: her head turned 16 deg more toward us (the far eye was foreshortened)
+# v4 (review-proof-v3 KF01 fix 2: "two bread rolls"): the lid hides the keyboard's middle from this camera (2.4 deg over
+# the desk), so her near hand types on the keys' right end, beyond the lid's edge: fingers nearly straight and spread
+# (curl 0.20, spread 1.35), resting on the keys, four separate fingers in view; the far hand stays behind the lid
+# (tested at 0.58, 0.62, 0.66 hu and curls 0.10-0.45 in /tmp crops: 0.60 / curl 0.20 is the one whose fingertips land
+# on the keys instead of hanging over the base's edge)
+POSE01.update(hands=((-0.36, -1.62, 2.66), (float(os.environ.get('K1HX', '0.60')), float(os.environ.get('K1HY', '-1.70')), float(os.environ.get('K1HZ', '2.72')))),
+              curl=((0.55, 0.30), (float(os.environ.get('K1HC', '0.20')), 0.30)), spread=(1.15, 1.35))
 objs_her = K.person_lit('her', POSE01, 'soft', tuple(HER_AT), HER_YAW, lamps_her, amb=('#5E4E60', 0.24),
                         rim=((-0.48, 0.86, 0.3), '#FFC79A', 0.34), tag='her', haze=20.0, screen_col='#E6F0FA')
 n_slim = 0                    # v3: the bob is pfigure's shell (no slimming pass)
@@ -251,7 +277,27 @@ def glow_disc(name, c, r, col, k, res=0.03):
     return additive(name, V, F_, W, col)
 
 
-glow_disc('desk_glow', np.array([lid_w[0], lid_w[1] + 0.05, FL + 0.815]), 0.55, '#AFC8F0', 0.35)
+# v4: the screen's light on the desk falls only on her side of the lid (a half-disc toward her, its edge at the hinge);
+# v3's pool was centred under the lid and spilled onto the desk on our side
+def glow_half(name, c, nrm, r, col, k, res=0.025):
+    xs = np.arange(-r, r + 1e-6, res)
+    V, F_, W = [], [], []
+    for j, yy in enumerate(xs):
+        for i, xx in enumerate(xs):
+            p_ = np.array([c[0] + xx, c[1] + yy, c[2]])
+            d = math.hypot(xx, yy) / r
+            side = float(np.dot(p_[:2] - c[:2], -nrm[:2]))                # > 0 on her side of the hinge line
+            V.append(tuple(p_)); W.append(k * max(0.0, 1 - d) ** 2 * float(np.clip(side / 0.06, 0, 1)))
+    nx = len(xs)
+    for j in range(nx - 1):
+        for i in range(nx - 1):
+            a = j * nx + i
+            F_.append([a, a + 1, a + nx + 1, a + nx])
+    return additive(name, V, F_, W, col)
+
+
+_hinge = lid_w - lid_v * (_PF.LAP_H / 2) * hu
+glow_half('desk_glow', np.array([_hinge[0], _hinge[1], FL + 0.815]), lid_n, 0.50, '#AFC8F0', 0.30)
 shad = K.person_shadows(objs_her, lamps_her, radii=[0.12, 0.05], skip=('eye', 'white', 'brow', 'mouth', 'inner', 'cheek', 'screen', 'hair'))
 
 # ---------------------------------------------------------------- the words and the thread off the screen
@@ -269,9 +315,14 @@ t2 = D.text('w2', 'near me?', em_m, txt_loc - v * em_m * 0.62, u, v, mat_t)
 scr_top = lid_w + lid_v * (_PF.LAP_H / 2) * hu + np.array([0, 0, 0.03])        # v3: from the lid's top edge (the smaller lid)
 end = txt_loc - v * em_m * 1.50 - u * em_m * 0.6        # under the words' middle (v2: never across her face)
 thread = B.bezier(scr_top, scr_top + np.array([0, 0, 0.30]) - u * 0.12, end - v * 0.35 - u * 0.05, end, 50)
-tt = np.linspace(0, 1, len(thread))
-th = K.tube_px('thread', thread, cam, 8.0, A.mat_thread('thm', A.PAL['honey_hi'], strength=2.6), taper=0.6 + 0.4 * np.clip(tt / 0.25, 0, 1))
-D.set_pattr(th, 't', np.repeat(0.3 + 0.7 * tt, 10))
+# v4 (one token language, proof.md): her typed words rise as tokens, the same streaks as KF02's crowd (bright head up,
+# fading tail), born small and faint at the lid's edge (size from 30 % over the first 18 % of the path, fade-in over
+# the first 12 % of a token's time), evenly spaced about 55 px apart, gone before the words (path share 0.80-0.97);
+# no continuous line (a constant line read as a wire or a laser)
+TOK_N, TOK_SPD = 9, 0.25
+tok01, _ = K.token_system('her_tokens', [thread], [TOK_N], co, cam.fpx, K.mat_token('tok01', A.PAL['honey_hi'], strength=6.0, haze_scale=20.0),
+                          spx=[3.3], lpx=[42.0], spd=[TOK_SPD], br=[1.0], fade=(0.86, 0.99), t0=KEY_T - F_KEY / K.FPS, warp=[1.0], even=[True],
+                          fin=0.12, gin=0.18)
 D.bloom(threshold=0.95, size=6, glare='BLOOM', strength=0.4)
 
 

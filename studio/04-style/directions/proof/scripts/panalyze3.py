@@ -187,7 +187,7 @@ def main():
         cf = sorted(f for f in os.listdir(CD) if f.endswith('.png'))
         if cf:
             fr_ = [int(f[1:4]) for f in cf]
-            LC = [lum8(np.asarray(Image.open(f'{CD}/{f}').convert('RGB')).astype(np.float32)) for f in cf]
+            LC = [lum8(np.asarray(Image.open(f'{CD}/{f}').convert('RGB').resize((1920, 1080), Image.LANCZOS)).astype(np.float32)) for f in cf]
             kcam = cams[30]
             hzk = hz_v[30]
             rings2 = [(30, 90), (90, 200), (200, 400), (400, 800)]
@@ -210,7 +210,7 @@ def main():
             # the lines' wave: warm line pixels (R over B by 40+, L over 0.22) per frame, the frames of its 10-90 % rise
             warm = []
             for f in cf:
-                a_ = np.asarray(Image.open(f'{CD}/{f}').convert('RGB')).astype(np.float32)
+                a_ = np.asarray(Image.open(f'{CD}/{f}').convert('RGB').resize((1920, 1080), Image.LANCZOS)).astype(np.float32)
                 Lw = lum8(a_) / 255.0
                 warm.append(int(((a_[..., 0] - a_[..., 2] > 40) & (Lw > 0.22) & (yy > hzk + 6)).sum()))
             warm = np.array(warm, float)

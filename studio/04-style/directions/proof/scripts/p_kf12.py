@@ -29,7 +29,7 @@ NX = F.AX[4]                                   # -4.5
 # v2 (review-proof-v1 KF12): 135 mm, framed on the French window and the folded-back shutter at its left that
 # carries her words: wall under 30 % of the frame, the railing's top near the bottom edge (her skirt below it is out
 # of frame), her head larger
-AIM = np.array([NX - float(os.environ.get('K12AX', '0.30')), y0 - 0.2, FL + float(os.environ.get('K12AZ', '1.62'))])   # v3: reframed on 185 mm
+AIM = np.array([NX - float(os.environ.get('K12AX', '0.30')), y0 - 0.2, FL + float(os.environ.get('K12AZ', '1.565'))])   # v3: reframed on 185 mm; v4: 5.5 cm lower so the round rail's balusters show under it
 off = math.radians(21.0)
 KPOS = np.array([AIM[0] + 13.2 * math.sin(off), y0 - 13.2 * math.cos(off), FL + 1.95])
 LENS = float(os.environ.get('K12L', '185'))            # v3: her head at least 200 px (v2 135 mm: 150 px)
@@ -64,9 +64,33 @@ for ob in objs.values():
 F.windows_mesh(recs)
 # v2: the railing a mid value with a sky rim, its balusters 20 % thinner (they caged her in near-black)
 mrail = K.mat_lamplit('brail', 'flat', dict(c='#6A6280'), [], amb=('#9A94C0', 0.55), rim=((0.35, -0.9, 0.5), '#D0CCF0', 0.45), ao=0.0, haze=20.0)
+# v4 (review-proof-v3 KF12 fix 3: "a blue bar stuck on the picture"): her balcony's rail is a round-section handrail
+# (4 cm) that turns back to the wall at each end in a rounded bend (no box end, no wedge), on round balusters (2.4 cm)
+# 13 cm apart; mid value with the sky's rim as before. The other balconies keep the facade kit's bars.
 for o in F.balconies(A.mat_prelit('bslab', const='#5E5268', haze_scale=20), mrail):
-    if o.name.startswith('bbal') or o.name.startswith('bsbal'):
+    _vz = np.array([v.co for v in o.data.vertices])
+    mine = abs(float(_vz[:, 0].mean()) - NX) < 1.6 and abs(float(_vz[:, 2].mean()) - (FL + 0.5)) < 0.7
+    if mine and o.name.split('.')[0] in ('brail', 'bsidet', 'bbal', 'bsbal'):
+        bpy.data.objects.remove(o)
+    elif o.name.startswith('bbal') or o.name.startswith('bsbal'):
         o.scale = (0.8, 0.8, 1.0)
+_x0r, _x1r = NX - F.WW / 2 - 0.21, NX + F.WW / 2 + 0.21
+_yf, _yw, _zr, _rb = F.Y0 - 0.46, F.Y0 - 0.02, FL + 0.98, 0.10
+_rp = [(_x0r, _yw, _zr)]
+for a in np.linspace(math.pi, 1.5 * math.pi, 7):
+    _rp.append((_x0r + _rb + _rb * math.cos(a), _yf + _rb + _rb * math.sin(a), _zr))
+for a in np.linspace(1.5 * math.pi, 2.0 * math.pi, 7):
+    _rp.append((_x1r - _rb + _rb * math.cos(a), _yf + _rb + _rb * math.sin(a), _zr))
+_rp.append((_x1r, _yw, _zr))
+_rp = np.array(_rp)
+_dd = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(_rp, axis=0), axis=1))])
+_rs = np.stack([np.interp(np.linspace(0, _dd[-1], 120), _dd, _rp[:, i]) for i in range(3)], 1)
+B.tube('rail_round', _rs, 0.020, mrail, seg=16)
+for xb_ in np.arange(_x0r + 0.04, _x1r - 0.02, 0.13):
+    B.tube('baluster', np.array([[xb_, _yf, FL + 0.08], [xb_, _yf, _zr - 0.02]]), 0.012, mrail, seg=10)
+for xs_ in (_x0r, _x1r):
+    for yb_ in np.arange(_yf + 0.14, _yw - 0.02, 0.13):
+        B.tube('baluster', np.array([[xs_, yb_, FL + 0.08], [xs_, yb_, _zr - 0.02]]), 0.012, mrail, seg=10)
 
 # ---------------------------------------------------------------- her room: warm, the standard lamp behind her
 LAMP = np.array([NX + 0.30, y0 + 0.60, FL + 1.62])     # v3: shade wholly inside the opening, 45 px clear of the east jamb (v2 was cut by it)
@@ -142,7 +166,7 @@ SKY_DIR = np.array([0.35, -0.9, 0.35])
 # upper boards (dark enough for 4.5:1); no separate floating battens
 x0w_, x1w_ = NX - F.WW / 2, NX + F.WW / 2
 for nm_, xa_, xb_, up_ in (('shutL', x0w_ - 0.88, x0w_ - 0.04, False), ('shutR', x1w_ + 0.04, x1w_ + 0.88, True)):
-    K.shutter_leaf(nm_, xa_, xb_, FL + 0.02, FL + 2.75, y0, col='#56627C', amb=('#B4AED4', 0.72), sky=tuple(SKY_DIR), brace_up=up_)
+    K.shutter_leaf(nm_, xa_, xb_, FL + 0.02, FL + 2.75, y0, col='#665A6C', amb=('#B4AED4', 0.66), sky=tuple(SKY_DIR), brace_up=up_, style='louvre')   # v4: apartment persiennes, a mid warm grey-mauve
 n_slats = 5
 
 
@@ -209,13 +233,24 @@ S3 = e_px + np.array([60.0, 140.0])
 tt_ = np.linspace(0, 1, 90)[:, None]
 pa = np.concatenate([S0 + (S1 - S0) * np.linspace(0, 1, 14)[:, None],
                      ((1 - tt_) ** 3) * S1 + 3 * ((1 - tt_) ** 2) * tt_ * S2 + 3 * (1 - tt_) * tt_ ** 2 * S3 + tt_ ** 3 * e_px])
-zz = z_m + (z_t - z_m) * np.clip((np.arange(len(pa)) - 14) / (len(pa) - 15), 0, 1) ** 1.5
+# v4 (review-proof-v3 KF12 fix 1: "a laser beam from her mouth"): her voice leaves as a gentle wave over its first 80 px
+# (sound: 3 swings of 6 px, dying out), then straightens into the rise; resampled evenly along its screen length
+_d = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pa, axis=0).T))])
+_su = np.linspace(0, _d[-1], 140)
+pa = np.stack([np.interp(_su, _d, pa[:, 0]), np.interp(_su, _d, pa[:, 1])], 1)
+_tg = np.gradient(pa, axis=0); _tg /= np.linalg.norm(_tg, axis=1, keepdims=True)
+_nr = np.stack([-_tg[:, 1], _tg[:, 0]], 1)
+_wv = 6.0 * np.sin(_su / 26.0 * 2 * math.pi) * np.clip(1.0 - _su / 80.0, 0, 1)
+pa = pa + _nr * _wv[:, None]
+zz = z_m + (z_t - z_m) * np.clip((_su - 50.0) / (_su[-1] - 50.0), 0, 1) ** 1.5
 path = np.array([cam.pos + cam.ray(float(u), float(v)) * (z / float(cam.ray(float(u), float(v)) @ cam.fwd)) for (u, v), z in zip(pa, zz)])
 start = path[0]
-tt = np.linspace(0, 1, len(path))
-taper = np.clip(tt / 0.22, 0, 1) ** 0.8
-th = K.tube_px('voice', path, cam, 8.0, A.mat_thread('voicem', A.PAL['honey_hi'], strength=3.0), taper=np.maximum(taper, 0.05))
-D.set_pattr(th, 't', np.repeat(np.clip(tt / 0.30, 0, 1) * 0.75 + 0.25 * np.clip(tt / 0.05, 0, 1), 10))
+# v4 (one token language, proof.md): her words are tokens, KF02's streaks: born small and faint just off her lips (size
+# from 30 % over the first 10 % of the path, fade-in over 8 % of a token's time), riding the wave out and the rise up,
+# about 60 px apart, gone before the words (0.84-0.97); no continuous line
+tok12, _ = K.token_system('voice_tokens', [path], [16], co, cam.fpx, K.mat_token('tok12', A.PAL['honey_hi'], strength=6.0, haze_scale=20.0),
+                          spx=[3.3], lpx=[42.0], spd=[0.15], br=[1.0], fade=(0.86, 0.98), t0=KEY_T - F_KEY / K.FPS, warp=[1.0], even=[True],
+                          fin=0.08, gin=0.10)
 D.bloom(threshold=0.95, size=6, glare='BLOOM', strength=0.4)
 VOICE_START_PX = float(np.linalg.norm(np.array(cam.px(start)[:2]) - m_px))
 HEAD_PX = None
