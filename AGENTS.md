@@ -34,6 +34,12 @@ Before commissioning a take, read the entire proposed passage with the diagram h
 
 Review the spoken argument again after recording and after assembly. If it gives away a discovery, skips a causal link, assumes the conclusion or turns a chosen model into a universal rule, repair and repeat before delivery. Never substitute codec, geometry or synchronization checks for these passes. Do not send an option that still has a known repairable weakness. Hadi decides the editorial lock.
 
+### House landing · R6
+
+This supersedes the R4 staged height and area exercise for the house landing. On arrival the same twelve examples already occupy their three wall coordinates. Orbit that one arrangement. Test that every tip stays in place relative to its hub until the departure. Let the boat comparison explain why we choose these clues. Show enough wall detail to let the viewer recognize the material before naming it.
+
+Write for a first-time listener aged 15 to 25. Ask what the homes have in common, why any single home is a poor stand-in for the group, and what the step from house to brick house adds. If a listener needs the drawing to supply an answer, rewrite before recording. If the picture calls for a second explanation, simplify the picture. Keep the example conditional on the chosen homes and clues. Check the new passage in context and compare both picture and sound outside the edit to the prior master.
+
 # Quadrillions film
 
 This branch builds the November Unit One film from the supplied Google Drive production batch. Use a cloud workspace and the GitHub connection. Hadi's personal laptop is outside this workflow. Keep remote commands noninteractive and bounded. Record an executable checkpoint on this branch after verifying each major increment so another session can resume.
