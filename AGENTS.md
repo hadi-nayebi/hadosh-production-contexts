@@ -54,6 +54,12 @@ When Hadi describes an idea or brainstorms, extract only the understanding he wa
 
 Before presenting narration, put the design notes aside and read the passage in context. For each sentence, name the inference a first-time listener would lose without it. Remove a line if its only purpose is to describe the drawing or satisfy a suggestion. Compare the result with the original discussion for both wording and structure. A paraphrase that walks through the brainstorm in order fails this check. Restart from the audience goal when that happens. When Hadi corrects the process, address the correction without producing another unsolicited script.
 
+### Editorial comparison before the next house read
+
+The post-R8 draft kept the same route and expanded to 433 words. It is withdrawn. Before writing another version, set aside the rejected passages and define one inference in the listener’s terms. Describe the spoken outline without shot instructions. Compare it with the withdrawn one before drafting. A sequence that still leads through the building quiz, measurement lesson, regrouping commentary and repeated material quizzes fails even when each line is new. Keep the full design discussion separate from the listening copy.
+
+Before sharing a read, record the first line that makes the central question matter, the purpose of each question, what the picture can carry alone and the handoff into the existing concept-space close. Check the actual word and question counts against the equivalent recorded window, including pauses. Also count the entire resulting unit, without double-counting the recap or dropping the continuation. Explain any extra time by what the viewer learns. Keep the distinction between a group average and a step between averages. Do not use a selected example as proof of a learned universal direction.
+
 # Quadrillions film
 
 This branch builds the November Unit One film from the supplied Google Drive production batch. Use a cloud workspace and the GitHub connection. Hadi's personal laptop is outside this workflow. Keep remote commands noninteractive and bounded. Record an executable checkpoint on this branch after verifying each major increment so another session can resume.
