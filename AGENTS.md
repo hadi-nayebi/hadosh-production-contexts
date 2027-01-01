@@ -46,11 +46,13 @@ Before changing the recording, distinguish the names in the neighborhood from th
 
 Make the comparison useful to the viewer before describing another example. If the audience guesses a hidden wall, withhold all answer cues including highlights, swatches and color. Verify the direction and candidate in the underlying coordinates and through the actual camera. Withholding a label from the viewer is not withholding the measurements from the map. Treat it as a clue within this drawing. Close the question before returning to the boats. Judge the passage on what a first-time viewer can infer, separately from render integrity.
 
-### House revision after the silent study · January 1
+### Chapter 2 writing · correction after R8
 
-For the R8 house passage this supersedes the R6 fixed wall landing and the instruction to omit all axis language. Keep the incoming direction from houseboat. Start the same examples on size and era, bring one concept back as a measuring axis and give two homes a reason to separate before changing the measurements. Use the three existing wall coordinates for the second view. Never obtain the regrouping by camera rotation alone. Apply the R6 fixed-tip check only after that change settles. The right angle belongs to the chosen measurement axes. Do not put one between the material estimates or state that arbitrary learned directions are perpendicular.
+R8 is a rejected writing experiment. Preserve it for comparison only. Its sequence, example choices and geometry checks carry no editorial authority. R6 remains the recorded reference and R7 the silent study. Neither is an editorial lock.
 
-Keep brainstorm language in the design discussion. Establish the idea through specific contrasts that a first-time viewer can follow by ear. Give the viewer a turn with wood before revealing the remaining walls. Retain the R7 distinction between a guess by the viewer and a test on unseen data. Use study8/check.py for the source geometry before fabrication and recheck on the actual render. Existing audio, outside timing and the common camera remain protected.
+When Hadi describes an idea or brainstorms, extract only the understanding he wants the audience to gain. Leave his phrasing, proposed order, possible examples and technical mechanics out of the writing brief unless he explicitly asks for them. Never promote a proposal to a required production sequence. Write from the listener’s question and the established story. Decide independently what needs a voice and what the picture can show.
+
+Before presenting narration, put the design notes aside and read the passage in context. For each sentence, name the inference a first-time listener would lose without it. Remove a line if its only purpose is to describe the drawing or satisfy a suggestion. Compare the result with the original discussion for both wording and structure. A paraphrase that walks through the brainstorm in order fails this check. Restart from the audience goal when that happens. When Hadi corrects the process, address the correction without producing another unsolicited script.
 
 # Quadrillions film
 
