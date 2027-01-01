@@ -18,24 +18,33 @@ def sdf_part(name, f, lo, hi, vox, col, kind='prop', R=None, o=None, cell=None):
     return SH.add_part(name, V, T, SH.lin3(col) if isinstance(col, str) else col, kind, xform=xf, cell=cell)
 
 
-def quad(name, c, u, v, w, h, col, kind='prop', image=None, nu=24, nv=24, bend=0.0):
+def quad(name, c, u, v, w, h, col, kind='prop', image=None, nu=24, nv=24, bend=0.0, face=None):
     """a subdivided rectangle centred at c spanned by unit vectors u (width w) and v (height h); optional bend
-    (sag along the normal, m) for pages; uv for an image"""
+    (sag along the normal, m) for pages; uv for an image. The front is u x v; `face` (a point) turns the front toward
+    it (v1 bug: walls and the board faced away from the room, so they took no lamp light and the board's print was
+    seen from behind, mirrored). When the front is turned, u is mirrored in the UVs so print reads from the front.
+    The pre-light treats quads as two-sided (normals turned to the camera)."""
     c = np.asarray(c, float); u = np.asarray(u, float); v = np.asarray(v, float)
     n = np.cross(u, v)
+    flip = face is not None and float(np.dot(np.asarray(face, float) - c, n)) < 0.0
     V, UV = [], []
     for j in range(nv + 1):
         for i in range(nu + 1):
             a, b = i / nu, j / nv
             p = c + u * (a - 0.5) * w + v * (b - 0.5) * h + n * bend * (1 - (2 * a - 1) ** 2)
-            V.append(p); UV.append((a, b))
+            V.append(p); UV.append(((1.0 - a) if flip else a, b))
     T = []
     for j in range(nv):
         for i in range(nu):
             k = j * (nu + 1) + i
             T += [(k, k + 1, k + nu + 2), (k, k + nu + 2, k + nu + 1)]
-    return SH.add_part(name, np.array(V, np.float32), np.array(T, np.int32), SH.lin3(col) if isinstance(col, str) else col,
-                       kind, uv=np.array(UV, np.float32), image=image)
+    T = np.array(T, np.int32)
+    if flip:
+        T = T[:, ::-1].copy()
+    ob = SH.add_part(name, np.array(V, np.float32), T, SH.lin3(col) if isinstance(col, str) else col,
+                     kind, uv=np.array(UV, np.float32), image=image)
+    SH.PARTS[-1]['twosided'] = True
+    return ob
 
 
 def frame_from(y, z):
@@ -104,9 +113,22 @@ def board_texture(lines, path_name, w=1600, h=900, ink=(46, 52, 74), accent=(196
     d = ImageDraw.Draw(im)
     fnt = ImageFont.truetype('/mnt/skills/examples/canvas-design/canvas-fonts/NothingYouCouldDo-Regular.ttf', 92)
     y = 150
-    for (t, col) in lines:
-        d.text((120, y), t, font=fnt, fill=col or ink)
-        y += 170
+    for item in lines:
+        t, col = item[0], item[1]
+        yy = item[2] if len(item) > 2 else y
+        if '{' in t:
+            # an inline accent word (v2: the answer written IN the blank, underlined, as concept KF26)
+            a, rest = t.split('{', 1)
+            wd, b = rest.split('}', 1)
+            d.text((120, yy), a, font=fnt, fill=ink)
+            x1 = 120 + d.textlength(a, font=fnt)
+            d.text((x1, yy), wd, font=fnt, fill=accent)
+            x2 = x1 + d.textlength(wd, font=fnt)
+            d.line([(x1 - 6, yy + 112), (x2 + 10, yy + 110)], fill=ink, width=7)
+            board_texture.word_uv = ((x1 + x2) / 2 / w, (yy + 60) / h)
+        else:
+            d.text((120, yy), t, font=fnt, fill=col or ink)
+        y = yy + 170
     # faint ghosts of old writing (a used board)
     im.save(path)
     return path
@@ -167,7 +189,7 @@ def armchair(name, c, yaw, col='#7A5A6E'):
     sdf_part(name, g, (-0.45, -0.45, -0.01), (0.45, 0.45, 1.0), 0.008, col, R=R, o=c, cell=0.02)
 
 
-def floor_lamp(name, base, head, shade_col='#E8D2A8', pole_col='#3A3230', glow='#FFE0A8'):
+def floor_lamp(name, base, head, shade_col='#E8C48E', pole_col='#3A3230', glow='#FFE0A8'):
     base = np.asarray(base, float); head = np.asarray(head, float)
     sdf_part(name + '_pole', lambda X, Y, Z: SD.smin(SD.capsule(X, Y, Z, base, head, 0.012),
                                                      SD.rbox(X, Y, Z, base, (0.12, 0.12, 0.012), 0.01), 0.01),
@@ -175,18 +197,18 @@ def floor_lamp(name, base, head, shade_col='#E8D2A8', pole_col='#3A3230', glow='
     # shade: an open truncated cone (shell), the bulb glowing inside
     sh = lambda X, Y, Z: SD.smax(np.abs(SD.capsule(X, Y, Z, head + (0, 0, 0.10), head - (0, 0, 0.08), 0.10, 0.17)) - 0.004,
                                  np.abs(Z - head[2] - 0.01) - 0.09, 0.004)
-    sdf_part(name + '_shade', sh, head - 0.22, head + 0.22, 0.004, SH.lin3(shade_col) * 1.6, 'glow')
+    sdf_part(name + '_shade', sh, head - 0.22, head + 0.22, 0.004, SH.lin3(shade_col) * 1.0, 'glow')   # v2: 1.6 clipped to flat white
     sdf_part(name + '_bulb', lambda X, Y, Z: SD.sphere(X, Y, Z, head, 0.04), head - 0.05, head + 0.05, 0.004, SH.lin3(glow) * 3.0, 'glow')
 
 
 def pendant(name, c, col='#E8C890'):
     c = np.asarray(c, float)
     sh = lambda X, Y, Z: SD.smax(np.abs(SD.sphere(X, Y, Z, c + (0, 0, 0.10), 0.20)) - 0.004, Z - c[2] - 0.06, 0.004)
-    sdf_part(name + '_shade', sh, c - 0.22, c + 0.22, 0.004, '#3E5A58')
+    sdf_part(name + '_shade', sh, c - 0.22, c + 0.22, 0.004, '#B88A5E')   # v2: warm enamel (v1 teal read as a green bowl)
     sdf_part(name + '_bulb', lambda X, Y, Z: SD.sphere(X, Y, Z, c, 0.045), c - 0.06, c + 0.06, 0.004, SH.lin3('#FFE2B0') * 3.0, 'glow')
     sdf_part(name + '_cord', lambda X, Y, Z: SD.capsule(X, Y, Z, c + (0, 0, 0.29), c + (0, 0, 1.4), 0.005), c + (-0.02, -0.02, 0.2), c + (0.02, 0.02, 1.45), 0.003, '#2A2A2A')
 
 
-def wall(name, c, u, w, h, col, nu=40, nv=24):
+def wall(name, c, u, w, h, col, nu=40, nv=24, face=None):
     u = np.asarray(u, float)
-    return quad(name, c, u, (0, 0, 1), w, h, col, nu=nu, nv=nv)
+    return quad(name, c, u, (0, 0, 1), w, h, col, nu=nu, nv=nv, face=face)

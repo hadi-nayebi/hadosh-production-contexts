@@ -90,15 +90,32 @@ def hair_sdf(X, Y, Z, sp):
     fw = sp.get('face_w', 1.0)
     az = np.arctan2(X, Y + 0.02)
     if st == 'bob':
-        cap = SD.ellipsoid(X, Y, Z, (0.0, -0.006, 0.034), (0.113 * fw, 0.121, 0.124))
-        sides = SD.ellipsoid(X, Y, Z, (0.0, -0.024, -0.012), (0.119 * fw, 0.112, 0.114))
-        h = SD.smin(cap, sides, 0.03)
-        # A-line: a touch longer at the front; wavy ends (strand groups)
-        s = SD.plane(X, Y, Z, (0.0, 0.0, -0.094), (0.0, -0.22, 1.0)) + 0.002 * np.sin(az * 7.0)
-        h = SD.smax(h, -s, 0.010)
-        face = SD.rbox(X, Y, Z, (0.0, 0.135, -0.036), (0.071 * fw, 0.100, 0.094), 0.030)
-        h = SD.smax(h, -face, 0.005)
-        h = h + 0.0007 * np.sin(az * 26.0 + 2.0 * np.sin(az * 7.0)) * (Z > -0.09)       # strand groups, broad and uneven
+        # v2 (01-01, concept KF01/KF12): a full, soft bob. The mass sits wider than the skull (volume at the crown and
+        # the cheeks), the ends turn inward under the jaw, a side-swept fringe parts on her left and leaves the brows
+        # and eyes clear, and the surface carries 9 broad strand clumps (not fine grooves) so the light breaks into
+        # painted locks. All amounts are fixed numbers; the clump phase is az * 9 (one clump every 40 deg).
+        cap = SD.ellipsoid(X, Y, Z, (0.0, -0.010, 0.040), (0.122 * fw, 0.128, 0.128))
+        sides = SD.ellipsoid(X, Y, Z, (0.0, -0.026, -0.020), (0.130 * fw, 0.118, 0.118))
+        h = SD.smin(cap, sides, 0.035)
+        # tucked ends: the outer shell pulled in below the jaw line (turned-under bob)
+        tuck = np.clip((-0.055 - Z) / 0.05, 0.0, 1.0)
+        rr = np.sqrt(X * X + (Y + 0.02) ** 2)
+        h = h + 0.018 * tuck * np.clip(rr / 0.12, 0.0, 1.0)
+        # hem: a touch longer at the front, gently curved
+        s_ = SD.plane(X, Y, Z, (0.0, 0.0, -0.100), (0.0, -0.25, 1.0)) + 0.003 * np.sin(az * 9.0)
+        h = SD.smax(h, -s_, 0.012)
+        # the face opening up to the hairline, then the fringe as its own soft mass lying on the forehead, swept to
+        # her left (lower on -x), its lower edge in soft scallops; blended into the cap (no carved brim)
+        face = SD.rbox(X, Y, Z, (0.0, 0.140, -0.030), (0.076 * fw, 0.100, 0.096), 0.036)
+        h = SD.smax(h, -face, 0.010)
+        Rf = SD.rot((0, 1, 0), 14.0)
+        fr = SD.ellipsoid(X, Y, Z, (0.004, 0.090, 0.064), (0.088 * fw, 0.022, 0.040), Rf)
+        cutf = SD.plane(X, Y, Z, (0.0, 0.0, 0.050 - 0.18 * X), (0.0, 0.0, -1.0)) + 0.0025 * np.sin(X * 95.0)
+        fr = SD.smax(fr, cutf, 0.008)
+        h = SD.smin(h, fr, 0.022)
+        # a few broad locks (7 round the head, bent by height so they fall), kept shallow: light breaks into locks
+        clump = np.sin(az * 7.0 + 3.0 * Z + 0.6 * np.sin(az * 3.0))
+        h = h + 0.0013 * (clump ** 2) * (Z < 0.10)
     elif st == 'bun':
         h = SD.ellipsoid(X, Y, Z, (0.0, -0.008, 0.032), (0.105 * fw, 0.113, 0.118))
         h = SD.smax(h, -SD.plane(X, Y, Z, (0.0, 0.0, -0.075), (0.0, -0.6, 1.0)), 0.01)
@@ -142,11 +159,17 @@ def hair_sdf(X, Y, Z, sp):
             h = SD.smin(h, SD.sphere(X, Y, Z, c * 0.98 + np.array([0, -0.0002, 0.0007]), r), 0.007)
         h = SD.smax(h, -face, 0.006)
     elif st == 'bald_sides':
-        shell = SD.ellipsoid(X, Y, Z, (0.0, -0.014, 0.024), (0.114 * fw, 0.122, 0.122))
-        band = np.abs(Z + 0.010) - 0.045
-        h = SD.smax(shell, band - 0.0, 0.012)
-        h = SD.smax(h, SD.plane(X, Y, Z, (0.0, 0.040, 0.0), (0.0, 1.0, 0.0)), 0.012)          # sides and back only
-        h = h + 0.0012 * np.sin(np.arctan2(Z, Y) * 26.0)
+        # v2: a thin horseshoe of hair hugging the skull behind the ears and round the back (v1 was a thick striped
+        # roll that read as ear-muffs): a 5 mm shell over the cranium, kept only in a band from ear-top to nape and
+        # behind the temples, with a soft taper at its front ends and a tuft over each ear
+        skull = SD.ellipsoid(X, Y, Z, (0.0, -0.006, 0.030), (0.098 * fw, 0.106, 0.108))
+        shell = skull - 0.006
+        band = SD.smax(Z - 0.030, -(Z + 0.045), 0.012)                       # from 45 mm below centre to 30 mm above
+        back = Y - (0.020 - 0.25 * np.clip(Z + 0.02, 0.0, 1.0))               # behind the temples
+        h = SD.smax(SD.smax(shell, band, 0.012), back, 0.012)
+        for s_ in (-1, 1):
+            h = SD.smin(h, SD.ellipsoid(X, Y, Z, (s_ * 0.094 * fw, 0.004, 0.010), (0.012, 0.022, 0.016)), 0.010)
+        h = h + 0.0006 * np.sin(np.arctan2(Z, Y) * 22.0)
     else:
         h = np.full(np.broadcast_shapes(X.shape, Y.shape, Z.shape), 1.0, np.float32)
     return h

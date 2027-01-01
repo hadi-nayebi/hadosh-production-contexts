@@ -92,12 +92,13 @@ def top_sdf(G, ch, sk):
     top = ch.get('top', 'jumper')
     d = SD.ellipsoid(X, Y, Z, C + Rs @ np.array([0.0, 0.012, 0.020 * s]), (0.142 * s * bw, 0.102 * s * bd, 0.150 * s), Rs)
     # the shoulder line: a low slope from the neck to the shoulders (trapezius), never a pad
-    d = SD.smin(d, SD.ellipsoid(X, Y, Z, sk['Nb'] + Rs @ np.array([0.0, -0.016, -0.058 * s]), (0.135 * s * bw, 0.064 * s, 0.040 * s), Rs), 0.035)
+    d = SD.smin(d, SD.ellipsoid(X, Y, Z, sk['Nb'] + Rs @ np.array([0.0, -0.016, -0.062 * s]), (0.150 * s * bw, 0.066 * s, 0.040 * s), Rs), 0.045)
     W = (P + C) / 2
     d = SD.smin(d, SD.ellipsoid(X, Y, Z, W, (0.128 * s * bw * ch.get('belly_w', 1.0), 0.098 * s * bd * ch.get('belly', 1.0), 0.125 * s), Rp), 0.06)
     d = SD.smin(d, SD.ellipsoid(X, Y, Z, P + Rp @ np.array([0.0, 0.0, 0.035 * s]), (0.150 * s * bw, 0.106 * s * bd, 0.10 * s), Rp), 0.05)
     for k in ('R', 'L'):
-        d = SD.smin(d, SD.sphere(X, Y, Z, sk['sh'][k] + Rs @ np.array([0.0, 0.0, -0.014 * s]), 0.049 * s * ch.get('arm', 1.0)), 0.04)
+        # v2: the deltoid sits lower and smaller (v1 0.049 m at -14 mm read as puffed sleeves from the front)
+        d = SD.smin(d, SD.sphere(X, Y, Z, sk['sh'][k] + Rs @ np.array([0.0, 0.0, -0.030 * s]), 0.043 * s * ch.get('arm', 1.0)), 0.05)
     # hem: the top ends a little below the pelvis centre (a soft rounded edge)
     hem = SD.plane(X, Y, Z, P + Rp @ np.array([0.0, 0.0, -0.075 * s * ch.get('hem', 1.0)]), Rp @ np.array([0.0, 0.0, 1.0]))
     d = SD.smax(d, -hem, 0.014)
@@ -109,7 +110,7 @@ def top_sdf(G, ch, sk):
         sh, el, wr = sk['sh'][k], sk['el'][k], sk['wr'][k]
         cuff = wr + (el - wr) / np.linalg.norm(el - wr) * 0.018 * s
         ar = ch.get('arm', 1.0)
-        up = SD.capsule(X, Y, Z, sh + Rs @ np.array([0.0, 0.0, -0.012 * s]), el, 0.050 * s * ar, 0.046 * s * ar)
+        up = SD.capsule(X, Y, Z, sh + Rs @ np.array([0.0, 0.0, -0.030 * s]), el, 0.045 * s * ar, 0.042 * s * ar)
         lo = SD.capsule(X, Y, Z, el, cuff, 0.046 * s * ar, 0.040 * s * ar)
         a = sh - el; b = cuff - el
         inner = a / np.linalg.norm(a) + b / np.linalg.norm(b)
@@ -161,6 +162,7 @@ def bottom_sdf(G, ch, sk):
         Lz = np.linalg.norm(ax)
         sk_ = SD.capsule(lx, ly * 1.25, lz, (0, 0, 0), (0, 0, Lz), 0.150 * s * bw, 0.205 * s * bw) * 0.85
         sk_ = SD.smax(sk_, lz - Lz, 0.012)
+        sk_ = SD.smax(sk_, -lz, 0.012)     # v2: cut at the waistband (v1's round top cap rose to the chest: a bib)
         # skirt folds (soft vertical flutes at the hem)
         az = np.arctan2(ly, lx)
         sk_ = sk_ - 0.004 * np.clip(lz / Lz, 0, 1) ** 2 * np.sin(az * 7.0)

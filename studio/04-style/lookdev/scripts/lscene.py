@@ -112,3 +112,38 @@ def render(path, label=None, times=None):
 def save_blend(path):
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=True)
+
+
+def sky_streaks(k=0.55, band=(3.0, 38.0), low='#F2B4A2', high='#B48EB8'):
+    """v2 painted sky: thin stratus streaks across the dusk band (every concept sky carries them; ours was a bare
+    gradient). Blender noise on the view direction stretched 12x in height (long horizontal streaks), thresholded into
+    soft strands, faded in from 3 deg and out by 38 deg, coloured peach near the horizon to mauve higher up."""
+    w = bpy.context.scene.world
+    nt = w.node_tree; N = nt.nodes; L = nt.links.new
+    bg = [n for n in N if n.type == 'BACKGROUND'][0]
+    src = bg.inputs['Color'].links[0].from_socket
+    tc = N.new('ShaderNodeTexCoord')
+    nm = N.new('ShaderNodeVectorMath'); nm.operation = 'NORMALIZE'; L(tc.outputs['Generated'], nm.inputs[0])
+    sc_ = N.new('ShaderNodeVectorMath'); sc_.operation = 'MULTIPLY'; sc_.inputs[1].default_value = (1.6, 1.6, 19.0)
+    L(nm.outputs[0], sc_.inputs[0])
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.2; nz.inputs['Detail'].default_value = 4.0
+    nz.inputs['Roughness'].default_value = 0.55
+    L(sc_.outputs[0], nz.inputs['Vector'])
+    th = N.new('ShaderNodeMapRange'); th.inputs[1].default_value = 0.52; th.inputs[2].default_value = 0.72
+    th.interpolation_type = 'SMOOTHSTEP'; L(nz.outputs['Fac'], th.inputs[0])
+    sp = N.new('ShaderNodeSeparateXYZ'); L(nm.outputs[0], sp.inputs[0])
+    asn = N.new('ShaderNodeMath'); asn.operation = 'ARCSINE'; L(sp.outputs[2], asn.inputs[0])
+    deg = N.new('ShaderNodeMath'); deg.operation = 'MULTIPLY'; deg.inputs[1].default_value = 57.29578; L(asn.outputs[0], deg.inputs[0])
+    fin = N.new('ShaderNodeMapRange'); fin.inputs[1].default_value = band[0]; fin.inputs[2].default_value = band[0] + 5.0
+    fin.interpolation_type = 'SMOOTHSTEP'; L(deg.outputs[0], fin.inputs[0])
+    fout = N.new('ShaderNodeMapRange'); fout.inputs[1].default_value = band[1]; fout.inputs[2].default_value = band[1] - 14.0
+    fout.interpolation_type = 'SMOOTHSTEP'; L(deg.outputs[0], fout.inputs[0])
+    m1 = N.new('ShaderNodeMath'); m1.operation = 'MULTIPLY'; L(fin.outputs[0], m1.inputs[0]); L(fout.outputs[0], m1.inputs[1])
+    m2 = N.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; L(m1.outputs[0], m2.inputs[0]); L(th.outputs[0], m2.inputs[1])
+    m3 = N.new('ShaderNodeMath'); m3.operation = 'MULTIPLY'; m3.inputs[1].default_value = k; L(m2.outputs[0], m3.inputs[0])
+    hc = N.new('ShaderNodeMapRange'); hc.inputs[1].default_value = band[0]; hc.inputs[2].default_value = band[1]
+    L(deg.outputs[0], hc.inputs[0])
+    cm = N.new('ShaderNodeMix'); cm.data_type = 'RGBA'; L(hc.outputs[0], cm.inputs[0])
+    cm.inputs[6].default_value = D.lin(low); cm.inputs[7].default_value = D.lin(high)
+    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L(m3.outputs[0], mx.inputs[0]); L(src, mx.inputs[6]); L(cm.outputs[2], mx.inputs[7])
+    L(mx.outputs[2], bg.inputs['Color'])

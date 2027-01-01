@@ -20,6 +20,8 @@ panel = sys.argv[sys.argv.index('--panel') + 1]
 pct = int(sys.argv[sys.argv.index('--pct') + 1]) if '--pct' in sys.argv else 100
 night = panel == 'night'
 sc = S.scene('cloud_' + panel, spp=16, pct=pct, night=night)
+if os.environ.get('LSTREAKS') == '1' and not night:
+    S.sky_streaks()     # v2 painted sky (stratus streaks), as the city panels
 T = (LC.CC[0], LC.CC[1], 900.0)
 
 
@@ -64,6 +66,9 @@ elif panel == 'above':
     cam, pos = S.cam_from(T, 300.0, 2600.0, 4300.0, 32.0, aim_z=700.0)
 elif panel == 'night':
     cam, pos = S.cam_from(T, 318.0, 3200.0, 600.0, 32.0, aim_z=820.0)
+elif panel == 'kf36look':
+    # the comparison framing: from the quay below, the cloud filling the upper left like concept KF36's cloud
+    cam, pos = S.cam_from(T, 300.0, 2300.0, 2.0, 28.0, aim_z=820.0, off=(-420, -140))
 elif panel == 'kf16':
     sys.path.insert(0, S.STUDIO + '/05-keyframes/scripts')
     import keys4
@@ -88,7 +93,7 @@ elif panel == 'cmp_r3':
     S.cam_from(Tr, 315.0, 2000.0 * (hi[0] - lo[0]) / w_new, Tr[2] - 20.0, 28.0)
 else:
     CO.cloud_object('night' if night else 'dusk')
-out = os.path.join(S.RENDERS, 'cloud_%s.png' % panel)
-S.render(out, label='cloud_' + panel, times=True)
+out = os.path.join(S.RENDERS, 'cloud_%s%s.png' % (panel, os.environ.get('LSUFFIX', '')))
+S.render(out, label='cloud_' + panel + os.environ.get('LSUFFIX', ''), times=True)
 if '--blend' in sys.argv:
     S.save_blend(os.path.join(S.LOOK, 'cloud_%s.blend' % panel))

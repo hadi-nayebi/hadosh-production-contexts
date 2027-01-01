@@ -26,11 +26,19 @@ import a_common as A  # noqa: E402
 
 # act palettes (linear later): shade, sky fill, ground bounce, key; strengths
 ACTS = {
+    # v2 (01-01) painted ramps; keys v1 kept below as dusk_v1 / night_v1 for the comparison sheet
+    'dusk': dict(ramp=[(0.0, '#5E4C7E'), (0.22, '#866C94'), (0.42, '#AC849E'), (0.60, '#C8929F'), (0.76, '#E4A49C'),
+                       (0.90, '#F6BE9E'), (1.0, '#FCDBAF')],
+                 ground='#C8907E', k_sky=0.7, k_ground=0.42, k_key=1.25, g=0.55, fwd=1.6, sun=LC.SUN_DUSK,
+                 atlas='dusk', tone=1.0),
+    'night': dict(ramp=[(0.0, '#1C1E3C'), (0.35, '#2C3260'), (0.70, '#4A5488'), (1.0, '#7A86BC')],
+                  ground='#B07858', k_sky=0.40, k_ground=0.55, k_key=1.2, g=0.45, fwd=0.8, sun=LC.MOON,
+                  atlas='night', tone=1.0),
     # act 1 dusk: backlit by the low afterglow (key 255), lavender sky above, warm city/sea bounce below
-    'dusk': dict(shade='#3C3662', sky='#ACA6DC', ground='#A07888', key='#FFCDA2', k_shade=1.0, k_sky=0.58,
+    'dusk_v1': dict(shade='#3C3662', sky='#ACA6DC', ground='#A07888', key='#FFCDA2', k_shade=1.0, k_sky=0.58,
                  k_ground=0.22, k_key=3.0, g=0.62, fwd=1.6, sun=LC.SUN_DUSK, atlas='dusk'),
     # night: moonlight from the south-east, cool; the city's warm light on the base; a faint honey glow within
-    'night': dict(shade='#141630', sky='#323C66', ground='#A06A52', key='#AEBCE6', k_shade=1.0, k_sky=0.55,
+    'night_v1': dict(shade='#141630', sky='#323C66', ground='#A06A52', key='#AEBCE6', k_shade=1.0, k_sky=0.55,
                   k_ground=0.42, k_key=1.35, g=0.45, fwd=0.8, sun=LC.MOON, atlas='night', exposure=0.55),
 }
 
@@ -128,17 +136,37 @@ def mat_cloud(act='dusk', name=None, haze=True, haze_scale=9.0, edge_noise=9.0, 
         vm = N.new('ShaderNodeVectorMath'); vm.operation = 'ADD'
         Lk(a, vm.inputs[0]); Lk(b, vm.inputs[1])
         return vm.outputs[0]
-    c_shade = scale_col(colnode(P['shade'], P['k_shade']), math_('ADD', 0.0, 1.0))
-    c_sky = scale_col(colnode(P['sky'], P['k_sky']), sky)
-    c_gnd = scale_col(colnode(P['ground'], P['k_ground']), gnd)
-    c_key = scale_col(colnode(P['key'], P['k_key']), math_('MULTIPLY', sun, phase))
-    col = add(add(c_shade, c_sky), add(c_gnd, c_key))
+    if P.get('ramp'):
+        # v2 painted model: the key's light (sun x phase) indexes a painter's ramp sampled from the concept clouds
+        # (KF07, KF36 luminance percentiles: mauve shadow -> rose -> peach -> cream); the open sky lifts crevices a
+        # little; the city/sea bounce warms the base. What you see at full opacity IS the ramp colour (emission and
+        # absorption share one extinction), so the palette is painted, not emergent.
+        kv = math_('MULTIPLY', math_('MULTIPLY', sun, phase), P['k_key'], clamp=True)
+        cr = N.new('ShaderNodeValToRGB')
+        els = cr.color_ramp.elements
+        stops = P['ramp']
+        els[0].position, els[0].color = stops[0][0], D.lin(stops[0][1])
+        els[1].position, els[1].color = stops[-1][0], D.lin(stops[-1][1])
+        for pos, hx in stops[1:-1]:
+            e = els.new(pos); e.color = D.lin(hx)
+        cr.color_ramp.interpolation = 'B_SPLINE'
+        Lk(kv, cr.inputs[0])
+        lift = math_('ADD', 1.0 - 0.5 * P['k_sky'], math_('MULTIPLY', sky, P['k_sky']))
+        vl = N.new('ShaderNodeVectorMath'); vl.operation = 'SCALE'; Lk(cr.outputs[0], vl.inputs[0]); Lk(lift, vl.inputs['Scale'])
+        c_gnd = scale_col(colnode(P['ground'], P['k_ground']), math_('MULTIPLY', gnd, math_('SUBTRACT', 1.0, kv)))
+        col = add(vl.outputs[0], c_gnd)
+    else:
+        c_shade = scale_col(colnode(P['shade'], P['k_shade']), math_('ADD', 0.0, 1.0))
+        c_sky = scale_col(colnode(P['sky'], P['k_sky']), sky)
+        c_gnd = scale_col(colnode(P['ground'], P['k_ground']), gnd)
+        c_key = scale_col(colnode(P['key'], P['k_key']), math_('MULTIPLY', sun, phase))
+        col = add(add(c_shade, c_sky), add(c_gnd, c_key))
     # the painter's height key: the foot band sits a value lower than the crowns (base 0.74 -> 1.0 by 380 m up)
     hk = math_('ADD', 0.74, math_('MULTIPLY', math_('DIVIDE', math_('SUBTRACT', sep.outputs[2], LC.CBASE), 380.0, clamp=True), 0.26))
     vh = N.new('ShaderNodeVectorMath'); vh.operation = 'SCALE'; Lk(col, vh.inputs[0]); Lk(hk, vh.inputs['Scale'])
     col = vh.outputs[0]
     # tone: the painted model is additive; compress the top so lit crowns stay in the palette (no clipping white)
-    vmx = N.new('ShaderNodeVectorMath'); vmx.operation = 'SCALE'; vmx.inputs['Scale'].default_value = 0.62 * exposure * P.get('exposure', 1.0)
+    vmx = N.new('ShaderNodeVectorMath'); vmx.operation = 'SCALE'; vmx.inputs['Scale'].default_value = P.get('tone', 0.62) * exposure * P.get('exposure', 1.0)
     Lk(col, vmx.inputs[0])
     col = vmx.outputs[0]
     if haze:

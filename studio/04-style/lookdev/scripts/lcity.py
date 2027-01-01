@@ -35,9 +35,9 @@ ST = 3.2
 PAL = {
     'old': dict(walls=['#9A604E', '#8E5848', '#A46A52', '#87543F', '#B58A6E', '#C9B49A'],
                 roofs=['#5E5A70', '#6A5E6E', '#986C5E', '#86605A'], trim='#D8CDB8'),
-    'mid': dict(walls=['#D6C6A8', '#C4A682', '#A9B298', '#C8A39A', '#D2B49A', '#BFB4A6'],
+    'mid': dict(walls=['#D6C6A8', '#C8B4B8', '#A9B298', '#B07060', '#D2B49A', '#BFB4A6', '#C4A682', '#9E6A5C'],
                 roofs=['#A06654', '#946050', '#5C5676', '#64607A'], trim='#E6DCC8'),
-    'new': dict(walls=['#C8BCA8', '#9A8E86', '#B4AA9C', '#8E7A70', '#CFC6B6', '#A89C90'],
+    'new': dict(walls=['#C8BCA8', '#9A8E86', '#B4AA9C', '#8E7A70', '#CFC6B6', '#A89C90', '#B88C7C', '#8C8AA0'],
                 roofs=['#58526A', '#5E586C', '#64606E'], trim='#E2DACA'),
 }
 DIST_ID = {'old': 0.0, 'mid': 1.0, 'new': 2.0}
@@ -249,17 +249,25 @@ def building(m, b, bid):
     bay, grps, ww, wh = FAC[d]
     grp = grps[int(h(bid, 4.4) * len(grps)) % len(grps)]
     st = b['st'] + (int(h(bid, 9.1) * 4) if d == 'new' else (int(h(bid, 9.1) * 2.4) if d == 'mid' else 0))
+    # v2 block rhythm: whole 90 m blocks step up or down a storey together (hash of the block cell), so the roofscape
+    # has streets of taller and lower houses instead of a uniform carpet; corners of the old town keep their gables
+    blk = h(math.floor(x0 / 90.0), math.floor(y0 / 90.0), 7.7)
+    st = max(2, st + (-1 if blk < 0.30 else (1 if blk > 0.72 else 0)) + (1 if (d != 'old' and blk > 0.92) else 0))
     zt = st * ST + 0.6
     side = b['side']
     lit = LIT_P[d] * (0.7 + 0.6 * h(bid, 8.8))
+    if b.get('row', 1) == 0:
+        lit *= 3.0     # v2: the river-front row (the fronts the film looks at: where people sit at their windows)
     kw = dict(bid=float(bid), fac=(bay * (0.92 + 0.16 * h(bid, 5.5)), grp, ww, wh), dist=DIST_ID[d], lit=lit)
     # type choice
     if d == 'old':
         t = 'O1' if (w < 10.5 and hv < 0.55) else ('O3' if hv < 0.66 else ('O4' if hv < 0.78 else ('O5' if hv < 0.86 else 'O2')))
     elif d == 'mid':
-        t = ['M1', 'M1', 'M2', 'M3', 'M4', 'M2', 'M5'][int(hv * 7) % 7]
+        # v2: fewer flat roofs in the mid city (v1 2 in 7 flat: from the air a carpet of boxes)
+        t = ['M1', 'M1', 'M3', 'M4', 'M2', 'M5', 'M1'][int(hv * 7) % 7]
     else:
-        t = ['N1', 'N1', 'N2', 'N3', 'N4', 'N5', 'N1'][int(hv * 7) % 7]
+        # v2: one plain slab in seven (v1 three): setbacks, terraces, balcony bands and modern mansards carry the new town
+        t = ['N1', 'N2', 'N3', 'N4', 'N5', 'N3', 'N2'][int(hv * 7) % 7]
     roofed = t in ('O1', 'O2', 'O3', 'O4', 'M1', 'M3', 'M4', 'N5')
     ze = zt - (ST if t in ('M1', 'N5') else 0.0)
     if t in ('O1', 'O2', 'O3', 'O4'):
@@ -311,6 +319,11 @@ def building(m, b, bid):
             for fl in range(2, st, 2):
                 z = fl * ST
                 m.box(x0 + 0.6, x1 - 0.6, min(yf, yf - side * 1.1), max(yf, yf - side * 1.1), z - 0.18, z, trim, kind=2.0, bid=float(bid))
+        if h(bid, 8.3) < 0.45 and w > 7 and dd > 7:
+            # v2 roof gardens: a planter strip along the river-side parapet with a green top (the targets' planters)
+            yy = (y0 + 1.0, y0 + 2.2) if side > 0 else (y1 - 2.2, y1 - 1.0)
+            m.box(x0 + 1.0, x1 - 1.0, yy[0], yy[1], ze, ze + 0.6, '#7A6A60', kind=2.0, bid=float(bid))
+            m.box(x0 + 1.1, x1 - 1.1, yy[0] + 0.1, yy[1] - 0.1, ze + 0.6, ze + 1.3, '#6E8A62', kind=2.0, bid=float(bid))
         if d == 'new' or h(bid, 7.7) < 0.5:
             # roof plant / stair house
             px = x0 + w * (0.25 + 0.5 * h(bid, 7.1)); py = y0 + dd * (0.3 + 0.4 * h(bid, 7.2))
@@ -459,9 +472,9 @@ def landmarks(mat):
     return out
 
 
-def mat_city(name='city', key=(255.0, 18.0), key_col='#FFCFA4', k_key=1.45, sky_col='#9C94C4', k_sky=0.36,
-             shade='#4A4262', k_shade=0.42, win_dark='#3A3652', win_lit='#FFC673', win_tv='#BFD2EE', lit_k=1.3,
-             haze_scale=1.7, night=False):
+def mat_city(name='city', key=(255.0, 18.0), key_col='#FFCFA4', k_key=1.75, sky_col='#9C94C4', k_sky=0.36,
+             shade='#4A4262', k_shade=0.30, win_dark='#3A3652', win_lit='#FFB866', win_tv='#BFD2EE', lit_k=1.75,
+             haze_scale=0.8, night=False, nb_scale=220.0):
     """the city's painted light (see the module notes); window grammar from the facade attributes"""
     m = bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; N = nt.nodes; Lk = nt.links.new
@@ -514,7 +527,14 @@ def mat_city(name='city', key=(255.0, 18.0), key_col='#FFCFA4', k_key=1.45, sky_
     # the lit rule: a flat = one bay group on one floor
     hv = N.new('ShaderNodeCombineXYZ'); Lk(bid, hv.inputs[0]); Lk(fl, hv.inputs[1]); Lk(gi, hv.inputs[2])
     wn = N.new('ShaderNodeTexWhiteNoise'); wn.noise_dimensions = '3D'; Lk(hv.outputs[0], wn.inputs['Vector'])
-    lit = M('LESS_THAN', wn.outputs['Value'], litp)
+    # v2 neighbourhoods: the lit chance is scaled by a 220 m field (0.3x to 2.0x), so lights gather in a few warm
+    # quarters with darker ones between (the painted targets' clusters), never an even sprinkle
+    nbz = N.new('ShaderNodeTexNoise'); nbz.inputs['Scale'].default_value = 1.0 / nb_scale; nbz.inputs['Detail'].default_value = 0.0
+    Lk(geo.outputs['Position'], nbz.inputs['Vector'])
+    nbf = N.new('ShaderNodeMapRange'); nbf.interpolation_type = 'SMOOTHSTEP'
+    nbf.inputs[1].default_value = 0.38; nbf.inputs[2].default_value = 0.66; nbf.inputs[3].default_value = 0.3; nbf.inputs[4].default_value = 2.0
+    Lk(nbz.outputs['Fac'], nbf.inputs[0])
+    lit = M('LESS_THAN', wn.outputs['Value'], M('MULTIPLY', litp, nbf.outputs[0]))
     wn2 = N.new('ShaderNodeTexWhiteNoise'); wn2.noise_dimensions = '3D'
     hv2 = N.new('ShaderNodeVectorMath'); hv2.operation = 'ADD'; Lk(hv.outputs[0], hv2.inputs[0]); hv2.inputs[1].default_value = (17.3, 5.1, 2.9)
     Lk(hv2.outputs[0], wn2.inputs['Vector'])
@@ -552,6 +572,15 @@ def mat_city(name='city', key=(255.0, 18.0), key_col='#FFCFA4', k_key=1.45, sky_
     plinth = M('ADD', 0.86, M('MULTIPLY', M('GREATER_THAN', fv, 0.9), 0.14))
     course = M('ADD', 1.0, M('MULTIPLY', M('LESS_THAN', fvv, 0.16), M('MULTIPLY', is_wall, 0.10)))
     surf = M('MULTIPLY', M('MULTIPLY', mott, course), M('ADD', plinth, M('MULTIPLY', roofy, M('SUBTRACT', 1.0, plinth))))
+    # v2 stone courses for near views: a joint line every 0.55 m up and every 1.1 m along (alternate courses offset
+    # half a block), 8 % darker, only on walls and only within 250 m of the camera (beyond, it would alias)
+    cdat = N.new('ShaderNodeCameraData')
+    near = M('SUBTRACT', 1.0, M('DIVIDE', cdat.outputs['View Distance'], 250.0), clamp=True)
+    crow = M('FLOOR', M('DIVIDE', fv, 0.55))
+    jz = M('LESS_THAN', M('SUBTRACT', M('DIVIDE', fv, 0.55), crow), 0.06)
+    jx = M('LESS_THAN', M('FRACT', M('DIVIDE', M('ADD', fu, M('MULTIPLY', M('MODULO', crow, 2.0), 0.55)), 1.1)), 0.03)
+    joint = M('MULTIPLY', M('MINIMUM', M('ADD', jz, jx), 1.0), M('MULTIPLY', near, is_wall))
+    surf = M('MULTIPLY', surf, M('SUBTRACT', 1.0, M('MULTIPLY', joint, 0.08)))
     col = vscale(vmul(alb, light), surf)
     # window frames and sills (a light border 8 cm round each window, a sill band under it)
     wx2 = M('MULTIPLY', M('LESS_THAN', fr, M('ADD', M('MULTIPLY', ww, 0.5), 0.09)), M('LESS_THAN', wi, grp))
@@ -619,9 +648,19 @@ def tree_variants():
         Gd = SD.Grid(lo, hi, 0.28)
         d = SD.capsule(Gd.X, Gd.Y, Gd.Z, (0, 0, 0), top, rt, rt * 0.7)
         cr = None
-        for (x, y, z, r) in lobes:
+        # v2: each main lobe carries 3 smaller lobes on its outer side (golden angle, 0.45-0.6 of it) and the union is
+        # tighter (0.5), so the crown reads as clumps of leaves with a broken outline, not a smooth lollipop
+        ga = math.pi * (3 - math.sqrt(5))
+        allb = list(lobes)
+        for li, (x, y, z, r) in enumerate(lobes):
+            for k in range(3):
+                a = li * 1.7 + k * ga * 2.0
+                pol = 0.9 + 0.5 * k / 2
+                dirv = np.array([math.sin(pol) * math.cos(a), math.sin(pol) * math.sin(a), math.cos(pol)])
+                allb.append((x + dirv[0] * r * 0.85, y + dirv[1] * r * 0.85, z + dirv[2] * r * 0.85, r * (0.45 + 0.15 * ((li + k) % 3) / 2)))
+        for (x, y, z, r) in allb:
             e = SD.sphere(Gd.X, Gd.Y, Gd.Z, (x, y, z), r)
-            cr = e if cr is None else SD.smin(cr, e, 0.8)
+            cr = e if cr is None else SD.smin(cr, e, 0.5)
         V1, T1 = SD.mesh_from(Gd, d)
         V2, T2 = SD.mesh_from(Gd, cr)
         vs.append((V1, T1, V2, T2))
@@ -631,21 +670,24 @@ def tree_variants():
 def tree_points():
     """where trees stand: two rows on each quay (8.5 m apart), the meadows park (a loose grid), the squares"""
     P = []
+    # v2: one quay row at 14 m (v1 8.5 m read as a solid hedge of lollipops hiding the fronts the film looks at)
     for side in (1, -1):
-        for x in np.arange(-2550.0, 20.0, 8.5):
+        for x in np.arange(-2550.0, 20.0, 14.0):
             if any(abs(x - bx) < 14 for bx in G.BRIDGES):
                 continue
             y = G.river_y(x) + side * (G.river_w(x) + 8.5)
             P.append((x, y, int(h(x, side) * 2), 0.85 + 0.3 * h(x, side, 2.2)))
     # the park on the south bank: groves (5-9 trees round a centre) with open lawns between, an avenue along the path
     gi = 0
-    for x in np.arange(G.MEADOWS[0] + 40, G.MEADOWS[1] - 30, 70.0):
-        for e in np.arange(50.0, 320.0, 64.0):
+    # v2: denser groves (48 x 46 m cells, 25 % left open as lawns, 7-13 trees each): v1's sparse lollipops (70 x 64 m,
+    # 35 % open, 5-9 trees) read as a sports pitch from the KF31 camera
+    for x in np.arange(G.MEADOWS[0] + 30, G.MEADOWS[1] - 20, 48.0):
+        for e in np.arange(40.0, 325.0, 46.0):
             gi += 1
-            if h(gi, 0.3) < 0.35:
+            if h(gi, 0.3) < 0.25:
                 continue
-            gx = x + 30 * (h(gi, 1.1) - 0.5); gy = G.bank_line(x, -1) - e + 26 * (h(gi, 2.1) - 0.5)
-            nt = 5 + int(h(gi, 3.1) * 5)
+            gx = x + 22 * (h(gi, 1.1) - 0.5); gy = G.bank_line(x, -1) - e + 20 * (h(gi, 2.1) - 0.5)
+            nt = 7 + int(h(gi, 3.1) * 7)
             var = [0, 1, 3][int(h(gi, 4.1) * 3) % 3]
             for k in range(nt):
                 a = k * 2.39996 + gi
@@ -667,7 +709,8 @@ def build_trees(mat):
     vs = tree_variants()
     m = MB()
     trunk_c = lin3('#4A3A36')
-    greens = [lin3('#6E8A62'), lin3('#7A9264'), lin3('#5E7E60'), lin3('#889A66')]
+    # v2: dusk-muted greens (v1 read as bright toy lollipops at the quay)
+    greens = [lin3('#5E6E58'), lin3('#687456'), lin3('#566450'), lin3('#727A5A')]
     allV, allT, cols = [], [], []
     off = 0
     for i, (x, y, var, s) in enumerate(tree_points()):
@@ -702,15 +745,15 @@ def build_trees(mat):
 def ground_and_water(night=False):
     """land (streets and quays) pre-lit; the river and the sea a soft mirror (one glossy bounce) tinted by the sky"""
     # land
-    land = S.prelit('land', '#3A3348' if not night else '#1E1C2E', haze_scale=1.7, mottle=0.12, mscale=0.35)
+    land = S.prelit('land', '#3A3348' if not night else '#1E1C2E', haze_scale=0.8, mottle=0.12, mscale=0.35)
     S.plane('land', -0.05, 40000.0, land, centre=(-1500.0, 0.0))
     # the park: a lawn (muted green under dusk) and its diagonal path
-    pm = S.prelit('lawn', '#4E5E4C' if not night else '#1C2420', haze_scale=1.7, mottle=0.14, mscale=0.08)
+    pm = S.prelit('lawn', '#4E5A4C' if not night else '#1C2420', haze_scale=0.8, mottle=0.22, mscale=0.02)
     xs_ = np.arange(G.MEADOWS[0], G.MEADOWS[1] + 1, 20.0)
     Vp = [(x, G.bank_line(x, -1) - 2.0, 0.01) for x in xs_] + [(x, G.bank_line(x, -1) - 330.0, 0.01) for x in xs_]
     npn = len(xs_)
     S.D.mesh('lawn', np.array(Vp), [[i + npn, i + npn + 1, i + 1, i] for i in range(npn - 1)], mat=pm)
-    path = S.prelit('path', '#8A7C74' if not night else '#2A2630', haze_scale=1.7)
+    path = S.prelit('path', '#8A7C74' if not night else '#2A2630', haze_scale=0.8)
     Vq = []
     ts = np.linspace(0.0, 1.0, 30)
     for t in ts:
@@ -804,7 +847,7 @@ def skyline_cards(cards):
         m = bpy.data.materials.new('card_%d' % i); m.use_nodes = True
         nt = m.node_tree; N = nt.nodes; N.clear()
         it = N.new('ShaderNodeTexImage'); it.image = bpy.data.images.load(p); it.interpolation = 'Linear'
-        hz = N.new('ShaderNodeGroup'); hz.node_tree = S.A.haze_group(); hz.inputs['Scale'].default_value = 1.0
+        hz = N.new('ShaderNodeGroup'); hz.node_tree = S.A.haze_group(); hz.inputs['Scale'].default_value = 2.0   # v2: 1.0 washed them out
         nt.links.new(it.outputs['Color'], hz.inputs['Color'])
         em = N.new('ShaderNodeEmission'); nt.links.new(hz.outputs['Color'], em.inputs['Color'])
         tr = N.new('ShaderNodeBsdfTransparent')
@@ -832,3 +875,50 @@ DEFAULT_CARDS = [
     ((-1800.0, 4200.0, -2.0), (0.1, -1), 9000.0, 140.0, 15),
     ((-1300.0, -2300.0, -2.0), (0, 1), 6000.0, 110.0, 16),
 ]
+
+
+def street_lamps(x0=-1500.0, x1=-300.0, pitch=24.0, night=False):
+    """v2: quay lamps (KF36): a post every 24 m on both quays, 3 m in from the kerb, skipping bridge heads; a warm
+    lantern (emission 6x, so it blooms through haze and reflects in the river) and a soft pool on the paving under it
+    (an emissive disc fading out with the radius). Returns the lamp positions."""
+    post = S.prelit('lamp_post', '#2E2A36', haze_scale=1.3)
+    head = bpy.data.materials.new('lamp_head'); head.use_nodes = True
+    nt = head.node_tree; Nn = nt.nodes; Nn.clear()
+    em = Nn.new('ShaderNodeEmission'); em.inputs['Color'].default_value = S.D.lin('#FFD49A'); em.inputs['Strength'].default_value = 9.0
+    o = Nn.new('ShaderNodeOutputMaterial'); nt.links.new(em.outputs[0], o.inputs['Surface'])
+    pool = bpy.data.materials.new('lamp_pool'); pool.use_nodes = True
+    nt = pool.node_tree; Nn = nt.nodes; Nn.clear()
+    tc = Nn.new('ShaderNodeTexCoord')
+    gr = Nn.new('ShaderNodeTexGradient'); gr.gradient_type = 'SPHERICAL'
+    nt.links.new(tc.outputs['Object'], gr.inputs['Vector'])
+    em2 = Nn.new('ShaderNodeEmission'); em2.inputs['Color'].default_value = S.D.lin('#FFC890'); em2.inputs['Strength'].default_value = 0.9
+    tr = Nn.new('ShaderNodeBsdfTransparent')
+    mx = Nn.new('ShaderNodeMixShader'); nt.links.new(gr.outputs['Fac'], mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em2.outputs[0], mx.inputs[2])
+    o2 = Nn.new('ShaderNodeOutputMaterial'); nt.links.new(mx.outputs[0], o2.inputs['Surface'])
+    Vp, Fp, Vh, Fh = [], [], [], []
+    pos = []
+    for side in (1, -1):
+        for x in np.arange(x0, x1, pitch):
+            if any(abs(x - bx) < 16 for bx in G.BRIDGES):
+                continue
+            y = G.river_y(x) + side * (G.river_w(x) + 3.0)
+            pos.append((x, y))
+            n = len(Vp)
+            r, hgt = 0.09, 4.2
+            for (dx, dy) in ((-r, -r), (r, -r), (r, r), (-r, r)):
+                Vp += [(x + dx, y + dy, 0.0)]
+            for (dx, dy) in ((-r, -r), (r, -r), (r, r), (-r, r)):
+                Vp += [(x + dx, y + dy, hgt)]
+            Fp += [[n, n + 1, n + 5, n + 4], [n + 1, n + 2, n + 6, n + 5], [n + 2, n + 3, n + 7, n + 6], [n + 3, n + 0, n + 4, n + 7]]
+            # lantern: an octahedron 0.32 m across
+            k = len(Vh); c = (x, y, hgt + 0.3); a = 0.24
+            Vh += [(c[0] + a, c[1], c[2]), (c[0] - a, c[1], c[2]), (c[0], c[1] + a, c[2]), (c[0], c[1] - a, c[2]), (c[0], c[1], c[2] + a * 1.3), (c[0], c[1], c[2] - a * 1.1)]
+            Fh += [[k + 4, k + 0, k + 2], [k + 4, k + 2, k + 1], [k + 4, k + 1, k + 3], [k + 4, k + 3, k + 0],
+                   [k + 5, k + 2, k + 0], [k + 5, k + 1, k + 2], [k + 5, k + 3, k + 1], [k + 5, k + 0, k + 3]]
+    S.D.mesh('lamp_posts', np.array(Vp), Fp, mat=post)
+    S.D.mesh('lamp_heads', np.array(Vh), Fh, mat=head)
+    for i, (x, y) in enumerate(pos):
+        ob = S.D.mesh('pool%d' % i, np.array([(-5.5, -5.5, 0.0), (5.5, -5.5, 0.0), (5.5, 5.5, 0.0), (-5.5, 5.5, 0.0)]), [[0, 1, 2, 3]], mat=pool)
+        ob.location = (x, y, 0.06)
+        ob.scale = (1.0, 1.0, 1.0)
+    return pos

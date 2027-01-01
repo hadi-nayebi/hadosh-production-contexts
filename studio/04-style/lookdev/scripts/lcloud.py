@@ -44,7 +44,7 @@ VOX = 8.0
 X0, X1 = -1150.0, 1150.0  # local metres (x east of CC, y north of CC)
 Y0, Y1 = -880.0, 880.0
 Z0, Z1 = 280.0, 1600.0    # absolute height
-SUN_DUSK = (255.0, 12.0)  # bearing, elevation (the act-1 key's direction; painted 12 deg up, see lookdev.md)
+SUN_DUSK = (255.0, 20.0)   # v2: 20 deg (v1 12): the crowns take the key, as in the painted targets  # bearing, elevation (the act-1 key's direction; painted 12 deg up, see lookdev.md)
 MOON = (150.0, 38.0)
 
 
@@ -73,6 +73,13 @@ MASSES = [(-150.0, 40.0, 520.0, 365.0),      # A the tower (west of centre)
 HS = 0.82    # the masses' horizontal places scaled in, so the grown cloud is about 1.75 km across (the locked size)
 MASSES = [(x * HS, y * HS, z, r) for (x, y, z, r) in MASSES]
 GA = math.pi * (3.0 - math.sqrt(5.0))
+# v2 (01-01): the painted targets (KF07, KF36) show about 25-40 big rounded heads, not hundreds. v1 had 777 lobes in 3
+# generations (a cauliflower of small spheres). v2: generation 1 heads 0.42-0.66 of the mass (fill 0.55 of the cap),
+# generation 2 only above 330 m and 0.40-0.52 of its parent, no generation 3, gentler billows.
+G1_FILL = 0.55
+G2_MIN_Z = 480.0
+GEN3 = False
+BLEND = 0.26           # smooth-min blend as a fraction of the smaller head (v1 0.32): a readable crease between heads
 
 
 def lobes():
@@ -84,15 +91,15 @@ def lobes():
     for mi, (x, y, zc, r) in enumerate(MASSES):
         c = np.array([x, y, CBASE + zc])
         pol_max = math.radians(108.0)
-        mean = 0.44 * r
+        mean = 0.56 * r
         cap = 2 * math.pi * (0.82 * r) ** 2 * (1 - math.cos(pol_max))
-        n = max(5, int(round(1.15 * cap / (math.pi * mean ** 2))))
+        n = max(4, int(round(G1_FILL * cap / (math.pi * mean ** 2))))
         for k in range(n):
             t = (k + 0.5) / n
             pol = math.acos(1 - t * (1 - math.cos(pol_max)))
             az = k * GA + mi * 1.7 + 0.4
             crown = pol < math.radians(48)
-            f = (0.40 + 0.15 * h(mi, k, 1.3)) if crown else (0.30 + 0.16 * h(mi, k, 1.3))
+            f = (0.52 + 0.14 * h(mi, k, 1.3)) if crown else (0.42 + 0.14 * h(mi, k, 1.3))
             rr = r * f
             d = r * (0.80 + 0.06 * h(mi, k, 2.9))
             p = c + d * np.array([math.sin(pol) * math.cos(az), math.sin(pol) * math.sin(az), math.cos(pol)])
@@ -116,12 +123,14 @@ def lobes():
         t1 /= np.linalg.norm(t1)
         t2 = np.cross(ax, t1)
         hi = (z - CBASE) / 1000.0
-        n = 3 + int(h(i, 5.5) * 3) + (1 if hi > 0.55 else 0)
+        if z < CBASE + G2_MIN_Z:        # v2: the lower sides stay big plain masses (the painted targets' flat soft base)
+            continue
+        n = 2 + int(h(i, 5.5) * 2) + (1 if hi > 0.55 else 0)
         for k in range(n):
             t = (k + 0.5) / n
             pol = math.acos(1 - t * (1 - math.cos(math.radians(78.0))))
             az = k * GA + i * 0.9
-            f = 0.30 + 0.17 * h(i, k, 7.1)
+            f = 0.40 + 0.12 * h(i, k, 7.1)
             rr = r * f
             dirv = math.cos(pol) * ax + math.sin(pol) * (math.cos(az) * t1 + math.sin(az) * t2)
             p = p0 + r * (0.82 + 0.05 * h(i, k, 3.3)) * dirv
@@ -131,7 +140,7 @@ def lobes():
     L += [(a, b, z, r, g) for (a, b, z, r, g, _, _) in g2]
     # generation 3: small heads only on the upper half (the cauliflower crown), on the outward caps of generation 2
     for i, (x, y, z, r, g, pp, rp) in enumerate(g2):
-        if z < CBASE + 420.0 or r < 40.0:
+        if not GEN3 or z < CBASE + 420.0 or r < 40.0:
             continue
         p0 = np.array([x, y, z])
         out = p0 - pp
@@ -192,7 +201,7 @@ def build_sdf():
     # big first (the smooth-min blends each head into what is already there)
     for (x, y, z, r, g) in sorted(L, key=lambda l: -l[3]):
         sq = 0.50 if g < 0 else (0.88 if g <= 1 else 0.95)          # heads a little wider than tall
-        k = 0.32 * r
+        k = BLEND * r
         m = r + k + 130.0
         i0, i1 = np.searchsorted(xs, x - m), np.searchsorted(xs, x + m)
         j0, j1 = np.searchsorted(ys, y - m), np.searchsorted(ys, y + m)
@@ -230,9 +239,10 @@ def build_sdf():
     n2 = lattice_noise(None, 45.0, 2.0, xs, ys, zs)
     zrel = np.clip((zs - CBASE) / 900.0, 0.0, 1.0)[None, None, :]
     n3 = lattice_noise(None, 26.0, 3.0, xs, ys, zs)
-    amp1 = 24.0 * (1.0 - 0.45 * zrel)
-    amp2 = 11.0 * (1.0 - 0.40 * zrel)
-    amp3 = 8.0 * (1.0 - 0.5 * zrel)
+    # v2: gentle billows (v1 24/11/8 m made the fine cauliflower skin); the heads themselves carry the form
+    amp1 = 16.0 * (1.0 - 0.45 * zrel)
+    amp2 = 9.0 * (1.0 - 0.30 * zrel)
+    amp3 = 6.0 * (1.0 - 0.5 * zrel)
     # billow: |n| makes rounded bulges with creases between them (cauliflower), sign so bulges stand out; the 26 m
     # octave is signed (a soft ragged edge, finest the 8 m grid holds; it was a shader noise: 2x the render cost)
     F = F + amp1 * (0.35 - np.abs(n1)) + amp2 * (0.35 - np.abs(n2)) + amp3 * n3
@@ -240,7 +250,7 @@ def build_sdf():
     return xs, ys, zs, np.clip(F, -150.0, 150.0).astype(np.float32), L
 
 
-EDGE_LO, EDGE_HI = 48.0, 22.0   # density ramp width (m): soft and ragged at the floor, crisper on the crown
+EDGE_LO, EDGE_HI = 52.0, 26.0   # density ramp width (m): soft and ragged at the floor, crisper on the crown
 
 
 def edge_w(zs):
@@ -274,6 +284,14 @@ def optical_depth_dir(rho, d, step=12.0, dist=1800.0):
     return full[:rho.shape[0], :rho.shape[1], :rho.shape[2]]
 
 
+WRAP, OCC_FLOOR, OCC_DIV = 0.35, 0.30, 30.0
+# the painter key's direction (not the physical sun): the film's cameras look along bearings 296-321, so the setting
+# sun (255) sits behind the cloud's left edge and lights only a rim. The painted targets light the upper-left third of
+# every head (the whole bright western arc of the dusk sky, not a point). 215 deg / 38 deg does that from the film's
+# cameras while staying in the sun's half of the sky; the physical sun still gives the forward-scatter rim (octaves).
+PAINT_KEY = (215.0, 38.0)
+
+
 def light_fields(F, sun, moon):
     from scipy.ndimage import gaussian_filter
     rho = density(F)
@@ -288,9 +306,24 @@ def light_fields(F, sun, moon):
 
     def octaves(od):
         return (np.exp(-od) + 0.45 * np.exp(-od / 4.0) + 0.18 * np.exp(-od / 16.0)) / 1.63
-    sun_l = octaves(od_s)
-    moon_l = octaves(od_m)
-    sky = 0.55 * np.exp(-od_up * 0.22) + 0.45 * (1.0 - blur) ** 1.5
+    # v2 painter's key: every head is lit on its sun side and turns to shadow across its own terminator (KF07: each
+    # lobe keeps a lit upper rim even deep in the mass), then dimmed softly by the mass between it and the sun. The
+    # physical transmittance alone (v1) left 75 % of the visible skin below 0.25 (median 0.012): a mauve blob with a
+    # rim. Normal = gradient of the field blurred 20 m (head scale, not billow scale); wrap 0.35; soft occlusion at
+    # 1/30 of the optical depth; max() with the physical octaves keeps the thin-edge glow.
+    Fb = gaussian_filter(F, 1.6)
+    gx, gy, gz = np.gradient(Fb)
+    gn = np.sqrt(gx * gx + gy * gy + gz * gz) + 1e-6
+
+    def painter(d, od):
+        ndl = (gx * d[0] + gy * d[1] + gz * d[2]) / gn
+        lam = np.clip((ndl + WRAP) / (1.0 + WRAP), 0.0, 1.0) ** 1.3
+        return lam * (OCC_FLOOR + (1.0 - OCC_FLOOR) * np.exp(-od / OCC_DIV))
+    pk = dvec(*PAINT_KEY)
+    od_p = optical_depth_dir(rho, pk)
+    sun_l = np.maximum(octaves(od_s), painter(pk, od_p))
+    moon_l = np.maximum(octaves(od_m), painter(moon, od_m))
+    sky = 0.55 * np.exp(-od_up * 0.22) + 0.45 * np.clip(1.0 - blur, 0.0, 1.0) ** 1.5
     ground = np.exp(-od_dn * 0.30)
     return sun_l.astype(np.float32), moon_l.astype(np.float32), sky.astype(np.float32), ground.astype(np.float32)
 

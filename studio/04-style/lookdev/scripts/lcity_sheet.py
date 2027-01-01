@@ -15,6 +15,7 @@ import lcity as LCY  # noqa: E402
 panel = sys.argv[sys.argv.index('--panel') + 1]
 pct = int(sys.argv[sys.argv.index('--pct') + 1]) if '--pct' in sys.argv else 100
 sc = S.scene('city_' + panel, spp=16, pct=pct)
+S.sky_streaks()
 sc.cycles.glossy_bounces = 1
 sc.cycles.max_bounces = 2
 T0 = time.time()
@@ -26,6 +27,8 @@ qm = LCY.ground_and_water()
 LCY.bridges(qm)
 qm.obj('quays', mat)
 LCY.skyline_cards(LCY.DEFAULT_CARDS)
+if panel in ('quay', 'street'):
+    LCY.street_lamps()
 build_s = time.time() - T0
 sys.path.insert(0, S.STUDIO + '/05-keyframes/scripts')
 import keys4  # noqa: E402
@@ -36,12 +39,18 @@ if panel in ('kf16', 'kf31'):
 elif panel == 'street':
     # standing on the north quay of the mid city, looking up-river (west) along the fronts
     S.look_cam((-700.0, G_y := 52.0, 1.7), (-1000.0, 70.0, 14.0), 28)
+elif panel == 'quay':
+    # v2 near test in the spirit of concept KF36: from the south quay, low over the river, across at the mid city's
+    # north front (7-storey mansard houses about 85 m away), the quay lamps and trees, reflections in the water
+    S.look_cam((-905.0, -61.2, 2.3), (-990.0, 20.0, 15.5), 28)   # at the kerb (no dead paving in the foreground), aimed west to hold the cloud top-left (KF36)
 elif panel == 'skyline':
     # from the south bank's park edge, a long lens across the river at the old town's skyline
     S.look_cam((-1200.0, -260.0, 6.0), (-1600.0, 200.0, 30.0), 50)
 if '--cloud' in sys.argv:
     import lcloud_obj as CO
-    CO.cloud_object('dusk')
+    cob = CO.cloud_object('dusk')
+    if os.environ.get('LCLOUD_GLOSSY', '1') == '0':
+        cob.visible_glossy = False     # the river does not reflect the volume (cost test)
 out = os.path.join(S.RENDERS, 'city_%s%s.png' % (panel, '_cloud' if '--cloud' in sys.argv else ''))
 rs = S.render(out, label='city_' + panel + ('_cloud' if '--cloud' in sys.argv else ''), times=True)
 info = dict(buildings=n, trees=nt, build_s=round(build_s, 1), render_s=round(rs, 1),

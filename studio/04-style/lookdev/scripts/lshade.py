@@ -62,9 +62,9 @@ def _co(me):
     return v.reshape(-1, 3)
 
 
-def build_bvh(extra=()):
+def build_bvh(extra=(), skip_kinds=()):
     Vs, Ts, off = [], [], 0
-    obs = [p['ob'] for p in PARTS] + list(extra)
+    obs = [p['ob'] for p in PARTS if p['kind'] not in skip_kinds] + list(extra)
     for ob in obs:
         me = ob.data
         M = np.array(ob.matrix_world, np.float32)
@@ -99,7 +99,14 @@ def hemi_dirs(n=10):
 def light(lamps, cam_pos, amb=('#6A5E7E', 0.55), ao_dist=0.10, ao_n=12, vis_n=5, rim=None, sheen=None, haze=20.0,
           extra_occluders=(), skip_vis=False, stride=1, cell=0.004):
     """compute and assign the pre-lit colour on every registered part"""
-    bvh = build_bvh(extra_occluders)
+    # v2: light sources never occlude light: bulbs, glowing shades and screens are left out of the ray-cast scene
+    # (v1 bug: each lamp's position sat inside its own bulb sphere, so every visibility ray toward a floor or desk lamp
+    # hit the bulb first and the lamp lit nothing but through wrap: dim rooms; the desk lamp's shade also cut a hard
+    # band across her eyes)
+    bvh_all = build_bvh(extra_occluders, skip_kinds=('glow', 'screen', 'lamp'))
+    # v2 painted rule: hair never shadows the face or eyes (a fringe's cast shadow read as a dark visor across her
+    # eyes; the concept faces are lit evenly under the fringe); skin and eyes are traced against a scene without hair
+    bvh_nohair = build_bvh(extra_occluders, skip_kinds=('hair', 'glow', 'screen', 'lamp'))
     amb_c = lin3(amb[0]) * amb[1]
     H = hemi_dirs(ao_n)
     for p in PARTS:
@@ -108,8 +115,13 @@ def light(lamps, cam_pos, amb=('#6A5E7E', 0.55), ao_dist=0.10, ao_n=12, vis_n=5,
         P = _co(me) @ M[:3, :3].T + M[:3, 3]
         N = _normals(me) @ M[:3, :3].T
         N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+        if p.get('twosided'):
+            # thin quads (walls, floors, pages, boards) are lit on the side the camera sees
+            Vc = np.asarray(cam_pos, np.float32)[None, :] - P
+            N = np.where(((N * Vc).sum(1) < 0)[:, None], -N, N)
         nv = len(P)
         kind = p['kind']
+        bvh = bvh_nohair if kind in ('skin', 'eye_white') else bvh_all
         emissive = kind in ('screen', 'glow', 'lamp')
         if emissive:
             col = p['alb']
