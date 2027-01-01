@@ -46,6 +46,12 @@ Before changing the recording, distinguish the names in the neighborhood from th
 
 Make the comparison useful to the viewer before describing another example. If the audience guesses a hidden wall, withhold all answer cues including highlights, swatches and color. Verify the direction and candidate in the underlying coordinates and through the actual camera. Withholding a label from the viewer is not withholding the measurements from the map. Treat it as a clue within this drawing. Close the question before returning to the boats. Judge the passage on what a first-time viewer can infer, separately from render integrity.
 
+### House revision after the silent study · January 1
+
+For the R8 house passage this supersedes the R6 fixed wall landing and the instruction to omit all axis language. Keep the incoming direction from houseboat. Start the same examples on size and era, bring one concept back as a measuring axis and give two homes a reason to separate before changing the measurements. Use the three existing wall coordinates for the second view. Never obtain the regrouping by camera rotation alone. Apply the R6 fixed-tip check only after that change settles. The right angle belongs to the chosen measurement axes. Do not put one between the material estimates or state that arbitrary learned directions are perpendicular.
+
+Keep brainstorm language in the design discussion. Establish the idea through specific contrasts that a first-time viewer can follow by ear. Give the viewer a turn with wood before revealing the remaining walls. Retain the R7 distinction between a guess by the viewer and a test on unseen data. Use study8/check.py for the source geometry before fabrication and recheck on the actual render. Existing audio, outside timing and the common camera remain protected.
+
 # Quadrillions film
 
 This branch builds the November Unit One film from the supplied Google Drive production batch. Use a cloud workspace and the GitHub connection. Hadi's personal laptop is outside this workflow. Keep remote commands noninteractive and bounded. Record an executable checkpoint on this branch after verifying each major increment so another session can resume.
