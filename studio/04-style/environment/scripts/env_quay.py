@@ -28,14 +28,22 @@ CAM = dict(pos=(12.0, -58.0, 2.3), target=(-4.0, 16.0, 10.6), lens=28.0)
 T0 = time.time()
 
 
+KEY3 = (235.0, 6.0)      # pass 3 (review 3.1): a low warm sun raking from camera-left (SW, 6 deg), not the flat 250/25
+
+
 def build_set():
-    M = K.materials()
+    M = K.materials(key=KEY3)
+    # the low key's colour: #FFB58A on the lit side of every kit material, the shadow side kept lilac
+    for m in M.values():
+        g = m.node_tree.nodes.get(m.get('paint_group', '')) if m.node_tree else None
+        if g is not None and 'Lit Tint' in g.inputs and not g.inputs['Lit Tint'].is_linked:
+            lt = g.inputs['Lit Tint'].default_value
+            g.inputs['Lit Tint'].default_value = (lt[0] * 1.06, lt[1] * 0.97, lt[2] * 0.86, 1.0)
     kit = K.Kit(M)
-    # hero block: 58 m, ground floor shops, 5 floors, mansard; balconies on floor 2 (bays 6-7) and floor 4
-    # (bays 12-13), flower boxes on 5 windows, shutters off (the KF36 hero is a plain stone front)
-    eave = kit.facade(1, 4.0, 62.0, 16.5, 2.0, 6, pitch=3.2, lit_p=0.22,
-                      balconies=((2, 6, 7), (4, 12, 13), (3, 2, 3)),
-                      boxes={(1, 3), (3, 9), (2, 15), (5, 5), (1, 11)}, cap_floors=(1, 2), dormer_every=2, depth=16.0)
+    # pass 3 hero block (KF36, review 3.1): 9 bays by 5 floors, pitch 4.2 m, then a plainer neighbour to x = 62
+    x1h, eave = kit.hero_facade(1, 4.0, 16.5, 2.0, nb=9, floors=5, pitch=4.2, fl_h=3.75, lit_p=0.45, depth=16.0)
+    kit.facade(5, x1h + 0.6, 66.0, 17.5, 2.0, 5, pitch=3.6, lit_p=0.38, mat='pale', shutters=True, dormer_every=3,
+               boxes={(1, 1), (2, 3)}, depth=16.0, fl_h=3.6, gf_h=4.8)
     # left neighbour: brick, set back 13.5 m behind a small planted square, 7 floors, flat top with a cornice
     kit.facade(2, -30.0, 2.5, 30.0, 2.0, 7, pitch=2.9, lit_p=0.22, mat='brick', mansard=False, depth=20.0,
                cap_floors=(), shutters=False, attic_h=2.8)
@@ -57,7 +65,8 @@ def build_set():
         kit.lamp(float(x), 1.9, 2.0)
     pts = []
     for i, x in enumerate(np.arange(-70.0, -2.0, 11.0)):
-        pts += kit.tree(float(x) + 5.5, 9.5, 2.0, i % 4, 0.92 + 0.16 * h(i, 6.6))
+        # pass 3: every third tree the tall species (design 4), so the row is not one silhouette repeated
+        pts += kit.tree(float(x) + 5.5, 9.5, 2.0, 4 if i % 3 == 2 else i % 4, 0.92 + 0.16 * h(i, 6.6))
     obs = kit.build('quay')
     crown = K.crown_object('quay_crowns', pts, M['leaf'])
     # dome: drum (16-gon) and a hemisphere on the tower
@@ -149,6 +158,42 @@ def ripple_image(w, hgt, horizon_row):
     return im
 
 
+OVERSCAN = 1.1
+
+
+def lr_grade_image():
+    im = bpy.data.images.get('lr_grade')
+    if im:
+        return im
+    x = np.linspace(0, 1, 64)
+    a = np.array([1.06, 0.99, 0.90]); b_ = np.array([0.93, 0.95, 1.05])
+    t = x * x * (3 - 2 * x)
+    row = a[None, :] * (1 - t[:, None]) + b_[None, :] * t[:, None]
+    px = np.ones((4, 64, 4), np.float32); px[:, :, :3] = row[None]
+    im = bpy.data.images.new('lr_grade', 64, 4, alpha=False, float_buffer=True)
+    im.colorspace_settings.name = 'Non-Color'
+    im.pixels.foreach_set(px.ravel())
+    return im
+
+
+def sky_band(world=None):
+    """pass 3 (review 3.1): a pink band in the bottom 20 % of the sky: #F2A8A8 mixed in at up to 45 % from the
+    horizon to 9 deg, before the painted sky strokes"""
+    w = world or bpy.context.scene.world
+    nt = w.node_tree; Nn = nt.nodes
+    b = EP.NB(nt)
+    bg = [n for n in Nn if n.type == 'BACKGROUND'][0]
+    # find the colour feeding EnvPaintSky (or the background)
+    g = [n for n in Nn if n.type == 'GROUP' and n.node_tree and n.node_tree.name.startswith('EnvPaintSky')]
+    tgt = g[0].inputs['Color'] if g else bg.inputs['Color']
+    src = tgt.links[0].from_socket
+    tc = Nn.new('ShaderNodeTexCoord')
+    z = b.sep(b.vmath('NORMALIZE', tc.outputs['Generated']))[2]
+    k = b.maprange(z, 0.16, 0.0, 0.0, 0.45)
+    col = b.mix(k, src, E.lin('#F2A8A8'))
+    nt.links.new(col, tgt)
+
+
 def mirror_camera(c):
     pos = (c.pos[0], c.pos[1], -c.pos[2])
     mc = E.D.Cam(pos, c.bearing, -c.pitch, c.lens)
@@ -181,12 +226,21 @@ def comp(sc, mirror_path, horizon_row, finish=True):
     mi = N.new('CompositorNodeImage'); mi.image = bpy.data.images.load(mirror_path)
     w = sc.render.resolution_x * sc.render.resolution_percentage // 100
     hh = sc.render.resolution_y * sc.render.resolution_percentage // 100
-    sca = N.new('CompositorNodeScale'); sca.inputs['Type'].default_value = 'Render Size'
-    sca.inputs['Frame Type'].default_value = 'Stretch'
+    sca = N.new('CompositorNodeScale')
+    if OVERSCAN > 1.0:
+        # pass 3: the mirror pass is rendered with 10 % overscan at half size; x2 brings it to the frame's pixel
+        # scale, centred, so the ripple displacement never pulls pixels from outside the image (the dark
+        # rectangle at the bottom-left of the water, review 3.2)
+        sca.inputs['Type'].default_value = 'Relative'
+        sca.inputs['X'].default_value = 2.0; sca.inputs['Y'].default_value = 2.0
+    else:
+        sca.inputs['Type'].default_value = 'Render Size'
+        sca.inputs['Frame Type'].default_value = 'Stretch'
     L(mi.outputs['Image'], sca.inputs['Image'])
     fl = N.new('CompositorNodeFlip'); fl.inputs['Flip Y'].default_value = True; fl.inputs['Flip X'].default_value = False
     L(sca.outputs[0], fl.inputs['Image'])
-    rp = N.new('CompositorNodeImage'); rp.image = ripple_image(w, hh, horizon_row)
+    rp = N.new('CompositorNodeImage'); rp.image = ripple_image(int(round(w * OVERSCAN)), int(round(hh * OVERSCAN)),
+                                                              horizon_row + int(round(hh * (OVERSCAN - 1) / 2)))
     dp = N.new('CompositorNodeDisplace')
     L(fl.outputs[0], dp.inputs['Image']); L(rp.outputs['Image'], dp.inputs['Displacement'])
     # rippled water stretches reflections vertically: blur 0 x 7 px
@@ -194,8 +248,11 @@ def comp(sc, mirror_path, horizon_row, finish=True):
     vb.inputs['Type'].default_value = 'Fast Gaussian'
     L(dp.outputs[0], vb.inputs['Image'])
     # darker and toward the water colour
+    # pass 3: reflected greens (trees) 50 % less saturated, the whole reflection 40 % less
+    dsat = N.new('CompositorNodeHueSat'); dsat.inputs['Saturation'].default_value = 0.6
+    L(vb.outputs[0], dsat.inputs['Image'])
     dark = N.new('ShaderNodeMix'); dark.data_type = 'RGBA'; dark.blend_type = 'MULTIPLY'
-    dark.inputs[0].default_value = 1.0; L(vb.outputs[0], dark.inputs[6]); dark.inputs[7].default_value = (0.55, 0.52, 0.70, 1.0)
+    dark.inputs[0].default_value = 1.0; L(dsat.outputs[0], dark.inputs[6]); dark.inputs[7].default_value = (0.55, 0.52, 0.70, 1.0)
     # warm streaks from the bright parts (lamps, lit windows) of the reflection
     gl = N.new('CompositorNodeGlare'); gl.inputs['Type'].default_value = 'Streaks'
     gl.inputs['Threshold'].default_value = 0.55; gl.inputs['Streaks'].default_value = 2
@@ -209,14 +266,16 @@ def comp(sc, mirror_path, horizon_row, finish=True):
     hl = N.new('CompositorNodeGlare'); hl.inputs['Type'].default_value = 'Bloom'
     hl.inputs['Threshold'].default_value = 0.7; hl.inputs['Size'].default_value = 1; hl.inputs['Strength'].default_value = 0.0
     L(fl.outputs[0], hl.inputs['Image'])
-    colb = N.new('CompositorNodeBlur'); colb.inputs['Size'].default_value = (3.0 * w / 1920.0, 46.0 * w / 1920.0)
+    # pass 3 (review 3.2): each highlight stretched ~10-14x vertically (150 px from a 10-15 px window), gain raised
+    # so the column keeps about 70 % of its source value, broken into dashes by the ripple bands below
+    colb = N.new('CompositorNodeBlur'); colb.inputs['Size'].default_value = (2.0 * w / 1920.0, 150.0 * w / 1920.0)
     colb.inputs['Type'].default_value = 'Fast Gaussian'
     L(hl.outputs['Highlights'], colb.inputs['Image'])
     sepm = N.new('CompositorNodeSeparateColor'); L(rp.outputs['Image'], sepm.inputs['Image'])
     dash = N.new('ShaderNodeMix'); dash.data_type = 'RGBA'; dash.blend_type = 'MULTIPLY'; dash.inputs[0].default_value = 1.0
     L(colb.outputs[0], dash.inputs[6]); L(sepm.outputs[2], dash.inputs[7])
     warm = N.new('ShaderNodeMix'); warm.data_type = 'RGBA'; warm.blend_type = 'MULTIPLY'; warm.inputs[0].default_value = 1.0
-    L(dash.outputs[2], warm.inputs[6]); warm.inputs[7].default_value = (3.2, 2.2, 1.2, 1.0)
+    L(dash.outputs[2], warm.inputs[6]); warm.inputs[7].default_value = (7.5, 5.0, 2.6, 1.0)
     # on the water: stroked water base and reflection by the band mask
     sepb = N.new('CompositorNodeSeparateColor'); L(rp.outputs['Image'], sepb.inputs['Image'])
     wmix = N.new('ShaderNodeMix'); wmix.data_type = 'RGBA'
@@ -230,11 +289,20 @@ def comp(sc, mirror_path, horizon_row, finish=True):
     L(idm.outputs['Alpha'], over.inputs[0]); L(rl.outputs['Image'], over.inputs[6]); L(wadd.outputs[2], over.inputs[7])
     # glow on lanterns and windows
     fg = N.new('CompositorNodeGlare'); fg.inputs['Type'].default_value = 'Fog Glow'
-    fg.inputs['Threshold'].default_value = 0.85; fg.inputs['Size'].default_value = 7; fg.inputs['Strength'].default_value = 0.8
+    fg.inputs['Threshold'].default_value = 0.80; fg.inputs['Size'].default_value = 7; fg.inputs['Strength'].default_value = 0.9
     L(over.outputs[2], fg.inputs['Image'])
     out = fg.outputs['Image']
+    # pass 3 (review 3.1): the low key warms the left of the frame and the right falls into lilac: a horizontal
+    # grade, (1.06, 0.99, 0.90) at the left edge to (0.93, 0.95, 1.05) at the right
+    gimg = N.new('CompositorNodeImage'); gimg.image = lr_grade_image()
+    gsc = N.new('CompositorNodeScale'); gsc.inputs['Type'].default_value = 'Render Size'
+    gsc.inputs['Frame Type'].default_value = 'Stretch'
+    L(gimg.outputs['Image'], gsc.inputs['Image'])
+    gm = N.new('ShaderNodeMix'); gm.data_type = 'RGBA'; gm.blend_type = 'MULTIPLY'; gm.inputs[0].default_value = 1.0
+    L(out, gm.inputs[6]); L(gsc.outputs[0], gm.inputs[7])
+    out = gm.outputs[2]
     if finish:
-        out = E.paint_finish(ng, out, 5.0)
+        out = E.paint_finish(ng, out, 4.0)
     go = N.new('NodeGroupOutput'); L(out, go.inputs[0])
     return ng
 
@@ -244,6 +312,8 @@ def main():
     sc.view_layers[0].use_pass_object_index = True
     kit, obs = build_set()
     wob = water()
+    if os.environ.get('ENV_FLAT') != '1':
+        sky_band()
     c = E.S.look_cam(CAM['pos'], CAM['target'], CAM['lens'])
     cam_ob = sc.camera
     cld = link_cloud((CAM['pos'][0] + 3600 * math.sin(math.radians(318)), CAM['pos'][1] + 3600 * math.cos(math.radians(318))))
@@ -264,12 +334,17 @@ def main():
                                   (R[2], U[2], -F[2], mc.pos[2]), (0, 0, 0, 1)))
     keep_pct = sc.render.resolution_percentage
     sc.render.resolution_percentage = max(1, keep_pct // 2)
+    rx0, ry0, sw0 = sc.render.resolution_x, sc.render.resolution_y, cam_ob.data.sensor_width
+    sc.render.resolution_x, sc.render.resolution_y = int(round(rx0 * OVERSCAN)), int(round(ry0 * OVERSCAN))
+    cam_ob.data.sensor_width = sw0 * OVERSCAN
     sc.render.use_compositing = False
     mpath = os.path.join(E.FRAMES, 'quay_mirror.png')
     sfx = '_before' if os.environ.get('ENV_FLAT') == '1' else ''
     t_m = E.render(mpath, label='quay_mirror_pass' + sfx)
     for o in hide:
         o.hide_render = False
+    sc.render.resolution_x, sc.render.resolution_y = rx0, ry0
+    cam_ob.data.sensor_width = sw0
     sc.render.resolution_percentage = keep_pct
     cam_ob.matrix_world = Matrix(((c.right[0], c.up[0], -c.fwd[0], c.pos[0]), (c.right[1], c.up[1], -c.fwd[1], c.pos[1]),
                                   (c.right[2], c.up[2], -c.fwd[2], c.pos[2]), (0, 0, 0, 1)))

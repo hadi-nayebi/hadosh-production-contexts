@@ -49,7 +49,7 @@ cam = R.camera(head + cam_dir * 4.5 + Vector((0, 0, 0.30)), head + Vector((-0.35
 MEASURE = os.environ.get('MEASURE_ONLY') == '1'
 t_beauty = 0.0 if MEASURE else R.render(os.path.join(out, f'size_{tag}.png'))
 # measures: her head top (crown + hair) and the sill's top edge below her, as fractions of frame height
-h = rig['height'] / 5.5
+h = rig['height'] / rig.get('hr', 5.5)
 crown = rig.matrix_world @ rig.pose.bones['head'].tail + Vector((0, 0, 0.0))
 hair_top = max((rig.matrix_world @ Vector(v.co)).z for v in bpy.data.objects['her_hair'].data.vertices) if False else None
 ev = bpy.data.objects['her_hair'].evaluated_get(bpy.context.evaluated_depsgraph_get())

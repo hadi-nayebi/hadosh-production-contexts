@@ -25,9 +25,11 @@ import bpy  # noqa: E402
 NPZ = os.path.join(E.BAKE, 'cloud_v2.npz')
 CC = (-3150.0, 900.0)
 RAMPS = {
-    'dusk': [(0.0, '#6A5A8E'), (0.20, '#8A78AC'), (0.32, '#B08CB0'), (0.42, '#D99AA5'), (0.55, '#F0B4A8'),
+    # pass 3 (review 2.3): shadows move from blue (#6A5A8E) to mauve-rose (#8E7BA6 .. #A48AAE)
+    'dusk': [(0.0, '#7C6A9C'), (0.20, '#8E7BA6'), (0.32, '#A48AAE'), (0.42, '#D99AA5'), (0.55, '#F0B4A8'),
              (0.70, '#FAD2B6'), (0.88, '#FFE8CA'), (1.0, '#FFF0D8')],
-    'night': [(0.0, '#1E2242'), (0.40, '#2E3564'), (0.75, '#4C5790'), (1.0, '#8090C4')],
+    # pass 3 (review 2.2): the night shadow side lifted to #5E5A86 so it stops reading as stone
+    'night': [(0.0, '#46466E'), (0.30, '#5E5A86'), (0.70, '#7480B4'), (1.0, '#9CA8DA')],
 }
 
 
@@ -110,8 +112,8 @@ def mat_cloud_v2(act='dusk', lens=28.0, stroke_px=40.0):
     key = E.dvec(215.0, 38.0) if not night else E.dvec(150.0, 38.0)
     ndk = b.vmath('DOT_PRODUCT', geo.outputs['Normal'], key)
     rimk = b.math('MULTIPLY', b.math('POWER', b.math('SUBTRACT', 1.0, facing), 4.0),
-                  b.math('MULTIPLY', b.math('ADD', 0.3, b.math('MULTIPLY', ndk, 0.7), clamp=True), 0.55 if not night else 0.30))
-    rimc = E.lin('#FFE6C4' if not night else '#A8B4E0')
+                  b.math('MULTIPLY', b.math('ADD', 0.3, b.math('MULTIPLY', ndk, 0.7), clamp=True), 0.55 if not night else 0.55))
+    rimc = E.lin('#FFE6C4' if not night else '#B8C4F0')     # pass 3: a cool moon rim at night
     rim = b.vmath('SCALE', b.comb(rimc[0], rimc[1], rimc[2]), scale=rimk)
     col = b.mix(1.0, col, rim, 'ADD')
     if night:
@@ -125,10 +127,26 @@ def mat_cloud_v2(act='dusk', lens=28.0, stroke_px=40.0):
     jg.inputs['Bristle Amount'].default_value = 0.04
     jg.inputs['Tooth'].default_value = 0.10
     hz = N.new('ShaderNodeGroup'); hz.node_tree = E.A.haze_group(); hz.inputs['Scale'].default_value = 9.0
-    nt.links.new(jg.outputs['Color'], hz.inputs['Color'])
+    el = b.sep(b.vmath('NORMALIZE', b.vmath('SCALE', geo.outputs['Incoming'], scale=-1.0)))[2]
+    elk = b.maprange(b.math('MULTIPLY', el, -1.0), -0.02, 0.45)       # Incoming points to the camera: flip
+    skyc = b.mix(elk, E.lin('#E6B0A8') if not night else E.lin('#2C3058'), E.lin('#9384B8') if not night else E.lin('#20244A'))
+    shk = b.math('ADD', b.math('MULTIPLY', b.maprange(at.outputs['Fac'], 0.15, 0.55, 0.20, 0.0), 1.0),
+                 b.math('MULTIPLY', b.math('SUBTRACT', 1.0, facing), 0.12))
+    colsk = b.mix(shk, jg.outputs['Color'], skyc)
+    nt.links.new(colsk, hz.inputs['Color'])
     em = N.new('ShaderNodeEmission'); nt.links.new(hz.outputs['Color'], em.inputs['Color'])
-    hi = b.math('ADD', 0.20, b.math('MULTIPLY', b.math('SUBTRACT', sv, 0.5), 0.24))
-    alpha = b.maprange(facing, 0.02, hi)
+    # pass 3 (review 2.2): vapour, not a cutout. (a) the rim widens to 8-14 px at 1080p on the big lobes
+    # (facing ~ sqrt(2 d / R): d = 12 px on a 150 px lobe is facing 0.40), ragged by the strokes; (b) the bottom
+    # 60 m fade to 55 % alpha; (c) wisps (attribute 'wisp') at 45 %; (d) 20 % of the sky colour behind mixed into
+    # the shadow side (and 12 % into the rim): the sky seen along the view ray, peach low, lilac higher
+    hi = b.math('ADD', 0.44, b.math('MULTIPLY', b.math('SUBTRACT', sv, 0.5), 0.30))
+    alpha = b.maprange(facing, 0.03, hi)
+    tcx = N.new('ShaderNodeTexCoord')
+    zl = b.sep(tcx.outputs['Object'])[2]
+    basek = b.maprange(zl, 420.0, 480.0, 0.55, 1.0)
+    aw = N.new('ShaderNodeAttribute'); aw.attribute_name = 'wisp'
+    wk = b.math('SUBTRACT', 1.0, b.math('MULTIPLY', aw.outputs['Fac'], 0.55))
+    alpha = b.math('MULTIPLY', b.math('MULTIPLY', alpha, basek), wk)
     tr = N.new('ShaderNodeBsdfTransparent')
     mx = N.new('ShaderNodeMixShader')
     nt.links.new(alpha, mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2])
@@ -150,7 +168,7 @@ def cloud_object(act='dusk', lens=28.0):
     me.loops.add(T.size); me.loops.foreach_set('vertex_index', T.ravel())
     me.polygons.add(len(T)); me.polygons.foreach_set('loop_start', (np.arange(len(T)) * 3).astype(np.int32))
     me.update(calc_edges=True)
-    for nm, key in (('paint_t', 't'), ('paint_tn', 'tn'), ('under', 'under')):
+    for nm, key in (('paint_t', 't'), ('paint_tn', 'tn'), ('under', 'under')) + ((('wisp', 'wisp'),) if 'wisp' in z.files else ()):
         a = me.attributes.new(nm, 'FLOAT', 'POINT'); a.data.foreach_set('value', z[key])
     uv = np.stack([z['su'], z['sv'], np.zeros_like(z['su'])], -1).astype(np.float32)
     a = me.attributes.new('stroke_uv', 'FLOAT_VECTOR', 'POINT'); a.data.foreach_set('vector', uv.ravel())
@@ -171,4 +189,7 @@ def cloud_object(act='dusk', lens=28.0):
 if __name__ == '__main__':
     bpy.ops.wm.read_factory_settings(use_empty=True)
     ob = cloud_object('dusk')
-    E.save_blend(os.path.join(E.BLEND, 'cloud_v2.blend'))
+    # atomic save (the layout worker links this file)
+    tmp = os.path.join(E.BLEND, 'cloud_v2_tmp.blend')
+    E.save_blend(tmp)
+    os.replace(tmp, os.path.join(E.BLEND, 'cloud_v2.blend'))

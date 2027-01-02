@@ -316,7 +316,7 @@ def bands_comp(sc, d=(700.0, 1500.0, 3000.0), col='#9C8FB5', finish=True):
     fg = N.new('CompositorNodeGlare'); fg.inputs['Type'].default_value = 'Fog Glow'
     fg.inputs['Threshold'].default_value = 1.0; fg.inputs['Size'].default_value = 6; fg.inputs['Strength'].default_value = 0.7
     L(mx.outputs[2], fg.inputs['Image'])
-    out = E.paint_finish(ng, fg.outputs['Image'], 5.0) if finish else fg.outputs['Image']
+    out = E.paint_finish(ng, fg.outputs['Image'], 4.0) if finish else fg.outputs['Image']
     go = N.new('NodeGroupOutput'); L(out, go.inputs[0])
 
 

@@ -17,7 +17,7 @@ import cmat
 from cdesigns import CAST, ORDER
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-BLEND = os.path.join(ROOT, 'blend')
+BLEND = os.environ.get('P3_BLEND_OUT') or os.path.join(ROOT, 'blend')   # pass 3: iterate in a scratch folder, publish when clean
 
 
 def build_glasses(d, hp, coll, W):
@@ -113,7 +113,7 @@ def build(name, save=True):
     hair_m = cmat.hair_material(name + '_hair', d['hair']['col'], d['hair']['hi'])
     brow_m = cmat.flat_material(name + '_brow', d.get('brow_col', d['hair']['col']), rough=0.8, spec=0.1)
     eye_m = cmat.eye_material(name + '_eye', hp['iris'], hp.get('iris_lo'))
-    catch_m = cmat.emit_material(name + '_catch', '#FFF8EE', 6.0)
+    catch_m = cmat.emit_material(name + '_catch', '#FFF8EE', 1.6)   # pass 3: pre-lit scene, 1.6 reads white without a halo
     lid_m = cmat.lid_material(name + '_lid', hp['skin'], '#2A1A18')
     mouth_m = cmat.mouth_material(name + '_mouth')
     glass_m = cmat.flat_material(name + '_glasses', d['glasses']['col'], rough=0.3, metal=0.8) if glasses else None
@@ -151,18 +151,22 @@ def build(name, save=True):
         else:
             m = top_m
         ob.data.materials.append(m)
+        cmat.bake_stroke_uv(ob)   # pass 3: strokes along the part's flow (CharPaint reads 'stroke_uv')
         if nm.startswith('catch'):
             ob.visible_shadow = False
             ob.visible_diffuse = False
             ob.visible_glossy = False
     rig['design'] = name
     rig['height'] = d['H']
+    rig['hr'] = d['hr']   # pass 3: head ratio stored (adults 1:5, the child 1:4.2)
     info = dict(time=round(time.time() - t0, 1), faces=sum(len(o.data.polygons) for o in deform))
     if save:
         os.makedirs(BLEND, exist_ok=True)
         bpy.context.preferences.filepaths.save_version = 0
         path = os.path.join(BLEND, name + '.blend')
-        bpy.ops.wm.save_as_mainfile(filepath=path, compress=True)
+        tmp = path[:-6] + '_tmp.blend'
+        bpy.ops.wm.save_as_mainfile(filepath=tmp, compress=True)
+        os.replace(tmp, path)   # atomic: the layout worker links these files while we build
         info['size_mb'] = round(os.path.getsize(path) / 1e6, 1)
     print('BUILT', name, info, flush=True)
     return rig, coll

@@ -318,7 +318,7 @@ def main():
     fg = ng.nodes.new('CompositorNodeGlare'); fg.inputs['Type'].default_value = 'Fog Glow'
     fg.inputs['Threshold'].default_value = 1.0; fg.inputs['Size'].default_value = 7; fg.inputs['Strength'].default_value = 0.9
     ng.links.new(rl.outputs['Image'], fg.inputs['Image'])
-    out = E.paint_finish(ng, fg.outputs['Image'], 5.0)
+    out = E.paint_finish(ng, fg.outputs['Image'], 4.0)
     go = ng.nodes.new('NodeGroupOutput'); ng.links.new(out, go.inputs[0])
     print('BUILD %.1f s' % (time.time() - T0), flush=True)
     E.render(os.path.join(E.RENDERS, 'region.png'), label='region')

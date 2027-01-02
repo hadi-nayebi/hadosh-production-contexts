@@ -50,6 +50,14 @@ ATLAS = os.path.join(BAKE, 'stroke_atlas.png')
 LIB = os.path.join(BLEND, 'paint_lib.blend')
 SZ = 1024
 STROKE_LEN_UNITS = 128.0 / SZ     # one stroke's length as a fraction of the tile
+# pass 3 (review-lookdev-v2 5.1): strokes read as 20-30 px stains; the paintings' strokes are 40-80 px. Every
+# material's Stroke Px is multiplied by this inside EnvStrokes, so one number doubles the whole film's brush
+# (walls 26 -> 52 px, cloud 40 -> 80 px); the dab count per area falls to a quarter with it.
+FINISH_STROKE_SCALE = 2.0
+# pass 3: value jitter is scaled by luminance (darks x DARK_K, lights x LIGHT_K) so the darks stay calm (+-4 %) and
+# the colour life sits in the lights (+-8 %, hue mostly there too, pushed warm), as in KF01 and KF36
+JIT_DARK_K, JIT_LIGHT_K = 0.62, 1.35
+HUE_DARK_K, HUE_LIGHT_K = 0.40, 1.25
 
 
 def h(*k):
@@ -95,6 +103,10 @@ def make_atlas(path=ATLAS):
         ang = math.radians((h(r, c, 6.7) - 0.5) * 14.0)
         val = (h(r, c, 7.9) - 0.5) * 2.0       # -1..1
         hue = (h(r, c, 8.3) - 0.5) * 2.0
+        # pass 3: a painter lays most strokes near the local value and few far from it: |v|^1.7 peaks the
+        # distribution at 0 (v2's uniform spread read as camouflage patches, review 5.1)
+        val = math.copysign(abs(val) ** 1.7, val)
+        hue = math.copysign(abs(hue) ** 1.4, hue)
         flip = 1.0 if h(r, c, 9.1) > 0.5 else -1.0   # which end is loaded (blunt)
         nb = 5 + int(h(r, c, 10.3) * 4)              # bristle count across the width
         ca, sa = math.cos(ang), math.sin(ang)
@@ -121,7 +133,9 @@ def make_atlas(path=ATLAS):
         yi = (yy.astype(np.int64)) % SZ
         xi = (xx.astype(np.int64)) % SZ
         sel = inside
-        R[yi[sel], xi[sel]] = 0.5 + 0.5 * val
+        # pass 3: value also runs along the dab (the loaded end 12 % of the range lighter than the dry end), so a
+        # dab reads as a stroke with a direction, not a flat patch
+        R[yi[sel], xi[sel]] = np.clip(0.5 + 0.5 * (0.80 * val - 0.24 * sl[sel]), 0.0, 1.0)
         G[yi[sel], xi[sel]] = 0.5 + 0.5 * hue
         B[yi[sel], xi[sel]] = bval[sel]
         top[yi[sel], xi[sel]] = n
@@ -293,7 +307,7 @@ def env_strokes_group():
     uvw = b.vmix(I['Use Stroke UV'], uvw, at.outputs['Vector'])
     u, v = b.sep(uvw)[0], b.sep(uvw)[1]
     wpx = b.math('MULTIPLY', cd.outputs['View Distance'], b.math('DIVIDE', 36.0 / 1920.0, I['Lens']))
-    tile = b.math('DIVIDE', b.math('MULTIPLY', wpx, I['Stroke Px']), STROKE_LEN_UNITS)
+    tile = b.math('DIVIDE', b.math('MULTIPLY', wpx, b.math('MULTIPLY', I['Stroke Px'], FINISH_STROKE_SCALE)), STROKE_LEN_UNITS)
     lev = b.math('LOGARITHM', b.math('MAXIMUM', tile, 1e-4), 2.0)
     l0 = b.math('FLOOR', lev)
     fr = b.math('SUBTRACT', lev, l0)
@@ -332,12 +346,18 @@ def env_jitter_group():
     gi = b.N.new('NodeGroupInput'); go = b.N.new('NodeGroupOutput')
     I = gi.outputs
     tc = b.N.new('ShaderNodeTexCoord')
-    vj = b.math('ADD', 1.0, b.math('MULTIPLY', b.math('MULTIPLY', b.math('SUBTRACT', I['Value'], 0.5), 2.0), I['Value Jitter']))
+    lum0 = b.N.new('ShaderNodeRGBToBW'); b.L(I['Color'], lum0.inputs[0])
+    lk = b.maprange(lum0.outputs[0], 0.04, 0.32)          # 0 in the darks, 1 in the lights
+    vjk = b.math('MULTIPLY', I['Value Jitter'], b.math('ADD', JIT_DARK_K, b.math('MULTIPLY', lk, JIT_LIGHT_K - JIT_DARK_K)))
+    hjk = b.math('MULTIPLY', I['Hue Jitter'], b.math('ADD', HUE_DARK_K, b.math('MULTIPLY', lk, HUE_LIGHT_K - HUE_DARK_K)))
+    vj = b.math('ADD', 1.0, b.math('MULTIPLY', b.math('MULTIPLY', b.math('SUBTRACT', I['Value'], 0.5), 2.0), vjk))
     br = b.math('ADD', 1.0, b.math('MULTIPLY', b.math('MULTIPLY', b.math('SUBTRACT', I['Bristle'], 0.5), 2.0), I['Bristle Amount']))
     col = b.vmath('SCALE', I['Color'], scale=b.math('MULTIPLY', vj, br))
     hsv = b.N.new('ShaderNodeHueSaturation')
-    hue = b.math('ADD', 0.5, b.math('MULTIPLY', b.math('MULTIPLY', b.math('SUBTRACT', I['Hue'], 0.5), 2.0),
-                                    b.math('DIVIDE', I['Hue Jitter'], 360.0)))
+    # hue: +-hjk deg, and in the lights a warm push of up to 2 deg (toward orange) on the stroke's lighter half
+    warm = b.math('MULTIPLY', b.math('MULTIPLY', lk, b.math('MAXIMUM', b.math('SUBTRACT', I['Value'], 0.5), 0.0)), -4.0 / 360.0)
+    hue = b.math('ADD', b.math('ADD', 0.5, b.math('MULTIPLY', b.math('MULTIPLY', b.math('SUBTRACT', I['Hue'], 0.5), 2.0),
+                                                  b.math('DIVIDE', hjk, 360.0))), warm)
     b.L(hue, hsv.inputs['Hue']); b.L(col, hsv.inputs['Color'])
     col = hsv.outputs['Color']
     wc = b.sep(tc.outputs['Window'])
@@ -383,7 +403,7 @@ def env_paint_group():
     _sock(ng, 'Lens', S, 28.0, 5.0, 300.0)
     _sock(ng, 'Value Jitter', S, 0.06, 0.0, 0.5)
     _sock(ng, 'Hue Jitter', S, 4.0, 0.0, 30.0)
-    _sock(ng, 'Bristle', S, 0.04, 0.0, 0.3)
+    _sock(ng, 'Bristle', S, 0.07, 0.0, 0.3)       # pass 3: 0.04 -> 0.07, strokes read as brushed (review 5.1 ridge)
     _sock(ng, 'Tooth', S, 0.12, 0.0, 0.5)
     _sock(ng, 'Color', 'NodeSocketColor', io='OUTPUT')
     _sock(ng, 'Stroke', S, io='OUTPUT')
@@ -439,9 +459,11 @@ def env_paint_sky_group():
         return ng
     ng = bpy.data.node_groups.new('EnvPaintSky', 'ShaderNodeTree')
     _sock(ng, 'Color', 'NodeSocketColor', default=(0.5, 0.45, 0.6, 1.0))
-    _sock(ng, 'Value Jitter', 'NodeSocketFloat', 0.08)
-    _sock(ng, 'Hue Jitter', 'NodeSocketFloat', 3.0)
-    _sock(ng, 'Scale', 'NodeSocketFloat', 9.0)       # tiles per radian of azimuth
+    # pass 3 (review 5.1): the sky is the boldest texture in every painting: +-10 % value, and strokes 120-200 px
+    # along the wind at 28 mm (1.5 tiles per radian: a 1024 px tile spans ~1100 px, a 128/1024 dab ~140 px)
+    _sock(ng, 'Value Jitter', 'NodeSocketFloat', 0.10)
+    _sock(ng, 'Hue Jitter', 'NodeSocketFloat', 3.5)
+    _sock(ng, 'Scale', 'NodeSocketFloat', 1.5)       # tiles per radian of azimuth
     _sock(ng, 'Wind Tilt', 'NodeSocketFloat', 0.10)  # strokes rise 0.1 rad per rad toward the east (KF36's sky)
     _sock(ng, 'Tooth', 'NodeSocketFloat', 0.10)
     _sock(ng, 'Color', 'NodeSocketColor', io='OUTPUT')
@@ -480,6 +502,105 @@ def env_paint_sky_group():
     return ng
 
 
+# ------------------------------------------------------------------ pass 3: characters in the same paint
+CHAR_RIG_DEFAULTS = {
+    # the set's own lighting rule (env_common.paint_mat / EnvPaint defaults), used when a scene sets no rig
+    'p3_key_dir': (-0.71, -0.55, 0.43), 'p3_lit': (1.12, 0.96, 0.82), 'p3_shadow': (0.50, 0.46, 0.72),
+    'p3_term': (0.95, 0.55, 0.50), 'p3_pt_pos': (0.0, 0.0, -100.0), 'p3_pt_col': (0.0, 0.0, 0.0), 'p3_pt_rad': 0.5,
+    'p3_rim_dir': (0.6, 0.6, 0.5), 'p3_rim_col': (0.35, 0.25, 0.18), 'p3_lens': 35.0,
+}
+
+
+def set_char_rig(scene, **kw):
+    """Scene-level lighting rig read by every CharPaint material (Attribute node, View Layer type, which falls back
+    to scene properties): key direction and the set's lit/shadow tints (so characters obey the same painted light as
+    the walls behind them), one motivated point source (laptop, lamp, window) and a rim. Units: colours linear,
+    pt_rad the distance in metres at which the point source falls to half."""
+    d = dict(CHAR_RIG_DEFAULTS)
+    d.update({('p3_' + k if not k.startswith('p3_') else k): v for k, v in kw.items()})
+    for k, v in d.items():
+        scene[k] = tuple(float(x) for x in v) if isinstance(v, (tuple, list)) else float(v)
+    scene['p3_rig'] = 1.0
+
+
+def char_paint_group():
+    """CharPaint(Base Color, Stroke Px, Softness, Terminator Strength, Value Jitter, Hue Jitter, AO Distance, AO Amount,
+    Point Amount, Rim Amount) -> Color, for an Emission shader. The characters' materials run through EnvPaint itself
+    (same atlas, same screen-size rule, same painted terminator, same lilac shadow and peach lit tints), with strokes
+    laid along the baked 'stroke_uv' (garment and hair flow, metres) in object space so they stick to the deforming
+    mesh; a local AO term stands in for cast shadow (the pre-lit rule casts none); one motivated point source and a
+    rim are added as light x albedo. The rig values come from the scene (set_char_rig), so one call relights the whole
+    cast to match a set."""
+    import bpy
+    ng = bpy.data.node_groups.get('CharPaint')
+    if ng:
+        return ng
+    ng = bpy.data.node_groups.new('CharPaint', 'ShaderNodeTree')
+    S = 'NodeSocketFloat'
+    _sock(ng, 'Base Color', 'NodeSocketColor', default=(0.5, 0.45, 0.5, 1.0))
+    _sock(ng, 'Stroke Px', S, 18.0, 2.0, 200.0)
+    _sock(ng, 'Softness', S, 0.14, 0.001, 0.5)
+    _sock(ng, 'Terminator Strength', S, 0.35, 0.0, 1.0)
+    _sock(ng, 'Value Jitter', S, 0.05, 0.0, 0.5)
+    _sock(ng, 'Hue Jitter', S, 3.0, 0.0, 30.0)
+    _sock(ng, 'AO Distance', S, 0.06, 0.0, 1.0)
+    _sock(ng, 'AO Amount', S, 1.0, 0.0, 1.0)
+    _sock(ng, 'Point Amount', S, 1.0, 0.0, 4.0)
+    _sock(ng, 'Rim Amount', S, 1.0, 0.0, 4.0)
+    _sock(ng, 'Color', 'NodeSocketColor', io='OUTPUT')
+    b = NB(ng)
+    gi = b.N.new('NodeGroupInput'); go = b.N.new('NodeGroupOutput')
+    I = gi.outputs
+
+    def rig(name, kind):
+        at = b.N.new('ShaderNodeAttribute'); at.attribute_type = 'VIEW_LAYER'; at.attribute_name = name
+        return at.outputs['Fac' if kind == 'f' else 'Vector']
+    flag = rig('p3_rig', 'f')
+
+    def rv(name):
+        dflt = CHAR_RIG_DEFAULTS[name]
+        if isinstance(dflt, tuple):
+            return b.vmix(flag, dflt, rig(name, 'v'))
+        return b.math('ADD', dflt, b.math('MULTIPLY', flag, b.math('SUBTRACT', rig(name, 'f'), dflt)))
+    geo = b.N.new('ShaderNodeNewGeometry')
+    Nrm = geo.outputs['Normal']
+    ao = b.N.new('ShaderNodeAmbientOcclusion'); ao.only_local = False; ao.samples = 8
+    b.L(I['AO Distance'], ao.inputs['Distance'])
+    aof = b.math('ADD', b.math('SUBTRACT', 1.0, I['AO Amount']), b.math('MULTIPLY', I['AO Amount'], ao.outputs['AO']))
+    ep = b.N.new('ShaderNodeGroup'); ep.node_tree = env_paint_group()
+    b.L(I['Base Color'], ep.inputs['Base Color'])
+    b.L(rv('p3_shadow'), ep.inputs['Shadow Tint']); b.L(rv('p3_lit'), ep.inputs['Lit Tint'])
+    b.L(rv('p3_term'), ep.inputs['Terminator Color']); b.L(rv('p3_key_dir'), ep.inputs['Key Direction'])
+    b.L(aof, ep.inputs['Light Occlusion'])
+    b.L(I['Softness'], ep.inputs['Softness']); b.L(I['Terminator Strength'], ep.inputs['Terminator Strength'])
+    b.L(I['Stroke Px'], ep.inputs['Stroke Px']); b.L(rv('p3_lens'), ep.inputs['Lens'])
+    b.L(I['Value Jitter'], ep.inputs['Value Jitter']); b.L(I['Hue Jitter'], ep.inputs['Hue Jitter'])
+    ep.inputs['Object Space'].default_value = 1.0
+    ep.inputs['Use Stroke UV'].default_value = 1.0
+    ep.inputs['Break'].default_value = 0.12
+    ep.inputs['Bristle'].default_value = 0.02     # people: calmer than walls (close-ups showed sandpaper skin)
+    ep.inputs['Tooth'].default_value = 0.03
+    # the painted key alone would leave the shadow side too open: darken it by the occlusion a second time (soft)
+    col = b.vmath('SCALE', ep.outputs['Color'], scale=b.math('ADD', 0.55, b.math('MULTIPLY', aof, 0.45)))
+    strk = b.math('ADD', 0.85, b.math('MULTIPLY', ep.outputs['Stroke'], 0.30))
+    # motivated point source (laptop screen, lamp): wrapped N.L, falloff 1 / (1 + (d / r)^2), broken by the strokes
+    d = b.vmath('SUBTRACT', rv('p3_pt_pos'), geo.outputs['Position'])
+    dist = b.vmath('LENGTH', d)
+    ndl = b.math('DIVIDE', b.math('ADD', b.vmath('DOT_PRODUCT', Nrm, b.vmath('NORMALIZE', d)), 0.25), 1.25, clamp=True)
+    q = b.math('DIVIDE', dist, rv('p3_pt_rad'))
+    fall = b.math('DIVIDE', 1.0, b.math('ADD', 1.0, b.math('MULTIPLY', q, q)))
+    k = b.math('MULTIPLY', b.math('MULTIPLY', b.math('MULTIPLY', ndl, fall), strk), b.math('MULTIPLY', I['Point Amount'], aof))
+    pt = b.vmath('MULTIPLY', b.vmath('SCALE', I['Base Color'], scale=k), rv('p3_pt_col'))
+    # rim: grazing to the view and facing the rim direction
+    fres = b.maprange(b.math('SUBTRACT', 1.0, b.math('ABSOLUTE', b.vmath('DOT_PRODUCT', Nrm, geo.outputs['Incoming']))), 0.50, 0.92)
+    side = b.math('MAXIMUM', b.vmath('DOT_PRODUCT', Nrm, b.vmath('NORMALIZE', rv('p3_rim_dir'))), 0.0)
+    rk = b.math('MULTIPLY', b.math('MULTIPLY', fres, side), b.math('MULTIPLY', I['Rim Amount'], strk))
+    rim = b.vmath('SCALE', rv('p3_rim_col'), scale=rk)
+    out = b.vmath('ADD', b.vmath('ADD', col, pt), rim)
+    b.L(out, go.inputs['Color'])
+    return ng
+
+
 def paint_world(world=None, **kw):
     """insert EnvPaintSky between a world's colour and its Background node"""
     import bpy
@@ -499,7 +620,7 @@ def link_lib():
     """for shots: link (not append) the groups from paint_lib.blend"""
     import bpy
     with bpy.data.libraries.load(LIB, link=True) as (src, dst):
-        dst.node_groups = [n for n in src.node_groups if n in ('EnvPaint', 'EnvPaintSky', 'EnvStrokes', 'EnvJitter')]
+        dst.node_groups = [n for n in src.node_groups if n in ('EnvPaint', 'EnvPaintSky', 'EnvStrokes', 'EnvJitter', 'CharPaint')]
     return {g.name: g for g in dst.node_groups}
 
 
@@ -514,7 +635,10 @@ def save_lib():
     g2 = env_paint_sky_group(); g2.use_fake_user = True
     env_strokes_group().use_fake_user = True
     env_jitter_group().use_fake_user = True
-    bpy.ops.wm.save_as_mainfile(filepath=LIB, compress=True)
+    char_paint_group().use_fake_user = True
+    tmp = LIB[:-6] + '_tmp.blend'
+    bpy.ops.wm.save_as_mainfile(filepath=tmp, compress=True)
+    os.replace(tmp, LIB)     # atomic: the layout worker links this file while we write
     print('saved', LIB, '%.1f MB' % (os.path.getsize(LIB) / 1e6), flush=True)
 
 

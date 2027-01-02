@@ -165,7 +165,7 @@ def canvas_image(w, hgt):
     return im
 
 
-def paint_finish(ng, sock, size=5.0, canvas=0.35):
+def paint_finish(ng, sock, size=4.0, canvas=0.35):
     """Kuwahara (size 4-6, only to blend the material strokes) then the canvas tooth"""
     sc = bpy.context.scene
     out = kuwahara(ng, sock, size) if size > 0 else sock
@@ -180,7 +180,7 @@ def paint_finish(ng, sock, size=5.0, canvas=0.35):
     return out
 
 
-def finish(sc=None, size=5.0, rl_sock=None, ng=None):
+def finish(sc=None, size=4.0, rl_sock=None, ng=None):
     """Render Layers -> Kuwahara (size 4-6: blends the strokes the materials painted; it does not paint) -> output"""
     sc = sc or bpy.context.scene
     ng = ng or comp_tree(sc)

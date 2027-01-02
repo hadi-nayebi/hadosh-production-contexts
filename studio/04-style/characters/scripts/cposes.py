@@ -118,7 +118,7 @@ def set_expr(rig, smile=0.0, open_=0.0, brow=0.0, blink=0.0, look=(0.0, 0.0), br
             kb = ob.data.shape_keys.key_blocks
             kb['smile'].value = smile
             kb['open'].value = open_
-    h = rig['height'] / 5.5
+    h = rig['height'] / rig.get('hr', 5.5)
     for side, sx in (('L', 1), ('R', -1)):
         pb = rig.pose.bones['brow.' + side]
         # brow bone: local Y forward, Z up -> raise = +Z in local space
@@ -136,7 +136,7 @@ def idle(rig, variant=0):
     V = [dict(shift=1, tilt=6, turn=-8, arm=(0.05, 0.06)), dict(shift=-1, tilt=-5, turn=6, arm=(0.07, 0.04)),
          dict(shift=1, tilt=3, turn=10, arm=(0.04, 0.05))][variant % 3]
     pb = rig.pose.bones
-    B = rig['height'] * (1 - 1 / 5.5)
+    B = rig['height'] * (1 - 1 / rig.get('hr', 5.5))
     sh = V['shift']
     M = pb['hips'].matrix.copy(); M.translation += Vector((sh * 0.018, 0, -0.01)); pb['hips'].matrix = M
     bpy.context.view_layer.update()
@@ -182,7 +182,7 @@ def phone_call(rig, rail_z=1.02):
     bpy.context.view_layer.update()
     # right hand at the ear with the phone, elbow down and forward (not behind the head)
     hd = Jp(rig, 'head')
-    h = rig['height'] / 5.5
+    h = rig['height'] / rig.get('hr', 5.5)
     ear = hd + Vector((-0.42 * h, -0.02 * h, 0.22 * h))
     crig.move_ik(rig, 'ik_hand.R', target=ear + Vector((-0.075, 0.05, -0.13)), aim=((0.08, 0.05, 1.0), (-1.0, 0.0, 0.1)))
     crig.move_ik(rig, 'pole_arm.R', offset=(-0.2, -0.3, -0.6))
@@ -244,7 +244,7 @@ def writing(rig, board_x=-0.40, mark_y=-0.14):
     crig.curl(rig, 'R', {'index': (35, 30, 15), 'middle': (50, 45, 20), 'ring': (60, 50, 22), 'pinky': (65, 50, 22),
                          'thumb': (25, 20, 15)})
     shv = Jp(rig, 'upperarm.L')
-    B = rig['height'] * (1 - 1 / 5.5)
+    B = rig['height'] * (1 - 1 / rig.get('hr', 5.5))
     crig.move_ik(rig, 'ik_hand.L', target=shv + Vector((0.05 * B, -0.03 * B, -0.40 * B)), aim=((0.08, -0.1, -1.0), (1.0, -0.2, 0.0)))
     crig.curl(rig, 'L', {'index': (14, 18, 10), 'middle': (18, 22, 12), 'ring': (22, 24, 12), 'pinky': (26, 26, 12), 'thumb': (8, 12, 10)})
     crig.move_ik(rig, 'ik_foot.R', offset=(-0.03, -0.06, 0.0), rot_axis_angle=((0, 0, 1), -14))

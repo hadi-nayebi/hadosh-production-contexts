@@ -111,7 +111,7 @@ HL_FULL = {0: 0.80, 35: 0.74, 60: 0.64, 95: 0.60, 125: 0.34, 180: 0.22}
 HL_BACK = {0: 0.80, 35: 0.74, 60: 0.66, 95: 0.62, 125: 0.40, 180: 0.30}
 
 
-def style_bob(hb, hs, Vh, Fh):
+def style_bob_v3(hb, hs, Vh, Fh):
     side = hs.get('part', 1.0)   # +1 parting on the character's left
     hb.cap(Vh, Fh, lambda V: hairline(V, HL_FULL), 0.028)
     K = 30
@@ -163,7 +163,61 @@ def style_bob(hb, hs, Vh, Fh):
         hb.clump_sph(th, ph, off, 0.018 * (1 - s) + 0.004, 0.010 + 0 * s, clump=0.9, layer=3, n=6)
 
 
-def style_back(hb, hs, Vh, Fh, target_th, target_ph, tight=0.022, n_clumps=16, hl=HL_BACK):
+def style_bob(hb, hs, Vh, Fh):
+    """pass 3 bob (KF01): 14 large overlapping clumps, not 40 small ones (review-lookdev-v2 1.1: 'a solid carved
+    helmet... a dark slot between the shell and her left cheek'). Layout, each with its reason:
+      3 crown clumps fanning from the side parting (the top reads as a few soft masses)
+      6 fall clumps (phi +-72, +-118, +-162 deg) from the crown to the bob line, 0.30-0.36 wide so neighbours overlap
+        by a third; ends tuck under then flick out 0.02 (KF01's soft outward curl at the jaw)
+      2 face-framing clumps from the temple down along the cheek at a small offset (no slot between hair and face)
+      3 fringe clumps swept from the parting to the far temple, ending above the brow
+      4 flyaways (crown, behind each ear, fringe tip)"""
+    side = hs.get('part', 1.0)
+    hb.cap(Vh, Fh, lambda V: hairline(V, HL_FULL), 0.024)
+    K = 34
+    s = np.linspace(0, 1, K)
+    th_end = math.radians(hs.get('length_deg', 132))
+    # crown: from the parting (phi = 20 * side deg, th 8 deg) fanning to three directions
+    for j, (ph_b, th_b, w0) in enumerate(((-100 * side, 62, 0.34), (178, 60, 0.36), (88 * side, 58, 0.32))):
+        ph = math.radians(20 * side) + (math.radians(ph_b) - math.radians(20 * side)) * smoothstep(0.0, 0.7, s)
+        th = math.radians(6) + (math.radians(th_b) - math.radians(6)) * s
+        off = 0.030 + 0.018 * np.sin(np.pi * s)
+        width = w0 * (0.55 + 0.45 * np.sin(np.pi * np.clip(s * 0.9 + 0.1, 0, 1)))
+        hb.clump_sph(th, ph, off, width, 0.085 * (1 - 0.3 * s) + 0.012, clump=(j * 3 % 7) / 7, layer=1)
+    # falls
+    for j, pd in enumerate((72, 118, 162, -72, -118, -162)):
+        sx = 1 if pd > 0 else -1
+        ph0 = math.radians(pd)
+        ph = ph0 + math.radians(6 * sx) * np.sin(np.pi * s)           # a slight S: the clumps are not combs
+        th = math.radians(16) + (th_end - math.radians(16)) * s
+        off = 0.026 + 0.062 * smoothstep(0.08, 0.62, s) - 0.044 * smoothstep(0.80, 0.97, s) + 0.020 * smoothstep(0.95, 1.0, s)
+        width = (0.16 + 0.20 * smoothstep(0.0, 0.5, s)) * (1 - 0.78 * smoothstep(0.78, 1.0, s))
+        thick = 0.11 * (1 - 0.55 * s) * (1 - 0.6 * smoothstep(0.8, 1.0, s)) + 0.014     # rounder masses, soft ends
+        hb.clump_sph(th, ph, off, width, thick, clump=((j * 5) % 9) / 9, layer=1)
+    # face framing: temple to jaw along the cheek
+    for sx in (1, -1):
+        ph = math.radians(52 * sx) + math.radians(8 * sx) * s
+        th = math.radians(58) + (th_end - math.radians(58) - math.radians(4)) * s
+        off = 0.016 + 0.014 * smoothstep(0.0, 0.5, s) - 0.008 * smoothstep(0.8, 1.0, s)
+        width = 0.19 * (0.6 + 0.4 * np.sin(np.pi * np.clip(s * 0.8 + 0.2, 0, 1))) * (1 - 0.7 * smoothstep(0.8, 1.0, s))
+        hb.clump_sph(th, ph, off, width, 0.050 * (1 - 0.4 * s) + 0.01, clump=0.35 + 0.3 * (sx > 0), layer=2)
+    # fringe: from the parting across the forehead, three broad clumps
+    for j, (ph_a, th_b, ph_b, w0) in enumerate(((10, 74, -58, 0.26), (20, 77, -26, 0.27), (30, 72, 10, 0.22))):
+        ph = math.radians(ph_a * side) + (math.radians(ph_b * side) - math.radians(ph_a * side)) * smoothstep(0.0, 1.0, s)
+        th = math.radians(10) + (math.radians(th_b) - math.radians(10)) * s
+        off = 0.034 + 0.016 * np.sin(np.pi * s) + 0.004 * j - 0.010 * smoothstep(0.75, 1.0, s)
+        width = w0 * (0.65 + 0.5 * np.sin(np.pi * np.clip(s * 0.8, 0, 1))) * (1 - 0.85 * smoothstep(0.72, 1.0, s))
+        hb.clump_sph(th, ph, off, width, 0.075 * (1 - 0.6 * s) + 0.012, clump=((j * 3) % 7) / 7, layer=2)
+    # flyaways
+    for (ph_a, th_a, th_b, lift) in ((160, 18, 52, 0.06), (112, 96, 126, 0.05), (-112, 98, 128, 0.045), (-50 * side, 52, 72, 0.03)):
+        ph = math.radians(ph_a) + math.radians(8) * s
+        th = math.radians(th_a) + math.radians(th_b - th_a) * s
+        off = 0.06 + lift * np.sin(np.pi * s * 0.8) + 0.02 * s
+        hb.clump_sph(th, ph, off, 0.020 * (1 - s) + 0.004, 0.010 + 0 * s, clump=0.9, layer=3, n=6)
+
+
+def style_back(hb, hs, Vh, Fh, target_th, target_ph, tight=0.022, n_clumps=11, hl=HL_BACK):
+    # pass 3: 16 -> 11 clumps, 0.20 -> 0.29 wide: fewer, larger masses (review 1.1)
     """Hair combed back from the hairline to a gathering point (bun base or ponytail tie)."""
     hb.cap(Vh, Fh, lambda V: hairline(V, hl), tight)
     K = 26
@@ -183,8 +237,8 @@ def style_back(hb, hs, Vh, Fh, target_th, target_ph, tight=0.022, n_clumps=16, h
         R = surf_r(hb.f, dirs)
         off = tight + 0.008 + 0.012 * np.sin(np.pi * s)
         P = CH + dirs * (R + off)[:, None]
-        width = (0.20 - 0.12 * s) * smoothstep(-0.2, 0.15, s)
-        hb.free(P, dirs, width, 0.028 + 0 * s, clump=(j * 3 % 8) / 8, layer=1)
+        width = (0.29 - 0.15 * s) * smoothstep(-0.2, 0.15, s)
+        hb.free(P, dirs, width, 0.036 + 0 * s, clump=(j * 3 % 8) / 8, layer=1)
 
 
 def style_bun(hb, hs, Vh, Fh):
@@ -234,15 +288,16 @@ def style_ponytail(hb, hs, Vh, Fh):
     K = 30
     s = np.linspace(0, 1, K)
     L = hs.get('tail_len', 0.75)
+    # pass 3 (review: 'the mother's ponytail is thin'): 5 clumps 0.22-0.32 wide and 0.18 thick, the tail swelling
+    # below the tie (the hair's volume) and tapering in the last fifth, spread 0.035 apart so it reads as a mass
     for j in range(5):
-        spread = (j - 2) * 0.025
-        P = np.stack([spread * (1 + s) + 0.0 * s,
-                      tie[1] + 0.05 + 0.10 * np.sin(np.pi * s * 0.6) + 0.02 * (j % 2),
+        spread = (j - 2) * 0.035
+        P = np.stack([spread * (1 + 0.6 * s),
+                      tie[1] + 0.06 + 0.12 * np.sin(np.pi * s * 0.6) + 0.025 * (j % 2),
                       tie[2] - L * s], 1)
-        P[:, 0] += 0.0
         N = np.tile([0, 1.0, 0], (K, 1))
-        width = (0.13 + 0.07 * np.sin(np.pi * s)) * (1 - 0.75 * smoothstep(0.8, 1, s))
-        hb.free(P, N, width * 1.1, 0.11 * (1 - 0.5 * s) + 0.012, clump=(j % 4) / 4, layer=1)
+        width = (0.22 + 0.10 * np.sin(np.pi * np.clip(s * 1.3, 0, 1))) * (1 - 0.8 * smoothstep(0.78, 1, s))
+        hb.free(P, N, width, 0.18 * (1 - 0.55 * s) + 0.014, clump=(j % 4) / 4, layer=1)
 
 
 def style_short(hb, hs, Vh, Fh):
@@ -254,7 +309,8 @@ def style_short(hb, hs, Vh, Fh):
     ks = sorted(hl)
     # rows of short clumps combed from a side part: up front they sweep back and to the far side (quiff), on the
     # sides and back they run down
-    rows = hs.get('rows', [(10, 10), (30, 14), (52, 18), (74, 20), (98, 22)])
+    # pass 3: 84 small clumps read as scales (review 1.1, the reader); 30 bigger clumps, 0.26 wide, longer
+    rows = hs.get('rows', [(12, 5), (38, 7), (66, 9), (94, 9)])
     for (th_d, nphi) in rows:
         for j in range(nphi):
             pd = -180 + 360 * (j + 0.5 * (th_d // 10 % 2)) / nphi
@@ -265,21 +321,21 @@ def style_short(hb, hs, Vh, Fh):
                 continue
             front = math.cos(ph0)  # 1 at the front
             # comb direction: back/down on sides, sideways-back across the top front
-            dth = math.radians(26) * (1 - 0.6 * max(front, 0) * (th_d < 40))
+            dth = math.radians(34) * (1 - 0.6 * max(front, 0) * (th_d < 40))
             dph = math.radians(-24 * side) * max(front, 0)
             th = math.radians(th_d) + dth * s
             ph = ph0 + dph * s
             off = hs.get('cap', 0.035) + 0.012 + hs.get('lift', 0.03) * max(front, 0) * (th_d < 45) * np.sin(np.pi * s * 0.8) \
                 + hs.get('wave', 0.0) * np.sin(2 * np.pi * s)
-            width = 0.15 * (1 - 0.7 * smoothstep(0.6, 1, s)) * smoothstep(-0.3, 0.2, s)
-            hb.clump_sph(th, ph, off, width * 1.15, 0.024 + 0 * s, clump=((j * 5 + th_d) % 9) / 9, layer=1)
+            width = 0.26 * (1 - 0.7 * smoothstep(0.6, 1, s)) * smoothstep(-0.3, 0.2, s)
+            hb.clump_sph(th, ph, off, width * 1.15, 0.034 + 0 * s, clump=((j * 5 + th_d) % 9) / 9, layer=1)
 
 
 def style_curls(hb, hs, Vh, Fh):
     hl = {0: 0.82, 35: 0.76, 60: 0.68, 95: 0.62, 125: 0.40, 180: 0.30}
     hb.cap(Vh, Fh, lambda V: hairline(V, hl), 0.045)
     ks = sorted(hl)
-    n = 110
+    n = 70       # pass 3: 110 -> 70 curls, each 1.4x bigger (fewer, readable masses)
     gold = math.pi * (3 - math.sqrt(5))
     for i in range(n):
         z = 1 - (i + 0.5) / n * 1.3
@@ -292,32 +348,45 @@ def style_curls(hb, hs, Vh, Fh):
             continue
         s = np.linspace(0, 1, 12)
         a = math.pi * 1.5 * s + i * 0.7
-        rc = 0.035
+        rc = 0.049
         # a C-shaped curl rising off the scalp: around an axis tangent to the head
         t1 = np.cross(d0, [0, 0, 1.0]); t1 = t1 / (np.linalg.norm(t1) + 1e-9)
         R = surf_r(hb.f, d0[None, :])[0]
         c0 = CH + d0 * (R + 0.06)
         P = c0 + np.outer(np.cos(a) * rc, t1) + np.outer(np.sin(a) * rc, d0)
         N = P - (CH + d0 * R); N /= np.linalg.norm(N, axis=1)[:, None]
-        width = 0.06 * np.sin(np.pi * np.clip(s * 1.0, 0.05, 0.95)) + 0.012
-        hb.free(P, N, width, 0.03 + 0 * s, clump=(i % 7) / 7, layer=1, n=6)
+        width = 0.085 * np.sin(np.pi * np.clip(s * 1.0, 0.05, 0.95)) + 0.015
+        hb.free(P, N, width, 0.04 + 0 * s, clump=(i % 7) / 7, layer=1, n=6)
 
 
 def style_bald_sides(hb, hs, Vh, Fh):
+    """pass 3 (review: 'the grandfather's hair is a flat grey patch that reads as a plaster'): a soft horseshoe of
+    9 clumps per row, 2 rows, that run AROUND the head (along phi, from in front of the ear to the back), 0.20 wide,
+    overlapping, with the upper row lifted 0.02 off the lower (volume) and fluffy tapered ends at the temples; two
+    small tufts above the ears."""
     hl = {0: 0.93, 40: 0.90, 70: 0.66, 95: 0.58, 125: 0.36, 180: 0.26}
-    top_bald = lambda V: hairline(V, hl) * (1 - ((V[:, 2] > 0.86) & (np.abs(V[:, 0]) < 0.28)).astype(float))
-    hb.cap(Vh, Fh, top_bald, 0.022)
-    K = 12
+    top_bald = lambda V: hairline(V, hl) * (1 - ((V[:, 2] > 0.80) & (np.abs(V[:, 0]) < 0.30)).astype(float))
+    hb.cap(Vh, Fh, top_bald, 0.018)
+    K = 20
     s = np.linspace(0, 1, K)
-    for th_d in (60, 74, 88, 102):
-        for j in range(26):
-            pd = 78 + (j + 0.5 * ((th_d // 14) % 2)) * (204 / 26)
-            ph0 = math.radians(pd if pd <= 180 else pd - 360)
-            th = math.radians(th_d) + math.radians(18) * s
-            ph = ph0 + math.radians(4) * s
-            off = 0.024 + 0.006 * np.sin(np.pi * s)
-            width = 0.10 * (1 - 0.6 * smoothstep(0.6, 1, s))
-            hb.clump_sph(th, ph, off, width, 0.016 + 0 * s, clump=((j * 5 + th_d) % 7) / 7, layer=1)
+    for r, (th_d, off0, w0) in enumerate(((70, 0.040, 0.20), (92, 0.030, 0.22))):
+        for sx in (1, -1):
+            for j in range(4):
+                # four overlapping runs per side: 78 -> 180 deg, each covering 38 deg and overlapping the next by 12
+                p0 = 78 + j * 26
+                ph = np.radians(sx * (p0 + 38 * s))
+                th = math.radians(th_d) + math.radians(4) * np.sin(np.pi * s) + math.radians(6 * (j == 0)) * (1 - s)
+                off = off0 + 0.012 * np.sin(np.pi * s)
+                width = w0 * (0.55 + 0.45 * np.sin(np.pi * s)) * (0.75 if j == 0 else 1.0)
+                hb.clump_sph(th, ph, off, width, 0.045 * (0.6 + 0.4 * np.sin(np.pi * s)), clump=((j * 3 + r) % 7) / 7, layer=1)
+        # the back: one clump across the nape join
+        ph = math.radians(160) + math.radians(40) * s
+        th = math.radians(th_d) + 0 * s
+        hb.clump_sph(th, ph, off0 + 0.01 * np.sin(np.pi * s), w0 * (0.6 + 0.4 * np.sin(np.pi * s)), 0.045 + 0 * s, clump=0.5, layer=1)
+    for sx in (1, -1):
+        ph = np.radians(sx * (76 - 10 * s))
+        th = math.radians(62) + math.radians(10) * s
+        hb.clump_sph(th, ph, 0.05 + 0.02 * s, 0.05 * (1 - s) + 0.01, 0.02 + 0 * s, clump=0.8, layer=3, n=6)
 
 
 STYLES = dict(bob=style_bob, bun=style_bun, ponytail=style_ponytail, short=style_short, curls=style_curls,

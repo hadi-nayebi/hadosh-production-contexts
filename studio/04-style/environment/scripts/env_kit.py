@@ -187,21 +187,23 @@ def ashlar(c1, c2, mortar, block_w, course_h, axis='x', mortar_size=0.02, var=0.
 def materials(key=(250.0, 25.0), haze=0.10):
     if 'kit_wall' in bpy.data.materials:  # noqa
         return {m.name[4:]: m for m in bpy.data.materials if m.name.startswith('kit_')}
+    # pass 3: value jitter roughly halved (0.11 -> 0.06 on stone): with the x2 strokes and the luminance-scaled
+    # jitter the old values read as camouflage patches; the strokes now read by their bristles and ridges instead
     # key 250/25: the setting sun's side of the sky, so fronts facing the river (south) take a soft side light
     # (L about 0.65), not full light; haze 0.10: the near-shot air (a block 250 m back is half dissolved, KF36)
     P = lambda n, base, **kw: E.paint_mat('kit_' + n, base if isinstance(base, str) else None,
                                           base_socket=None if isinstance(base, str) else base, key=key, lens=LENS,
                                           haze_scale=haze, **kw)
     M = {}
-    M['wall'] = P('wall', ashlar('#BEA0B4', '#B396AB', '#9C8298', 1.15, 0.42), Value_Jitter=0.11, Break=0.22, Lit_Tint=(1.06, 0.95, 0.88, 1.0))
-    M['wall_rust'] = P('wall_rust', ashlar('#B2949F', '#A88A98', '#7E6676', 1.5, 0.55, mortar_size=0.035), Value_Jitter=0.11, Lit_Tint=(1.06, 0.95, 0.88, 1.0))
-    M['brick'] = P('brick', ashlar('#9E5C55', '#925250', '#B58A82', 0.6, 0.18, mortar_size=0.04, var=0.08), Value_Jitter=0.12)
+    M['wall'] = P('wall', ashlar('#BEA0B4', '#B396AB', '#9C8298', 1.15, 0.42), Value_Jitter=0.06, Break=0.15, Lit_Tint=(1.06, 0.95, 0.88, 1.0))
+    M['wall_rust'] = P('wall_rust', ashlar('#B2949F', '#A88A98', '#7E6676', 1.5, 0.55, mortar_size=0.035), Value_Jitter=0.06, Lit_Tint=(1.06, 0.95, 0.88, 1.0))
+    M['brick'] = P('brick', ashlar('#9E5C55', '#925250', '#B58A82', 0.6, 0.18, mortar_size=0.04, var=0.08), Value_Jitter=0.08)
     M['brick2'] = P('brick2', ashlar('#A98A86', '#9C7E7E', '#C2AAA2', 0.6, 0.18, mortar_size=0.04), Value_Jitter=0.07)
-    M['pale'] = P('pale', ashlar('#B4A2B6', '#AA98AE', '#9888A0', 1.4, 0.5), Value_Jitter=0.11)
+    M['pale'] = P('pale', ashlar('#B4A2B6', '#AA98AE', '#9888A0', 1.4, 0.5), Value_Jitter=0.06)
     M['trim'] = P('trim', '#C2A6B4', Value_Jitter=0.07)
     M['frame'] = P('frame', '#CDBCC2', Value_Jitter=0.04)
     M['slate'] = P('slate', ashlar('#5C5679', '#544E70', '#4A4462', 0.40, 0.26, axis='x', mortar_size=0.05),
-                   Shadow_Tint=(0.62, 0.58, 0.82, 1.0), Value_Jitter=0.13)
+                   Shadow_Tint=(0.62, 0.58, 0.82, 1.0), Value_Jitter=0.08)
     M['slate_y'] = P('slate_y', ashlar('#5C5679', '#544E70', '#4A4462', 0.40, 0.26, axis='y', mortar_size=0.05),
                      Shadow_Tint=(0.62, 0.58, 0.82, 1.0), Value_Jitter=0.08)
     M['zinc'] = P('zinc', '#6A6686')
@@ -210,7 +212,7 @@ def materials(key=(250.0, 25.0), haze=0.10):
     M['pave'] = P('pave', ashlar('#8E8098', '#85778F', '#6E6280', 0.9, 0.6, axis='x', mortar_size=0.03),
                   up=(0.0, 1.0, 0.0), Value_Jitter=0.07)
     M['quay'] = P('quay', ashlar('#7E7290', '#75698A', '#5E5474', 1.2, 0.45, axis='x', mortar_size=0.035, var=0.09),
-                  Value_Jitter=0.09)
+                  Value_Jitter=0.06)
     M['coping'] = P('coping', '#9A8EA8')
     M['bark'] = P('bark', '#4C4050', Curved=1.0)
     M['leaf'] = leaf_mat((215.0, 38.0))
@@ -229,8 +231,9 @@ def materials(key=(250.0, 25.0), haze=0.10):
 
 def leaf_mat(key):
     """EnvPaint on the clumps (Curved), plus the cloud's stroked alpha rim: the crown's edge breaks into leaf dabs"""
-    m = E.paint_mat('kit_leaf', '#5F6B4C', key=key, lens=LENS, Curved=1.0, Break=0.26, Stroke_Px=16.0, haze_scale=0.10,
-                    Shadow_Tint=(0.52, 0.50, 0.80, 1.0), Lit_Tint=(1.18, 1.05, 0.80, 1.0),
+    # pass 3 (review 3.3): sage-olive, not broccoli green: mid #7E8A63, lit tops toward #B9A878, undersides #5E5F78
+    m = E.paint_mat('kit_leaf', '#7E8A63', key=key, lens=LENS, Curved=1.0, Break=0.26, Stroke_Px=16.0, haze_scale=0.10,
+                    Shadow_Tint=(0.70, 0.62, 1.02, 1.0), Lit_Tint=(1.45, 1.20, 1.06, 1.0),
                     Terminator_Color=(1.0, 0.78, 0.55, 1.0), Value_Jitter=0.10, Hue_Jitter=7.0)
     if os.environ.get('ENV_FLAT') == '1':
         return m
@@ -303,6 +306,30 @@ def shadow_mat():
     return m
 
 
+def spill_mat():
+    """pass 3: the lit room's warm spill on the stone (review 3.1): an additive emission over the wall behind
+    (Transparent + Emission), #FFB070, peak 0.60, falloff smoothstep(1, 0.35, r)^1.5 on the decal's own (-1..1) coordinates,
+    stronger below the opening (light falls down and out of a window)"""
+    m = bpy.data.materials.get('kit_spill')
+    if m:
+        return m
+    m = bpy.data.materials.new('kit_spill'); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear(); b = EP.NB(nt)
+    at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'suv'
+    u, v = b.sep(at.outputs['Vector'])[0], b.sep(at.outputs['Vector'])[1]
+    r2 = b.math('ADD', b.math('MULTIPLY', u, u), b.math('MULTIPLY', b.math('MULTIPLY', v, v), 1.3))
+    r = b.math('SQRT', r2)
+    k = b.math('POWER', b.maprange(r, 1.0, 0.35), 1.5)
+    k = b.math('MULTIPLY', k, b.maprange(v, -0.6, 1.0, 1.0, 0.55, smooth=False))
+    e = nt.nodes.new('ShaderNodeEmission'); e.inputs['Color'].default_value = E.lin('#FFB070')
+    nt.links.new(b.math('MULTIPLY', k, 0.60), e.inputs['Strength'])
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    ad = nt.nodes.new('ShaderNodeAddShader')
+    nt.links.new(tr.outputs[0], ad.inputs[0]); nt.links.new(e.outputs[0], ad.inputs[1])
+    o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(ad.outputs[0], o.inputs['Surface'])
+    return m
+
+
 def rail_mat():
     """wrought-iron railing card: balusters every 0.12 m, a top and bottom rail, a scroll band (the card's own uv
     'wuv' in metres); alpha cut, iron colour"""
@@ -366,6 +393,8 @@ class Kit:
         self.room = AQ('ruv')
         self.rail = AQ('wuv')
         self.shadow = AQ('sd', 'F')
+        self.spillq = AQ('suv')       # pass 3: warm spill decals round lit windows (review 3.1)
+        self.spill = True
         self.lanterns = []
 
     def shadow_strip(self, x0, x1, y, z, depth):
@@ -390,8 +419,25 @@ class Kit:
         # sill: 12 cm proud, wider by 0.12 each side, 0.10 thick
         mb.box('trim', x - w / 2 - s - 0.12, x + w / 2 + s + 0.12, y - 0.14, y, z - 0.10, z, 'swetb')
         self.shadow_strip(x - w / 2 - s - 0.12, x + w / 2 + s + 0.12, y, z - 0.10, 0.35)
-        # cap: a cornice over the window (std) or a keystone (key)
-        if style == 'cap':
+        # pass 3: the lit room's warm light spills onto the stone round the opening (a decal 1.2 cm proud, 0.7 m
+        # beyond the opening each side and 0.9 m below the sill, radial falloff in the material)
+        if lit and self.spill:
+            yy = y - 0.19
+            ex, ez0, ez1 = 0.7, 0.9, 0.5
+            self.spillq.quad([(x - w / 2 - ex, yy, z - ez0), (x + w / 2 + ex, yy, z - ez0), (x + w / 2 + ex, yy, z + hgt + ez1),
+                              (x - w / 2 - ex, yy, z + hgt + ez1)],
+                             [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)])
+        # cap: a cornice over the window (std), a pediment (ped, pass 3) or a keystone (key)
+        if style == 'ped':
+            x0p, x1p = x - w / 2 - s - 0.12, x + w / 2 + s + 0.12
+            zc = z + hgt + s
+            mb.box('trim', x0p, x1p, y - 0.16, y, zc, zc + 0.12, 'swetb')
+            apex = zc + 0.12 + 0.45
+            mb.tri('trim', (x0p, y - 0.16, zc + 0.12), (x1p, y - 0.16, zc + 0.12), (x, y - 0.16, apex))
+            mb.quad('trim', (x0p, y - 0.16, zc + 0.12), (x, y - 0.16, apex), (x, y, apex), (x0p, y, zc + 0.12))
+            mb.quad('trim', (x, y - 0.16, apex), (x1p, y - 0.16, zc + 0.12), (x1p, y, zc + 0.12), (x, y, apex))
+            self.shadow_strip(x0p, x1p, y, zc, 0.3)
+        elif style == 'cap':
             mb.box('trim', x - w / 2 - s - 0.10, x + w / 2 + s + 0.10, y - 0.16, y, z + hgt + s, z + hgt + s + 0.14, 'swetb')
             self.shadow_strip(x - w / 2 - s - 0.1, x + w / 2 + s + 0.1, y, z + hgt + s, 0.28)
         else:
@@ -580,6 +626,74 @@ class Kit:
             self.mansard(bid, x0 - 0.3, x1 + 0.3, y - 0.5, z, depth + 0.5, bx, pb, dormer_every, lit_p)
         return z
 
+    def hero_facade(self, bid, x0, y, z0, nb=9, floors=5, pitch=4.2, fl_h=3.75, lit_p=0.45, mat='wall', depth=16.0,
+                    dormer_every=2):
+        """pass 3 hero front (review 3.1, KF36): 9 bays by 5 floors; ground floor 1.4x the upper floor height;
+        windows 1.9x as tall as wide; three window types placed by rule, not hash: the piano nobile (floor 1) has
+        cornice caps and balconies on bays 3 and 7, floor 2 has pediments, floors 3-4 keystones; the central bay is
+        1.25x wider on every floor; 40-50 % of the rooms lit (the flat rule, clustered), each with its spill.
+        Returns (x1, eave height)."""
+        mb = self.mb
+        gf_h = 1.4 * fl_h
+        L = nb * pitch + 1.0
+        x1 = x0 + L
+        bx = [x0 + 0.5 + pitch * (i + 0.5) for i in range(nb)]
+        mid = nb // 2
+        z = z0
+        w_g, h_g = min(pitch * 0.5, 2.1), gf_h * 0.70
+        holes = [(x - w_g / 2 * (1.25 if i == mid else 1), x + w_g / 2 * (1.25 if i == mid else 1), z + 0.5, z + 0.5 + h_g)
+                 for i, x in enumerate(bx)]
+        self.wall_with_openings(x0, x1, y, z, z + gf_h, holes, 'wall_rust' if mat == 'wall' else mat)
+        for i, x in enumerate(bx):
+            a, b_, c, d = holes[i]
+            lit = h(bid, 0.0, i // 2, 1.7) < lit_p + 0.10
+            self.window(x, y, c, b_ - a, d - c, lit, int(h(bid, 0, i, 2.2) * 4) % 4, bid, 0, style='cap')
+        mb.box('trim', x0, x1, y - 0.24, y, z + gf_h - 0.2, z + gf_h + 0.06, 'swetb')
+        self.shadow_strip(x0, x1, y, z + gf_h - 0.2, 0.55)
+        z += gf_h
+        for f in range(1, floors):
+            ww = min(pitch * 0.34, 1.40) * (0.92 if f >= 3 else 1.0)
+            wh = 1.9 * ww * (1.06 if f == 1 else 1.0)
+            sill = z + (fl_h - wh) * 0.45
+            style = 'cap' if f == 1 else ('ped' if f == 2 else 'key')
+            holes = []
+            for i, x in enumerate(bx):
+                wi = ww * (1.25 if i == mid else 1.0)
+                holes.append((x - wi / 2, x + wi / 2, sill, sill + wh))
+            self.wall_with_openings(x0, x1, y, z, z + fl_h, holes, mat)
+            for i, x in enumerate(bx):
+                lit = h(bid, f, i // 2, 1.7) < lit_p
+                self.window(x, y, sill, holes[i][1] - holes[i][0], wh, lit, int(h(bid, f, i, 2.2) * 4) % 4, bid, f,
+                            style=style, box=(f == 2 and i in (1, 5)))
+            if f == 1:
+                for i in (2, 6):
+                    self.balcony(bx[i] - pitch * 0.42, bx[i] + pitch * 0.42, y, sill, bid, f)
+            if f < floors - 1:
+                mb.box('trim', x0, x1, y - 0.12, y, z + fl_h - 0.07, z + fl_h + 0.09, 'swetb')
+                self.shadow_strip(x0, x1, y, z + fl_h - 0.07, 0.25)
+            z += fl_h
+        k = 0
+        zz = z0 + gf_h
+        while zz < z - 0.3:
+            wq = 0.75 if k % 2 == 0 else 0.45
+            mb.box('trim', x0, x0 + wq, y - 0.04, y, zz, zz + 0.46, 'swetb')
+            mb.box('trim', x1 - wq, x1, y - 0.04, y, zz, zz + 0.46, 'swetb')
+            zz += 0.5
+            k += 1
+        mb.quad(mat, (x0, y + depth, z0), (x0, y, z0), (x0, y, z), (x0, y + depth, z))
+        mb.quad(mat, (x1, y, z0), (x1, y + depth, z0), (x1, y + depth, z), (x1, y, z))
+        mb.box('trim', x0 - 0.1, x1 + 0.1, y - 0.18, y, z, z + 0.25, 'swetb')
+        mb.box('trim', x0 - 0.2, x1 + 0.2, y - 0.42, y, z + 0.25, z + 0.42, 'swetb')
+        mb.box('trim', x0 - 0.3, x1 + 0.3, y - 0.70, y, z + 0.42, z + 0.66, 'swetb')
+        xm = x0
+        while xm < x1:
+            mb.box('trim', xm, xm + 0.14, y - 0.66, y - 0.42, z + 0.30, z + 0.42, 'swetb')
+            xm += 0.8
+        self.shadow_strip(x0, x1, y, z, 0.9)
+        z += 0.66
+        self.mansard(bid, x0 - 0.3, x1 + 0.3, y - 0.5, z, depth + 0.5, bx, pitch, dormer_every, lit_p)
+        return x1, z
+
     def mansard(self, bid, x0, x1, y, z, depth, bx, pb, every, lit_p):
         """lower slope 70 deg (5.2 m tall, slate), upper slope 20 deg to a ridge, zinc roll at the break; dormers
         with gabled roofs on every second bay; chimneys on the party walls"""
@@ -650,7 +764,8 @@ class Kit:
     def tree(self, x, y, z, design, scale=1.0):
         """4 designs (limb count, crown width, height): limbs are tapered square cylinders; clumps sit on a shell
         round the limb ends; each clump is a flattened icosphere (subdiv 1) 0.9-1.5 m"""
-        D4 = [(3, 3.2, 8.5), (4, 3.8, 9.5), (5, 4.2, 10.5), (4, 3.0, 8.0)]
+        D4 = [(3, 3.2, 8.5), (4, 3.8, 9.5), (5, 4.2, 10.5), (4, 3.0, 8.0), (3, 2.3, 12.0)]
+        # pass 3: design 4 is a second species (tall, narrow): the caller makes every third tree one (review 3.3)
         nl, cr, ht = D4[design]
         cr *= scale; ht *= scale
         mb = self.mb
@@ -675,7 +790,7 @@ class Kit:
             limb(fork, e, 0.13 * scale, 0.06 * scale)
             ends.append(e)
         centre = np.array([x, y, z + ht * 0.72])
-        n = int(44 + 7 * nl)
+        n = int((44 + 7 * nl) * 0.67)        # pass 3: a third fewer clumps
         GA = math.pi * (3 - math.sqrt(5))
         pts = []
         for i in range(n):
@@ -685,7 +800,7 @@ class Kit:
             a = i * GA + design
             lobe = 0.78 + 0.44 * h(design, i, 8.1)        # crown lobes: the shell radius varies +-22 %
             p = centre + lobe * np.array([cr * rr * math.cos(a), cr * 0.85 * rr * math.sin(a), cr * 0.70 * zz])
-            pts.append((p, 0.70 + 0.50 * h(design, i, 3.7)))
+            pts.append((p, (0.65 + 0.70 * h(design, i, 3.7)) * 1.15))     # pass 3: +-35 %, 15 % bigger (fewer)
         for e in ends:
             pts.append((np.array(e), 1.2))
         return pts
@@ -696,7 +811,8 @@ class Kit:
         mats['room_side'] = M['room']
         obs = self.mb.build(name, mats, coll=coll)
         for aq, nm, mat in ((self.glass, 'glass', M['glass']), (self.room, 'room', M['room']),
-                            (self.rail, 'rail', M['rail']), (self.shadow, 'shadow', M['shadow'])):
+                            (self.rail, 'rail', M['rail']), (self.shadow, 'shadow', M['shadow']),
+                            (self.spillq, 'spill', M.get('spill') or spill_mat())):
             ob = aq.build('%s_%s' % (name, nm), mat, coll=coll)
             if ob:
                 obs.append(ob)

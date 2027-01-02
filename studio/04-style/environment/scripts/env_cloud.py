@@ -250,9 +250,11 @@ def bake():
     nz = Nl[:, 2]
     # cavity: the field blurred 24 m is negative in the creases between heads; creases go one value step darker so
     # each head separates from the next (KF07's dark seams between lit caps)
-    cav = np.clip(-sample(gaussian_filter(F, 3.0), V, xs, ys, zs) / 14.0, 0.0, 1.0)
-    t = (0.50 * np.clip(Nl @ key, 0, 1) * vis + 0.45 * np.clip(nz, 0, 1) * (0.5 + 0.5 * vis) + 0.10 * (1.0 - ao)) * (1.0 - 0.35 * cav)
-    tn = (0.55 * np.clip(Nl @ moon, 0, 1) * vism + 0.35 * np.clip(nz, 0, 1) + 0.10 * (1.0 - ao)) * (1.0 - 0.35 * cav)
+    # pass 3 (review 2.3): the cavity blurred 40 m (sigma 5 voxels, was 3) and clamped to one ramp step (0.18, was
+    # 0.35): soft mauve planes between heads, not hard blue bruises
+    cav = np.clip(-sample(gaussian_filter(F, 5.0), V, xs, ys, zs) / 14.0, 0.0, 1.0)
+    t = (0.50 * np.clip(Nl @ key, 0, 1) * vis + 0.45 * np.clip(nz, 0, 1) * (0.5 + 0.5 * vis) + 0.10 * (1.0 - ao)) * (1.0 - 0.18 * cav)
+    tn = (0.55 * np.clip(Nl @ moon, 0, 1) * vism + 0.35 * np.clip(nz, 0, 1) + 0.10 * (1.0 - ao)) * (1.0 - 0.18 * cav)
 
     def stretch(x):
         lo, hi = np.percentile(x, 2.0), np.percentile(x, 98.5)
@@ -291,6 +293,17 @@ def bake():
     th = np.arccos(np.clip((d @ ax) / dl, -1, 1))
     su = phi * rr * np.maximum(np.sin(th), 0.15)
     sv = th * rr
+    # pass 3 (review 2.3): silhouette-following strokes only in each head's outer 25 % band as the cameras see it
+    # (th > 60 deg from the head's view axis); the interior takes broad up-left diagonal dabs (35 deg) at 2x size
+    # (coordinates halved), so the big lobes stop showing concentric thumbprint swirls
+    ax_flat = dvec(VIEW_B, 0.0)
+    e_r = np.cross(ax_flat, [0, 0, 1.0]); e_r /= np.linalg.norm(e_r)
+    a35 = math.radians(35.0)
+    du_ = np.cos(a35) * e_r + np.sin(a35) * np.array([0, 0, 1.0])
+    dv_ = -np.sin(a35) * e_r + np.cos(a35) * np.array([0, 0, 1.0])
+    interior = th < math.radians(60.0)
+    su = np.where(interior, 0.5 * (V @ du_), su)
+    sv = np.where(interior, 0.5 * (V @ dv_), sv)
     # the flat base: strokes lie flat along the wind (bearing 40 -> 220, the sky streaks' direction), not radial
     wb = math.radians(40.0)
     under_side = Nv[:, 2] < -0.35
@@ -304,7 +317,9 @@ def bake():
     arc = np.arctan2(V[:, 1], V[:, 0]) * 900.0
     su = np.where(band, arc, su)
     sv = np.where(band, V[:, 2], sv)
-    np.savez(NPZ, V=V.astype(np.float32), T=T.astype(np.int32), N=Nv.astype(np.float32), t=t.astype(np.float32),
+    gens = np.array([hd[4] if len(hd) > 4 else 0 for hd in heads])
+    wisp = (gens[hid] == 4).astype(np.float32)
+    np.savez(NPZ, wisp=wisp, V=V.astype(np.float32), T=T.astype(np.int32), N=Nv.astype(np.float32), t=t.astype(np.float32),
              tn=tn.astype(np.float32), under=under.astype(np.float32), su=su.astype(np.float32),
              sv=sv.astype(np.float32), heads=np.array(heads, np.float32))
     top = V[:, 2].max()

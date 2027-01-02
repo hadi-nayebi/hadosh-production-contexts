@@ -23,7 +23,8 @@ def skeleton(d):
     J['chest'] = np.array([0, -0.010 * st * B, cz - 0.167 * B])
     J['neck_base'] = np.array([0, (0.02 - 0.03 * st) * B, cz - 0.071 * B])
     # the head sinks 0.10 h into the collar line (short stylised neck; the figure's real height is H - 0.1 h)
-    J['neck_top'] = np.array([0, 0.05 * h - 0.055 * st * B, H - h + 0.2 * h - 0.10 * h - 0.01 * st * B])
+    # pass 3: sinks 0.21 h (was 0.10 h): the visible neck falls from ~0.45 h to ~0.25 h (review 1.1)
+    J['neck_top'] = np.array([0, 0.05 * h - 0.055 * st * B, H - h + 0.2 * h - 0.21 * h - 0.01 * st * B])
     J['cz'] = cz
     J['head_top'] = J['neck_top'] + np.array([0, 0, 0.8 * h])
     sw = b['sw'] * B
@@ -31,7 +32,7 @@ def skeleton(d):
         sh = np.array([sx * sw, 0.012 * B - 0.02 * st * B, cz - 0.106 * B - 0.004 * st * B])
         a = math.radians(b.get('arm_angle', 54))
         up_len = 0.233 * B * b.get('armf', 1.0)
-        fo_len = 0.200 * B * b.get('armf', 1.0)
+        fo_len = 0.200 * B * b.get('armf', 1.0) * b.get('foref', 1.0)   # pass 3: 'foref' shortens the forearm alone
         d1 = nrm([sx * math.cos(a), 0.0, -math.sin(a)])
         el = sh + d1 * up_len + np.array([0, 0.03 * B, 0])
         el = sh + nrm(el - sh) * up_len

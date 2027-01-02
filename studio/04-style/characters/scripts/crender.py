@@ -10,7 +10,7 @@ from mathutils import Vector, Matrix
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cmat
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-BLEND = os.path.join(ROOT, 'blend')
+BLEND = os.environ.get('P3_BLEND_OUT') or os.path.join(ROOT, 'blend')
 TMP = os.path.join(ROOT, 'tmp')
 
 

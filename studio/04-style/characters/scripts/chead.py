@@ -31,6 +31,22 @@ def head_sdf(hp, sockets=True):
         d = smin(d, sd_ellipsoid(p, (0, ns[0], ns[1]), ns[2:5]), 0.045)
         # nose bridge: soft ridge from the brows to the tip
         d = smin(d, sd_capsule(p, (0, ns[0] + 0.045, ns[1] + 0.14), (0, ns[0] + 0.015, ns[1] + 0.02), ns[2] * 0.45), 0.05)
+        if hp.get('nose_tip', 0) > 0:
+            # pass 3: a nose TIP (review 1.1: 'a dot nose'): a small ball at the front-low end of the nose mass,
+            # 0.55 of the nose depth forward and 0.35 of its height down, so the tip turns up and catches light
+            r = hp['nose_tip']
+            d = smin(d, sd_ellipsoid(p, (0, ns[0] - ns[3] * 0.62, ns[1] - ns[4] * 0.35), (r * 1.15, r, r * 0.95)), 0.022)
+        if hp.get('lips', 0) > 0:
+            # pass 3: upper and lower lip shapes on the face front (the face ellipsoid's front y at the lip height,
+            # set 0.010 in so only the front half bulges); the lower lip fuller
+            mz, mw = hp['mouth']
+            fa = hp['face']; lk = hp['lips']
+            def fy(z):
+                t = np.clip((z - fa[4]) / fa[2], -0.999, 0.999)
+                return fa[3] - fa[1] * math.sqrt(1 - t * t)
+            zu, zl = mz + 0.020, mz - 0.024
+            d = smin(d, sd_ellipsoid(p, (0, fy(zu) + 0.010, zu), (mw * 0.44, 0.022 * lk, 0.013 * lk)), 0.014)
+            d = smin(d, sd_ellipsoid(p, (0, fy(zl) + 0.010, zl), (mw * 0.38, 0.026 * lk, 0.017 * lk)), 0.016)
         if hp.get('brow_ridge', 0) > 0:
             br = hp['brow_ridge']
             d = smin(d, sd_capsule(p, (-0.2, hp['eye'][1] - 0.02, hp['eye'][2] + 0.11),
@@ -86,9 +102,16 @@ def build_head(d, coll, W):
     ck = hp['cheek']
     ex, ey, ez, er = hp['eye']
     for sx in (-1, 1):
-        c = np.array([sx * (ex + 0.03), ey - 0.02, ez - 0.13])
-        w = np.exp(-np.sum(((V - c) / np.array([0.085, 0.09, 0.065])) ** 2, 1)) * hp.get('blush', 0.3)
+        # pass 3 blush rule (review 1.1): #E79A8F at 35 %, a soft oval 0.18 of face width (0.13 h across) at the
+        # outer eye corner, a little below it
+        c = np.array([sx * (ex + er * 0.55), ey - 0.02, ez - er * 1.45])
+        w = np.exp(-np.sum(((V - c) / np.array([0.068, 0.09, 0.046])) ** 2, 1)) * hp.get('blush', 0.3)
         col = col * (1 - w[:, None]) + blush * w[:, None]
+    # warm shadow under the nose tip (review 1.1): skin x (0.82, 0.62, 0.58) at 40 %, a 0.045 x 0.02 oval
+    nsv = hp['nose']
+    c = np.array([0.0, nsv[0] - nsv[3] * 0.2, nsv[1] - nsv[4] * 1.05])
+    w = np.exp(-np.sum(((V - c) / np.array([0.045, 0.05, 0.020])) ** 2, 1)) * 0.40
+    col = col * (1 - w[:, None]) + (skin * np.array([0.82, 0.62, 0.58])) * w[:, None]
     ns = hp['nose']
     c = np.array([0, ns[0] - ns[3] * 0.6, ns[1]])
     w = np.exp(-np.sum(((V - c) / 0.05) ** 2, 1)) * hp.get('blush', 0.3) * 0.7

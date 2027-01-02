@@ -22,10 +22,34 @@ HEAD_M.update(face=(0.355, 0.34, 0.31, -0.08, 0.35), chin=(0.15, 0.13, 0.11, -0.
               jaw=(0.24, -0.06, 0.17, 0.12), cheek=(0.20, -0.18, 0.31, 0.11), neck=(0.17, 0, 0.0),
               nose=(-0.41, 0.37, 0.050, 0.055, 0.065), eye=(0.17, -0.30, 0.47, 0.072), mouth=(0.20, 0.16),
               blush=0.18, lip_amt=0.30, smile0=0.006, lid_up=(33, 96), lid_lean=3, brow=(1.25, 1.05, 0.0), brow_ridge=0.05)
+HEAD_F_V3 = copy.deepcopy(HEAD_F)
+HEAD_M_V3 = copy.deepcopy(HEAD_M)
+
+# ---- pass 3: heads fitted by overlay to the front and side reference drawings (cref.py, bake/heads_fit.json),
+# then the features the review lists (each with its reason):
+import json as _json
+import os as _os
+_FIT = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'bake', 'heads_fit.json')
+if _os.path.exists(_FIT):
+    _fit = _json.load(open(_FIT))
+    for _k, _hd in (('female', HEAD_F), ('male', HEAD_M)):
+        if _k in _fit:
+            _hd.update({kk: tuple(vv) for kk, vv in _fit[_k]['hp'].items()})
+# eyes: KF01's eyes are 0.17 h tall for the women (radius 0.088), 0.15 h for the men
+HEAD_F.update(eye=(0.165, -0.30, 0.475, 0.088), mouth=(0.200, 0.19), lip_amt=0.45, smile0=0.012,
+              blush=0.50, blush_col='#E79A8F', nose_tip=0.030, lips=1.0)
+# (blush 0.50, not the review's 35 %: at 35 % the pre-lit skin and the Kuwahara averaged it away in the close-up)
+HEAD_M.update(eye=(0.170, -0.30, 0.470, 0.078), mouth=(0.205, 0.195), lip_amt=0.32, blush=0.20, nose_tip=0.036, lips=0.7)
 HEAD_CHILD = copy.deepcopy(HEAD_F)
-HEAD_CHILD.update(cran=(0.42, 0.45, 0.44, 0.03, 0.60), face=(0.31, 0.31, 0.27, -0.08, 0.35), chin=(0.11, 0.11, 0.09, -0.19, 0.11),
-                  cheek=(0.19, -0.18, 0.30, 0.13), neck=(0.13, 0, 0.0), nose=(-0.40, 0.36, 0.036, 0.04, 0.045),
-                  eye=(0.17, -0.30, 0.46, 0.086), mouth=(0.20, 0.14), blush=0.32, lip_amt=0.35, brow=(0.85, 0.95, 0.02))
+# child (1:4.2): the fitted female head with a bigger cranium (x1.04), a smaller lower face (x0.93), chin (x0.78) and
+# nose (x0.85), bigger eyes: the usual child proportions, applied as ratios so the child follows the drawing too
+_c = HEAD_CHILD
+HEAD_CHILD.update(cran=tuple(v * (1.04 if i < 3 else 1.0) for i, v in enumerate(_c['cran'])),
+                  face=tuple(v * (0.93 if i < 3 else 1.0) for i, v in enumerate(_c['face'])),
+                  chin=tuple(v * (0.78 if i < 3 else 1.0) for i, v in enumerate(_c['chin'])),
+                  nose=tuple(v * (0.85 if i >= 2 else 1.0) for i, v in enumerate(_c['nose'])),
+                  neck=(_c['neck'][0] * 0.85, 0, 0.0), eye=(0.17, -0.30, 0.46, 0.094), mouth=(0.20, 0.15), blush=0.34,
+                  lip_amt=0.35, brow=(0.85, 0.95, 0.02), nose_tip=0.024)
 
 
 def head(base, **kw):
@@ -51,7 +75,9 @@ TORSO_CHILD = [(z, rx * 1.02, f * 1.08, b * 1.05, e) for (z, rx, f, b, e) in TOR
 
 BUILD_SLIM_F = dict(sw=0.102, torso=TORSO_SLIM_F, arm=(0.044, 0.038, 0.037, 0.031), pelvis=(0.098, 0.058, 0.064), handf=1.1,
                     leg=(0.066, 0.046, 0.048, 0.044), hipw=0.050)
-BUILD_MED_F = dict(sw=0.105, torso=TORSO_MED_F, arm=(0.046, 0.040, 0.039, 0.032), pelvis=(0.104, 0.062, 0.070), handf=1.1,
+# pass 3 (review 1.3: 'the mother passing the dish shows long thin forearms'): forearm 7 % shorter, wrist and
+# forearm girth +10 %
+BUILD_MED_F = dict(sw=0.105, torso=TORSO_MED_F, arm=(0.046, 0.043, 0.043, 0.035), pelvis=(0.104, 0.062, 0.070), handf=1.1, foref=0.93,
                    leg=(0.070, 0.048, 0.050, 0.045), hipw=0.053)
 BUILD_M = dict(sw=0.118, torso=TORSO_M, arm=(0.052, 0.045, 0.045, 0.036), pelvis=(0.112, 0.064, 0.068), handf=1.08,
                leg=(0.072, 0.052, 0.054, 0.050), hipw=0.056)
@@ -65,14 +91,14 @@ BUILD_CHILD = dict(sw=0.098, torso=TORSO_CHILD, arm=(0.046, 0.040, 0.039, 0.033)
 CAST = {}
 
 CAST['her'] = dict(
-    name='her', role='the lead (KF01 window, KF12 next window; R84-2 bob)', H=1.62, hr=5.5, build=BUILD_SLIM_F,
+    name='her', role='the lead (KF01 window, KF12 next window; R84-2 bob)', H=1.62, hr=5.0, build=BUILD_SLIM_F,
     head=head(HEAD_F, skin='#EDBFA0', iris='#5A3424', iris_lo='#9A6A48', lip='#B8585E', blush_col='#E27A70'),
     hair=dict(style='bob', col='#2A1A16', hi='#8A5A46', part=1.0, length_deg=134),
     top=dict(kind='jumper', col='#5E8C7E', hem=0.42),
     bottom=dict(kind='trousers', col='#3C4360'), shoes=dict(col='#5A3A2A'), glasses=None)
 
 CAST['neighbour'] = dict(
-    name='neighbour', role='balcony phone call (KF12: top knot, pink knit, plum A-line skirt)', H=1.65, hr=5.5, build=BUILD_MED_F,
+    name='neighbour', role='balcony phone call (KF12: top knot, pink knit, plum A-line skirt)', H=1.65, hr=5.0, build=BUILD_MED_F,
     head=head(HEAD_F, skin='#B97E5C', iris='#2E1C14', iris_lo='#6A4430', lip='#8E4046', blush_col='#C8605A', blush=0.26,
               cheek=(0.19, -0.19, 0.30, 0.125), eye=(0.165, -0.30, 0.47, 0.078), lid_lean=12),
     hair=dict(style='bun', col='#1E1616', hi='#6A5050', bun_th=10, bun_r=0.11,
@@ -81,7 +107,7 @@ CAST['neighbour'] = dict(
     bottom=dict(kind='skirt', col='#5A3550', hem_zb=0.74, flare=1.5), shoes=dict(col='#2E2428', height=0.042), glasses=None)
 
 CAST['grandfather'] = dict(
-    name='grandfather', role='reads a page into lamp light (the printout); no beard', H=1.70, hr=5.5, build=BUILD_ROUND,
+    name='grandfather', role='reads a page into lamp light (the printout); no beard', H=1.70, hr=5.0, build=BUILD_ROUND,
     head=head(HEAD_M, skin='#E2A88E', iris='#4A5A6A', iris_lo='#8098A8', lip='#A0605A', blush_col='#D87066', blush=0.30, age=1.0,
               nose=(-0.415, 0.36, 0.060, 0.062, 0.072), ears=1.2, brow=(1.5, 1.1, 0.03), eye=(0.17, -0.30, 0.47, 0.068)),
     hair=dict(style='bald_sides', col='#BEB8B0', hi='#F0ECE6'),
@@ -90,14 +116,14 @@ CAST['grandfather'] = dict(
     bottom=dict(kind='trousers', col='#6A6A72'), shoes=dict(col='#3E302A'), glasses=dict(shape='round', col='#8A6A3A'))
 
 CAST['father'] = dict(
-    name='father', role='family dinner, receives the dish (line 38)', H=1.80, hr=5.5, build=BUILD_M,
+    name='father', role='family dinner, receives the dish (line 38)', H=1.80, hr=5.0, build=BUILD_M,
     head=head(HEAD_M, skin='#C58E6A', iris='#3A2618', iris_lo='#7A5034', lip='#94564A', blush_col='#C06A58'),
     hair=dict(style='short', col='#2A1E1C', hi='#7A5A4A', part=1.0, lift=0.035),
     top=dict(kind='shirt', col='#B05A3C', sleeve='rolled', hem=0.43),
     bottom=dict(kind='trousers', col='#3A4258'), shoes=dict(col='#2E2622'), glasses=None)
 
 CAST['mother'] = dict(
-    name='mother', role='family dinner, passes the dish; speaks into her phone in line 15', H=1.65, hr=5.5, build=BUILD_MED_F,
+    name='mother', role='family dinner, passes the dish; speaks into her phone in line 15', H=1.65, hr=5.0, build=BUILD_MED_F,
     head=head(HEAD_F, skin='#D9A07E', iris='#4A2E20', iris_lo='#8A5A3C', lip='#A44E52', blush_col='#D46A62',
               face=(0.335, 0.335, 0.30, -0.08, 0.355), eye=(0.165, -0.30, 0.47, 0.077)),
     hair=dict(style='ponytail', col='#5A2E22', hi='#B0705A', tie_th=84, tail_len=0.62),
@@ -105,7 +131,7 @@ CAST['mother'] = dict(
     bottom=dict(kind='trousers', col='#5A5660'), shoes=dict(col='#3A2E30'), glasses=None)
 
 CAST['son'] = dict(
-    name='son', role='family dinner, his phone writes back (line 38)', H=1.34, hr=4.5, build=BUILD_CHILD,
+    name='son', role='family dinner, his phone writes back (line 38)', H=1.34, hr=4.2, build=BUILD_CHILD,
     head=head(HEAD_CHILD, skin='#C9946E', iris='#3A2418', iris_lo='#7A5030', lip='#A05A50', blush_col='#D06A5A'),
     hair=dict(style='curls', col='#3A2820', hi='#8A6048'),
     top=dict(kind='hoodie', col='#E0AE3E', hem=0.44, neck_r=0.05),
@@ -113,7 +139,7 @@ CAST['son'] = dict(
 
 CAST['team_writer'] = dict(
     name='team_writer', role='2017 team: writes "cup" on the board (KF26: auburn messy bun, round glasses, plum knit over a white collar)',
-    H=1.64, hr=5.5, build=BUILD_SLIM_F,
+    H=1.64, hr=5.0, build=BUILD_SLIM_F,
     head=head(HEAD_F, skin='#F0C2A4', iris='#4E6A50', iris_lo='#8AA884', lip='#B05A5E', blush_col='#E27A70', blush=0.38,
               freckles='#B07050', eye=(0.165, -0.30, 0.47, 0.078)),
     hair=dict(style='bun', col='#9A4A2A', hi='#E8A070', bun_th=28, bun_r=0.13,
@@ -122,7 +148,7 @@ CAST['team_writer'] = dict(
     bottom=dict(kind='trousers', col='#33343F'), shoes=dict(col='#3A2E2A'), glasses=dict(shape='round', col='#B08A50'))
 
 CAST['team_reader'] = dict(
-    name='team_reader', role='2017 team: reads the printout at the open window', H=1.78, hr=5.5, build=BUILD_LEAN_M,
+    name='team_reader', role='2017 team: reads the printout at the open window', H=1.78, hr=5.0, build=BUILD_LEAN_M,
     head=head(HEAD_M, skin='#D8A27E', iris='#3A2A1E', iris_lo='#7A5A3E', lip='#9A5A50', blush_col='#C86A58',
               face=(0.34, 0.33, 0.31, -0.08, 0.35)),
     hair=dict(style='short', col='#3A2A22', hi='#9A7A60', part=-1.0, lift=0.045, wave=0.008),
@@ -130,7 +156,7 @@ CAST['team_reader'] = dict(
     bottom=dict(kind='trousers', col='#5E4E44'), shoes=dict(col='#3A2C26'), glasses=None)
 
 CAST['team_coder'] = dict(
-    name='team_coder', role='2017 team: at the desk by the board', H=1.74, hr=5.5, build=BUILD_M,
+    name='team_coder', role='2017 team: at the desk by the board', H=1.74, hr=5.0, build=BUILD_M,
     head=head(HEAD_M, skin='#8E5E44', iris='#2A1A14', iris_lo='#5A3A28', lip='#6E3A36', blush_col='#A85A48', blush=0.16,
               beard_shadow=('#5A3A2C', 0.45)),
     hair=dict(style='short', col='#1E1818', hi='#5A4A48', part=1.0, lift=0.02, cap=0.03,
