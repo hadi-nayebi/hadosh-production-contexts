@@ -1,0 +1,68 @@
+{
+  "files": {
+    "Film": {
+      "name": "Direction-Chapter-02-Concept-Space-R11.mp4",
+      "link": "https://drive.google.com/file/d/1wIWLYfLC__FCviTt6rq90qtsnhvyXUGo/view?usp=drivesdk",
+      "bytes": 95130398,
+      "sha256": "4a7fcab40541b291c1bc4d2515ff36cfad97c2cb0265e9889616746fdef31691"
+    },
+    "Scene": {
+      "name": "Direction-Chapter-02-R11-Scene.zip",
+      "link": "https://drive.google.com/file/d/1sLIwKn08FuVxs2LxQ7eiEJIDnWnaTVHm/view?usp=drivesdk",
+      "bytes": 87229988,
+      "sha256": "c1334de33d41c7e6726e64b336fd4767279290f8b9f9ffee2865de3a0330c720"
+    },
+    "Build": {
+      "name": "Direction-Chapter-02-R11-Build.zip",
+      "link": "https://drive.google.com/file/d/1dSjGFm0xG64ZRvE869RxkSPzhPq-noNg/view?usp=drivesdk",
+      "bytes": 60470753,
+      "sha256": "42982688db08cb31309a0c84bf441313aef70484d2b73716525942cba939f699"
+    },
+    "Sound": {
+      "name": "Direction-Chapter-02-R11-Sound.zip",
+      "link": "https://drive.google.com/file/d/1YSQzPTBQfvRUNbOoBMOZGL261YB-DjLx/view?usp=drivesdk",
+      "bytes": 66091140,
+      "sha256": "67733127bd89ddb85f5f0b9bb559a3192ca5605e964b259fcf021fa5b19f4874"
+    }
+  },
+  "folder": "https://drive.google.com/drive/folders/1eyQkvhhnyooiGamXr6pEj7EYsfFMA95h",
+  "visibility": "private",
+  "verified": [
+    "Drive parent ID, private sharing, byte count and SHA-256",
+    "ZIP CRC and SHA-256 of 142 unpacked files",
+    "Playback timestamps and decoded frame count",
+    "Full digital listening encode matched muxed AAC",
+    "Fresh build and relocated scene",
+    "Recovered all 37 windows and rejoined the MP4 with identical SHA-256"
+  ],
+  "relocated_frames": [
+    1,
+    1716,
+    3068,
+    4180,
+    4970,
+    4971,
+    5170,
+    5653,
+    5948,
+    6156,
+    6760,
+    6911,
+    7100,
+    7148,
+    7221,
+    7445,
+    7503,
+    7650,
+    8270,
+    8985,
+    9171,
+    9360,
+    9656,
+    9657,
+    10761,
+    11325,
+    12109,
+    12470
+  ]
+}
