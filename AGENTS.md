@@ -60,6 +60,11 @@ The post-R8 draft kept the same route and expanded to 433 words. It is withdrawn
 
 Before sharing a read, record the first line that makes the central question matter, the purpose of each question, what the picture can carry alone and the handoff into the existing concept-space close. Check the actual word and question counts against the equivalent recorded window, including pauses. Also count the entire resulting unit, without double-counting the recap or dropping the continuation. Explain any extra time by what the viewer learns. Keep the distinction between a group average and a step between averages. Do not use a selected example as proof of a learned universal direction.
 
+
+### Reading across unit boundaries
+
+When continuing a draft into neighboring units, determine which saved versions supply the surrounding words. Distinguish the standalone unit scripts in the source assembly from the recorded Chapter 2 cut and from any unrecorded proposal. Where they differ, establish the reference explicitly before presenting a combined read. If the request is transcript only, keep provenance in the review record and quote the selected surrounding lines exactly. Compare each excerpt with its cue text, including punctuation that changes delivery. Never infer whole-unit identity from a matching opening. The neighborhood and cave belong to Unit 7. A reading assembled for comparison does not replace a recording or establish editorial approval.
+
 # Quadrillions film
 
 This branch builds the November Unit One film from the supplied Google Drive production batch. Use a cloud workspace and the GitHub connection. Hadi's personal laptop is outside this workflow. Keep remote commands noninteractive and bounded. Record an executable checkpoint on this branch after verifying each major increment so another session can resume.
