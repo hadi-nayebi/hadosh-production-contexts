@@ -1,0 +1,108 @@
+{
+  "reference": "Full private listening encode of the frozen chapter master",
+  "codec": "AAC",
+  "nominal_bitrate_bps": 256000,
+  "aac_packet_payload_sha256": "dc859891fc988e2000f2ba30d9c718f7b293ffc27aa5e29293540b8e0684aca4",
+  "master_flac_sha256": "19c58e068e6b1b655d105fd03aa9f0ccf1b0de65319c0361dd0fbb429fa8c7d4",
+  "frames": 12470,
+  "sample_rate": 48000,
+  "samples_per_channel": 19952000,
+  "auditioned_seconds": [
+    [
+      0,
+      20
+    ],
+    [
+      19,
+      39
+    ],
+    [
+      38,
+      58
+    ],
+    [
+      57,
+      77
+    ],
+    [
+      76,
+      96
+    ],
+    [
+      95,
+      115
+    ],
+    [
+      114,
+      134
+    ],
+    [
+      133,
+      153
+    ],
+    [
+      152,
+      172
+    ],
+    [
+      171,
+      191
+    ],
+    [
+      190,
+      210
+    ],
+    [
+      209,
+      229
+    ],
+    [
+      228,
+      248
+    ],
+    [
+      247,
+      267
+    ],
+    [
+      266,
+      286
+    ],
+    [
+      285,
+      305
+    ],
+    [
+      304,
+      324
+    ],
+    [
+      323,
+      343
+    ],
+    [
+      342,
+      362
+    ],
+    [
+      361,
+      381
+    ],
+    [
+      380,
+      400
+    ],
+    [
+      399,
+      415.6666666666667
+    ]
+  ],
+  "comparison": "ffmpeg -v error -i FILM.mp4 -map 0:a:0 -c copy -f hash -hash sha256 -",
+  "findings": [
+    "No music restart heard at the reported joins or the former unit boundaries.",
+    "The source release near 3 minutes 33 seconds continues beneath the narration.",
+    "The final question about the brick house keeps the opening consonant of from intact.",
+    "The original Unit 6 ending, revised neighborhood, mansion answer, patrol return and Unit 8 opening match the spoken sheet."
+  ],
+  "limit": "Digital review in overlapping segments. No hardware playback test."
+}

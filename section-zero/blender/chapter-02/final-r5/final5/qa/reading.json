@@ -1,0 +1,110 @@
+{
+  "boat_R3": {
+    "start": 43.3,
+    "stop": 84.25,
+    "seconds": 40.95,
+    "words": 127,
+    "questions": 0,
+    "words_in_questions": 0,
+    "seconds_in_voice_cues": 32.98
+  },
+  "clue_R4": {
+    "start": 142.83,
+    "stop": 185.01,
+    "seconds": 42.18,
+    "words": 112,
+    "questions": 4,
+    "words_in_questions": 39,
+    "seconds_in_voice_cues": 33.91
+  },
+  "walls_R4": {
+    "start": 185.01,
+    "stop": 227.34,
+    "seconds": 42.33,
+    "words": 120,
+    "questions": 9,
+    "words_in_questions": 60,
+    "seconds_in_voice_cues": 34.01
+  },
+  "materials_R4": {
+    "start": 185.01,
+    "stop": 250.36,
+    "seconds": 65.35,
+    "words": 190,
+    "questions": 12,
+    "words_in_questions": 97,
+    "seconds_in_voice_cues": 52.59
+  },
+  "scale_R3": {
+    "start": 324.86,
+    "stop": 386.93,
+    "seconds": 62.07,
+    "words": 121,
+    "questions": 1,
+    "words_in_questions": 12,
+    "seconds_in_voice_cues": 43.48
+  },
+  "boat": {
+    "start": 43.3,
+    "stop": 84.25,
+    "seconds": 40.95,
+    "words": 124,
+    "questions": 0,
+    "words_in_questions": 0,
+    "seconds_in_voice_cues": 32.24
+  },
+  "clue": {
+    "start": 142.83,
+    "stop": 185.01,
+    "seconds": 42.18,
+    "words": 110,
+    "questions": 3,
+    "words_in_questions": 25,
+    "seconds_in_voice_cues": 34.0
+  },
+  "walls": {
+    "start": 185.01,
+    "stop": 229.55,
+    "seconds": 44.54,
+    "words": 128,
+    "questions": 1,
+    "words_in_questions": 9,
+    "seconds_in_voice_cues": 37.04
+  },
+  "materials": {
+    "start": 185.01,
+    "stop": 276.34,
+    "seconds": 91.33,
+    "words": 264,
+    "questions": 3,
+    "words_in_questions": 32,
+    "seconds_in_voice_cues": 77.97
+  },
+  "repeats": {
+    "start": 259.55,
+    "stop": 267.43,
+    "seconds": 7.88,
+    "words": 18,
+    "questions": 0,
+    "words_in_questions": 0,
+    "seconds_in_voice_cues": 6.85
+  },
+  "scale": {
+    "start": 372.06,
+    "stop": 434.1333333333333,
+    "seconds": 62.07,
+    "words": 133,
+    "questions": 2,
+    "words_in_questions": 16,
+    "seconds_in_voice_cues": 47.19
+  },
+  "full": {
+    "start": 0,
+    "stop": 434.1333333333333,
+    "seconds": 434.13,
+    "words": 1184,
+    "questions": 13,
+    "words_in_questions": 104,
+    "seconds_in_voice_cues": 344.72
+  }
+}

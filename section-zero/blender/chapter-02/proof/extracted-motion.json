@@ -1,0 +1,164 @@
+{
+    "counts": {
+        "active": 7676,
+        "camera_hold_frames": 170,
+        "curved": 6103,
+        "directions": 13,
+        "inspected_frames": 580,
+        "joined": 7650,
+        "seam_probes": 27,
+        "shared_profiles": 46
+    },
+    "maxima": {
+        "English address": {
+            "frame": 11608.0,
+            "item": "",
+            "max": 4.76837158203125e-07
+        },
+        "English arithmetic mean": {
+            "frame": 11608.0,
+            "item": "",
+            "max": 4.76837158203125e-07
+        },
+        "apex": {
+            "frame": 11294.0,
+            "item": "english",
+            "max": 9.467674679797256e-07
+        },
+        "attached boat": {
+            "frame": 11608.0,
+            "item": "",
+            "max": 0.0
+        },
+        "concept address": {
+            "frame": 11608.0,
+            "item": "age",
+            "max": 0.0
+        },
+        "cone color": {
+            "frame": 11304.0,
+            "item": "concept.boat",
+            "max": 5.738420938428135e-08
+        },
+        "cone profile": {
+            "frame": 11293.0,
+            "item": "concept.wood",
+            "max": 7.684512043359959e-08
+        },
+        "cubic control": {
+            "frame": 1681.0,
+            "item": "boat.hovercraft",
+            "max": 2.384185791015625e-07
+        },
+        "distant hub": {
+            "frame": 11608.0,
+            "item": "",
+            "max": 0.0
+        },
+        "exit apex": {
+            "frame": 11608.0,
+            "item": "english",
+            "max": 4.76837158203125e-07
+        },
+        "exit axis": {
+            "frame": 11608.0,
+            "item": "arrow/concept.wood/head",
+            "max": 1.7881393432617188e-07
+        },
+        "exit color": {
+            "frame": 11608.0,
+            "item": "arrow/concept.age/head",
+            "max": 0.0
+        },
+        "exit grid": {
+            "frame": 11608.0,
+            "item": "",
+            "max": 0.0
+        },
+        "exit grid alpha": {
+            "frame": 11608.0,
+            "item": "",
+            "max": 0.0
+        },
+        "exit label": {
+            "frame": 11608.0,
+            "item": "common origin",
+            "max": 1.9073486328125e-06
+        },
+        "exit label color": {
+            "frame": 11608.0,
+            "item": "English",
+            "max": 0.0
+        },
+        "exit neck": {
+            "frame": 11608.0,
+            "item": "concept.wood",
+            "max": 7.62939453125e-06
+        },
+        "exit origin": {
+            "frame": 11608.0,
+            "item": "concept.age",
+            "max": 1.9073486328125e-06
+        },
+        "exit profile": {
+            "frame": 11608.0,
+            "item": "arrow/concept.wood/shaft",
+            "max": 5.229606124146358e-06
+        },
+        "fixed join": {
+            "frame": 2808.0,
+            "item": "boat.canoe",
+            "max": 0.0
+        },
+        "held camera": {
+            "frame": 11439.0,
+            "item": "",
+            "max": 5.960464477539063e-08
+        },
+        "held lens": {
+            "frame": 11439.0,
+            "item": "",
+            "max": 0.0
+        },
+        "local hub": {
+            "frame": 11608.0,
+            "item": "",
+            "max": 0.0
+        },
+        "neck separation": {
+            "frame": 11289.0,
+            "item": "concept.wood",
+            "max": 1.077526035587443e-05
+        },
+        "seed approach": {
+            "frame": 8312.0,
+            "item": "",
+            "max": 3.302392959092515e-08
+        },
+        "seed landing": {
+            "frame": 8314.25,
+            "item": "",
+            "max": 1.1920928955078125e-07
+        },
+        "seed symmetry": {
+            "frame": 8312.0,
+            "item": "",
+            "max": 0.0
+        },
+        "shaft origin": {
+            "frame": 11137.0,
+            "item": "concept.boat",
+            "max": 9.231567403844565e-07
+        },
+        "shared green": {
+            "frame": 5152.0,
+            "item": "",
+            "max": 0.0
+        },
+        "shared reading": {
+            "frame": 5152.0,
+            "item": "",
+            "max": 0.0
+        }
+    }
+}

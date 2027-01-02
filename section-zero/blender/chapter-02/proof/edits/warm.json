@@ -1,0 +1,69 @@
+{
+ "scene": "142944fe6c1572038c7d9134009c10bb8359f3a9fd8c18a910ed31e279c19372",
+ "baseline": "c402da107baae146c1a1b1de18efbb31de19caab60d51e2c299c1870058a672d",
+ "settings": {
+  "caption": {
+   "start": 4182,
+   "end": 4196,
+   "offset_px": [
+    0,
+    24
+   ]
+  }
+ },
+ "forecast": {
+  "caption": [
+   [
+    4182,
+    4196
+   ]
+  ]
+ },
+ "encoding": [
+  [
+   4081,
+   4320
+  ]
+ ],
+ "raw_changed": [
+  4182,
+  4183,
+  4184,
+  4185,
+  4186,
+  4187,
+  4188,
+  4189,
+  4190,
+  4191,
+  4192,
+  4193,
+  4194,
+  4195,
+  4196
+ ],
+ "windows": [
+  [
+   4081,
+   4320,
+   0,
+   240,
+   0.19269
+  ]
+ ],
+ "sound": {
+  "codec": "aac",
+  "samples_per_channel": 18572800,
+  "ignored_after_declared_duration": 512,
+  "first_changed": 0,
+  "last_changed": 18572799,
+  "changed_stereo_samples": 18228715,
+  "peak_error_s16": 1180,
+  "peak_at": 15249918,
+  "root_mean_squared_error_s16": 24.59554318810793,
+  "snr_db": 43.645
+ },
+ "changed_packet_count": 161,
+ "sha256": "1fcc30cde05488c21b21d79c40235c7b57609f25f380e1776462988002679e2f",
+ "seconds": 15.7262
+}

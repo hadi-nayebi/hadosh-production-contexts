@@ -1,0 +1,227 @@
+{
+  "samples": 19952000,
+  "frames": 12470,
+  "rate": 48000,
+  "exact_stem_sum": true,
+  "u6_original_cues": 22,
+  "u6_minimum_correlation": 0.9998903238002209,
+  "u7_correct_takes": 22,
+  "cues": 91,
+  "u8_exact": true,
+  "loudness": {
+    "music": {
+      "lufs": -41.1,
+      "range_lu": 2.8,
+      "true_peak_dbtp": -25.7
+    },
+    "master": {
+      "lufs": -15.0,
+      "range_lu": 4.4,
+      "true_peak_dbtp": -1.4
+    }
+  },
+  "clock": {
+    "source_sample_interval": [
+      2155462,
+      22107462
+    ],
+    "source_correlation_windows": 1617,
+    "lowest_correlation": 0.999966877482409,
+    "minimum_at_sample": 10452000,
+    "largest_adjacent_gain_step_db": 0.2348411189411439,
+    "quietest_50ms_after_attack_dbfs": -60.49180054468007,
+    "quietest_start_seconds": 243.3
+  },
+  "minimum_active_margin": {
+    "cue": "B059.1/01",
+    "active_dbfs": -17.589396903222777,
+    "bed_dbfs": -41.862861554506935,
+    "active_margin_db": 24.273464651284158
+  },
+  "transition_windows": [
+    {
+      "seconds": 8.365,
+      "sample": 401520,
+      "bed_dbfs": -42.93329918697787,
+      "encoded_correlation": 0.9999357666738024,
+      "encoded_music_side_correlation": 0.999878584643287
+    },
+    {
+      "seconds": 33.8,
+      "sample": 1622400,
+      "bed_dbfs": -40.0178996293462,
+      "encoded_correlation": 0.999941179670943,
+      "encoded_music_side_correlation": 0.9998739853183308
+    },
+    {
+      "seconds": 56.0,
+      "sample": 2688000,
+      "bed_dbfs": -45.344761782085556,
+      "encoded_correlation": 0.9998753185042258,
+      "encoded_music_side_correlation": 0.9808545770303989
+    },
+    {
+      "seconds": 84.432,
+      "sample": 4052736,
+      "bed_dbfs": -43.25719805892245,
+      "encoded_correlation": 0.9998493458127639,
+      "encoded_music_side_correlation": 0.9997123966520421
+    },
+    {
+      "seconds": 86.0,
+      "sample": 4128000,
+      "bed_dbfs": -41.32883601752169,
+      "encoded_correlation": 0.9998676478231452,
+      "encoded_music_side_correlation": 0.981300875519156
+    },
+    {
+      "seconds": 93.6,
+      "sample": 4492800,
+      "bed_dbfs": -40.426778663475275,
+      "encoded_correlation": 0.9999004224239433,
+      "encoded_music_side_correlation": 0.9998561524354791
+    },
+    {
+      "seconds": 107.0,
+      "sample": 5136000,
+      "bed_dbfs": -42.23271880000862,
+      "encoded_correlation": 0.9998076943842393,
+      "encoded_music_side_correlation": 0.9996062696342115
+    },
+    {
+      "seconds": 113.25,
+      "sample": 5436000,
+      "bed_dbfs": -44.54564458424094,
+      "encoded_correlation": 0.9999793210859724,
+      "encoded_music_side_correlation": 0.9974043623543185
+    },
+    {
+      "seconds": 118.4,
+      "sample": 5683200,
+      "bed_dbfs": -40.22633597401981,
+      "encoded_correlation": 0.9994118522780028,
+      "encoded_music_side_correlation": 0.9903163923362351
+    },
+    {
+      "seconds": 124.3,
+      "sample": 5966400,
+      "bed_dbfs": -47.57607755118131,
+      "encoded_correlation": 0.9999692748254851,
+      "encoded_music_side_correlation": 0.991125940746457
+    },
+    {
+      "seconds": 130.9,
+      "sample": 6283200,
+      "bed_dbfs": -45.38276269410174,
+      "encoded_correlation": 0.9999984246524964,
+      "encoded_music_side_correlation": 0.9996342196182535
+    },
+    {
+      "seconds": 139.4,
+      "sample": 6691200,
+      "bed_dbfs": -41.88344736283368,
+      "encoded_correlation": 0.999992341289968,
+      "encoded_music_side_correlation": 0.9996780384278241
+    },
+    {
+      "seconds": 161.6,
+      "sample": 7756800,
+      "bed_dbfs": -42.16129165424486,
+      "encoded_correlation": 0.9999939049916555,
+      "encoded_music_side_correlation": 0.9997470560276341
+    },
+    {
+      "seconds": 171.8,
+      "sample": 8246400,
+      "bed_dbfs": -41.386361119677126,
+      "encoded_correlation": 0.9998557945799442,
+      "encoded_music_side_correlation": 0.9998240458676307
+    },
+    {
+      "seconds": 172.3,
+      "sample": 8270400,
+      "bed_dbfs": -41.952594898134834,
+      "encoded_correlation": 0.9994506616878472,
+      "encoded_music_side_correlation": 0.9889996576852093
+    },
+    {
+      "seconds": 206.0,
+      "sample": 9888000,
+      "bed_dbfs": -43.36201514575367,
+      "encoded_correlation": 0.9998828358288879,
+      "encoded_music_side_correlation": 0.9698220743665606
+    },
+    {
+      "seconds": 213.75,
+      "sample": 10260000,
+      "bed_dbfs": -49.228341997510384,
+      "encoded_correlation": 0.9999965776528486,
+      "encoded_music_side_correlation": 0.9982842072811475
+    },
+    {
+      "seconds": 238.3,
+      "sample": 11438400,
+      "bed_dbfs": -47.769163118859225,
+      "encoded_correlation": 0.9996559414254241,
+      "encoded_music_side_correlation": 0.9657355794211795
+    },
+    {
+      "seconds": 253.3,
+      "sample": 12158400,
+      "bed_dbfs": -52.762208228276954,
+      "encoded_correlation": 0.9998101778608888,
+      "encoded_music_side_correlation": 0.9699330518626967
+    },
+    {
+      "seconds": 301.8,
+      "sample": 14486400,
+      "bed_dbfs": -45.646535836146,
+      "encoded_correlation": 0.9999965141139115,
+      "encoded_music_side_correlation": 0.9978719106388974
+    },
+    {
+      "seconds": 304.9,
+      "sample": 14635200,
+      "bed_dbfs": -44.87308547719276,
+      "encoded_correlation": 0.9999839625253536,
+      "encoded_music_side_correlation": 0.9994953758697294
+    },
+    {
+      "seconds": 305.533333,
+      "sample": 14665600,
+      "bed_dbfs": -45.91516409044539,
+      "encoded_correlation": 0.9998702100065461,
+      "encoded_music_side_correlation": 0.9997606030325971
+    },
+    {
+      "seconds": 306.296667,
+      "sample": 14702240,
+      "bed_dbfs": -45.149122862368856,
+      "encoded_correlation": 0.9997086420039574,
+      "encoded_music_side_correlation": 0.9835968338901653
+    }
+  ],
+  "full_script_match": true,
+  "encoded": {
+    "file": "Direction-Chapter-02-Concept-Space-R11.mp4",
+    "source_sha256": "4a7fcab40541b291c1bc4d2515ff36cfad97c2cb0265e9889616746fdef31691",
+    "stream": {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "time_base": "1/48000",
+      "start_pts": 0,
+      "duration_ts": 19952000
+    },
+    "packets": 19486,
+    "worst_second": [
+      8304000,
+      0.9988784547015749
+    ],
+    "integrated": {
+      "lufs": -15.0,
+      "range_lu": 4.4,
+      "true_peak_dbtp": -1.4
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "scope": "Twelve chosen examples. Only the measurements below enter the grouping. Three groups were requested in advance.",
+  "measurements_in_order": [
+    "How often a line crosses seams going up the wall, on average per metre",
+    "How often a line crosses seams going across the wall, on average per metre",
+    "How heavy an equal volume is, in kilograms per cubic metre"
+  ],
+  "measurements": {
+    "castle": [
+      2.222222,
+      1.111111,
+      2600.0
+    ],
+    "cave": [
+      0.0,
+      0.0,
+      2200.0
+    ],
+    "palace": [
+      1.333333,
+      0.714286,
+      2800.0
+    ],
+    "hut": [
+      6.666667,
+      0.0,
+      700.0
+    ],
+    "fortress": [
+      3.333333,
+      1.666667,
+      2600.0
+    ],
+    "villa": [
+      10.0,
+      4.0,
+      1700.0
+    ],
+    "cottage": [
+      5.555556,
+      0.0,
+      500.0
+    ],
+    "cabin": [
+      2.857143,
+      0.0,
+      500.0
+    ],
+    "mansion": [
+      15.384615,
+      4.761905,
+      1800.0
+    ],
+    "bungalow": [
+      4.166667,
+      0.0,
+      700.0
+    ],
+    "townhouse": [
+      13.333333,
+      4.444444,
+      1200.0
+    ],
+    "high-rise": [
+      9.52381,
+      3.448276,
+      2000.0
+    ]
+  },
+  "method": "Give each column mean zero and standard deviation one. Merge the two groups that add the least to the sum of squared distances to their centers. Stop at three groups. Check by a second calculation directly from all the points in each proposed merger.",
+  "groups_named_after_fitting": {
+    "stone": [
+      "castle",
+      "cave",
+      "palace",
+      "fortress"
+    ],
+    "wood": [
+      "hut",
+      "cottage",
+      "cabin",
+      "bungalow"
+    ],
+    "brick": [
+      "villa",
+      "mansion",
+      "townhouse",
+      "high-rise"
+    ]
+  },
+  "nearest_two_by_measured_wall_features": {
+    "villa": [
+      {
+        "home": "high-rise",
+        "distance": 0.48059
+      },
+      {
+        "home": "townhouse",
+        "distance": 0.964635
+      }
+    ],
+    "high-rise": [
+      {
+        "home": "villa",
+        "distance": 0.48059
+      },
+      {
+        "home": "townhouse",
+        "distance": 1.374204
+      }
+    ]
+  },
+  "distance_units": "Euclidean distance after scaling all three columns, before any drawing or camera projection.",
+  "axis_orientation": "The drawing places lighter samples higher. Reverse the sign of the third standardized measurement to match the chapter before the display transform. This preserves distances and groups.",
+  "steps_from_all_homes_to_each_group": {
+    "stone": [
+      -0.956361,
+      -0.435885,
+      -1.138514
+    ],
+    "wood": [
+      -0.296267,
+      -0.908085,
+      1.219117
+    ],
+    "brick": [
+      1.252628,
+      1.343969,
+      -0.080603
+    ]
+  },
+  "spoken_checks": [
+    "The villa and high-rise differ in height and area but are each other's closest match on these wall measurements.",
+    "These brick examples have more seams per metre in both directions than the stone examples.",
+    "For equal volumes, wood weighs less than brick and brick weighs less than stone in this selection.",
+    "Each group has four homes. The group average is closer to all four collectively in squared distance than choosing any one member."
+  ],
+  "leave_one_home_out": {
+    "trials": 12,
+    "remaining_groups_unchanged": 12,
+    "returned_to_original_group_by_nearest_center": 12,
+    "misses": []
+  },
+  "scale_each_axis_by_0.9_1_or_1.1": {
+    "trials": 27,
+    "unchanged": 27
+  },
+  "counterexample": {
+    "change": "Give the same castle smaller stones. Change the repeated row height from 45 to 15 cm and width from 90 to 30 cm. Keep the same stone weight per unit volume.",
+    "new_castle_measurements": [
+      6.666667,
+      3.333333,
+      2600.0
+    ],
+    "castle_now_groups_with": [
+      "villa",
+      "mansion",
+      "townhouse",
+      "high-rise"
+    ],
+    "lesson": "Smaller stones put the castle among the brick homes. Similar walls can have different materials."
+  },
+  "limits": "These checks concern this example. They do not establish material recognition for other homes, transfer to boats, or any property of a trained language model."
+}

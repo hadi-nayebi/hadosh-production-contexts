@@ -1,0 +1,28 @@
+{
+ "video_stream": "SHA256=1e680d338461ddd6093677025fae6a27807c0c7ce65d3a136a54b9d77f5ac273",
+ "review_timestamps": 11608,
+ "alac_timestamps": 11608,
+ "start_mean_y_gap": 0.324541015625,
+ "end_mean_y_gap": 0.17381727430555555,
+ "entry_audio_step": [
+  78,
+  115
+ ],
+ "outgoing_audio_reference": "final 8000 samples compared with the prior approved Chapter 2 tail",
+ "tail_corr": 0.9997366641196243,
+ "internal_audio_steps": {
+  "2809": [
+   4,
+   6
+  ],
+  "5155": [
+   -10,
+   0
+  ],
+  "8315": [
+   -4,
+   -4
+  ]
+ },
+ "compact_scene_pcm": "SHA256=30da09c05b3e149031014f8246f056ed6916603992263d64c96a65378899d57f"
+}

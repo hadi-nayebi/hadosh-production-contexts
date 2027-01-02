@@ -1,0 +1,40 @@
+{
+  "arrival": {
+    "max_degrees_and_frame": [
+      0.6211606,
+      5059
+    ],
+    "max_speed_fraction_of_radius_and_frame": [
+      0.0225239,
+      4963
+    ],
+    "min_radius": 0.23427529303500755
+  },
+  "neighborhood": {
+    "max_degrees_and_frame": [
+      0.1108172,
+      7557
+    ],
+    "max_speed_fraction_of_radius_and_frame": [
+      0.0017339,
+      7559
+    ],
+    "min_radius": 0.20258672411783973
+  },
+  "exit": {
+    "max_degrees_and_frame": [
+      0.6467276,
+      8098
+    ],
+    "max_speed_fraction_of_radius_and_frame": [
+      0.0317566,
+      8068
+    ],
+    "min_radius": 0.20893282540676994
+  },
+  "tip_error_max": 2.3785936322787397e-07,
+  "same_12_tips_each_frame": [
+    4965,
+    8223
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "scope": "Private source audit. File hashes include prior alternatives, never default takes. Unchanged originals stay in the named upstream source packages. No new music, voice or redistribution rights are implied.",
+  "archives": [
+    {
+      "name": "Direction-01-09-R6-Assembly.zip",
+      "bytes": 79234812,
+      "sha256": "eb26768210ef08388709bc26e5799ea09e89c6c3bac84f79d0a692a9c25de174",
+      "audio": {
+        "audio/05.json": {
+          "sha256": "c221487ce09e18946a6959f835e0b810a7bf187fbe4fab7ced2befd62c871ca9",
+          "bytes": 259
+        },
+        "audio/06.json": {
+          "sha256": "8c5989cf2ff2d5da7fccad1260db7553367bf83f3b67d27c1250f66dce3be096",
+          "bytes": 788
+        },
+        "audio/07.json": {
+          "sha256": "32948c0105b8b44e5861ddf455c4ad0da73fb26ae6da54dbe48f521490f69fe8",
+          "bytes": 3241
+        },
+        "audio/08.json": {
+          "sha256": "39a6934a7346d73fe932d84011ecc8b883b191ed06c98db84f9f60da8ef340d7",
+          "bytes": 322
+        },
+        "audio/Bed-06.wav": {
+          "sha256": "f31056d4b6128b54dbc29bb3829cba505e2b85e69a996d21d6f2e89d55bc0225",
+          "bytes": 1486124
+        },
+        "audio/R6.m4a": {
+          "sha256": "cb7852413efa58590d36a92d3e92e7dd7c99be3bd56b6c76db414af51e1dd0da",
+          "bytes": 16954324
+        },
+        "audio/p1.wav": {
+          "sha256": "07e1532360e8f3470f124e93a97f421cd1eb0c350efcdffbbfa452a0632348d4",
+          "bytes": 1294470
+        },
+        "audio/p2.wav": {
+          "sha256": "de7fdea12fdb72beb53af4d03b986991f9d9f9f553b88bcbc65f4f0332304771",
+          "bytes": 284550
+        },
+        "audio/p3.wav": {
+          "sha256": "a8a67baf6072c07c12ee5f2129d4bbb8b37a5bdbe5a5a1ac352f60e498817c5f",
+          "bytes": 257670
+        },
+        "audio/p4.wav": {
+          "sha256": "84bf25a7f3f7b90e071fb4ed4adaf829e32292fce362ffb5fb7a38f81d65e47e",
+          "bytes": 194310
+        }
+      }
+    },
+    {
+      "name": "Direction-01-09-R8-Assembly.zip",
+      "bytes": 20688680,
+      "sha256": "34ca906afe2a16926a6e961bdeb1b68394e71b405ea3c4bf02c0b7af594b600f",
+      "audio": {}
+    },
+    {
+      "name": "Direction-05-06-R6-Blender.zip",
+      "bytes": 46984301,
+      "sha256": "17f551ff95db1e313e7ffc2f7e179e4c0c9714b8de5cb4f52dcc22ed559cd91d",
+      "audio": {
+        "checked05.json": {
+          "sha256": "3edcc2c5b7b22a868c34c59b3a16358fe5b0b5b98e528f99b98af772b7912284",
+          "bytes": 1443
+        },
+        "checked06.json": {
+          "sha256": "8d7e2afd2641acbb423f1173a48723ce08af5f8a5f9283f13cb14f2979d1e954",
+          "bytes": 1776
+        },
+        "evidence/cycles05.json": {
+          "sha256": "474ed021f7977e764a70f92a545f204da551eb08edc235ea3236855a8af73084",
+          "bytes": 1237
+        },
+        "evidence/cycles06.json": {
+          "sha256": "13edce9a1295529a060fd6e778143ffc67ebbaa8fc750532879f65dff2a5e5d1",
+          "bytes": 1245
+        },
+        "evidence/narration05.json": {
+          "sha256": "c221487ce09e18946a6959f835e0b810a7bf187fbe4fab7ced2befd62c871ca9",
+          "bytes": 259
+        },
+        "evidence/narration06.json": {
+          "sha256": "8c5989cf2ff2d5da7fccad1260db7553367bf83f3b67d27c1250f66dce3be096",
+          "bytes": 788
+        },
+        "evidence/picture05.json": {
+          "sha256": "1c9a751690c633ec80827ed8032ebc6d85a4a6cd4b2fe1f2e1ac674b25305135",
+          "bytes": 3470
+        },
+        "evidence/picture06.json": {
+          "sha256": "537f74ce2dc832c9a8dba87e58b602aecfbc00240fcc9f004566978ba3d63ef9",
+          "bytes": 3482
+        },
+        "five/filmwork/unit5-build/Unit-05.wav": {
+          "sha256": "0313d1943a2b0f4e172e37b52c45183d59c1f8c943fa28a7859cba95aa1c4bfc",
+          "bytes": 17971244
+        },
+        "scene05.json": {
+          "sha256": "ee69eabf77f907cebf2e202a81141e64c24231db148b0be363bcfb5a444b2b2e",
+          "bytes": 1962
+        },
+        "scene06.json": {
+          "sha256": "d5bf06eeae64b0c73d8d26947c4d45e365c6fb67e512b025573315bb69fdc57b",
+          "bytes": 2361
+        },
+        "six/filmwork/unit6-build/Unit-06.wav": {
+          "sha256": "80f74fb1b7afc876e70284d5a1204837cb5c11b8be1ded286539dcb9b712c908",
+          "bytes": 15014444
+        }
+      }
+    },
+    {
+      "name": "Direction-Unit-07-R9-Blender.zip",
+      "bytes": 78571245,
+      "sha256": "cb595af611550d421cef31abcff0d1a1ac51459be35673337b7d0ee5c6ba8b9f",
+      "audio": {
+        "Direction-Unit-07-R9-Blender/audio-work/Unit-07-voice.wav": {
+          "sha256": "8beb525a2967028dc2f7104b149109d8549d037a841ff99968a793c1eab66d11",
+          "bytes": 20224044
+        },
+        "Direction-Unit-07-R9-Blender/audio-work/Unit-07.wav": {
+          "sha256": "9e5b56f372d1c7c7c45ba5062c5b15692a1e55d84ca33c9566de3ed24c00cf55",
+          "bytes": 20224044
+        },
+        "Direction-Unit-07-R9-Blender/audio-work/cues07.json": {
+          "sha256": "8ecaf1ce69a2f068371e4c60ee00b475e4ace2b77b80a903d7f98afbf4fb8e74",
+          "bytes": 29943
+        },
+        "Direction-Unit-07-R9-Blender/audio-work/p1.wav": {
+          "sha256": "07e1532360e8f3470f124e93a97f421cd1eb0c350efcdffbbfa452a0632348d4",
+          "bytes": 1294470
+        },
+        "Direction-Unit-07-R9-Blender/audio-work/p4.wav": {
+          "sha256": "84bf25a7f3f7b90e071fb4ed4adaf829e32292fce362ffb5fb7a38f81d65e47e",
+          "bytes": 194310
+        },
+        "Direction-Unit-07-R9-Blender/audio-work/phrases07.json": {
+          "sha256": "32948c0105b8b44e5861ddf455c4ad0da73fb26ae6da54dbe48f521490f69fe8",
+          "bytes": 3241
+        },
+        "Direction-Unit-07-R9-Blender/audio-work/pickup/score.s16le": {
+          "sha256": "8001e405b1fb4f2e3b8707609a314161bd9f3b475a8bf3daa5e05e3b8390a3eb",
+          "bytes": 20224000
+        },
+        "Direction-Unit-07-R9-Blender/audio-work/speech.json": {
+          "sha256": "a5a6232ed0eaa5d52f6d3ee537e07eff7b20b2f77c581fffbdf64244cb38889c",
+          "bytes": 6264
+        }
+      }
+    },
+    {
+      "name": "Direction-Unit-08-R6-Editable.zip",
+      "bytes": 94764200,
+      "sha256": "6b48d14eaf78787bba496c5f8c2ad5cf539874832369a06acb47fef9f6737a24",
+      "audio": {
+        "filmwork/audio/Direction-08-R6-Dry.wav": {
+          "sha256": "2ba64cd863b5f2cc5356ccf3b4a85389c17451c114ea3fcf532f430ed55a1993",
+          "bytes": 31622444
+        },
+        "filmwork/audio/Direction-08-R6.wav": {
+          "sha256": "788236d6da15c8a193f709f17f5fb7b9ddf3edaa5b17315eed639609a8b5415f",
+          "bytes": 31622444
+        }
+      }
+    },
+    {
+      "name": "Direction-Unit-06-R9-Blender.zip",
+      "bytes": 104182207,
+      "sha256": "47d6f3cc66a3f2c98cc4195b28c3eb0b24bb5b258864f47a234a819d91f957f6",
+      "audio": {
+        "Direction-Unit-06-R9-Blender/audio-work/Unit-06.m4a": {
+          "sha256": "7e9cb392148339d567b606df6e6e78519398fa54a7730192769ffb7008ffbadb",
+          "bytes": 2510437
+        }
+      }
+    },
+    {
+      "name": "Direction-Unit-07-R8-Blender.zip",
+      "bytes": 123298035,
+      "sha256": "5acd4b28029aaa7fd79961211ea05c5ffbb5341a4ad8480d4f349082d49f260c",
+      "audio": {
+        "Direction-Unit-07-R8-Blender/audio-work/Unit-07-voice.wav": {
+          "sha256": "291b902612c40857c1b141421a356d0bc26ce97e9dcaa93bfaab7119333dc6ac",
+          "bytes": 20224044
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/Unit-07.m4a": {
+          "sha256": "cf9d26cdd81256f41a2e0a9e62da4d5fe7b4d8a3f68b0b4108302ee7d19ee9f9",
+          "bytes": 3401822
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/Unit-07.wav": {
+          "sha256": "aebbad6f1187ee6127ccacc0061719a14d2d98fd65785966a733195b3fd3564e",
+          "bytes": 20224044
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/cues07.json": {
+          "sha256": "54982e64c64cc04add364d26282ae7e497a850414415d61596696d113817f9d1",
+          "bytes": 36419
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/music07.flac": {
+          "sha256": "bb196e0b84b9675a7e3516b9942e3a6bb36fc2c68d8aadcdd2ffdc454142f68e",
+          "bytes": 5946649
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/pickup/B074.wav": {
+          "sha256": "b3d6ee3c37bf69da29e5fa21c14251bd2dfff49d803bd350037697fb1b9a4e1d",
+          "bytes": 985004
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/pickup/B078.wav": {
+          "sha256": "86edf29ae03b7f70cdd80eababef7dc8d223b9423d5c5c657df0614d8a1e91be",
+          "bytes": 705836
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/pickup/alignment.json": {
+          "sha256": "1dc863417f058fa46089dbf1c8ab5e718436a6ac58010cfa0efe8422a4eb6e2c",
+          "bytes": 1034
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/pickup/score.s16le": {
+          "sha256": "8001e405b1fb4f2e3b8707609a314161bd9f3b475a8bf3daa5e05e3b8390a3eb",
+          "bytes": 20224000
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/speech.json": {
+          "sha256": "aeb82eb3fa553575715022a2833b7b92a6a3e56f8ebbf41e2b9fd517f002bb7d",
+          "bytes": 24256
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B066.1.wav": {
+          "sha256": "03d6f6448027420e2949fb34d94b5f397283196aae47e96a320c28581763d09c",
+          "bytes": 191472
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B066.2.wav": {
+          "sha256": "2b947bc699c254ddbfc872537b5bd66e425c8d12203e13ad5608c80fe986d59f",
+          "bytes": 527972
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B066.wav": {
+          "sha256": "495d32748f315f67b5b8fcc0c423be7ec25fe73ca99c50656a98c6378b91d93f",
+          "bytes": 689684
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B067.1.wav": {
+          "sha256": "873ee3d46f3e6d76bc02287d2ab23d50019b26ecd4102f1088bd9df18c3d1ba2",
+          "bytes": 472388
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B067.2.wav": {
+          "sha256": "efc58e65e7e4357b47ca9248b54a5ae3600a1153f8e8f4f24f6d90b6b70c5c04",
+          "bytes": 241808
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B067.wav": {
+          "sha256": "2f29131ef01936d19dd2da456493ac0b1132fd54008e45dee549638419e272a3",
+          "bytes": 720218
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B068.1.wav": {
+          "sha256": "53ec3522b81c8db0988e8312f0684ba797889088ea3b2ffbc9912008d2629ca0",
+          "bytes": 181794
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B068.2.wav": {
+          "sha256": "24ad4ef24509b46dcc157c18f94d83fdf9c18cc8540dc9b84bea067012171fca",
+          "bytes": 661872
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B068.3.wav": {
+          "sha256": "4987aaa1abf56e57780533e7dd48d288b4667580f0657b7259b110410b45feba",
+          "bytes": 456866
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B068.wav": {
+          "sha256": "434ecb4d592faf83851da8457aba3d79272dc631571714dd40aa5526fe246874",
+          "bytes": 746238
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B070.wav": {
+          "sha256": "af54958a9a8f121a42feecd5cff808305a31471524361e0eb895558c86fca291",
+          "bytes": 550604
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B071.1.wav": {
+          "sha256": "fc69a024d7b0d6153cf4205694684e56afbaa6ca02f9ccc539e31e896034dc25",
+          "bytes": 468602
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B071.wav": {
+          "sha256": "b002aa68591318a02242d2381583994c6e0776fab42893e235f6c3c0caa093a1",
+          "bytes": 442062
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B073.wav": {
+          "sha256": "eb60eb62e4533dd75c0a3013bc44634dc7fce46d202296b0f44fdf7c842514a6",
+          "bytes": 449348
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B076.wav": {
+          "sha256": "87491e560c679856bc6fbc54fc4bba3d55bf22b7844f7b040ebd6b81b982bdd2",
+          "bytes": 642098
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B078.1.wav": {
+          "sha256": "7b2cb9f7e8a7d4f6aaf0eed1a8de844ea0a223f10feeda73ff26411bd98e3533",
+          "bytes": 499358
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B079.wav": {
+          "sha256": "77546eb0ebf7ba668c60bb87c49022ce2c2a93957b2a1128dc80c7b088aed806",
+          "bytes": 602708
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B081.1.wav": {
+          "sha256": "0b379f93788dd3c2ee1d18a9afd4eab00d0f62290b013b8fdcc15693436d30af",
+          "bytes": 286128
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B081.2.wav": {
+          "sha256": "32442f5b59b52d22caa25ff6fedc26c551f854b8536bdf3498b2fbdaa7d529e1",
+          "bytes": 398142
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B081.3.wav": {
+          "sha256": "e9212c3ac3d2400b93e8ad995427418ab696ce22ae1f2cd0533daa900197cd45",
+          "bytes": 405606
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B081.wav": {
+          "sha256": "72033653e2b903cb4714db5b8cd40e42ef39efb44c5883a3f3039259b84f0599",
+          "bytes": 205548
+        },
+        "Direction-Unit-07-R8-Blender/audio-work/voice/B082.wav": {
+          "sha256": "60a27af8cb994ecada746639b9807f7cb4adcdb0a2dbeffb222d5dc07766b476",
+          "bytes": 613010
+        }
+      }
+    },
+    {
+      "name": "Direction-Unit-08-R7-Blender.zip",
+      "bytes": 118101704,
+      "sha256": "7ad6bcf639f64f3b48812393a35cb9b43f3aafe00b28cde2ab2aa03bb6d04f69",
+      "audio": {
+        "Direction-Unit-08-R7-Blender/Originals/B079.3.wav": {
+          "sha256": "496af0d90531140924a68654cf91cbe79ea4abecae5c6b753b9e485b6d3bbe37",
+          "bytes": 2012732
+        },
+        "Direction-Unit-08-R7-Blender/Originals/Bridge.wav": {
+          "sha256": "ad0c236c2f99421fe6a5e805c10f617d43300c61c30344aa67708c75e29ddf04",
+          "bytes": 828044
+        },
+        "Direction-Unit-08-R7-Blender/Originals/Memory.wav": {
+          "sha256": "426c76edf02d1b5aeb79e3ec2f9d2606023dc17b9e62c152fe5cfcdfe305696f",
+          "bytes": 288044
+        },
+        "Direction-Unit-08-R7-Blender/Originals/R4/B082.2.wav": {
+          "sha256": "f1e6574239617bcc6bce23efb17403cc673f49f176dee315b41542f243a41aac",
+          "bytes": 941372
+        },
+        "Direction-Unit-08-R7-Blender/Originals/R4/B082.6.wav": {
+          "sha256": "44b4a78c24211c866ed70118f6ccfff1536e8f60534c888c3690d175cca44416",
+          "bytes": 735452
+        },
+        "Direction-Unit-08-R7-Blender/Originals/R4/timing.json": {
+          "sha256": "7e95d60cc9667575b1032b3c33adb618ad76e2303c3ff571c9f538a2754a8ba1",
+          "bytes": 23894
+        },
+        "Direction-Unit-08-R7-Blender/Originals/R5/B079.5.wav": {
+          "sha256": "1cb6dd422d025b69f5ed5ab54c05497ae2e607b80e5a5589570ae882575ca985",
+          "bytes": 1157372
+        },
+        "Direction-Unit-08-R7-Blender/Originals/R5/timing.json": {
+          "sha256": "6ca07477fcdb19b9436862cbeade58dbf332ab27a9b2797ef5560a5df06fe36d",
+          "bytes": 23922
+        },
+        "Direction-Unit-08-R7-Blender/Originals/raw/Surface.wav": {
+          "sha256": "4367138cd1c2b3c25912314e2d321032c4d2416beb8c3c04da275b9d423b327a",
+          "bytes": 251910
+        },
+        "Direction-Unit-08-R7-Blender/Originals/raw/take1.wav": {
+          "sha256": "b2cea4719204177db92c1b713cdf52a45288b2a126483c7f5dc732c9f1169bc5",
+          "bytes": 119430
+        },
+        "Direction-Unit-08-R7-Blender/Originals/raw/take5.wav": {
+          "sha256": "9a55a9ba29f1efe317509f02a9e0e3f39887333b9b94b2bd08f698ebf1d28151",
+          "bytes": 301830
+        },
+        "Direction-Unit-08-R7-Blender/Originals/timing.json": {
+          "sha256": "e1d6d3bc142001c7aead02c53cef521ed2f1b2f1fb820950aab97c713f11049e",
+          "bytes": 6082
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Dialogue.wav": {
+          "sha256": "7e54c496d80751f21e4c184549d92466c1e24a6dc58eddef03bc2b1c69403cce",
+          "bytes": 31622444
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Takes/B079.1.wav": {
+          "sha256": "def0da4d049a6699aded87e3d6adb927b569bacab8c25f6bbb490030be25d9af",
+          "bytes": 532412
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Takes/B079.2.wav": {
+          "sha256": "a554d6bfd6708a8554b9fb3bae6144f28ab8cdf02c1440fd15323dcc95e67fe4",
+          "bytes": 723932
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Takes/B079.3.wav": {
+          "sha256": "970784d184101d32e3c97f39964fa24d859a2db101f50c2330b57e3736760eb0",
+          "bytes": 2271932
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Takes/B079.4.wav": {
+          "sha256": "7b4d2ae0f5ccc6bf561d520873cd172854ce25d3bc422a5f88170ef7f8fd07bc",
+          "bytes": 610172
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Takes/B079.5.wav": {
+          "sha256": "3c2df78215980e9219d5286031efd6ba5b037728bf92bac59201c4ce99a471d0",
+          "bytes": 1205324
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Takes/B079.6.wav": {
+          "sha256": "fb49f72523797df2e6ea7fd0a05cd50254332924fab86b0ded7c11d60a15207d",
+          "bytes": 790172
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Takes/B080.1.wav": {
+          "sha256": "fe3e69649f0d289f22a2effb9e4c97c6902cdd517439a6c11cb1d5dc975976cb",
+          "bytes": 1191932
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Takes/B080.wav": {
+          "sha256": "329d48672914870a2783c39d09fd056a84494a5f9e7ba5c3f16da9feb4e977fc",
+          "bytes": 317852
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Takes/B082.1.wav": {
+          "sha256": "1db333aebd942b069b711f7a4b246f5bcda4a81f453f9b9bb969b7038d2c2766",
+          "bytes": 677852
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Takes/B082.2.wav": {
+          "sha256": "b0fdb4a9bcbc56abf6074b11ac48154373794f7ade603c2b6d209b21ad2b117f",
+          "bytes": 1171772
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Takes/B082.5.wav": {
+          "sha256": "45f04f510cc3595f59f7a51a1727ba37912214ec39a447a81efabcc5b538363e",
+          "bytes": 670652
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Takes/B082.6.wav": {
+          "sha256": "8f53c69d2708e844b04593770afd851022c56001284c0ab0ab06801fd4d8f74c",
+          "bytes": 1052252
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Takes/B082.6a.wav": {
+          "sha256": "ad0c236c2f99421fe6a5e805c10f617d43300c61c30344aa67708c75e29ddf04",
+          "bytes": 828044
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Takes/B082.8.wav": {
+          "sha256": "6e725e4c0655b82329f181ffb834a73772c2f69af3e2c5fb243cf0254dbfbd71",
+          "bytes": 582812
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/Unit-08.wav": {
+          "sha256": "325d5c82541d0e7de15c603c310839c481f50aea8afa6d634aa37f77495a9db6",
+          "bytes": 31622444
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/mix08.json": {
+          "sha256": "a660f48dde3dfd911c2b0356603794552190672e4e67862360393fc6707fd152",
+          "bytes": 10782
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/music08.flac": {
+          "sha256": "1b1baea4e6d73c764441c64d933457cf6d02feb023410924bba9268f03c7b2f7",
+          "bytes": 8318323
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/audio/timing.json": {
+          "sha256": "46a7f859fb40218b9c3aaafc71fb0588ad8f76e069aa0271c90898ec88681382",
+          "bytes": 24233
+        },
+        "Direction-Unit-08-R7-Blender/filmwork/unit8-build/spec/timing.json": {
+          "sha256": "46a7f859fb40218b9c3aaafc71fb0588ad8f76e069aa0271c90898ec88681382",
+          "bytes": 24233
+        }
+      }
+    },
+    {
+      "name": "Direction-05-R5-source.zip",
+      "bytes": 89750331,
+      "sha256": "011cf93d005d635df76ca753ae3256b9b58c82c426d01c7be7fde819d545ef4e",
+      "audio": {
+        "audio-work/R4/Unit-05A.m4a": {
+          "sha256": "e1d0f186e5836051749a74062ea64531544e10945bd5c16686ed47d22615689b",
+          "bytes": 3475566
+        },
+        "audio-work/R4/Unit-05B.m4a": {
+          "sha256": "1c52be3932811dd786f06c4819dd628f8186c0114a2b3bfe596eecc4bcc7e7f9",
+          "bytes": 3471211
+        },
+        "audio-work/R4/Unit-05C.m4a": {
+          "sha256": "c8e68fb344b8a7ad5ae9a2515767a01f47f40cb01f8a8c15dcfbf5abc4eee28f",
+          "bytes": 3470802
+        },
+        "audio-work/Unit-05A.m4a": {
+          "sha256": "5936525e58f4bd27f2435d09531613c9aff52b061d9f300ba825435531aadcc5",
+          "bytes": 3388770
+        },
+        "audio-work/Unit-05B.m4a": {
+          "sha256": "68d004dc86819a0a9d6a45ff2173d567dc64b47bc151af01298ab57d5a5a4be1",
+          "bytes": 3384415
+        },
+        "audio-work/Unit-05C.m4a": {
+          "sha256": "298e9fcd62e9cda861b6127dcc79bc1fd8e17d0a6ffa845c054c9ddbf9eb666b",
+          "bytes": 3384006
+        },
+        "audio-work/voice/cue.json": {
+          "sha256": "a8109e9747f35e445bc3780b32af59fc271c48c8220562e2f0184a49284ca9dd",
+          "bytes": 2807
+        },
+        "audio-work/voice/line.wav": {
+          "sha256": "7fdddbc05e475e38fb21c515a0859799ce13b08c3651ec46faea7a6a9e8a8399",
+          "bytes": 328710
+        },
+        "audio-work/voice/original.wav": {
+          "sha256": "421d7d6a590651e98a0cf45b14019cc10207a8fab514620c26346064401a9393",
+          "bytes": 326790
+        },
+        "audio-work/voice/previous.m4a": {
+          "sha256": "74015b37a7baeb69f2707bf8b5474f3696d5026eac5c4e9c6088e8397f1938ef",
+          "bytes": 3470664
+        }
+      }
+    }
+  ]
+}

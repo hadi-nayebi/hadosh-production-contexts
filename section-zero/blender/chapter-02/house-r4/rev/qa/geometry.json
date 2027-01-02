@@ -1,0 +1,59 @@
+{
+  "scene_sha256": "c118fd6be92d83de55c8a9956ef5d254373822b021c2517c46751127d134a7d7",
+  "camera": "Camera \u2022 Concept Space",
+  "homes": 12,
+  "checked_frames_outside_turn": [
+    5521,
+    5632,
+    5731,
+    6106,
+    6136,
+    6181,
+    6526,
+    6568,
+    6721,
+    6853,
+    6907,
+    7021
+  ],
+  "turn_frames_inclusive": [
+    7147,
+    7315
+  ],
+  "first_bent_frame": 7149,
+  "straight_connections": 168,
+  "bent_connections": 2004,
+  "dashed_projections_at_206s": 12,
+  "cabin_villa_split_at_206s": 0.02756604,
+  "world_units_per_standard_deviation_at_206s": [
+    -0.028,
+    -0.018,
+    0.019
+  ],
+  "tolerance_world_units": 2e-06,
+  "max_error_world_units": {
+    "straight_cap_to_head": 2.585e-07,
+    "straight_origin": 0.0,
+    "overall_mean": 8.192e-08,
+    "before_edit_anchors": 2.666e-07,
+    "paired_xy": 0.0,
+    "initial_plane": 1.548e-07,
+    "height_and_area_fit": 1.781e-07,
+    "rise_off_normal": 3.486e-07,
+    "density_fit": 1.902e-07,
+    "dashed_foot": 0.0,
+    "dashed_tip": 0.0,
+    "final_display": 2.509e-07,
+    "wood_centroid": 5.96e-08,
+    "stone_centroid": 1.366e-07,
+    "brick_centroid": 2.458e-07,
+    "all_homes_marker": 4.552e-08,
+    "average_animation_endpoints": 5.96e-08,
+    "wood_arrow_from_mean": 4.552e-08,
+    "wood_arrow_to_group": 5.96e-08,
+    "wood_arrow_connection": 2.344e-07,
+    "bend_end_to_head": 4.965e-07,
+    "bend_exit_off_radial": 4.39e-07,
+    "common_bend_tail": 0.0
+  }
+}

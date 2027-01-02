@@ -1,0 +1,81 @@
+{
+  "movie": "Direction-Chapter-02-R4-From-Houseboat-to-Wood.mp4",
+  "movie_sha256": "808be5d286d0d7e80c3dc27a742d34918f42aa11e956727b234bb373638eb60a",
+  "scene_sha256": "c118fd6be92d83de55c8a9956ef5d254373822b021c2517c46751127d134a7d7",
+  "duration_seconds": 128.2,
+  "pictures": 3846,
+  "frame_rate": 30,
+  "all_timestamps_checked": true,
+  "stereo_sample_rate": 48000,
+  "pcm_stem_check": true,
+  "minimum_one_second_correlation": 0.9991227368228885,
+  "aac_to_master_correlation": 0.9997745886240259,
+  "max_consecutive_picture_differences": [
+    [
+      1368,
+      4.377
+    ],
+    [
+      1367,
+      4.314
+    ],
+    [
+      1370,
+      4.303
+    ],
+    [
+      1365,
+      4.284
+    ],
+    [
+      1371,
+      4.271
+    ],
+    [
+      1366,
+      4.245
+    ],
+    [
+      1374,
+      4.244
+    ],
+    [
+      1362,
+      4.238
+    ],
+    [
+      1369,
+      4.236
+    ],
+    [
+      1373,
+      4.216
+    ]
+  ],
+  "quietest_runs": [
+    [
+      77,
+      1655
+    ],
+    [
+      58,
+      500
+    ],
+    [
+      27,
+      1546
+    ],
+    [
+      24,
+      2473
+    ],
+    [
+      23,
+      2436
+    ],
+    [
+      21,
+      443
+    ]
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "counts": {
+    "active": 7676,
+    "camera_hold_frames": 170,
+    "curved": 6103,
+    "directions": 13,
+    "inspected_frames": 580,
+    "joined": 7650,
+    "seam_probes": 27,
+    "shared_profiles": 46
+  },
+  "maxima": {
+    "English address": {
+      "frame": 11608.0,
+      "item": "",
+      "max": 4.76837158203125e-07
+    },
+    "English arithmetic mean": {
+      "frame": 11608.0,
+      "item": "",
+      "max": 4.76837158203125e-07
+    },
+    "apex": {
+      "frame": 11294.0,
+      "item": "english",
+      "max": 9.467674679797256e-07
+    },
+    "attached boat": {
+      "frame": 11608.0,
+      "item": "",
+      "max": 0.0
+    },
+    "concept address": {
+      "frame": 11608.0,
+      "item": "age",
+      "max": 0.0
+    },
+    "cone color": {
+      "frame": 11304.0,
+      "item": "concept.boat",
+      "max": 5.738420938428135e-08
+    },
+    "cone profile": {
+      "frame": 11293.0,
+      "item": "concept.wood",
+      "max": 7.684512043359959e-08
+    },
+    "cubic control": {
+      "frame": 1681.0,
+      "item": "boat.hovercraft",
+      "max": 2.384185791015625e-07
+    },
+    "distant hub": {
+      "frame": 11608.0,
+      "item": "",
+      "max": 0.0
+    },
+    "exit apex": {
+      "frame": 11608.0,
+      "item": "english",
+      "max": 4.76837158203125e-07
+    },
+    "exit axis": {
+      "frame": 11608.0,
+      "item": "arrow/concept.wood/head",
+      "max": 1.7881393432617188e-07
+    },
+    "exit color": {
+      "frame": 11608.0,
+      "item": "arrow/concept.age/head",
+      "max": 0.0
+    },
+    "exit grid": {
+      "frame": 11608.0,
+      "item": "",
+      "max": 0.0
+    },
+    "exit grid alpha": {
+      "frame": 11608.0,
+      "item": "",
+      "max": 0.0
+    },
+    "exit label": {
+      "frame": 11608.0,
+      "item": "common origin",
+      "max": 1.9073486328125e-06
+    },
+    "exit label color": {
+      "frame": 11608.0,
+      "item": "English",
+      "max": 0.0
+    },
+    "exit neck": {
+      "frame": 11608.0,
+      "item": "concept.wood",
+      "max": 7.62939453125e-06
+    },
+    "exit origin": {
+      "frame": 11608.0,
+      "item": "concept.age",
+      "max": 1.9073486328125e-06
+    },
+    "exit profile": {
+      "frame": 11608.0,
+      "item": "arrow/concept.wood/shaft",
+      "max": 5.229606124146358e-06
+    },
+    "fixed join": {
+      "frame": 2808.0,
+      "item": "boat.canoe",
+      "max": 0.0
+    },
+    "held camera": {
+      "frame": 11439.0,
+      "item": "",
+      "max": 5.960464477539063e-08
+    },
+    "held lens": {
+      "frame": 11439.0,
+      "item": "",
+      "max": 0.0
+    },
+    "local hub": {
+      "frame": 11608.0,
+      "item": "",
+      "max": 0.0
+    },
+    "neck separation": {
+      "frame": 11289.0,
+      "item": "concept.wood",
+      "max": 1.077526035587443e-05
+    },
+    "seed approach": {
+      "frame": 8312.0,
+      "item": "",
+      "max": 3.302392959092515e-08
+    },
+    "seed landing": {
+      "frame": 8314.25,
+      "item": "",
+      "max": 1.1920928955078125e-07
+    },
+    "seed symmetry": {
+      "frame": 8312.0,
+      "item": "",
+      "max": 0.0
+    },
+    "shaft origin": {
+      "frame": 11137.0,
+      "item": "concept.boat",
+      "max": 9.231567403844565e-07
+    },
+    "shared green": {
+      "frame": 5152.0,
+      "item": "",
+      "max": 0.0
+    },
+    "shared reading": {
+      "frame": 5152.0,
+      "item": "",
+      "max": 0.0
+    }
+  },
+  "pilot_sha256": "2ad2f45dfdd76d1396691f88c3ecbdfae6eaa15daa53d30d92084fa6059b57e7",
+  "seconds": 41.715,
+  "negative_guard": true,
+  "scope": "Pilot sample in Blender 4.3.2. Includes the complete two bending intervals and all 170 hold frames. Other poses are selective. Rerun after changes.",
+  "verification_sources": {
+    "__init__.py": "a06a9ec1e05dc6dd20677c291f0db42ccdea27ff94461d822f3a5c345b122139",
+    "boat_style.json": "2c8762be7a5adbec27715abba36425f2c55059d7caa020ba62514bf7b05079d2",
+    "check_exit.py": "de0c45ac43ec74b425aec7a68cfcfc1714cf8d354313a1c6b25018950b1ac94e",
+    "concept_style.json": "261884bb59bcb70b0a6cc381333c8afc3b15e7bb7532370ef2c7f5b8cb678108",
+    "events.json": "b24ff9c9e11a155667f41ef5ab36f5d3d4146ab9b3014b01136c20a0d5a8af87",
+    "exit_target.json": "0a12fa29e1ade7ba3bf47b58499b1b1ee9cc21b97e5d5b4fd4134441151a7256",
+    "fleet.json": "2425974710272efc94696dee024417b525879046d440b8b3564fbdfee972549e",
+    "home_style.json": "31171915c38b389f4c974796aec651aa3eadf1fdab338f04b70275bde3283b85",
+    "measurements.json": "f8fc8eca21d8faac8cf8a9f778486ccacd3ac3da215adefbc0b3e03f7376b8c0",
+    "step_style.json": "e29515326fe74f9b0af5488a32a8ba68421a1aecddd4dca3778072a3f3f79367",
+    "verify.py": "172854f3553aa8d5110f481daf1994f4b1c10a4baedc0ce047d591e52e2ee087"
+  }
+}

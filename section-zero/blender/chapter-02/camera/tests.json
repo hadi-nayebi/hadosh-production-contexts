@@ -1,0 +1,112 @@
+{
+  "inspection": {
+    "blender": "4.3.2",
+    "curves": 14,
+    "segments": 34646,
+    "forward_samples": 46429,
+    "reproducible_random_seeks": 512,
+    "elapsed_seconds": 2.4512,
+    "fingerprint": "254b0864b18e0453ed3e60fa19f48f88a97891469cd77210420005bb030fcc6e",
+    "lens_limits_mm": [
+      35.0,
+      329.5250244140625
+    ],
+    "hold_drift": 0.0,
+    "quarter_frame_peaks": {
+      "translation": {
+        "from_frame": 11085.5,
+        "magnitude": 0.1251311969808507
+      },
+      "rotation_deg": {
+        "from_frame": 4895.25,
+        "magnitude": 0.31986546563389223
+      },
+      "lens_mm": {
+        "from_frame": 4489.25,
+        "magnitude": 0.9236297607421875
+      },
+      "translation_second_difference": {
+        "from_frame": 8157.75,
+        "magnitude": 0.002746898910998468
+      },
+      "rotation_speed_change": {
+        "from_frame": 1264.75,
+        "magnitude": 0.036164571497023415
+      },
+      "focal_second_difference": {
+        "from_frame": 4459.75,
+        "magnitude": 0.015625
+      }
+    }
+  },
+  "rejected_and_reverted": [
+    "One-frame camera switch at 2808",
+    "Subframe lens jump at 8314.5",
+    "Common origin reset at 5154.5"
+  ],
+  "edit": {
+    "changes": [
+      {
+        "channel": "lens.0",
+        "frame": 4489.0,
+        "before": 248.71096801757812,
+        "after": 248.81097412109375
+      }
+    ],
+    "forecast": [
+      4481,
+      4496
+    ],
+    "predicted_support": {
+      "lens.0": [
+        4481,
+        4496
+      ]
+    },
+    "observed_support": [
+      4483.25,
+      4495.75
+    ],
+    "changed_samples": 40,
+    "measured_samples": 46429,
+    "clean_matches_incremental": true,
+    "stale_rejected": true,
+    "clean_undo": true,
+    "baseline": "83f469dae8784ec88a5e9ebcb34f5a85f734432078b2e5b80ece12c5ab383c1a",
+    "edited": "5f0907eba770423eb746fa9b2aaa1d7552bb1b5fb9719e3a17d37618b021d5ad",
+    "phase_seconds": {
+      "capture_and_measure": 0.9528,
+      "fresh_and_measure": 0.4458,
+      "incremental_and_measure": 0.8164,
+      "independent_edit_and_measure": 0.5941,
+      "undo_and_measure": 0.3868
+    }
+  },
+  "easing": {
+    "changes": [
+      {
+        "channel": "location.0",
+        "frame": 758.0,
+        "before": 3.745032548904419,
+        "after": 3.745032548904419,
+        "right": [
+          3.743704319000244,
+          3.7437543869018555
+        ]
+      }
+    ],
+    "forecast": [
+      758,
+      761
+    ],
+    "observed_support": [
+      758.25,
+      760.75
+    ],
+    "changed_samples": 11,
+    "measured_samples": 46429,
+    "elapsed_seconds": 2.4758,
+    "incremental_matches_clean": true,
+    "undo": true
+  }
+}

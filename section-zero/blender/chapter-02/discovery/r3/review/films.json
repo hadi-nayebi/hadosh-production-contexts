@@ -1,0 +1,132 @@
+{
+ "files": {
+  "A": {
+   "file": "Direction-Chapter-02-R3A.mp4",
+   "bytes": 87380392,
+   "sha256": "43c2e998b32f693f1f68d24a7e5b9a6d7c604146dcd858369d27652134113395",
+   "checked_pts": 11608,
+   "audio_packets": 18139,
+   "priming_samples": 1024,
+   "aac_snr_db": 42.779,
+   "discarded_padding": 512,
+   "pcm_sha256": "03962de2afa418debe3571e864f9128f1005fe62644348405a2e70ba2e40b7f9",
+   "integrated_lufs": -15.0,
+   "range_lu": 3.7,
+   "true_peak_dbtp": -1.4
+  },
+  "B": {
+   "file": "Direction-Chapter-02-R3B.mp4",
+   "bytes": 87379957,
+   "sha256": "2576e9f67b7493c64d5f9adf0dc84cf7e862acf8a4630bacc2ccad0f53bd16ce",
+   "checked_pts": 11608,
+   "audio_packets": 18139,
+   "priming_samples": 1024,
+   "aac_snr_db": 42.545,
+   "discarded_padding": 512,
+   "pcm_sha256": "fa93ccebef1579f0eff9ebd325df6f0f70b14b0a47d16c0cf0c11000b938ed7d",
+   "integrated_lufs": -15.0,
+   "range_lu": 3.7,
+   "true_peak_dbtp": -1.4
+  }
+ },
+ "picture": {
+  "codec_name": "h264",
+  "codec_type": "video",
+  "width": 1280,
+  "height": 720,
+  "r_frame_rate": "30/1",
+  "avg_frame_rate": "30/1",
+  "time_base": "1/15360",
+  "start_pts": 0,
+  "duration_ts": 5943296,
+  "nb_frames": "11608",
+  "extradata_hash": "SHA256:2e64635c5d0663d3af230f2dec4672ecc312963d78ef63cdbd1585affc109514"
+ },
+ "ordered_video_packet_hashes_sha256": "9079718c7db164414ded1c4841de058fb700918295641d8b7aca597711168018",
+ "h264_payloads_timestamps_and_headers_identical": true,
+ "stereo_sample_frames": 18572800,
+ "rate": 48000,
+ "checked_against_r2": true,
+ "r2_bed_pcm_sha256": "0de28d481211d31064b02b3444cf66cf75cef8d3b11c22852782de3a44d45d5e",
+ "pcm_comparison": {
+  "changed_stereo_frames": 3064969,
+  "identical_stereo_frames": 15507831,
+  "changed_outside_alternate_take_windows": 0,
+  "grouped_changes_seconds_half_second_gap": [
+   [
+    147.812646,
+    155.011875
+   ],
+   [
+    155.843479,
+    160.601104
+   ],
+   [
+    192.303583,
+    197.590875
+   ],
+   [
+    198.294104,
+    204.032312
+   ],
+   [
+    215.232917,
+    225.601646
+   ],
+   [
+    229.072792,
+    232.742083
+   ],
+   [
+    233.482771,
+    237.771958
+   ],
+   [
+    238.413333,
+    242.861896
+   ],
+   [
+    243.602812,
+    248.54175
+   ],
+   [
+    256.032771,
+    263.712167
+   ],
+   [
+    270.202854,
+    276.74175
+   ]
+  ]
+ },
+ "phone_luma": {
+  "dimensions": [
+   480,
+   270
+  ],
+  "pictures": 11608,
+  "darkest_max_and_frame": [
+   125,
+   9654
+  ],
+  "after_intro_minimum_max_and_frame": [
+   125,
+   9654
+  ],
+  "identical_adjacent": 199,
+  "max_mean_luma_step_frame": [
+   10.75592,
+   10650
+  ],
+  "revised_max_mean_luma_step_frame": [
+   9.51977,
+   8574
+  ],
+  "seam_mean_luma_steps": {
+   "2809": 0.03529,
+   "5155": 0.0397,
+   "8315": 0.0294
+  }
+ },
+ "limits": "PCM equality applies to the lossless masters before AAC encoding. Phone checks measure 480 by 270 luminance and timing, not comprehension or physical-device playback."
+}

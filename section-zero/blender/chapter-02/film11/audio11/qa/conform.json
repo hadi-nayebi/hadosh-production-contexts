@@ -1,0 +1,363 @@
+{
+  "voice_only_residual_mask": [
+    {
+      "start": 32.72,
+      "end": 34.5,
+      "source_offset": 2977862
+    },
+    {
+      "start": 60.96,
+      "end": 61.85,
+      "source_offset": 2977862
+    },
+    {
+      "start": 71.85,
+      "end": 72.82,
+      "source_offset": 2977862
+    },
+    {
+      "start": 123.79,
+      "end": 124.35,
+      "source_offset": 3534662
+    },
+    {
+      "start": 130.6,
+      "end": 132.08,
+      "source_offset": 3534662
+    },
+    {
+      "start": 148.48,
+      "end": 149.89,
+      "source_offset": 3534662
+    },
+    {
+      "start": 157.22,
+      "end": 158.19,
+      "source_offset": 3534662
+    }
+  ],
+  "silence_handles": [
+    {
+      "start": 32.71,
+      "end": 32.885,
+      "before_dbfs": -51.7443873173389,
+      "after_dbfs": -70.23596202086162
+    },
+    {
+      "start": 33.62,
+      "end": 36.19,
+      "before_dbfs": -50.84641380876519,
+      "after_dbfs": -79.1734720301699
+    },
+    {
+      "start": 60.95,
+      "end": 61.225,
+      "before_dbfs": -54.34755629459063,
+      "after_dbfs": -74.87769107470147
+    },
+    {
+      "start": 123.66,
+      "end": 124.323,
+      "before_dbfs": -53.48171166975389,
+      "after_dbfs": -87.55213952128564
+    },
+    {
+      "start": 130.42,
+      "end": 131.025,
+      "before_dbfs": -51.361705141482624,
+      "after_dbfs": -72.48179793008113
+    }
+  ],
+  "lowest_similarity_cue": [
+    "B052.1/01",
+    0.9998474125779441
+  ],
+  "r6_early_interval": [
+    0,
+    5136000
+  ],
+  "original_interval": [
+    5136000,
+    8246400
+  ],
+  "r6_sphere": [
+    15552000,
+    20838400
+  ],
+  "offset_samples": -886400,
+  "sphere_PCM_exact": true,
+  "first_cues": 54,
+  "original_cues": 22,
+  "sphere_cues": 15,
+  "minimum_voice_correlation": 0.9998474125779441,
+  "measured_cues": {
+    "B049/01": 1.0,
+    "B049/02": 1.0,
+    "B049/03": 1.0,
+    "B050/01": 1.0,
+    "B050/02": 1.0,
+    "B051/01": 1.0,
+    "B051/02": 1.0,
+    "B051/03": 1.0,
+    "fourth": 1.0,
+    "B052.1/01": 0.9998474125779441,
+    "B052.1/02": 1.0,
+    "B052.1/03": 1.0,
+    "B052.1/04": 1.0,
+    "B053/01": 1.0,
+    "B053.1/01": 1.0,
+    "B053.1/02": 1.0,
+    "B053.1/03": 1.0,
+    "B053.1/04": 1.0,
+    "elbow": 1.0,
+    "B053.1/06": 0.9999723568701151,
+    "B053.1/07": 1.0,
+    "B054/01": 0.9999435434391427,
+    "B054/02": 1.0,
+    "middle": 1.0,
+    "B055/03": 1.0,
+    "B056/01": 1.0,
+    "B056/02": 1.0,
+    "B057/01": 1.0,
+    "B057/02": 1.0,
+    "B058/01": 1.0,
+    "B058/02": 1.0,
+    "B058/03": 1.0,
+    "B059/01": 1.0,
+    "B059/02": 1.0,
+    "B059.1/01": 1.0,
+    "B059.1/02": 1.0,
+    "B059.1/03": 1.0,
+    "B060/01": 1.0,
+    "B060/02": 1.0,
+    "B060/03": 1.0,
+    "B060/04": 1.0,
+    "B061/01": 1.0,
+    "B061/02": 0.9998903238002209,
+    "B061/03": 1.0,
+    "B062/01": 1.0,
+    "B062/02": 1.0,
+    "B062/03": 1.0,
+    "B063/01": 0.9999114018618109,
+    "B063/02": 1.0,
+    "B064/01": 0.9999592345080318,
+    "B064/02": 1.0,
+    "B065/01": 1.0,
+    "B065/02": 1.0,
+    "B065/03": 1.0
+  },
+  "takes": [
+    {
+      "name": "U7.01",
+      "source": "voice11/01.wav",
+      "file_sha256": "65ba6e4c241fb65352510144aff5e37da7bce9a5577fd8d33fee2acec71afab7",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 8266200,
+      "stop_sample": 8487960
+    },
+    {
+      "name": "U7.02",
+      "source": "voice11/02.wav",
+      "file_sha256": "3a46008180d5edd5704ae5433c6aa6085df24ab894f9788be7590e11fb281631",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 8530200,
+      "stop_sample": 8718360
+    },
+    {
+      "name": "U7.03",
+      "source": "voice11/03.wav",
+      "file_sha256": "239fb406d5e9dfd0fab219cd0400b0b4b85a9dedd479e3ef7577010004c7c451",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 8793240,
+      "stop_sample": 8935800
+    },
+    {
+      "name": "U7.04",
+      "source": "voice11/04.wav",
+      "file_sha256": "8bb14baf5be90711e6b221012c5e6de5afc5f125a16586b59dc3c9c7c24cc576",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 9007800,
+      "stop_sample": 9173400
+    },
+    {
+      "name": "U7.05",
+      "source": "voice11/05.wav",
+      "file_sha256": "1a886f89029246ab1874aecc1ac3ee2f54b67a32f9df46d9a62715e6feba684c",
+      "header_samples": 4200,
+      "tail_samples": 4320,
+      "start_sample": 9240600,
+      "stop_sample": 9528000
+    },
+    {
+      "name": "U7.06",
+      "source": "voice11/06.wav",
+      "file_sha256": "71a1c898cbf52c74015787268a826bf455b26c470326ed1167186340b3becfd1",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 9610200,
+      "stop_sample": 9915960
+    },
+    {
+      "name": "U7.07",
+      "source": "voice11/07.wav",
+      "file_sha256": "7ca587122dd82eadc16a89d3cff3a6475247e43495b5b62faf61af6824d7aad5",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 9995640,
+      "stop_sample": 10270680
+    },
+    {
+      "name": "U7.08",
+      "source": "voice11/08.wav",
+      "file_sha256": "52f2efd3ff58afe226c1bf5cee6541e1b79953e4f8b66c56c38b486425a247b9",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 10348440,
+      "stop_sample": 10698360
+    },
+    {
+      "name": "U7.09",
+      "source": "voice11/09.wav",
+      "file_sha256": "b64b3a4b4329b3450f9ed9d9eb3008e4f35f3f89615c86398340082508484729",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 10767960,
+      "stop_sample": 10970040
+    },
+    {
+      "name": "U7.10",
+      "source": "voice11/10.wav",
+      "file_sha256": "eb7ecc812338c38a90fdead0021839ce1ac458076b20296e74b847452c0e66f8",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 11072280,
+      "stop_sample": 11367000
+    },
+    {
+      "name": "U7.11",
+      "source": "voice11/11.wav",
+      "file_sha256": "f0c3e7d9b67c772f4c8e25a2fa6797d86f1a1aae741031243993afb531b5d1f4",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 11434200,
+      "stop_sample": 11457912
+    },
+    {
+      "name": "U7.12",
+      "source": "voice11/12.wav",
+      "file_sha256": "9f6e07d9dc66a6e65b302f5c2dbbe53cc93dcd84bd4db583e60fd88e14887253",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 11520600,
+      "stop_sample": 11812920
+    },
+    {
+      "name": "U7.13",
+      "source": "voice11/13.wav",
+      "file_sha256": "6c6676d9f8b61414cd2becdce627a970bb518d4afbf0718491cd0276fd304647",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 11883960,
+      "stop_sample": 12069240
+    },
+    {
+      "name": "U7.14",
+      "source": "voice11/14.wav",
+      "file_sha256": "4761acba754f7f4fb4808657cd99be1d519516335a6844c2010a3c097274daae",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 12154200,
+      "stop_sample": 12332280
+    },
+    {
+      "name": "U7.15",
+      "source": "voice11/15.wav",
+      "file_sha256": "2fb660d849bbb3a20b4382e4ee068ab659d47775b65c8024ed6dd799431ed315",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 12394200,
+      "stop_sample": 12529080
+    },
+    {
+      "name": "U7.16",
+      "source": "voice11/16.wav",
+      "file_sha256": "5c2b62ad723eaa40e974549695baaae1e00b003801c0fe21e7311fcd3dbf6ed9",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 12579000,
+      "stop_sample": 12786840
+    },
+    {
+      "name": "U7.17",
+      "source": "voice11/17.wav",
+      "file_sha256": "b7c41493f8698c48e197770a323ae48dc5060f50fbb16374098956482b84587d",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 12834360,
+      "stop_sample": 13039320
+    },
+    {
+      "name": "U7.18",
+      "source": "voice11/18.wav",
+      "file_sha256": "abb62f568759c118ccc9520a855d69ee2515c3ddfd47b218882211b39da3e1e6",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 13095000,
+      "stop_sample": 13328760
+    },
+    {
+      "name": "U7.19",
+      "source": "voice11/19.wav",
+      "file_sha256": "435e5eefbd8d4f5f6b9974460e660397e4c8b88832ce3e7bc1d85c662a957a90",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 13392600,
+      "stop_sample": 13784280
+    },
+    {
+      "name": "U7.20",
+      "source": "voice11/20.wav",
+      "file_sha256": "5d168d9a0569ca02a9e25150c7d1312eaced93889b4e0270890135bc711d4af7",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 13853400,
+      "stop_sample": 14016120
+    },
+    {
+      "name": "U7.21",
+      "source": "voice11/21.wav",
+      "file_sha256": "4f0f3589b1d8549a7043582d04ed01de29cc61978112d5508f9c71d30a7a8992",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 14083800,
+      "stop_sample": 14407320
+    },
+    {
+      "name": "U7.22",
+      "source": "voice11/22.wav",
+      "file_sha256": "c3584d486922e7d479bd061f09a89b6e57af69a0da84a12f3e153261f3a04c7a",
+      "header_samples": 4200,
+      "tail_samples": 5400,
+      "start_sample": 14482200,
+      "stop_sample": 14640600
+    }
+  ],
+  "number_of_cues": 91,
+  "frames": 12470,
+  "voice_manifest_sha256": "57110ac874b5e518b027e17e34e54fc9c3669521d154d67599a64fbf95f795b6",
+  "source_checksums": {
+    "Workshop.mp3": "bd790d65a86d6d8cbf12058e22f1b5c1d1b2e48433bbfeb807edea9d20235dc5",
+    "Narration.flac": "462b06124f634bf962c5d515d1a327febba81b9d1bc1c64682dfb3b0e0ea6c38",
+    "Voice.flac": "ed40efbd760a604683d4f981634720f91d89b59139766384fd25a21ba79e8b90",
+    "cues.json": "06fadf7c6457ddb08a70a1e56bb2f7a99f1f5ae88333c19d6ae270335cd69110",
+    "cues.csv": "5e043ff824118cb9e54267e7c25e0e473cc504ab14734c4179a479b5173be032",
+    "read.txt": "a2a86d59c7863f911865604115d63faee5f5ae7ceae3a006be26ef6942725e46",
+    "words.txt": "8b69f431eacfe9b4aa267fd66840bf625dfa357e2d9303c6acebe2a7fbd7e017"
+  },
+  "unit7_words": 303,
+  "read_match": true
+}

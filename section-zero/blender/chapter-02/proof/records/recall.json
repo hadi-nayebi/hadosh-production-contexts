@@ -1,0 +1,36 @@
+{
+  "material": "Memory • speedboat enamel",
+  "purpose": "Three linked source textures in the speedboat number example. Preserve the native mask and motion.",
+  "images": [
+    {
+      "archive": "Direction-Unit-08-R6-Editable.zip",
+      "path": "filmwork/sources/Unit03-4051.png",
+      "sha256": "d0a73a4a3777cfe12fc381876153db6336369462d620c5485e98ebf4dbbad4dc",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB"
+    },
+    {
+      "archive": "Direction-Unit-08-R6-Editable.zip",
+      "path": "filmwork/sources/Unit04-0001.png",
+      "sha256": "080ca96ed14ac8d9ee8e08f4f256b9c48e00fd0e06856640904b6a03c8a352b0",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB"
+    },
+    {
+      "archive": "Direction-Unit-08-R6-Editable.zip",
+      "path": "filmwork/sources/Unit04-0451.png",
+      "sha256": "ff35f3e722268ab076502b9f96173cc81e2dbbd1747047966a60b4a92e25535d",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB"
+    }
+  ]
+}
